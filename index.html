@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Racing Games</title>
+<link rel="icon" href="maths-racing/icon.svg">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#1d1b2f;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px}
+  h1{font-size:clamp(2rem,6vw,3.2rem);margin:0 0 6px;text-align:center}
+  p.sub{opacity:.75;margin:0 0 32px;text-align:center}
+  .games{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;width:100%;max-width:720px}
+  a.card{display:flex;flex-direction:column;align-items:center;gap:12px;padding:28px 20px;border-radius:20px;text-decoration:none;color:#1d1b2f;font-weight:700;transition:transform .15s}
+  a.card:hover,a.card:focus{transform:translateY(-4px)}
+  a.card img{width:96px;height:96px;border-radius:20px}
+  a.card span{font-size:1.5rem}
+  a.card small{font-weight:500;text-align:center;opacity:.8}
+  .maths{background:#ffd23f}
+  .law{background:#f6b93b}
+  footer{margin-top:36px;opacity:.5;font-size:.85rem}
+</style>
+</head>
+<body>
+  <h1>🏁 Racing Games</h1>
+  <p class="sub">Race your friends online or practise against the computer.</p>
+  <div class="games">
+    <a class="card maths" href="maths-racing/"><img src="maths-racing/icon-192.png" alt=""><span>Maths Racing</span><small>Answer maths and reasoning questions to speed ahead.</small></a>
+    <a class="card law" href="law-racing/"><img src="law-racing/icon-192.png" alt=""><span>Law Racing</span><small>Answer law, polity and CLAT-style questions to speed ahead.</small></a>
+  </div>
+  <footer>Made by Dev</footer>
+</body>
+</html>
