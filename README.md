@@ -2,11 +2,11 @@
 
 Live at https://devjyotirdevelopments.github.io
 
-| Game | Folder | Default music |
+| Game | Folder | Music |
 |---|---|---|
 | Maths Racing | `maths-racing/` | Arcade Dash |
 | Law Racing | `law-racing/` | Night Drive |
 
-Every game gets its own default background music track, so no two games open with the same tune.
-Unused tracks for future games: Chill Study, Turbo Rush (or add a new track to `TRACKS`).
-Set it with `DEFAULT_TRACK` and give each game its own `MUSIC_KEY` for saving the player's choice.
+Every game has one fixed background music track (players can only turn it on or off), and no two games share a track.
+Unused tracks for future games: Chill Study, Turbo Rush (their settings are in commit 141d002, `TRACKS` in either game).
+Set it with `DEFAULT_TRACK` and give each game its own `MUSIC_KEY` for saving the on/off choice.

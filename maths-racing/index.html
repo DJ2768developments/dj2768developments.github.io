@@ -117,8 +117,7 @@ label{font-weight:600;display:block;margin:0 0 6px}
 .share{display:grid;gap:8px}.share a{color:var(--ink);font-size:14px;overflow-wrap:anywhere}
 #hFuel{display:inline-block;transform-origin:left center}#hFuel.hit{animation:fuelHit .6s}@keyframes fuelHit{0%,100%{color:inherit}30%{color:#e63946;transform:scale(1.25)}}
 .hdrR{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
-.hdrR button,.hdrR select{min-height:40px;padding:6px 12px;font-size:14px;border-radius:10px}
-.hdrR select{font:inherit;font-size:14px;font-weight:700;border:2px solid var(--ink);background:var(--panel);color:var(--ink);cursor:pointer}
+.hdrR button{min-height:40px;padding:6px 12px;font-size:14px;border-radius:10px}
 #hFuel.gain{animation:fuelGain .7s}@keyframes fuelGain{0%,100%{color:inherit}30%{color:#1f9d55;transform:scale(1.3)}}
 .streak{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:999px;background:#ff8c00;color:#fff;font-size:13px;font-weight:800;vertical-align:2px}
 .revCard{max-height:88vh;overflow:auto;text-align:left!important}
@@ -135,7 +134,7 @@ label{font-weight:600;display:block;margin:0 0 6px}
 <body>
 <header>
   <h1><span class="flag"></span>Maths Racing</h1>
-  <div class="hdrR"><div id="hdrInfo" class="muted"></div><button id="sfxBtn" class="alt" aria-pressed="true">🔊 Sound on</button><select id="musicSel" aria-label="Background music"></select></div>
+  <div class="hdrR"><div id="hdrInfo" class="muted"></div><button id="sfxBtn" class="alt" aria-pressed="true">🔊 Sound on</button><button id="musicBtn" class="alt" aria-pressed="true">🎵 Music on</button></div>
 </header>
 <main>
 
@@ -626,26 +625,13 @@ const TRACKS={
   arcade:{name:'Arcade Dash',bpm:140,lo:12,leadType:'square',leadVol:.10,bassType:'triangle',bassVol:.22,
     chords:[[60,64,67],[57,60,64],[53,57,60],[55,59,62]],
     lead:[0,1,2,3,2,1,0,1,2,3,4,3,2,1,2,-1],bass:[1,0,0,0,1,0,1,0,1,0,0,0,1,0,1,0],
-    kick:'x...x...x...x...',snare:'....x.......x...',hat:'x.x.x.x.x.x.x.x.'},
-  night:{name:'Night Drive',bpm:100,lo:12,leadType:'sawtooth',leadVol:.06,bassType:'sawtooth',bassVol:.10,pad:.035,
-    chords:[[57,60,64],[53,57,60],[60,64,67],[55,59,62]],
-    lead:[0,-1,-1,1,-1,-1,2,-1,-1,1,-1,-1,0,-1,4,-1],bass:[1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0],
-    kick:'x...x...x...x...',snare:'....x.......x...',hat:'..x...x...x...x.'},
-  chill:{name:'Chill Study',bpm:78,lo:12,leadType:'sine',leadVol:.10,bassType:'sine',bassVol:.25,pad:.04,soft:1,
-    chords:[[65,69,72],[64,67,71],[62,65,69],[60,64,67]],
-    lead:[2,-1,-1,-1,1,-1,-1,-1,0,-1,-1,1,-1,-1,-1,-1],bass:[1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0],
-    kick:'x.........x.....',snare:'....x.......x...',hat:'x.x.x.x.x.x.x.x.'},
-  turbo:{name:'Turbo Rush',bpm:168,lo:12,leadType:'square',leadVol:.08,bassType:'sawtooth',bassVol:.11,
-    chords:[[64,67,71],[60,64,67],[62,66,69],[59,63,66]],
-    lead:[0,1,2,1,3,2,1,2,0,1,2,4,3,2,1,0],bass:[1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0],
-    kick:'x...x...x...x.x.',snare:'....x.......x...',hat:'xxxxxxxxxxxxxxxx'}
+    kick:'x...x...x...x...',snare:'....x.......x...',hat:'x.x.x.x.x.x.x.x.'}
 };
 const SND=(()=>{
   const get=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}};
   const put=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
   let ctx=null,sfxBus=null,musBus=null,noiseBuf=null,seq=null;
-  let sfxOn=get('mrg-sfx','1')==='1',track=get(MUSIC_KEY,DEFAULT_TRACK);
-  if(track!=='off'&&!TRACKS[track])track=DEFAULT_TRACK;
+  let sfxOn=get('mrg-sfx','1')==='1',musicOn=get(MUSIC_KEY,'on')!=='off';const track=DEFAULT_TRACK;
   function init(){
     if(ctx){if(ctx.state==='suspended')ctx.resume();return true}
     const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;
@@ -690,7 +676,7 @@ const SND=(()=>{
   function stopMusic(){clearInterval(seq);seq=null}
   function startMusic(){
     stopMusic();
-    if(!ctx||track==='off'||document.hidden)return;
+    if(!ctx||!musicOn||document.hidden)return;
     const T=TRACKS[track];if(!T)return;
     const sp=60/T.bpm/4;let step=0,next=ctx.currentTime+.08;
     seq=setInterval(()=>{if(next<ctx.currentTime)next=ctx.currentTime+.02;while(next<ctx.currentTime+.15){playStep(T,step,next,sp);step++;next+=sp}},30);
@@ -715,14 +701,12 @@ const SND=(()=>{
     SFX[name]&&SFX[name](ctx.currentTime+.01);
   }
   function paint(){
-    const b=document.getElementById('sfxBtn'),s=document.getElementById('musicSel');
+    const b=document.getElementById('sfxBtn'),m=document.getElementById('musicBtn');
     if(b){b.textContent=sfxOn?'🔊 Sound on':'🔇 Sound off';b.setAttribute('aria-pressed',String(sfxOn))}
-    if(s)s.value=track;
+    if(m){m.textContent=musicOn?'🎵 Music on':'🎵 Music off';m.setAttribute('aria-pressed',String(musicOn))}
   }
   function setup(){
-    const s=document.getElementById('musicSel');
-    s.innerHTML='<option value="off">🎵 Music off</option>'+Object.entries(TRACKS).map(([k,T])=>`<option value="${k}">🎵 ${T.name}</option>`).join('');
-    s.onchange=()=>{track=s.value;put(MUSIC_KEY,track);if(init())startMusic()};
+    document.getElementById('musicBtn').onclick=()=>{musicOn=!musicOn;put(MUSIC_KEY,musicOn?'on':'off');paint();if(init())startMusic()};
     document.getElementById('sfxBtn').onclick=()=>{sfxOn=!sfxOn;put('mrg-sfx',sfxOn?'1':'0');paint();if(sfxOn)sfx('right')};
     const unlock=()=>{if(init()&&!seq)startMusic()};
     addEventListener('pointerdown',unlock);addEventListener('keydown',unlock);
