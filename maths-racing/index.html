@@ -621,7 +621,7 @@ $('againBtn').onclick=()=>{
   toLobby();
 };
 /* ---------- sound, music and vibration ---------- */
-const DEFAULT_TRACK='arcade';
+const DEFAULT_TRACK='arcade',MUSIC_KEY='mr-music';
 const TRACKS={
   arcade:{name:'Arcade Dash',bpm:140,lo:12,leadType:'square',leadVol:.10,bassType:'triangle',bassVol:.22,
     chords:[[60,64,67],[57,60,64],[53,57,60],[55,59,62]],
@@ -644,7 +644,7 @@ const SND=(()=>{
   const get=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}};
   const put=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
   let ctx=null,sfxBus=null,musBus=null,noiseBuf=null,seq=null;
-  let sfxOn=get('mrg-sfx','1')==='1',track=get('mrg-music',DEFAULT_TRACK);
+  let sfxOn=get('mrg-sfx','1')==='1',track=get(MUSIC_KEY,DEFAULT_TRACK);
   if(track!=='off'&&!TRACKS[track])track=DEFAULT_TRACK;
   function init(){
     if(ctx){if(ctx.state==='suspended')ctx.resume();return true}
@@ -722,7 +722,7 @@ const SND=(()=>{
   function setup(){
     const s=document.getElementById('musicSel');
     s.innerHTML='<option value="off">🎵 Music off</option>'+Object.entries(TRACKS).map(([k,T])=>`<option value="${k}">🎵 ${T.name}</option>`).join('');
-    s.onchange=()=>{track=s.value;put('mrg-music',track);if(init())startMusic()};
+    s.onchange=()=>{track=s.value;put(MUSIC_KEY,track);if(init())startMusic()};
     document.getElementById('sfxBtn').onclick=()=>{sfxOn=!sfxOn;put('mrg-sfx',sfxOn?'1':'0');paint();if(sfxOn)sfx('right')};
     const unlock=()=>{if(init()&&!seq)startMusic()};
     addEventListener('pointerdown',unlock);addEventListener('keydown',unlock);
