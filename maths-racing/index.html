@@ -115,6 +115,7 @@ label{font-weight:600;display:block;margin:0 0 6px}
 .podium b{font-family:"Russo One";font-weight:400;width:28px}
 .err{color:var(--bad);font-weight:700;min-height:22px}
 .share{display:grid;gap:8px}.share a{color:var(--ink);font-size:14px;overflow-wrap:anywhere}
+#hFuel{display:inline-block;transform-origin:left center}#hFuel.hit{animation:fuelHit .6s}@keyframes fuelHit{0%,100%{color:inherit}30%{color:#e63946;transform:scale(1.25)}}
 </style>
 </head>
 <body>
@@ -147,8 +148,8 @@ label{font-weight:600;display:block;margin:0 0 6px}
     <ul class="steps">
       <li><b class="n">1</b><span>One player creates a room and shares the 4 letter code or invite link. Friends join from their own phone or laptop, no sign-up needed.</span></li>
       <li><b class="n">2</b><span>Everyone gets the same questions in the same order: 7 easy, then 15 medium, then hard ones till the end.</span></li>
-      <li><b class="n">3</b><span>A right answer drives your car forward. A wrong answer or running out of time keeps it where it is. Not sure? Press <b>Pass</b>.</span></li>
-      <li><b class="n">4</b><span>Your fuel starts at 100 and drops by 1 every 10 seconds. At 0 your car stops for good.</span></li>
+      <li><b class="n">3</b><span>A right answer drives your car forward. A wrong answer keeps it where it is <b>and costs 5 fuel</b>. Running out of time just keeps it where it is. Not sure? Press <b>Pass</b>, it costs nothing.</span></li>
+      <li><b class="n">4</b><span>Your fuel starts at 100 and drops by 1 every 10 seconds, plus 5 for every wrong answer. At 0 your car stops for good.</span></li>
       <li><b class="n">5</b><span>First to 100 m wins. If everyone runs dry, the car that got furthest wins. You only see the other cars move, never their answers.</span></li>
     </ul>
     <div class="lv">
@@ -218,7 +219,7 @@ label{font-weight:600;display:block;margin:0 0 6px}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const COLORS=['#e63946','#1d6fe0','#1f9d55','#f08c00','#8a3ffc','#00a3a3','#d6336c','#5c5f66'];
-const GOAL=100,FUEL=100,FUEL_MS=10000;
+const GOAL=100,FUEL=100,FUEL_MS=10000,WRONG_FUEL=5;
 const LEVEL={easy:{m:2,t:20000,name:'Easy'},med:{m:3,t:35000,name:'Medium'},hard:{m:5,t:50000,name:'Hard'}};
 const N_EASY=7,N_MED=15,N_HARD=90;
 
@@ -320,7 +321,7 @@ function buildSet(seed){
 
 /* ---------- state ---------- */
 let mode='home',me={n:'',d:0},curRace=null,startAt=0,set=[],qi=0,curQ=null,locked=false,ended=false,stopped=false;
-let qTimer=null,fuelTimer=null,qStart=0,bots=[],timers=[];
+let myPen=0,qTimer=null,fuelTimer=null,qStart=0,bots=[],timers=[];
 try{$('nameIn').value=localStorage.getItem('mr-name')||''}catch(e){}
 const urlRoom=(new URLSearchParams(location.search).get('room')||'').toUpperCase().replace(/[^A-Z]/g,'').slice(0,4);
 if(urlRoom)$('codeIn').value=urlRoom;
@@ -442,7 +443,7 @@ $('startBtn').onclick=()=>{setG({id:Math.random().toString(36).slice(2,9),seed:M
 $('botBtn').onclick=()=>{
   const n=myName()||'You';try{localStorage.setItem('mr-name',n)}catch(e){}
   mode='bots';me={n,d:0};
-  bots=['Robo','Turbo','Pixel'].map((x,i)=>({n:x,d:0,fin:null,out:false,t:0,qi:0,skill:[.8,.65,.5][i]}));
+  bots=['Robo','Turbo','Pixel'].map((x,i)=>({n:x,d:0,fin:null,out:false,t:0,qi:0,pen:0,skill:[.8,.65,.5][i]}));
   $('hdrInfo').textContent='Practice race';
   beginRace({id:'bot'+Date.now(),seed:Math.floor(Math.random()*1e9)},true);
 };
@@ -454,8 +455,9 @@ function runBots(){
       const L=LEVEL[q.lvl];
       timers.push(setTimeout(()=>{
         if(ended)return;
-        if(fuelLeft()<=0){b.out=true;renderTrack();checkEnd();return}
+        if(fuelLeft(b.pen)<=0){b.out=true;renderTrack();checkEnd();return}
         if(Math.random()<b.skill){b.d=Math.min(GOAL,b.d+L.m);b.t=Date.now()-startAt;if(b.d>=GOAL)b.fin=b.t}
+        else if(Math.random()<.7){b.pen+=WRONG_FUEL;if(fuelLeft(b.pen)<=0){b.out=true;renderTrack();checkEnd();return}}
         b.qi++;renderTrack();checkEnd();step();
       },L.t*(.2+Math.random()*.5)));
     };step();
@@ -463,9 +465,9 @@ function runBots(){
 }
 
 /* ---------- race ---------- */
-const fuelLeft=()=>startAt?Math.max(0,FUEL-Math.floor((Date.now()-startAt)/FUEL_MS)):FUEL;
+const fuelLeft=(pen=myPen)=>Math.max(0,FUEL-pen-(startAt?Math.floor((Date.now()-startAt)/FUEL_MS):0));
 function beginRace(g,play){
-  stopAll();curRace=g.id;ended=false;stopped=false;startAt=0;qi=0;
+  stopAll();curRace=g.id;ended=false;stopped=false;startAt=0;qi=0;myPen=0;
   set=buildSet(g.seed);
   setP({d:0,fin:null,out:false,t:0,rid:play?g.id:null});
   show('race');$('resOv').classList.add('hide');
@@ -549,7 +551,9 @@ function answer(o,btn){
     else if(o===curQ.a){
       const d=Math.min(GOAL,me.d+L.m),t=Date.now()-startAt,patch={d,t};if(d>=GOAL)patch.fin=t;
       setP(patch);$('fb').textContent='Correct! +'+L.m+' m';$('hDist').textContent=d+' m';
-    }else{btn.classList.add('wrong');$('fb').textContent='Not quite, the answer was '+curQ.a+'. Your car stays put.';wait=1400}
+    }else{btn.classList.add('wrong');myPen+=WRONG_FUEL;const f=fuelLeft();paintFuel(f);$('hFuel').classList.remove('hit');void $('hFuel').offsetWidth;$('hFuel').classList.add('hit');
+      $('fb').textContent='Not quite, the answer was '+curQ.a+'. Your car stays put and loses '+WRONG_FUEL+' fuel.';wait=1400;
+      if(f<=0){timers.push(setTimeout(()=>stopMe('Out of fuel','Your car has stopped at '+me.d+' m. That is your final position.'),wait));renderTrack();return}}
   }
   renderTrack();checkEnd();qi++;
   if(!ended)timers.push(setTimeout(nextQ,wait));
