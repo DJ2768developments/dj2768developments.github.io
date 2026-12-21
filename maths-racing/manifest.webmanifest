@@ -1,7 +1,7 @@
 {
   "name": "Maths Racing",
   "short_name": "Maths Racing",
-  "description": "Race your friends by answering maths and reasoning questions.",
+  "description": "Race your friends by answering maths questions from class 6 to 12.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

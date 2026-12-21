@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Maths Racing</title>
-<meta name="description" content="Maths Racing is a multiplayer racing quiz where two or more players join a room code from their own phones or laptops. Each player's car carries their name on a shared 100 metre track and moves forward for correct answers to easy, medium and hard maths and logical reasoning questions, while a fuel meter runs down. It plays like a racing trivia game, with a practice mode against computer cars.">
+<meta name="description" content="Maths Racing is a multiplayer racing quiz where two or more players join a room code from their own phones or laptops. Each player's car carries their name on a shared 100 metre track and moves forward for correct answers to easy, medium and hard maths questions from class 6 up to class 12 (10+2) level, while a fuel meter runs down. It plays like a racing trivia game, with a practice mode against computer cars.">
 <meta name="theme-color" content="#ffd23f">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.webmanifest">
@@ -145,7 +145,7 @@ label{font-weight:600;display:block;margin:0 0 6px}
 <!-- HOME -->
 <section id="home" class="home">
   <div class="card stack">
-    <h2>Race your friends with brain power</h2>
+    <h2>Race your friends with maths power</h2>
     <div>
       <label for="nameIn">Your name (it goes on your car)</label>
       <input id="nameIn" maxlength="12" placeholder="e.g. Dev" autocomplete="nickname">
@@ -169,7 +169,7 @@ label{font-weight:600;display:block;margin:0 0 6px}
     <h2>How to play</h2>
     <ul class="steps">
       <li><b class="n">1</b><span>One player creates a room and shares the 4 letter code or invite link. Friends join from their own phone or laptop, no sign-up needed.</span></li>
-      <li><b class="n">2</b><span>Everyone gets the same questions in the same order: 7 easy, then 15 medium, then hard ones till the end.</span></li>
+      <li><b class="n">2</b><span>Everyone gets the same questions in the same order: 7 easy (class 6 to 8), then 15 medium (class 9 and 10), then hard ones (class 11 and 12) till the end.</span></li>
       <li><b class="n">3</b><span>A right answer drives your car forward. A wrong answer keeps it where it is <b>and costs 5 fuel</b>. Running out of time just keeps it where it is. Not sure? Press <b>Pass</b>, it costs nothing. Get <b>3 right in a row</b> and you win back <b>2 fuel</b>.</span></li>
       <li><b class="n">4</b><span>Your fuel starts at 100 and drops by 1 every 10 seconds, plus 5 for every wrong answer. At 0 your car stops for good.</span></li>
       <li><b class="n">5</b><span>First to 100 m wins. If everyone runs dry, the car that got furthest wins. You only see the other cars move, never their answers.</span></li>
@@ -260,90 +260,221 @@ const pick=a=>a[Math.floor(R()*a.length)];
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
 const frac=(n,d)=>{const g=gcd(n,d);n/=g;d/=g;return d===1?String(n):n+'/'+d};
+const N=n=>n<0?'−'+(-n):String(n);
 function numOpts(a,spread){
   spread=spread||Math.max(2,Math.round(Math.abs(a)*0.15));
   const s=new Set([a]);
-  const cands=shuffle([a+1,a-1,a+spread,a-spread,a+2*spread,a*2,a+10,a-10,Math.round(a/2)]);
-  for(const c of cands){if(s.size>=4)break;if(c!==a&&c>=0)s.add(c)}
+  const cands=shuffle([a+1,a-1,a+spread,a-spread,a+2*spread,a*2,a+10,a-10,Math.round(a/2),-a]);
+  for(const c of cands){if(s.size>=4)break;if(c!==a&&Number.isInteger(c)&&(c>=0||a<0))s.add(c)}
   let k=3;while(s.size<4)s.add(a+k++);
-  return shuffle([...s].map(String));
+  return shuffle([...s].map(N));
 }
-const Q=(topic,q,a,opts)=>({topic,q,a:String(a),opts:opts||numOpts(+a)});
-const DAYS=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
-const shift=(w,k)=>w.split('').map(c=>String.fromCharCode((c.charCodeAt(0)-65+k+260)%26+65)).join('');
+const Q=(topic,q,a,opts)=>({topic,q,a:typeof a==='number'?N(a):String(a),opts:opts||numOpts(a)});
+/* answer first, then wrong options; keeps 4 distinct */
+const O=(a,...ws)=>{a=typeof a==='number'?N(a):String(a);const s=new Set([a]);for(const w of shuffle(ws.map(x=>typeof x==='number'?N(x):String(x))))if(s.size<4&&w!=='undefined'&&w!=='NaN')s.add(w);return shuffle([...s])};
+const F=(n,d)=>{if(d<0){n=-n;d=-d}const g=gcd(n,d)||1;n/=g;d/=g;return (n<0?'−':'')+Math.abs(n)+(d===1?'':'/'+d)};
+const sup=n=>String(n).split('').map(d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]).join('');
+function poly(cs,v='x'){const n=cs.length-1;let s='';cs.forEach((c,i)=>{if(!c)return;const p=n-i,ac=Math.abs(c);const t=(ac===1&&p>0?'':String(ac))+(p>0?v+(p>1?sup(p):''):'');s+=s?(c<0?' − ':' + ')+t:(c<0?'−':'')+t});return s||'0'}
+function lin(terms){let s='';terms.forEach(([c,v])=>{if(!c)return;const ac=Math.abs(c);const t=(ac===1&&v?'':String(ac))+v;s+=s?(c<0?' − ':' + ')+t:(c<0?'−':'')+t});return s||'0'}
+const xm=k=>k<0?`(x + ${-k})`:`(x − ${k})`;
+const dec=x=>String(+x.toFixed(6));
+const ord=n=>n+((n%100>10&&n%100<14)?'th':({1:'st',2:'nd',3:'rd'})[n%10]||'th');
+const fact=n=>n<=1?1:n*fact(n-1);
+const C=(n,r)=>r<0||r>n?0:Math.round(fact(n)/(fact(r)*fact(n-r)));
+const P=(n,r)=>Math.round(fact(n)/fact(n-r));
+const nz=(a,b)=>{let x;do{x=ri(a,b)}while(x===0);return x};
+const TRIPLES=[[3,4,5],[5,12,13],[8,15,17],[7,24,25],[6,8,10],[9,12,15],[20,21,29],[9,40,41]];
 
-/* ---------- question generators ---------- */
+/* ---------- Easy: class 6 to 8 ---------- */
 const easy=[
- ()=>{const a=ri(12,99),b=ri(12,99);return Q('Addition',`${a} + ${b} = ?`,a+b)},
- ()=>{const a=ri(50,199),b=ri(10,a-5);return Q('Subtraction',`${a} − ${b} = ?`,a-b)},
- ()=>{const a=ri(3,12),b=ri(3,12);return Q('Multiplication',`${a} × ${b} = ?`,a*b)},
- ()=>{const b=ri(2,12),c=ri(2,12);return Q('Division',`${b*c} ÷ ${b} = ?`,c)},
- ()=>{const s=ri(1,20),d=ri(2,9);return Q('Number series',`${s}, ${s+d}, ${s+2*d}, ${s+3*d}, ?`,s+4*d)},
- ()=>{const h=ri(2,6);return Q('Measurement',`How many minutes are there in ${h} hours?`,h*60)},
- ()=>{const p=ri(3,9),q=ri(3,9);return Q('Word problem',`A box has ${p} rows of ${q} pencils. How many pencils?`,p*q)},
- ()=>{const l=ri(3,15),b=ri(2,10);return Q('Geometry',`Perimeter of a rectangle ${l} cm × ${b} cm?`,2*(l+b))},
- ()=>{const ev=shuffle([2,4,6,8,10,12,14,16,18,20,22,24,26,28,30]).slice(0,3);const od=ri(1,25)*2+1;return Q('Odd one out','Which number is the odd one out?',od,shuffle([...ev,od].map(String)))},
- ()=>{const d=pick(DAYS);const n=ri(2,6);const ans=DAYS[(DAYS.indexOf(d)+n)%7];return Q('Reasoning',`Today is ${d}. Which day comes ${n} days later?`,ans,shuffle([ans,...shuffle(DAYS.filter(x=>x!==ans)).slice(0,3)]))},
- ()=>{const r=ri(2,9)*5;return Q('Money',`A pen costs ₹${r}. How much for 4 pens?`,r*4)},
- ()=>{const a=ri(2,9)*100+ri(1,9)*10;return Q('Place value',`Round ${a+ri(1,4)} to the nearest 10.`,a)},
+ ()=>{const v=ri(0,3);
+   if(v===0){const a=ri(5,60),b=ri(5,60);return Q('Integers · Class 7',`(−${a}) + ${b} = ?`,b-a)}
+   if(v===1){const a=ri(5,60),b=ri(5,60);return Q('Integers · Class 7',`${a} − (−${b}) = ?`,a+b)}
+   if(v===2){const a=ri(2,15),b=ri(2,12);return Q('Integers · Class 7',`(−${a}) × ${b} = ?`,-a*b)}
+   const a=ri(2,12),b=ri(2,12);return Q('Integers · Class 7',`(−${a*b}) ÷ (−${b}) = ?`,a)},
+ ()=>{const b=pick([2,3,4,5,6]),d=pick([2,3,4,5,6].filter(x=>x!==b)),a=ri(1,b-1),c=ri(1,d-1);
+   if(R()<.6)return Q('Fractions · Class 6',`${a}/${b} + ${c}/${d} = ?`,F(a*d+c*b,b*d),O(F(a*d+c*b,b*d),F(a+c,b+d),F(a*c,b*d),F(a*d+c*b+1,b*d),F(a+c,b*d)));
+   return Q('Fractions · Class 7',`${a}/${b} × ${c}/${d} = ?`,F(a*c,b*d),O(F(a*c,b*d),F(a*d,b*c),F(a+c,b+d),F(a*c,b+d),F(a*c+1,b*d)))},
+ ()=>{const A=ri(11,99),B=ri(2,9);if(A%10===0)return null;
+   if(R()<.5){const ans=A*B/10;return Q('Decimals · Class 7',`${dec(A/10)} × ${B} = ?`,dec(ans),O(dec(ans),dec(ans/10),dec(ans*10),dec(ans+B/10)))}
+   const ans=A*B/100;return Q('Decimals · Class 7',`${dec(A/10)} × 0.${B} = ?`,dec(ans),O(dec(ans),dec(ans*10),dec(ans/10),dec((A*B+1)/100)))},
+ ()=>{const p=pick([10,20,25,50,75,5,15,12.5,40]);const n=ri(2,20)*40;return Q('Percentage · Class 8',`What is ${p}% of ${n}?`,p*n/100)},
+ ()=>{const v=ri(0,2);
+   if(v===0){const k=pick([2,3,4,5]),m=ri(2,9),b=ri(1,9);return Q('Linear equations · Class 8',`Solve: x/${k} + ${b} = ${m+b}. x = ?`,k*m)}
+   if(v===1){const k=ri(2,6),x=ri(3,12),b=ri(1,x-1);return Q('Linear equations · Class 8',`Solve: ${k}(x − ${b}) = ${k*(x-b)}. x = ?`,x)}
+   const x=ri(2,12),a=ri(3,9),c=ri(1,a-1),b=ri(1,20);return Q('Linear equations · Class 8',`Solve: ${a}x − ${b} = ${poly([c,(a-c)*x-b])}. x = ?`,x)},
+ ()=>{const v=ri(0,2);
+   if(v===0){const b=ri(2,5),e=b===2?ri(5,10):ri(2,4);return Q('Exponents · Class 7',`${b}${sup(e)} = ?`,b**e,numOpts(b**e))}
+   if(v===1){const b=ri(2,7),m=ri(2,4),n=ri(2,4);return Q('Exponents · Class 8',`(${b}${sup(m)})${sup(n)} = ${b}^?`,m*n,O(m*n,m+n,m**n,m*n+1))}
+   const b=ri(2,9);return Q('Exponents · Class 8',`${b}⁰ + ${b}¹ = ?`,1+b,O(1+b,b,b+2,2*b))},
+ ()=>{if(R()<.5){const n=ri(11,30);return Q('Square roots · Class 8',`√${n*n} = ?`,n)}const n=ri(4,12);return Q('Cube roots · Class 8',`∛${n**3} = ?`,n)},
+ ()=>{const g=ri(2,9),a=g*ri(2,7),b=g*ri(2,7);if(a===b)return null;if(R()<.5){const h=gcd(a,b);return Q('HCF · Class 6',`HCF of ${a} and ${b}?`,h,numOpts(h,2))}return Q('LCM · Class 6',`LCM of ${a} and ${b}?`,a*b/gcd(a,b))},
+ ()=>{const v=ri(0,2);
+   if(v===0){const b=ri(2,12)*2,h=ri(3,15);return Q('Mensuration · Class 7',`Area of a triangle with base ${b} cm and height ${h} cm (in cm²)?`,b*h/2,O(b*h/2,b*h,b+h,b*h/2+b))}
+   if(v===1){const l=ri(2,12),b=ri(2,10),h=ri(2,8);return Q('Mensuration · Class 8',`Volume of a cuboid ${l} cm × ${b} cm × ${h} cm (in cm³)?`,l*b*h,O(l*b*h,2*(l*b+b*h+h*l),l*b*h+l,l+b+h))}
+   const a=ri(4,20);return Q('Mensuration · Class 6',`A square has perimeter ${4*a} cm. Its area (in cm²)?`,a*a,O(a*a,4*a,2*a*a,a*a+a))},
+ ()=>{const v=ri(0,2),a=ri(15,75);
+   if(v===0)return Q('Angles · Class 7',`The supplement of ${a}° is?`,180-a,O(180-a,90-a,360-a,180-2*a));
+   if(v===1)return Q('Angles · Class 7',`The complement of ${a}° is?`,90-a,O(90-a,180-a,a-90+180,90+a));
+   const b=ri(20,80);return Q('Triangles · Class 7',`Two interior opposite angles of a triangle are ${a}° and ${b}°. The exterior angle is?`,a+b,O(a+b,180-a-b,180-a,180-b))},
+ ()=>{const n=ri(3,9),p=ri(4,30),m=ri(2,15);if(m===n)return null;return Q('Unitary method · Class 7',`${n} notebooks cost ₹${n*p}. What do ${m} notebooks cost (₹)?`,m*p)},
+ ()=>{const P=ri(1,20)*500,r=pick([4,5,6,8,10,12]),t=ri(2,5);return Q('Simple interest · Class 7',`Simple interest on ₹${P} at ${r}% per year for ${t} years (₹)?`,P*r*t/100)},
+ ()=>{const v=ri(0,1);
+   if(v===0){const n=[ri(2,30),ri(2,30),ri(2,30),ri(2,30),ri(2,30)];const t=n.reduce((x,y)=>x+y)%5;if(t)n[0]+=5-t;const m=n.reduce((x,y)=>x+y)/5;return Q('Data handling · Class 7',`Mean of ${n.join(', ')}?`,m)}
+   const n=shuffle([ri(1,9),ri(10,19),ri(20,29),ri(30,39),ri(40,49)]);const s=[...n].sort((a,b)=>a-b);return Q('Data handling · Class 7',`Median of ${n.join(', ')}?`,s[2],O(s[2],n[2],Math.round(n.reduce((x,y)=>x+y)/5),s[1],s[3]))},
+ ()=>{const k=nz(-3,4),a=ri(1,4),b=ri(1,9),c=ri(0,9);const val=a*k*k-b*k+c;return Q('Algebraic expressions · Class 7',`If x = ${N(k)}, find ${poly([a,-b,c])}.`,val,O(val,a*k*k+b*k+c,-a*k*k-b*k+c,val+2*b,val-a))},
+ ()=>{const cp=ri(2,20)*100,p=pick([5,10,15,20,25,30]);const loss=R()<.4;const sp=loss?cp*(100-p)/100:cp*(100+p)/100;return Q('Profit and loss · Class 8',`Cost price ₹${cp}, selling price ₹${sp}. ${loss?'Loss':'Profit'} percent?`,p,O(p,p/2,p*2,p+5,Math.abs(sp-cp)/100))},
+ ()=>{const n=pick([3,4,5,6,8,9,10,12,15,18]);if(R()<.5)return Q('Polygons · Class 8',`Each exterior angle of a regular ${n}-sided polygon is?`,360/n,O(360/n,180/n,(n-2)*180/n,360/n+10));return Q('Polygons · Class 8',`Sum of the interior angles of a ${n}-sided polygon?`,(n-2)*180,O((n-2)*180,n*180,(n-1)*180,(n-2)*90))},
+ ()=>{const sp=ri(3,12)*10,t=ri(2,6);return Q('Speed and time · Class 7',`A train covers ${sp*t} km at ${sp} km/h. Time taken (hours)?`,t)},
+ ()=>{const k=ri(1,9),b=pick([100,50,1000]);if(R()<.5)return Q('Identities · Class 8',`${b+k} × ${b-k} = ?`,b*b-k*k,O(b*b-k*k,b*b+k*k,b*b-2*k,b*b-k*k+10));return Q('Identities · Class 8',`${b+k}² = ?`,(b+k)**2,O((b+k)**2,b*b+k*k,b*b+b*k+k*k,(b+k)**2+10))},
+ ()=>{const a=ri(2,9),b=ri(2,9),k=ri(2,8);if(a===b)return null;return Q('Ratio · Class 6',`Share ₹${(a+b)*k*10} in the ratio ${a}:${b}. The first share (₹)?`,a*k*10,O(a*k*10,b*k*10,(a+b)*k*5,a*k*10+10))},
 ];
+
+/* ---------- Medium: class 9 and 10 ---------- */
 const med=[
- ()=>{const p=pick([10,20,25,50,75,5,15]);const n=ri(2,20)*20;return Q('Percentage',`What is ${p}% of ${n}?`,p*n/100)},
- ()=>{const n=ri(11,25);return Q('Squares',`${n}² = ?`,n*n,numOpts(n*n,n))},
- ()=>{const n=ri(4,30);return Q('Square root',`√${n*n} = ?`,n)},
- ()=>{const n=ri(2,9);return Q('Cubes',`${n}³ = ?`,n**3)},
- ()=>{const a=ri(2,20),b=ri(2,9),c=ri(2,9);const o=new Set([a+b*c,(a+b)*c,a*b+c,a+b*c+1,a+b*c-1,a+b*c+b].map(String));return Q('BODMAS',`${a} + ${b} × ${c} = ?`,a+b*c,shuffle([String(a+b*c),...[...o].slice(1,4)]))},
- ()=>{const x=ri(2,15),a=ri(2,9),b=ri(1,20);return Q('Linear equation',`Solve: ${a}x + ${b} = ${a*x+b}. x = ?`,x)},
- ()=>{const g=ri(2,9),a=g*ri(2,7),b=g*ri(2,7);const h=gcd(a,b);return Q('HCF',`HCF of ${a} and ${b}?`,h,numOpts(h,2))},
- ()=>{const a=ri(2,12),b=ri(2,12);return Q('LCM',`LCM of ${a} and ${b}?`,a*b/gcd(a,b))},
- ()=>{const P=ri(1,20)*500,r=pick([4,5,6,8,10,12]),t=ri(1,5);return Q('Simple interest',`Simple interest on ₹${P} at ${r}% per year for ${t} years?`,P*r*t/100)},
- ()=>{const d=pick([4,5,6,8,10,12]),a=ri(1,d-1),b=ri(1,d-1);const ans=frac(a+b,d);const o=new Set([ans]);[frac(a+b,2*d),(a+b)+'/'+(2*d),frac(a+b+1,d),frac(Math.abs(a-b)||1,d),frac(a*b,d),frac(a+b+2,d)].forEach(x=>o.size<4&&o.add(x));return Q('Fractions',`${a}/${d} + ${b}/${d} = ?`,ans,shuffle([...o]))},
- ()=>{const s=ri(2,5),r=pick([2,3]);return Q('Number series',`${s}, ${s*r}, ${s*r*r}, ${s*r**3}, ?`,s*r**4)},
- ()=>{const k=ri(1,4),w=pick(['CAT','DOG','SUN','PEN','MAP','BIG']),w2=pick(['RED','BOX','CUP','HAT','FUN','JAM']);const a=shift(w2,k);const o=new Set([a,shift(w2,k+1),shift(w2,k-1),shift(w2,-k)]);let m=2;while(o.size<4)o.add(shift(w2,k+m++));return Q('Coding-decoding',`If ${w} is written as ${shift(w,k)}, how is ${w2} written?`,a,shuffle([...o]))},
- ()=>{const st=ri(0,5),g=ri(2,3);const L=i=>String.fromCharCode(65+st+i*g);const o=new Set([L(4),String.fromCharCode(65+st+4*g+1),String.fromCharCode(65+st+4*g-1),L(5)]);return Q('Letter series',`${L(0)}, ${L(1)}, ${L(2)}, ${L(3)}, ?`,L(4),shuffle([...o]))},
- ()=>{const sp=ri(3,12)*10,t=ri(2,5);return Q('Speed & distance',`A car goes ${sp} km/h for ${t} hours. Distance in km?`,sp*t)},
- ()=>{const a=ri(2,9),b=ri(2,9),k=ri(2,8);return Q('Ratio',`Share ₹${(a+b)*k*10} in the ratio ${a}:${b}. The first share is?`,a*k*10)},
- ()=>{const n=[ri(5,20),ri(5,20),ri(5,20),ri(5,20)];const t=n.reduce((x,y)=>x+y)%4;if(t)n[0]+=4-t;return Q('Average',`Average of ${n.join(', ')}?`,n.reduce((x,y)=>x+y)/4)},
- ()=>{const a=ri(30,80),b=ri(20,170-a);return Q('Angles',`Two angles of a triangle are ${a}° and ${b}°. The third angle?`,180-a-b)},
+ ()=>{const r1=nz(-9,9),r2=nz(-9,9);const eq=poly([1,-(r1+r2),r1*r2])+' = 0';const v=ri(0,2);
+   if(v===0)return Q('Quadratic equations · Class 10',`Sum of the roots of ${eq}?`,r1+r2,O(r1+r2,-(r1+r2),r1*r2,r1+r2+1));
+   if(v===1)return Q('Quadratic equations · Class 10',`Product of the roots of ${eq}?`,r1*r2,O(r1*r2,-(r1*r2),r1+r2,r1*r2+1));
+   if(r1===r2)return null;const [a,b]=[r1,r2].sort((x,y)=>x-y);const s=(x,y)=>{const[p,q]=[x,y].sort((m,n)=>m-n);return N(p)+' and '+N(q)};
+   return Q('Quadratic equations · Class 10',`Roots of ${eq}?`,s(a,b),O(s(a,b),s(-a,-b),s(a,-b),s(-a,b),s(a+1,b-1)))},
+ ()=>{const m=ri(2,9);if(R()<.5)return Q('Quadratic equations · Class 10',`For which positive k does x² + kx + ${m*m} = 0 have equal roots?`,2*m,O(2*m,m,m*m,4*m));
+   const a=ri(1,4),b=nz(-9,9),c=nz(-6,6);return Q('Quadratic equations · Class 10',`Discriminant of ${poly([a,b,c])} = 0?`,b*b-4*a*c,O(b*b-4*a*c,b*b+4*a*c,b*b-2*a*c,-b*b-4*a*c))},
+ ()=>{const a=ri(-10,15),d=nz(-6,9),n=ri(8,30);const seq=`${N(a)}, ${N(a+d)}, ${N(a+2*d)}, …`;const v=ri(0,2);
+   if(v===0)return Q('Arithmetic progressions · Class 10',`Find the ${ord(n)} term of ${seq}`,a+(n-1)*d,O(a+(n-1)*d,a+n*d,a+(n-2)*d,n*d));
+   if(v===1){const k=ri(6,15);return Q('Arithmetic progressions · Class 10',`Sum of the first ${k} terms of ${seq}?`,k*(2*a+(k-1)*d)/2,O(k*(2*a+(k-1)*d)/2,k*(2*a+k*d)/2,k*(a+(k-1)*d),k*(2*a+(k-1)*d)/2+d))}
+   return Q('Arithmetic progressions · Class 10',`Which term of ${seq} is ${N(a+(n-1)*d)}?`,n,O(n,n-1,n+1,n+2))},
+ ()=>{const x=nz(-9,12),y=nz(-9,12);const a1=ri(1,4),b1=nz(-4,4),a2=ri(1,4),b2=nz(-4,4);if(a1*b2-a2*b1===0)return null;const ask=R()<.5?'x':'y',ans=ask==='x'?x:y;
+   return Q('Linear equations in two variables · Class 10',`${lin([[a1,'x'],[b1,'y']])} = ${N(a1*x+b1*y)} and ${lin([[a2,'x'],[b2,'y']])} = ${N(a2*x+b2*y)}. ${ask} = ?`,ans,O(ans,ask==='x'?y:x,-ans,ans+1,ans-2))},
+ ()=>{const a=nz(-3,3),b=nz(-5,5),c=ri(-9,9),k=nz(-2,3);const r=k**3+a*k*k+b*k+c;return Q('Polynomials · Class 9',`Remainder when ${poly([1,a,b,c])} is divided by ${xm(k)}?`,r,O(r,(-k)**3+a*k*k-b*k+c,c,r+k))},
+ ()=>{const k=nz(-6,6),r=nz(-6,6);const p=-(k+r);return Q('Polynomials · Class 9',`${xm(k)} is a factor of x² + px ${k*r<0?'−':'+'} ${Math.abs(k*r)}. Find p.`,p,O(p,-p,k*r,p+1))},
+ ()=>{const a=ri(1,3),r1=nz(-4,4),r2=nz(-4,4),r3=nz(-4,4);const b=-a*(r1+r2+r3),c=a*(r1*r2+r2*r3+r1*r3),d=-a*r1*r2*r3;
+   if(R()<.5)return Q('Polynomials · Class 10',`Sum of the zeroes of ${poly([a,b,c,d])}?`,F(-b,a),O(F(-b,a),F(b,a),F(-d,a),F(c,a),F(-c,a)));
+   return Q('Polynomials · Class 10',`Product of the zeroes of ${poly([a,b,c,d])}?`,F(-d,a),O(F(-d,a),F(d,a),F(-b,a),F(c,a),F(-c,a)))},
+ ()=>{const p=ri(1,13),d=pick([2,4,5,8,10,16,20,25,40]);const t=F(p,d);if(!t.includes('/'))return null;const bad=shuffle([3,6,7,9,11,12,14,15,21]).slice(0,3).map(q=>{let n=ri(1,q-1);while(gcd(n,q)!==1)n++;return F(n,q)});
+   return Q('Real numbers · Class 10','Which fraction has a terminating decimal expansion?',t,O(t,...bad))},
+ ()=>{const g=ri(2,12),a=g*ri(2,9),b=g*ri(2,9);if(a===b||gcd(a,b)!==g)return null;const l=a*b/g;return Q('Real numbers · Class 10',`HCF of two numbers is ${g} and LCM is ${l}. One number is ${a}. The other?`,b,O(b,l/g,a+g,b*2))},
+ ()=>{const T=[['sin 30°','1/2'],['cos 60°','1/2'],['tan 45°','1'],['sin 90°','1'],['cos 0°','1'],['tan 0°','0'],['sin 60°','√3/2'],['cos 30°','√3/2'],['tan 60°','√3'],['sin 45°','1/√2'],['tan 30°','1/√3'],['cos 90°','0'],['sec 60°','2'],['cosec 30°','2'],['cot 45°','1'],['sec 45°','√2']];const t=pick(T);const all=['1/2','1','0','√3/2','√3','1/√2','2','1/√3','√2'];
+   return Q('Trigonometry · Class 10',`${t[0]} = ?`,t[1],O(t[1],...all.filter(x=>x!==t[1])))},
+ ()=>{const [a,b,c]=pick(TRIPLES);const v=ri(0,2);
+   if(v===0)return Q('Trigonometry · Class 10',`If tan θ = ${F(a,b)} and θ is acute, sin θ = ?`,F(a,c),O(F(a,c),F(b,c),F(c,a),F(b,a)));
+   if(v===1)return Q('Trigonometry · Class 10',`If sin θ = ${F(a,c)} and θ is acute, cos θ = ?`,F(b,c),O(F(b,c),F(a,b),F(c,b),F(c,a)));
+   return Q('Trigonometry · Class 10',`If cos θ = ${F(b,c)} and θ is acute, tan θ = ?`,F(a,b),O(F(a,b),F(b,a),F(a,c),F(c,b)))},
+ ()=>{const E=pick([['(1 + tan²θ)·cos²θ','1'],['sec²θ − tan²θ','1'],['cosec²θ − cot²θ','1'],['sin²θ + cos²θ','1'],['2 sin 30°·cos 30°','√3/2'],['sin 60°·cos 30° + cos 60°·sin 30°','1'],['(1 − cos²θ)·cosec²θ','1'],['tan 45° + sin 30°','3/2'],['sin²45° + cos²60°','3/4']]);
+   return Q('Trigonometry · Class 10',`${E[0]} = ?`,E[1],O(E[1],...['0','2','1/2','√3/2','3/2','3/4','1'].filter(x=>x!==E[1])))},
+ ()=>{const v=ri(0,2),k=ri(2,30);
+   if(v===0){const d=k*5;return Q('Heights and distances · Class 10',`From ${d} m away, the angle of elevation of a tower's top is 45°. Height of the tower (m)?`,d,O(d,d*2,`${d}√3`,`${d}/√3`))}
+   if(v===1){const d=k*5;return Q('Heights and distances · Class 10',`From ${d} m away, the angle of elevation of a tower's top is 60°. Height of the tower?`,`${d}√3 m`,O(`${d}√3 m`,`${d} m`,`${2*d} m`,`${d}/√3 m`))}
+   const d=k*3;return Q('Heights and distances · Class 10',`From ${d} m away, the angle of elevation of a tower's top is 30°. Height of the tower?`,`${k}√3 m`,O(`${k}√3 m`,`${d}√3 m`,`${d} m`,`${k*2}√3 m`))},
+ ()=>{const v=ri(0,2);
+   if(v===0){const [a,b,c]=pick(TRIPLES.slice(0,5)),x=ri(-5,5),y=ri(-5,5),sx=pick([1,-1]),sy=pick([1,-1]);return Q('Coordinate geometry · Class 10',`Distance between (${N(x)}, ${N(y)}) and (${N(x+sx*a)}, ${N(y+sy*b)})?`,c,O(c,a+b,c+1,Math.abs(a-b)+c))}
+   if(v===1){const x1=ri(-8,8),y1=ri(-8,8),x2=x1+2*ri(-5,5),y2=y1+2*ri(-5,5);const m=`(${N((x1+x2)/2)}, ${N((y1+y2)/2)})`;if(x1===x2&&y1===y2)return null;
+     return Q('Coordinate geometry · Class 10',`Midpoint of (${N(x1)}, ${N(y1)}) and (${N(x2)}, ${N(y2)})?`,m,O(m,`(${N((x2-x1)/2)}, ${N((y2-y1)/2)})`,`(${N(x1+x2)}, ${N(y1+y2)})`,`(${N((y1+y2)/2)}, ${N((x1+x2)/2)})`))}
+   const x1=ri(-4,4),y1=ri(-4,4),x2=ri(-4,4),y2=ri(-4,4),x3=ri(-4,4),y3=ri(-4,4);const A2=Math.abs(x1*(y2-y3)+x2*(y3-y1)+x3*(y1-y2));if(A2===0||A2%2)return null;
+   return Q('Coordinate geometry · Class 10',`Area of the triangle with vertices (${N(x1)}, ${N(y1)}), (${N(x2)}, ${N(y2)}), (${N(x3)}, ${N(y3)}) (sq units)?`,A2/2,O(A2/2,A2,A2/2+1,A2/4|0||A2/2+2))},
+ ()=>{const v=ri(0,3);
+   if(v===0){const r=7*ri(1,3),h=ri(2,10);return Q('Surface areas and volumes · Class 10',`Volume of a cylinder, radius ${r} cm, height ${h} cm? (π = 22/7)`,22*r*r*h/7,O(22*r*r*h/7,44*r*h/7,22*r*r*h/21,22*r*r*h/7*2))}
+   if(v===1){const r=7*ri(1,2),h=3*ri(1,5);return Q('Surface areas and volumes · Class 10',`Volume of a cone, radius ${r} cm, height ${h} cm? (π = 22/7)`,22*r*r*h/21,O(22*r*r*h/21,22*r*r*h/7,22*r*h/7,22*r*r*h/42))}
+   if(v===2){const r=7*ri(1,3);return Q('Surface areas and volumes · Class 9',`Surface area of a sphere of radius ${r} cm? (π = 22/7)`,88*r*r/7,O(88*r*r/7,22*r*r/7,44*r*r/7,66*r*r/7))}
+   const r=7*ri(1,3),h=ri(2,10);return Q('Surface areas and volumes · Class 9',`Curved surface area of a cylinder, radius ${r} cm, height ${h} cm? (π = 22/7)`,44*r*h/7,O(44*r*h/7,22*r*h/7,22*r*r*h/7,44*r*(r+h)/7))},
+ ()=>{const E=pick([['getting a king from a pack of 52 cards',1,13],['getting a red card from a pack of 52 cards',1,2],['getting a face card from a pack of 52 cards',3,13],['getting a red king from a pack of 52 cards',1,26],['getting a spade from a pack of 52 cards',1,4],['at least one head when two coins are tossed',3,4],['two heads when two coins are tossed',1,4],['exactly one head when two coins are tossed',1,2],['a prime number when a die is rolled',1,2],['a number greater than 4 when a die is rolled',1,3],['a sum of 7 when two dice are rolled',1,6],['a doublet when two dice are rolled',1,6],['a leap year having 53 Sundays',2,7]]);
+   const a=F(E[1],E[2]);return Q('Probability · Class 10',`Probability of ${E[0]}?`,a,O(a,'1/13','1/2','3/13','1/26','1/4','3/4','1/3','1/6','2/7','1/7','4/13'))},
+ ()=>{const mean=ri(10,40),med=mean+nz(-6,6);return Q('Statistics · Class 10',`Mean is ${mean} and median is ${med}. Using the empirical relation, mode = ?`,3*med-2*mean,O(3*med-2*mean,3*mean-2*med,2*med-mean,med+mean))},
+ ()=>{const n=[ri(1,9),ri(10,19),ri(20,29),ri(30,39),ri(40,49),ri(50,59)];const s=n.slice();if((s[2]+s[3])%2)s[3]++;return Q('Statistics · Class 9',`Median of ${shuffle(s.slice()).join(', ')}?`,(s[2]+s[3])/2,O((s[2]+s[3])/2,s[2],s[3],Math.round(s.reduce((x,y)=>x+y)/6)))},
+ ()=>{if(R()<.5){const P=ri(1,10)*1000;return Q('Compound interest · Class 8',`₹${P} at 10% per year, compounded yearly. Amount after 2 years (₹)?`,P*121/100,O(P*121/100,P*120/100,P*110/100,P*133.1/100))}
+   const P=ri(1,10)*400;return Q('Compound interest · Class 8',`₹${P} at 5% per year, compounded yearly. Amount after 2 years (₹)?`,P*441/400,O(P*441/400,P*110/100,P*105/100,P*441/400+10))},
+ ()=>{const v=ri(0,2);
+   if(v===0){const a=ri(5,20),b=ri(2,a-1);return Q('Number systems · Class 9',`(√${a} + √${b})(√${a} − √${b}) = ?`,a-b,O(a-b,a+b,a*a-b*b,Math.abs(a-2*b)+1))}
+   if(v===1){const k=ri(2,5),q=pick([2,3]),p=ri(1,q===2?3:2);if(p===q||(k**q)>256)return null;return Q('Number systems · Class 9',`${k**q}^(${p}/${q}) = ?`,k**p,O(k**p,k**q,k*p,k**(p+1)))}
+   const a=pick([2,3,5,6,7]),m=ri(2,5),n=ri(2,5);return Q('Number systems · Class 9',`√${a*m*m} × √${a*n*n} = ?`,a*m*n,O(a*m*n,m*n,a*a*m*n,a*(m+n)))},
+ ()=>{const a=ri(2,7),b=ri(2,9);if(a===b||gcd(a,b)!==1)return null;const s=`${a*a}:${b*b}`;return Q('Triangles · Class 10',`Corresponding sides of two similar triangles are in the ratio ${a}:${b}. Ratio of their areas?`,s,O(s,`${a}:${b}`,`${a**3}:${b**3}`,`${2*a}:${2*b+1}`))},
+ ()=>{const [a,b,c]=pick(TRIPLES);const k=pick([1,1,2]);return Q('Circles · Class 10',`A point is ${c*k} cm from the centre of a circle of radius ${a*k} cm. Length of the tangent from it (cm)?`,b*k,O(b*k,c*k-a*k,c*k+a*k,a*k))},
+ ()=>{const [a,b,c]=pick(TRIPLES.slice(0,6));const k=ri(1,2);return Q('Pythagoras theorem · Class 10',`A ${c*k} m ladder reaches a window ${b*k} m high. How far is its foot from the wall (m)?`,a*k,O(a*k,c*k-b*k,b*k,a*k+2))},
+ ()=>{const b=ri(6,20),k=pick([2,3,4]),y=ri(2,Math.min(10,b-1));return Q('Linear equations · Class 10',`A father is ${k} times as old as his son. ${y} years ago their ages added up to ${b*(k+1)-2*y}. The son's age now?`,b,O(b,k*b,b+y,b-y))},
 ];
+
+/* ---------- Hard: class 11 and 12 ---------- */
 const hard=[
- ()=>{const r1=ri(1,9),r2=ri(1,9);return Q('Quadratic equation',`Sum of the roots of x² − ${r1+r2}x + ${r1*r2} = 0 ?`,r1+r2)},
- ()=>{const r1=ri(1,8),r2=ri(r1+1,10);const a=`${r1}, ${r2}`;return Q('Quadratic equation',`Roots of x² − ${r1+r2}x + ${r1*r2} = 0 ?`,a,shuffle([a,`${-r1}, ${-r2}`,`${r1+1}, ${r2-1}`,`${r1}, ${-r2}`]))},
- ()=>{const r1=ri(2,9),r2=ri(2,9);return Q('Quadratic equation',`Product of the roots of x² − ${r1+r2}x + ${r1*r2} = 0 ?`,r1*r2)},
- ()=>{const a=ri(1,15),d=ri(2,9),n=ri(8,25);return Q('Arithmetic progression',`${a}, ${a+d}, ${a+2*d}, … Find the ${n}th term.`,a+(n-1)*d)},
- ()=>{const n=ri(8,30);return Q('Arithmetic progression',`Sum of the first ${n} natural numbers?`,n*(n+1)/2)},
- ()=>{const a=ri(1,9),d=ri(2,6),n=ri(5,12);return Q('Arithmetic progression',`Sum of the first ${n} terms of ${a}, ${a+d}, ${a+2*d}, … ?`,n*(2*a+(n-1)*d)/2)},
- ()=>{const t=pick([[3,4,5],[5,12,13],[8,15,17],[6,8,10],[7,24,25],[9,40,41]]),k=ri(1,3);return Q('Pythagoras',`A right triangle has legs ${t[0]*k} and ${t[1]*k}. Hypotenuse?`,t[2]*k)},
- ()=>{const r=7*ri(1,5);return Q('Mensuration',`Area of a circle with radius ${r} cm? (π = 22/7)`,22*r*r/7)},
- ()=>{const r=7*ri(1,6);return Q('Mensuration',`Circumference of a circle with radius ${r} cm? (π = 22/7)`,44*r/7)},
- ()=>{const a=ri(2,12);return Q('Mensuration',`Total surface area of a cube with side ${a} cm?`,6*a*a)},
- ()=>{const a=ri(2,9),b=ri(2,9);return Q('Exponents',`2^${a} × 2^${b} = 2^?`,a+b,numOpts(a+b,2))},
- ()=>{const a=ri(6,12),b=ri(1,a-2);return Q('Exponents',`3^${a} ÷ 3^${b} = 3^?`,a-b,numOpts(a-b,2))},
- ()=>{const T=[['sin 30°','1/2'],['cos 60°','1/2'],['tan 45°','1'],['sin 90°','1'],['cos 0°','1'],['tan 0°','0'],['sin 60°','√3/2'],['cos 30°','√3/2'],['tan 60°','√3'],['sin 45°','1/√2'],['tan 30°','1/√3'],['cos 90°','0']];const t=pick(T);const all=['1/2','1','0','√3/2','√3','1/√2','2','1/√3'];return Q('Trigonometry',`${t[0]} = ?`,t[1],shuffle([t[1],...shuffle(all.filter(x=>x!==t[1])).slice(0,3)]))},
- ()=>{const ev=pick([['an even number',3],['a number greater than 4',2],['a prime number',3],['a multiple of 3',2],['the number 6',1],['a number less than 3',2]]);const ans=frac(ev[1],6);const o=new Set([ans]);['1/2','1/3','1/6','2/3','5/6'].forEach(x=>o.size<4&&o.add(x));return Q('Probability',`A die is rolled. Probability of getting ${ev[0]}?`,ans,shuffle([...o]))},
- ()=>{const r=ri(2,6),b=ri(2,6),g=ri(1,5);const tot=r+b+g;const ans=frac(r,tot);const o=new Set([ans,frac(r,tot+1),frac(r+1,tot),frac(tot-r,tot),frac(1,tot),frac(r,tot+2)]);return Q('Probability',`A bag has ${r} red, ${b} blue and ${g} green balls. Probability of drawing red?`,ans,shuffle([...o].slice(0,4)))},
- ()=>{const x=ri(5,20),y=ri(1,x-1);return Q('Pair of equations',`x + y = ${x+y} and x − y = ${x-y}. x = ?`,x)},
- ()=>{const x=ri(2,9),y=ri(2,9);return Q('Pair of equations',`2x + y = ${2*x+y} and x + y = ${x+y}. y = ?`,y)},
- ()=>{const a=pick([[3,4,5],[6,8,10],[5,12,13],[9,12,15],[8,6,10]]);const nm=pick(['Riya','Aman','Kabir','Meera']);return Q('Direction sense',`${nm} walks ${a[0]} km north, then ${a[1]} km east. How far from the start (km)?`,a[2])},
- ()=>{const b=ri(6,20),k=pick([2,3,4]);return Q('Age puzzle',`A is ${k} times as old as B. Their ages add up to ${b*(k+1)}. A's age?`,k*b)},
- ()=>{const cp=ri(2,20)*50,p=pick([10,20,25,40]);return Q('Profit & loss',`Bought for ₹${cp}, sold at ${p}% profit. Selling price?`,cp*(100+p)/100)},
- ()=>{const P=ri(1,10)*1000;return Q('Compound interest',`₹${P} at 10% per year compound interest. Amount after 2 years?`,P*121/100)},
- ()=>{const a=ri(2,9)*2,b=ri(2,9)*3;if(a===b)return null;const h=gcd(a,b),l=a*b/h;return Q('HCF & LCM',`HCF of two numbers is ${h} and LCM is ${l}. One number is ${a}. The other?`,b)},
- ()=>{const p=pick([[2,3],[2,5],[3,5],[2,7],[3,7]]),a=ri(1,3),b=ri(1,2);const n=p[0]**a*p[1]**b;return Q('Prime factors',`How many prime factors (counting repeats) does ${n} have?`,a+b,numOpts(a+b,1))},
- ()=>{const m=ri(2,6),c=ri(-5,9);const x1=ri(0,3),x2=x1+ri(1,4);return Q('Coordinate geometry',`Slope of the line through (${x1}, ${m*x1+c}) and (${x2}, ${m*x2+c})?`,m,numOpts(m,1))},
- ()=>{const t=pick([[3,4],[6,8],[5,12],[8,15]]);const x=ri(0,4),y=ri(0,4);return Q('Coordinate geometry',`Distance between (${x}, ${y}) and (${x+t[0]}, ${y+t[1]})?`,Math.hypot(t[0],t[1]))},
- ()=>{const s=ri(3,9);return Q('Number series',`${s}, ${s*2+1}, ${(s*2+1)*2+1}, ?`,((s*2+1)*2+1)*2+1)},
- ()=>{const k=ri(2,9);return Q('Number series',`${k}, ${k+1}, ${k+3}, ${k+6}, ${k+10}, ?`,k+15)},
- ()=>{const a=pick([['Pen : Write',['Knife : Cut','Book : Shelf','Cup : Table','Shoe : Sock']],['Bird : Fly',['Fish : Swim','Dog : Tail','Cat : Milk','Cow : Grass']],['Doctor : Hospital',['Teacher : School','Pilot : Car','Chef : Garden','Farmer : Office']],['Eye : See',['Ear : Hear','Hand : Ring','Leg : Shoe','Nose : Face']],['Thermometer : Temperature',['Clock : Time','Pen : Ink','Bulb : Wire','Bag : Book']]]);return Q('Analogy',`${a[0]} is like…`,a[1][0],shuffle([...a[1]]))},
- ()=>{const n=ri(2,10);return Q('Clock reasoning',`Smaller angle between the hands of a clock at ${n}:00?`,(n>6?12-n:n)*30)},
- ()=>{const k=ri(1,5),w=pick(['MATHS','LOGIC','TRAIN','PLANE','QUICK']),w2=pick(['SMART','BRAIN','CHALK','DREAM']);const a=shift(w2,k);const o=new Set([a,shift(w2,k+1),shift(w2,k-1),shift(w2,-k)]);let m=2;while(o.size<4)o.add(shift(w2,k+m++));return Q('Coding-decoding',`If ${w} is coded as ${shift(w,k)}, then ${w2} is coded as?`,a,shuffle([...o]))},
+ ()=>{const n=ri(5,12),r=ri(2,4);return Q('Permutations and combinations · Class 11',`In how many ways can ${r} students be chosen from ${n}?`,C(n,r),O(C(n,r),P(n,r),C(n,r-1),C(n,r)+n))},
+ ()=>{const w=pick(['APPLE','BANANA','LETTER','SCHOOL','COFFEE','PEPPER','RADAR','INDIA','ASSESS','MAMMAL','TOFFEE','KERALA','CANADA','EXCEL']);const cnt={};for(const ch of w)cnt[ch]=(cnt[ch]||0)+1;const ans=fact(w.length)/Object.values(cnt).reduce((x,y)=>x*fact(y),1);
+   return Q('Permutations and combinations · Class 11',`How many different arrangements of the letters of the word ${w}?`,ans,O(ans,fact(w.length),ans*2,fact(w.length)/2,ans/2|0||ans+1))},
+ ()=>{const n=ri(5,10),r=ri(2,4);return Q('Permutations and combinations · Class 11',`In how many ways can ${r} prizes (1st, 2nd${r>2?', 3rd':''}${r>3?', 4th':''}) go to ${n} students, one prize each?`,P(n,r),O(P(n,r),C(n,r),n**r,P(n,r-1)))},
+ ()=>{const n=ri(5,10),r=ri(2,n-2);if(R()<.5)return Q('Binomial theorem · Class 11',`Coefficient of x${sup(r)} in (1 + x)${sup(n)}?`,C(n,r),O(C(n,r),C(n,r-1),P(n,r),C(n,r)+1));
+   const m=ri(4,6),s=ri(1,m-1),c=C(m,s)*2**(m-s);return Q('Binomial theorem · Class 11',`Coefficient of x${s>1?sup(s):''} in (2 + x)${sup(m)}?`,c,O(c,C(m,s),C(m,s)*2**s,c*2))},
+ ()=>{const n=ri(1,4);if(R()<.5)return Q('Binomial theorem · Class 11',`Number of terms in the expansion of (a + b)${sup(2*n+3)}?`,2*n+4,O(2*n+4,2*n+3,2*n+5,n+2));
+   const k=ri(2,5);return Q('Binomial theorem · Class 11',`Sum of the binomial coefficients in (1 + x)${sup(k+5)}?`,2**(k+5),O(2**(k+5),2**(k+4),k+6,2**(k+5)-1))},
+ ()=>{const n=ri(10,99);const r=['1','i','−1','−i'][n%4];return Q('Complex numbers · Class 11',`i${sup(n)} = ? (i = √−1)`,r,shuffle(['1','i','−1','−i']))},
+ ()=>{const [a,b,c]=pick(TRIPLES.slice(0,6));const sa=pick([1,-1]),sb=pick([1,-1]);const z=`${N(sa*a)} ${sb<0?'−':'+'} ${b}i`;return Q('Complex numbers · Class 11',`Modulus of ${z}?`,c,O(c,a+b,c*c,Math.abs(a-b)))},
+ ()=>{const a=nz(-5,5),b=nz(-5,5),c=nz(-5,5),d=nz(-5,5);const re=a*c-b*d,im=a*d+b*c;const z1=`(${N(a)} ${b<0?'−':'+'} ${Math.abs(b)}i)`,z2=`(${N(c)} ${d<0?'−':'+'} ${Math.abs(d)}i)`;
+   if(R()<.5)return Q('Complex numbers · Class 11',`Real part of ${z1}${z2}?`,re,O(re,a*c+b*d,im,-re));return Q('Complex numbers · Class 11',`Imaginary part of ${z1}${z2}?`,im,O(im,a*d-b*c,re,-im))},
+ ()=>{const a=ri(1,5),r=pick([2,3]),n=ri(4,7);const v=ri(0,2);
+   if(v===0)return Q('Sequences and series · Class 11',`${n}th term of the GP ${a}, ${a*r}, ${a*r*r}, …?`,a*r**(n-1),O(a*r**(n-1),a*r**n,a*r**(n-2),a+(n-1)*r));
+   if(v===1)return Q('Sequences and series · Class 11',`Sum of the first ${n} terms of ${a}, ${a*r}, ${a*r*r}, …?`,a*(r**n-1)/(r-1),O(a*(r**n-1)/(r-1),a*r**n,a*(r**(n-1)-1)/(r-1),a*(r**n-1)/(r-1)+a));
+   const q=pick([2,3,4]),A=q*ri(1,5)*(q-1);return Q('Sequences and series · Class 11',`Sum to infinity of ${A} + ${A}/${q} + ${A}/${q*q} + …?`,A*q/(q-1),O(A*q/(q-1),A*(q-1)/q,A*q,A+A/q))},
+ ()=>{const n=ri(5,15);if(R()<.5)return Q('Sequences and series · Class 11',`1² + 2² + 3² + … + ${n}² = ?`,n*(n+1)*(2*n+1)/6,O(n*(n+1)*(2*n+1)/6,(n*(n+1)/2)**2,n*(n+1)/2,n*(n+1)*(2*n+1)/3));
+   const m=ri(4,10);return Q('Sequences and series · Class 11',`1³ + 2³ + 3³ + … + ${m}³ = ?`,(m*(m+1)/2)**2,O((m*(m+1)/2)**2,m*(m+1)*(2*m+1)/6,(m*(m+1)/2)**2+m,m**4))},
+ ()=>{const v=ri(0,3);
+   if(v===0){const a=ri(1,3),n=ri(2,5);return Q('Limits · Class 11',`lim (x → ${a}) of (x${sup(n)} − ${a**n}) / (x − ${a})?`,n*a**(n-1),O(n*a**(n-1),a**(n-1),n*a**n,(n-1)*a**(n-1)))}
+   if(v===1){const k=ri(2,9);return Q('Limits · Class 11',`lim (x → 0) of sin(${k}x) / x?`,k,O(k,1,0,F(1,k)))}
+   if(v===2){const a=ri(2,9),b=ri(2,9);if(a===b)return null;return Q('Limits · Class 11',`lim (x → 0) of sin(${a}x) / sin(${b}x)?`,F(a,b),O(F(a,b),F(b,a),'1','0'))}
+   const a=ri(1,9),b=ri(1,9),c=ri(1,9),d=ri(1,9);if(a===b)return null;return Q('Limits · Class 11',`lim (x → ∞) of (${poly([a,c,1])}) / (${poly([b,d,2])})?`,F(a,b),O(F(a,b),F(b,a),F(c,d),'∞','0'))},
+ ()=>{const a=nz(-3,3),b=ri(-5,5),c=ri(-9,9),k=nz(-2,3);const d=3*a*k*k+2*b*k+c;return Q('Differentiation · Class 12',`f(x) = ${poly([a,b,c,0])}. Find f′(${N(k)}).`,d,O(d,a*k**3+b*k*k+c*k,3*a*k*k+b*k+c,d+c))},
+ ()=>{const E=pick([['d/dx (sin x) at x = 0','1'],['d/dx (cos x) at x = π/2','−1'],['d/dx (eˣ) at x = 0','1'],['d/dx (log x) at x = 1','1'],['d/dx (tan x) at x = 0','1'],['d/dx (x eˣ) at x = 0','1'],['d/dx (sin² x) at x = π/4','1'],['d/dx (log x) at x = 2','1/2'],['d/dx (√x) at x = 4','1/4'],['d/dx (1/x) at x = 1','−1'],['d/dx (e²ˣ) at x = 0','2'],['d/dx (x²) at x = 3','6']]);
+   return Q('Differentiation · Class 12',`${E[0]} = ?`,E[1],O(E[1],...['0','1','−1','2','1/2','1/4','e','6'].filter(x=>x!==E[1])))},
+ ()=>{const b=nz(-6,6),k=nz(-3,3);return Q('Application of derivatives · Class 12',`Slope of the tangent to y = ${poly([1,b,0])} at x = ${N(k)}?`,2*k+b,O(2*k+b,k*k+b*k,2*k,k+b))},
+ ()=>{const p=nz(-6,6),q=ri(-9,9);if(R()<.5)return Q('Application of derivatives · Class 12',`Maximum value of ${poly([-1,2*p,q])}?`,p*p+q,O(p*p+q,q,q-p*p,p));return Q('Application of derivatives · Class 12',`Minimum value of ${poly([1,-2*p,q])}?`,q-p*p,O(q-p*p,q,q+p*p,-p))},
+ ()=>{const v=ri(0,2);
+   if(v===0){const a=nz(-4,5),b=ri(-6,6),k=ri(1,5);const ans=a*k*k+b*k;return Q('Integrals · Class 12',`∫ from 0 to ${k} of (${poly([2*a,b])}) dx = ?`,ans,O(ans,2*a*k*k+b*k,a*k*k,ans+b))}
+   if(v===1){const n=ri(1,9);return Q('Integrals · Class 12',`∫ from 0 to 1 of x${sup(n)} dx = ?`,F(1,n+1),O(F(1,n+1),F(1,n),F(n,n+1),F(1,n+2)))}
+   const a=3*ri(1,3);return Q('Application of integrals · Class 12',`Area under y = x² from x = 0 to x = ${a} (sq units)?`,a**3/3,O(a**3/3,a**3,a*a,a**3/2))},
+ ()=>{const E=pick([['∫ from 0 to π of sin x dx','2'],['∫ from 0 to π/2 of cos x dx','1'],['∫ from 1 to e of (1/x) dx','1'],['∫ from 0 to 1 of eˣ dx','e − 1'],['∫ from 0 to π/2 of sin x dx','1'],['∫ from −1 to 1 of x³ dx','0'],['∫ from 0 to 1 of 1/(1 + x²) dx','π/4'],['∫ from 0 to 2π of sin x dx','0'],['∫ from 0 to 1 of 2x dx','1'],['∫ from 0 to π/4 of sec² x dx','1']]);
+   return Q('Integrals · Class 12',`${E[0]} = ?`,E[1],O(E[1],...['0','1','2','e','e − 1','π/4','π/2','−1'].filter(x=>x!==E[1])))},
+ ()=>{const a=ri(-5,6),b=ri(-5,6),c=ri(-5,6),d=ri(-5,6);const det=a*d-b*c;return Q('Determinants · Class 12',`Determinant of the 2×2 matrix with rows (${N(a)}, ${N(b)}) and (${N(c)}, ${N(d)})?`,det,O(det,a*d+b*c,a*c-b*d,-det,det+1,det-2))},
+ ()=>{const m=[...Array(9)].map(()=>ri(-2,3));const [a,b,c,d,e,f,g,h,i]=m;const det=a*(e*i-f*h)-b*(d*i-f*g)+c*(d*h-e*g);
+   return Q('Determinants · Class 12',`Determinant of the 3×3 matrix with rows (${N(a)}, ${N(b)}, ${N(c)}), (${N(d)}, ${N(e)}, ${N(f)}), (${N(g)}, ${N(h)}, ${N(i)})?`,det,O(det,a*(e*i-f*h)+b*(d*i-f*g)+c*(d*h-e*g),-det,det+a,a*e*i))},
+ ()=>{const k=ri(2,4),dt=nz(-5,5);return Q('Determinants · Class 12',`A is a 3×3 matrix with |A| = ${N(dt)}. Find |${k}A|.`,k**3*dt,O(k**3*dt,k*dt,k*k*dt,k**3+dt))},
+ ()=>{const x0=ri(-5,5),y0=ri(-5,5),k=ri(1,6);const c=5*k-3*x0-4*y0;if(c===0)return null;return Q('Straight lines · Class 11',`Distance of (${N(x0)}, ${N(y0)}) from the line ${lin([[3,'x'],[4,'y'],[c,'']])} = 0?`,k,O(k,5*k,k+1,Math.abs(c)))},
+ ()=>{const a=nz(-6,6),b=nz(-6,6),c=ri(-9,9);if(R()<.5)return Q('Straight lines · Class 11',`Slope of the line ${lin([[a,'x'],[b,'y'],[c,'']])} = 0?`,F(-a,b),O(F(-a,b),F(a,b),F(-b,a),F(b,a)));
+   const p=nz(-6,6),q=nz(-6,6),A=pick([2,3,4]),B=pick([2,3,4,5]);return Q('Straight lines · Class 11',`x-intercept of the line ${lin([[A,'x'],[B,'y']])} = ${N(A*p)}?`,p,O(p,-p,A*p,q===p?p+1:q))},
+ ()=>{const h=ri(-5,5),k=ri(-5,5),r=ri(1,8);const c=h*h+k*k-r*r;const eq=`x² + y²${h?(h>0?' − ':' + ')+Math.abs(2*h)+'x':''}${k?(k>0?' − ':' + ')+Math.abs(2*k)+'y':''}${c?(c<0?' − ':' + ')+Math.abs(c):''} = 0`;
+   if(R()<.5)return Q('Conic sections · Class 11',`Radius of the circle ${eq}?`,r,O(r,r*r,r+1,Math.abs(h)+Math.abs(k)||r+2));const ce=`(${N(h)}, ${N(k)})`;return Q('Conic sections · Class 11',`Centre of the circle ${eq}?`,ce,O(ce,`(${N(-h)}, ${N(-k)})`,`(${N(2*h)}, ${N(2*k)})`,`(${N(k)}, ${N(h)})`,`(${N(-k)}, ${N(-h)})`))},
+ ()=>{const a=ri(1,6),v=ri(0,1);if(v===0)return Q('Conic sections · Class 11',`Focus of the parabola y² = ${4*a}x?`,`(${a}, 0)`,O(`(${a}, 0)`,`(0, ${a})`,`(${4*a}, 0)`,`(${N(-a)}, 0)`));return Q('Conic sections · Class 11',`Length of the latus rectum of y² = ${4*a}x?`,4*a,O(4*a,a,2*a,8*a))},
+ ()=>{const E=pick([[5,4,3],[5,3,4],[13,12,5],[13,5,12],[10,8,6],[17,15,8],[25,24,7]]);const [a,b,c]=E;
+   if(R()<.5)return Q('Conic sections · Class 11',`Eccentricity of the ellipse x²/${a*a} + y²/${b*b} = 1?`,F(c,a),O(F(c,a),F(b,a),F(a,c),F(c,b)));
+   const [p,q,s]=pick([[3,4,5],[4,3,5],[5,12,13],[12,5,13],[8,15,17],[6,8,10]]);return Q('Conic sections · Class 11',`Eccentricity of the hyperbola x²/${p*p} − y²/${q*q} = 1?`,F(s,p),O(F(s,p),F(q,p),F(p,s),F(s,q)))},
+ ()=>{const v=ri(0,2);
+   if(v===0){const a=ri(10,40),b=ri(10,40),i=ri(2,Math.min(a,b)-1);return Q('Sets · Class 11',`n(A) = ${a}, n(B) = ${b}, n(A ∩ B) = ${i}. n(A ∪ B) = ?`,a+b-i,O(a+b-i,a+b,a+b-2*i,a+b+i))}
+   const n=ri(3,7);if(v===1)return Q('Sets · Class 11',`Number of subsets of a set with ${n} elements?`,2**n,O(2**n,2**n-1,n*n,2*n));return Q('Sets · Class 11',`Number of proper subsets of a set with ${n} elements?`,2**n-1,O(2**n-1,2**n,2**n-2,n*n-1))},
+ ()=>{const m=ri(2,3),n=ri(2,4);if(R()<.5)return Q('Relations and functions · Class 11',`A has ${m} elements and B has ${n}. Number of relations from A to B?`,`2^${m*n}`,O(`2^${m*n}`,`${n}^${m}`,`${m}^${n}`,`${m*n}`,`2^${m+n}`));return Q('Relations and functions · Class 11',`A has ${m} elements and B has ${n}. Number of functions from A to B?`,n**m,O(n**m,m**n,2**(m*n),m*n))},
+ ()=>{const a=nz(-4,4),b=ri(-6,6),c=ri(-5,5),k=nz(-3,3);if(R()<.5){const v=a*(k*k+c)+b;return Q('Relations and functions · Class 12',`f(x) = ${poly([a,b])}, g(x) = ${poly([1,0,c])}. Find f(g(${N(k)})).`,v,O(v,(a*k+b)**2+c,a*k*k+b,v+a))}
+   const y=ri(-5,5),A=nz(-4,4),B=ri(-9,9);const yv=A*y+B;return Q('Relations and functions · Class 12',`f(x) = ${poly([A,B])}. Find f⁻¹(${N(yv)}).`,y,O(y,A*yv+B,-y,y+1))},
+ ()=>{const v=ri(0,2);
+   if(v===0){const p=ri(2,8),q=ri(2,4);return Q('Logarithms · Class 11',`log₂ ${2**p} + log₃ ${3**q} = ?`,p+q,O(p+q,p*q,p+q+1,p+q-1))}
+   if(v===1){const b=ri(2,9),k=ri(2,4);return Q('Logarithms · Class 11',`log base ${b} of ${b**k} = ?`,k,O(k,b,k+1,b*k))}
+   const a=pick([2,4,5,8,20,25,50]);return Q('Logarithms · Class 11',`log₁₀ ${a} + log₁₀ ${1000/a} = ?`,3,O(3,2,1000,1))},
+ ()=>{const E=pick([['sin⁻¹(1/2)','π/6'],['cos⁻¹(1/2)','π/3'],['tan⁻¹(1)','π/4'],['tan⁻¹(√3)','π/3'],['sin⁻¹(1)','π/2'],['cos⁻¹(0)','π/2'],['cos⁻¹(−1/2)','2π/3'],['sin⁻¹(−1/2)','−π/6'],['tan⁻¹(1/√3)','π/6'],['cos⁻¹(−1)','π'],['sin⁻¹(1/√2)','π/4']]);
+   return Q('Inverse trigonometry · Class 12',`Principal value of ${E[0]}?`,E[1],O(E[1],...['π/6','π/3','π/4','π/2','2π/3','π','−π/6','5π/6'].filter(x=>x!==E[1])))},
+ ()=>{const [a,b,c]=pick(TRIPLES.slice(0,6));if(R()<.5)return Q('Trigonometric functions · Class 11',`sin θ = ${F(a,c)}, θ acute. sin 2θ = ?`,F(2*a*b,c*c),O(F(2*a*b,c*c),F(2*a,c),F(a*b,c*c),F(b*b-a*a,c*c)));return Q('Trigonometric functions · Class 11',`cos θ = ${F(b,c)}, θ acute. cos 2θ = ?`,F(b*b-a*a,c*c),O(F(b*b-a*a,c*c),F(a*a-b*b,c*c),F(2*b,c),F(2*a*b,c*c)))},
+ ()=>{const s=ri(2,12);const w=6-Math.abs(7-s);const a=F(w,36);return Q('Probability · Class 11',`Two dice are rolled. Probability that the sum is ${s}?`,a,O(a,F(w+1,36),F(1,s),F(w,12),F(Math.max(1,w-1),36)))},
+ ()=>{const b=pick([2,3,4,5,6,10]),ab=ri(1,b-1);const pb=F(b,10),pab=F(ab,10);return Q('Probability · Class 12',`P(B) = ${pb} and P(A ∩ B) = ${pab}. P(A | B) = ?`,F(ab,b),O(F(ab,b),F(ab,10),F(b,10),F(ab*b,100),F(b-ab,b)))},
+ ()=>{const n=ri(3,6),p=pick([2,3,4]);const ans=F(1,p**n);return Q('Probability · Class 12',`A fair ${p===2?'coin is tossed':p===3?'spinner with sections 1, 2, 3 is spun':'4-sided die (1 to 4) is rolled'} ${n} times. Probability of getting ${p===2?'heads':'1'} every time?`,ans,O(ans,F(1,p*n),F(n,p**n),F(1,p**(n-1))))},
+ ()=>{const a=[ri(-4,5),ri(-4,5),ri(-4,5)],b=[ri(-4,5),ri(-4,5),ri(-4,5)];const d=a[0]*b[0]+a[1]*b[1]+a[2]*b[2];const vs=v=>`${lin([[v[0],'î'],[v[1],'ĵ'],[v[2],'k̂']])}`;if(!a.some(x=>x)||!b.some(x=>x))return null;
+   return Q('Vector algebra · Class 12',`(${vs(a)}) · (${vs(b)}) = ?`,d,O(d,-d,d+1,a[0]*b[0]+a[1]*b[1]))},
+ ()=>{const [x,y,z,m]=pick([[1,2,2,3],[2,3,6,7],[1,4,8,9],[2,6,9,11],[4,4,7,9],[2,10,11,15],[6,6,7,11]]);const s=shuffle([x,y,z]).map(v=>v*pick([1,-1]));
+   if(R()<.5)return Q('Vector algebra · Class 12',`Magnitude of ${lin([[s[0],'î'],[s[1],'ĵ'],[s[2],'k̂']])}?`,m,O(m,x+y+z,m*m,m+1));
+   return Q('Three-dimensional geometry · Class 11',`Distance between (0, 0, 0) and (${N(s[0])}, ${N(s[1])}, ${N(s[2])})?`,m,O(m,x+y+z,m*m,m-1))},
+ ()=>{const d=ri(1,6),a=ri(1,20);const v=2*d*d;return Q('Statistics · Class 11',`Variance of ${a}, ${a+d}, ${a+2*d}, ${a+3*d}, ${a+4*d}?`,v,O(v,d*d,Math.round(Math.sqrt(2)*d*10)/10,4*d*d))},
+ ()=>{const a=ri(2,5),b=nz(-4,4),c=ri(-5,5),k=ri(1,3);const v=a*k*k+b*k+c;return Q('Continuity · Class 12',`f(x) = ${poly([a,b,c])} for x ≤ ${k}, and f(x) = mx for x > ${k}. For f to be continuous, m = ?`,F(v,k),O(F(v,k),v,F(v+1,k),F(k,v||1)))},
+ ()=>{const p=ri(2,6),q=nz(-6,6);const order=ri(1,3),deg=ri(1,4);const D=['dy/dx','d²y/dx²','d³y/dx³'][order-1];const eq=`(${D})${deg>1?sup(deg):''} + ${p}y = ${lin([[q,'x']])}`;
+   if(R()<.5)return Q('Differential equations · Class 12',`Order of the differential equation ${eq}?`,order,O(order,...[1,2,3,4,5].filter(x=>x!==order)));return Q('Differential equations · Class 12',`Degree of the differential equation ${eq}?`,deg,O(deg,...[1,2,3,4,5].filter(x=>x!==deg)))},
 ];
 const POOL={easy,med,hard};
-function genQ(lvl){for(let i=0;i<8;i++){try{const q=pick(POOL[lvl])();if(q&&q.opts.length===4&&q.opts.includes(q.a)&&new Set(q.opts).size===4)return q}catch(e){}}return null}
+function genFrom(g){for(let i=0;i<8;i++){try{const q=g();if(q&&q.opts.length===4&&q.opts.includes(q.a)&&new Set(q.opts).size===4)return q}catch(e){}}return null}
+function genQ(lvl){return genFrom(pick(POOL[lvl]))}
 /* The race's question list is the same for every player, in the same order: it comes from the race's shared seed */
 function buildSet(seed){
   R=mulberry(seed);const seen=new Set(),out=[];
-  const add=(lvl,n)=>{let c=0,tries=0;while(c<n&&tries<n*40){tries++;const q=genQ(lvl);if(!q||seen.has(q.q))continue;seen.add(q.q);q.lvl=lvl;out.push(q);c++}};
+  /* a shuffled bag of question types, so every type comes up before any repeats */
+  const add=(lvl,n)=>{let c=0,tries=0,bag=[];while(c<n&&tries<n*40){tries++;if(!bag.length)bag=shuffle(POOL[lvl].slice());const q=genFrom(bag.pop());if(!q||seen.has(q.q))continue;seen.add(q.q);q.lvl=lvl;out.push(q);c++}};
   add('easy',N_EASY);add('med',N_MED);add('hard',N_HARD);
   R=Math.random;return out;
 }
@@ -470,9 +601,9 @@ $('startBtn').onclick=()=>{setG({id:Math.random().toString(36).slice(2,9),seed:M
 
 /* ---------- practice bots ---------- */
 const BOT_LEVELS={
-  easy:{name:'Easy',hint:'Slow on sums and often wrong. Good for learning the game.',acc:{easy:.70,med:.50,hard:.30},time:{easy:[.40,.85],med:[.50,.90],hard:[.55,.95]}},
-  normal:{name:'Normal',hint:'Solid at easy and medium sums, still slips on hard ones. Usually finishes in 10 to 13 minutes.',acc:{easy:.88,med:.76,hard:.60},time:{easy:[.25,.55],med:[.30,.62],hard:[.35,.70]}},
-  hard:{name:'Hard',hint:'Quick, accurate mental maths. Usually finishes in 7 to 9 minutes.',acc:{easy:.95,med:.88,hard:.75},time:{easy:[.15,.40],med:[.20,.45],hard:[.25,.55]}}
+  easy:{name:'Easy',hint:'Slow and often wrong, especially on class 11 and 12 questions. Good for learning the game.',acc:{easy:.70,med:.48,hard:.28},time:{easy:[.40,.85],med:[.50,.90],hard:[.55,.95]}},
+  normal:{name:'Normal',hint:'Solid up to class 10, still slips on class 11 and 12 questions. Usually finishes in 10 to 13 minutes.',acc:{easy:.88,med:.74,hard:.56},time:{easy:[.25,.55],med:[.30,.62],hard:[.35,.70]}},
+  hard:{name:'Hard',hint:'Quick and accurate, even on class 12 calculus. Usually finishes in 7 to 9 minutes.',acc:{easy:.95,med:.88,hard:.72},time:{easy:[.15,.40],med:[.20,.45],hard:[.25,.55]}}
 };
 let botLvl='normal';try{const v=localStorage.getItem('mr-botlvl');if(BOT_LEVELS[v])botLvl=v}catch(e){}
 function paintBotLvl(){document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lv===botLvl)));$('botHint').textContent=BOT_LEVELS[botLvl].hint;$('botBtn').textContent='Practice against '+BOT_LEVELS[botLvl].name.toLowerCase()+' computer cars'}
