@@ -10,6 +10,7 @@ Live at https://devjyotirdevelopments.github.io
 | CAT Racing | `cat-racing/` | Turbo Rush |
 | JEE Racing | `jee-racing/` | Circuit Pulse |
 | UPSC (CSAT) Racing | `csat-racing/` | Raga Run |
+| NEET Racing | `neet-racing/` | Heartbeat |
 
 Every game has one fixed background music track (players can only turn it on or off), and no two games share a track.
 All four tracks are now in use (their settings are in commit 141d002, `TRACKS` in either game).
