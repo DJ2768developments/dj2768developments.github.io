@@ -332,6 +332,11 @@ const easy=[
  ()=>{const sp=ri(3,12)*10,t=ri(2,6);return Q('Speed and time · Class 7',`A train covers ${sp*t} km at ${sp} km/h. Time taken (hours)?`,t)},
  ()=>{const k=ri(1,9),b=pick([100,50,1000]);if(R()<.5)return Q('Identities · Class 8',`${b+k} × ${b-k} = ?`,b*b-k*k,O(b*b-k*k,b*b+k*k,b*b-2*k,b*b-k*k+10));return Q('Identities · Class 8',`${b+k}² = ?`,(b+k)**2,O((b+k)**2,b*b+k*k,b*b+b*k+k*k,(b+k)**2+10))},
  ()=>{const a=ri(2,9),b=ri(2,9),k=ri(2,8);if(a===b)return null;return Q('Ratio · Class 6',`Share ₹${(a+b)*k*10} in the ratio ${a}:${b}. The first share (₹)?`,a*k*10,O(a*k*10,b*k*10,(a+b)*k*5,a*k*10+10))},
+ ()=>{const a=ri(1,9),b=ri(2,9),c=ri(1,9),d=ri(2,9);if(gcd(a,b)!==1||gcd(c,d)!==1)return null;return Q('Rational numbers · Class 8',`${a}/${b} ÷ ${c}/${d} = ?`,F(a*d,b*c),O(F(a*d,b*c),F(a*c,b*d),F(b*c,a*d),F(a+d,b+c),F(a*d+1,b*c)))},
+ ()=>{const m=ri(4,40)*50,d=pick([5,10,15,20,25,30,40]);const sp=m*(100-d)/100;return Q('Comparing quantities · Class 8',`Marked price ₹${m}, discount ${d}%. Selling price (₹)?`,sp,O(sp,m-d,m*d/100,m+m*d/100,sp-m*d/100))},
+ ()=>{const n=pick([12,18,20,24,28,30,36,40,42,45,48,50,54,60,72,84,90,96,100]);let c=0;for(let i=1;i<=n;i++)if(n%i===0)c++;return Q('Factors and multiples · Class 6',`How many factors does ${n} have?`,c,O(c,c-1,c+1,c+2,c-2))},
+ ()=>{const a=ri(1,4),b=ri(2,5);if(a===b||gcd(a,b)!==1)return null;const n=ri(2,3);return Q('Exponents · Class 8',`(${a}/${b})⁻${sup(n)} = ?`,F(b**n,a**n),O(F(b**n,a**n),F(a**n,b**n),F(-(b**n),a**n),F(b*n,a*n)))},
+ ()=>{const l=ri(5,30),b=ri(3,20);if(l===b)return null;return Q('Mensuration · Class 6',`Perimeter of a rectangle ${l} cm long and ${b} cm wide (in cm)?`,2*(l+b),O(2*(l+b),l*b,l+b,2*l+b,l+2*b))},
 ];
 
 /* ---------- Medium: class 9 and 10 ---------- */
@@ -394,6 +399,9 @@ const med=[
  ()=>{const [a,b,c]=pick(TRIPLES);const k=pick([1,1,2]);return Q('Circles · Class 10',`A point is ${c*k} cm from the centre of a circle of radius ${a*k} cm. Length of the tangent from it (cm)?`,b*k,O(b*k,c*k-a*k,c*k+a*k,a*k))},
  ()=>{const [a,b,c]=pick(TRIPLES.slice(0,6));const k=ri(1,2);return Q('Pythagoras theorem · Class 10',`A ${c*k} m ladder reaches a window ${b*k} m high. How far is its foot from the wall (m)?`,a*k,O(a*k,c*k-b*k,b*k,a*k+2))},
  ()=>{const b=ri(6,20),k=pick([2,3,4]),y=ri(2,Math.min(10,b-1));return Q('Linear equations · Class 10',`A father is ${k} times as old as his son. ${y} years ago their ages added up to ${b*(k+1)-2*y}. The son's age now?`,b,O(b,k*b,b+y,b-y))},
+ ()=>{const [a,b,c,A]=pick([[13,14,15,84],[5,12,13,30],[9,10,17,36],[10,13,13,60],[7,15,20,42],[6,25,29,60],[11,13,20,66]]),k=ri(1,3);return Q("Heron's formula · Class 9",`Area of a triangle with sides ${a*k} cm, ${b*k} cm and ${c*k} cm (in cm²)?`,A*k*k,O(A*k*k,A*k,2*A*k*k,(a+b+c)*k,A*k*k+6*k*k,A*k*k+12,A*k*k-6))},
+ ()=>{const r=pick([7,14,21]),t=pick([45,90,180,270].filter(x=>Number.isInteger(2*22*r*r*x/(7*360))));const ar=22/7*r*r*t/360;return Q('Areas related to circles · Class 10',`Area of a sector of radius ${r} cm and angle ${t}°, in cm²? (π = 22/7)`,dec(ar),O(dec(ar),dec(ar*2),dec(22/7*r*t/180),dec(ar/2),dec(ar+r)))},
+ ()=>{const S=pick([['a king',4],['a red card',26],['a heart',13],['a face card (J, Q or K)',12],['an ace of spades',1]]);return Q('Probability · Class 10',`One card is drawn from a well-shuffled deck of 52. Probability that it is ${S[0]}?`,F(S[1],52),O(F(S[1],52),F(52-S[1],52),F(S[1],26),F(1,S[1]+1),F(S[1],13)))},
 ];
 
 /* ---------- Hard: class 11 and 12 ---------- */
@@ -470,6 +478,10 @@ const hard=[
  ()=>{const a=ri(2,5),b=nz(-4,4),c=ri(-5,5),k=ri(1,3);const v=a*k*k+b*k+c;return Q('Continuity · Class 12',`f(x) = ${poly([a,b,c])} for x ≤ ${k}, and f(x) = mx for x > ${k}. For f to be continuous, m = ?`,F(v,k),O(F(v,k),v,F(v+1,k),F(k,v||1)))},
  ()=>{const p=ri(2,6),q=nz(-6,6);const order=ri(1,3),deg=ri(1,4);const D=['dy/dx','d²y/dx²','d³y/dx³'][order-1];const eq=`(${D})${deg>1?sup(deg):''} + ${p}y = ${lin([[q,'x']])}`;
    if(R()<.5)return Q('Differential equations · Class 12',`Order of the differential equation ${eq}?`,order,O(order,...[1,2,3,4,5].filter(x=>x!==order)));return Q('Differential equations · Class 12',`Degree of the differential equation ${eq}?`,deg,O(deg,...[1,2,3,4,5].filter(x=>x!==deg)))},
+ ()=>{const a=nz(-4,5),b=nz(-4,5),c=nz(-4,5),d=nz(-4,5),e=nz(-4,5),f=nz(-4,5),g=nz(-4,5),h=nz(-4,5);const v=a*e+b*g;return Q('Matrices · Class 12',`A has rows (${N(a)}, ${N(b)}) and (${N(c)}, ${N(d)}); B has rows (${N(e)}, ${N(f)}) and (${N(g)}, ${N(h)}). The top-left entry of AB is?`,v,O(v,a*e+b*f,a*e+c*g,a*f+b*h,a*e,v+1))},
+ ()=>{const a=ri(2,7),x=ri(-5,9),b=nz(-10,10);const c=a*x+b;return Q('Linear inequalities · Class 11',`Solve ${a}x ${b<0?'−':'+'} ${Math.abs(b)} < ${N(c)}.`,`x < ${N(x)}`,O(`x < ${N(x)}`,`x > ${N(x)}`,`x < ${N(x+1)}`,`x ≤ ${N(x)}`,`x < ${N(x-1)}`))},
+ ()=>{const p=[nz(-5,5),nz(-5,5),nz(-5,5)],T=pick([[1,2,2,3],[2,3,6,7],[1,4,8,9],[2,6,9,11],[4,4,7,9]]),q=p.map((v,i)=>v+pick([1,-1])*T[i]);return Q('Three-dimensional geometry · Class 12',`Distance between (${p.map(N).join(', ')}) and (${q.map(N).join(', ')})?`,T[3],O(T[3],T[0]+T[1]+T[2],T[3]+1,T[3]*T[3],T[3]-1))},
+ ()=>{const p=ri(2,6),q=ri(2,6),x=ri(1,5),y=ri(1,5);if(x/p+y/q<=1)return null;const a=ri(1,6),b=ri(1,6),pts=[[0,0],[p,0],[x,y],[0,q]],vals=pts.map(([u,w])=>a*u+b*w),mx=Math.max(...vals);return Q('Linear programming · Class 12',`The corner points of a feasible region are ${pts.map(t=>'('+t.join(', ')+')').join(', ')}. Maximum value of Z = ${lin([[a,'x'],[b,'y']])}?`,mx,O(mx,...vals.filter(v=>v!==mx),mx+a,mx-b,a*p+b*q))},
 ];
 const POOL={easy,med,hard};
 function genFrom(g){for(let i=0;i<8;i++){try{const q=g();if(q&&q.opts.length===4&&q.opts.includes(q.a)&&new Set(q.opts).size===4)return q}catch(e){}}return null}
