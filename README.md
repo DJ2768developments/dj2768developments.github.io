@@ -1,6 +1,6 @@
 # Mind-Racing Games
 
-Live at https://devjyotirdevelopments.github.io
+Live at https://dj2768developments.github.io
 
 | Game | Folder | Music |
 |---|---|---|
