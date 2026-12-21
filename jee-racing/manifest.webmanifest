@@ -1,0 +1,16 @@
+{
+  "name": "JEE Racing",
+  "short_name": "JEE Racing",
+  "description": "Race your friends by answering JEE Main questions from Maths, Physics and Chemistry.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#b197fc",
+  "theme_color": "#b197fc",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icon.svg", "sizes": "any", "type": "image/svg+xml"}
+  ]
+}

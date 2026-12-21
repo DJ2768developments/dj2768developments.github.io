@@ -8,6 +8,7 @@ Live at https://devjyotirdevelopments.github.io
 | Law Racing | `law-racing/` | Night Drive |
 | UPSC (GS) Racing | `upsc-racing/` | Chill Study |
 | CAT Racing | `cat-racing/` | Turbo Rush |
+| JEE Racing | `jee-racing/` | Circuit Pulse |
 
 Every game has one fixed background music track (players can only turn it on or off), and no two games share a track.
 All four tracks are now in use (their settings are in commit 141d002, `TRACKS` in either game).

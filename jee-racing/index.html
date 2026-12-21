@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JEE Racing</title>
+<meta name="description" content="JEE Racing is a multiplayer racing quiz where two or more players join a room code from their own phones or laptops. Each player's car carries their name on a shared 100 metre track and moves forward for correct answers to easy, medium and hard JEE Main questions in Mathematics, Physics and Chemistry, in the same equal weightage as the real paper and in the style of previous year questions, while a fuel meter runs down. It plays like a racing trivia game, with a practice mode against computer cars.">
+<meta name="theme-color" content="#b197fc">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#b197fc,#17122a);--panel:light-dark(#ffffff,#241d3b);--ink:light-dark(#16181d,#f3f3f0);--mute:light-dark(#4f4a5e,#b3abc8);--soft:light-dark(#f0eaff,#332a52);--red:#d1361f;--ok:#1f9d55;--bad:#d62839;--cw:104px;--ch:48px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,.disp{font-family:"Russo One",Inter,sans-serif;font-weight:400;line-height:1.05;margin:0}
+h1{font-size:clamp(30px,6vw,52px)}
+h2{font-size:clamp(22px,3.5vw,30px)}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px clamp(12px,3vw,32px);max-width:1240px;margin:0 auto}
+.flag{display:inline-block;width:34px;height:24px;vertical-align:-3px;margin-right:10px;background:conic-gradient(#111 25%,#fff 0 50%,#111 0 75%,#fff 0) 0 0/12px 12px;border:2px solid #111;border-radius:3px}
+main{max-width:1240px;margin:0 auto;padding:0 clamp(10px,3vw,32px) 40px}
+.card{background:var(--panel);border-radius:18px;padding:clamp(14px,3vw,28px);box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.hide{display:none!important}
+button,input{font:inherit;font-size:16px}
+button{min-height:48px;border:0;border-radius:12px;padding:10px 18px;font-weight:800;cursor:pointer;background:var(--ink);color:var(--panel)}
+button.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+button.go{background:var(--red);color:#fff}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+input{min-height:48px;border-radius:12px;border:2px solid var(--ink);padding:8px 14px;background:var(--panel);color:var(--ink);width:100%}
+label{font-weight:600;display:block;margin:0 0 6px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+.row>*{flex:1 1 160px}
+.muted{color:var(--mute);font-size:14px}
+.code{font-family:"Russo One",monospace;font-size:clamp(44px,10vw,68px);letter-spacing:.12em;line-height:1}
+.home{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:820px){.home{grid-template-columns:minmax(0,1fr)}}
+.stack{display:grid;gap:16px}
+.steps{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.steps li{display:flex;gap:12px;align-items:flex-start}
+.steps b.n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-family:"Russo One";font-weight:400}
+.lv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.lv div{border-radius:12px;padding:10px;text-align:center;background:var(--soft);font-size:14px}
+.lv b{display:block;font-family:"Russo One";font-weight:400;font-size:20px}
+.lv .e b{color:#1f9d55}.lv .m b{color:#f08c00}.lv .h b{color:#e63946}
+
+/* track */
+.track{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 6px 0 rgba(0,0,0,.25);background:#3a8f3e;padding:16px 0}
+.track::before,.track::after{content:"";position:absolute;left:0;right:0;height:8px;background:repeating-linear-gradient(90deg,#e63946 0 22px,#fff 22px 44px)}
+.track::before{top:4px}.track::after{bottom:4px}
+.road{position:relative;background:linear-gradient(#34373f,#2a2d34);padding:4px 0}
+.scale{position:relative;height:18px;margin:0 calc(var(--cw)*.45) 0 10px;color:#d8dbe2;font-size:11px;font-weight:700}
+.scale span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.scale span:first-child{transform:none}.scale span:last-child{transform:translateX(-80%)}
+.marks{position:absolute;inset:22px 0 4px 0;pointer-events:none}
+.marks i{position:absolute;top:0;bottom:0;width:1px;background:rgba(255,255,255,.12)}
+#lanes{display:flex;flex-direction:column}
+.lane{position:relative;height:calc(var(--ch) + 16px);border-bottom:2px dashed rgba(255,255,255,.35)}
+.lane:last-child{border-bottom:0}
+.finish{position:absolute;top:0;bottom:0;right:calc(var(--cw)*.45 - 14px);width:28px;background:conic-gradient(#111 25%,#fff 0 50%,#111 0 75%,#fff 0) 0 0/14px 14px;opacity:.95}
+.startl{position:absolute;top:0;bottom:0;left:10px;width:3px;background:#f5f5f0}
+.car{position:absolute;top:8px;left:10px;width:var(--cw);height:var(--ch);transition:transform .9s cubic-bezier(.3,1.3,.5,1);will-change:transform}
+.car svg{width:100%;height:100%;display:block;overflow:visible}
+.car .nm{position:absolute;left:16%;right:19%;top:36%;text-align:center;font:800 12px/1 Inter,sans-serif;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 2px rgba(0,0,0,.7)}
+.car .m{position:absolute;left:calc(100% + 4px);top:30%;color:#fff;font:800 12px/1 Inter,sans-serif;white-space:nowrap;text-shadow:0 1px 2px #000}
+.car .tagme{position:absolute;left:2px;top:-8px;background:#ffd23f;color:#111;font:800 10px/1 Inter;padding:2px 5px;border-radius:5px}
+.car .st{position:absolute;left:0;bottom:-6px;background:#111;color:#ffd23f;font:800 9px/1 Inter;padding:2px 4px;border-radius:4px;white-space:nowrap}
+.car .speed{position:absolute;right:100%;top:30%;width:0;height:40%;background:repeating-linear-gradient(#fff 0 2px,transparent 2px 7px);opacity:0}
+.car.zoom .speed{animation:zoom .9s ease-out forwards}
+@keyframes zoom{0%{width:44px;opacity:.7}100%{opacity:0;width:8px}}
+.car.zoom svg{animation:bump .9s ease-out}
+@keyframes bump{20%{transform:rotate(-3deg)}60%{transform:rotate(1deg)}}
+.car.out svg{filter:grayscale(.8) brightness(.8)}
+@media(prefers-reduced-motion:reduce){.car{transition:none}.car.zoom .speed,.car.zoom svg{animation:none}}
+@media(max-width:640px){:root{--cw:74px;--ch:36px}.car .nm,.car .m{font-size:10px}}
+
+.race{display:grid;gap:14px}
+.hud{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.hud .card{padding:10px 14px;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.hud small{display:block;color:var(--mute);font-weight:700;font-size:13px}
+.hud b{font-family:"Russo One";font-weight:400;font-size:clamp(20px,4vw,28px);line-height:1.1}
+.gauge{height:10px;border-radius:10px;background:rgba(127,127,127,.25);overflow:hidden;margin-top:4px}
+.gauge i{display:block;height:100%;width:100%;border-radius:10px;background:#1f9d55;transition:width .5s,background .5s}
+.qhead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:6px}
+.pill{display:inline-block;border-radius:999px;padding:4px 12px;font-weight:800;font-size:13px;color:#fff}
+.pill.easy{background:#1f9d55}.pill.med{background:#f08c00}.pill.hard{background:#e63946}
+.topic{font-weight:700;color:var(--mute);font-size:14px}
+.q{font-size:clamp(18px,2.6vw,24px);font-weight:800;line-height:1.35;margin:6px 0 14px;overflow-wrap:anywhere;white-space:pre-line}
+.q.long{font-size:clamp(16px,2vw,19px);font-weight:600}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:480px){.opts{grid-template-columns:minmax(0,1fr)}}
+.opts button{min-height:60px;font-size:16px;line-height:1.3;text-align:left;font-weight:700;background:var(--soft);color:var(--ink);box-shadow:inset 0 0 0 2px rgba(127,127,127,.3);overflow-wrap:anywhere}
+.opts button.right{background:var(--ok);color:#fff}
+.opts button.wrong{background:var(--bad);color:#fff}
+.qfoot{display:flex;gap:12px;align-items:center;margin-top:12px}
+.qfoot .timer{flex:1;height:10px;border-radius:10px;background:rgba(127,127,127,.25);overflow:hidden}
+.timer i{display:block;height:100%;background:var(--red);width:100%}
+#tsec{font-family:"Russo One";min-width:44px;text-align:right}
+#passBtn{min-width:110px;flex:none}
+.fb{min-height:26px;font-weight:800;margin-top:10px}
+.players{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.players li{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:rgba(127,127,127,.12);font-weight:600}
+.dot{width:16px;height:16px;border-radius:50%;flex:none}
+.tag{margin-left:auto;font-size:13px;font-weight:800;color:var(--mute)}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);display:grid;place-items:center;padding:16px;z-index:5}
+.overlay .card{max-width:520px;width:100%;text-align:center}
+.big{font-family:"Russo One";font-size:clamp(80px,20vw,160px);color:#fff;text-shadow:0 6px 0 rgba(0,0,0,.35)}
+.podium{list-style:none;padding:0;margin:16px 0;display:grid;gap:8px;text-align:left}
+.podium li{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;background:rgba(127,127,127,.12)}
+.podium li:first-child{background:#ffd23f;color:#111}
+.podium li:first-child .tag{color:#111}
+.podium b{font-family:"Russo One";font-weight:400;width:28px}
+.err{color:var(--bad);font-weight:700;min-height:22px}
+.share{display:grid;gap:8px}.share a{color:var(--ink);font-size:14px;overflow-wrap:anywhere}
+#hFuel{display:inline-block;transform-origin:left center}#hFuel.hit{animation:fuelHit .6s}@keyframes fuelHit{0%,100%{color:inherit}30%{color:#e63946;transform:scale(1.25)}}
+.hdrR{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.hdrR button{min-height:40px;padding:6px 12px;font-size:14px;border-radius:10px}
+#hFuel.gain{animation:fuelGain .7s}@keyframes fuelGain{0%,100%{color:inherit}30%{color:#1f9d55;transform:scale(1.3)}}
+.streak{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:999px;background:#ff8c00;color:#fff;font-size:13px;font-weight:800;vertical-align:2px}
+.revCard{max-height:88vh;overflow:auto;text-align:left!important}
+.revSum{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}
+.revSum span{padding:4px 10px;border-radius:999px;font-weight:800;font-size:14px;background:rgba(127,127,127,.15)}
+.revList{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:10px}
+.revList li{padding:12px 14px;border-radius:12px;background:rgba(127,127,127,.1);border-left:6px solid var(--mute)}
+.revList li.right{border-color:#1f9d55}.revList li.wrong{border-color:#e63946}.revList li.pass,.revList li.time{border-color:#f08c00}
+.revList .rq{font-weight:700;margin:4px 0 6px;white-space:pre-line}
+.revList .rm{font-size:13px;color:var(--mute);font-weight:700}
+.revList .ra{font-size:15px}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.seg button{min-height:40px;padding:6px 8px;font-size:14px;background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--panel)}
+.botBox{display:grid;gap:8px;padding:12px;border-radius:14px;background:var(--soft)}
+</style>
+</head>
+<body>
+<header>
+  <h1><span class="flag"></span>JEE Racing</h1>
+  <div class="hdrR"><div id="hdrInfo" class="muted"></div><button id="sfxBtn" class="alt" aria-pressed="true">🔊 Sound on</button><button id="musicBtn" class="alt" aria-pressed="true">🎵 Music on</button></div>
+</header>
+<main>
+
+<!-- HOME -->
+<section id="home" class="home">
+  <div class="card stack">
+    <h2>Race your friends through JEE Main</h2>
+    <div>
+      <label for="nameIn">Your name (it goes on your car)</label>
+      <input id="nameIn" maxlength="12" placeholder="e.g. Dev" autocomplete="nickname">
+    </div>
+    <button id="createBtn" class="go">Create a race room</button>
+    <div class="row">
+      <div><label for="codeIn">Got a room code from a friend?</label><input id="codeIn" maxlength="4" placeholder="ABCD" style="text-transform:uppercase" autocomplete="off"></div>
+      <button id="joinBtn">Join room</button>
+    </div>
+    <div class="botBox">
+      <label id="botLbl">Computer cars level</label>
+      <div class="seg" role="group" aria-labelledby="botLbl"><button data-lv="easy">Easy</button><button data-lv="normal">Normal</button><button data-lv="hard">Hard</button></div>
+      <div class="muted" id="botHint"></div>
+      <button id="botBtn" class="alt">Practice against computer cars</button>
+    </div>
+    <div id="homeErr" class="err" role="alert"></div>
+    <div id="netNote" class="muted"></div>
+    <div class="muted" id="installTip">Tip: on your phone, use "Add to Home Screen" in the browser menu to play it like an app.</div>
+  </div>
+  <div class="card stack">
+    <h2>How to play</h2>
+    <ul class="steps">
+      <li><b class="n">1</b><span>One player creates a room and shares the 4 letter code or invite link. Friends join from their own phone or laptop, no sign-up needed.</span></li>
+      <li><b class="n">2</b><span>Everyone gets the same questions in the same order: 7 easy, then 15 medium, then hard ones till the end. Questions come from all three JEE Main subjects, Maths, Physics and Chemistry, in the same equal weightage as the real paper (25 : 25 : 25), in the style of previous year questions.</span></li>
+      <li><b class="n">3</b><span>A right answer drives your car forward. A wrong answer keeps it where it is <b>and costs 5 fuel</b>. Running out of time just keeps it where it is. Not sure? Press <b>Pass</b>, it costs nothing. Get <b>3 right in a row</b> and you win back <b>2 fuel</b>.</span></li>
+      <li><b class="n">4</b><span>Your fuel starts at 100 and drops by 1 every 10 seconds, plus 5 for every wrong answer. At 0 your car stops for good.</span></li>
+      <li><b class="n">5</b><span>First to 100 m wins. If everyone runs dry, the car that got furthest wins. You only see the other cars move, never their answers.</span></li>
+    </ul>
+    <div class="lv">
+      <div class="e"><b>+2 m</b>Easy · 20 s</div>
+      <div class="m"><b>+3 m</b>Medium · 35 s</div>
+      <div class="h"><b>+5 m</b>Hard · 50 s</div>
+    </div>
+  </div>
+</section>
+
+<!-- LOBBY -->
+<section id="lobby" class="home hide">
+  <div class="card stack">
+    <div class="muted">Room code. Friends type this on their device to join.</div>
+    <div id="lobbyCode" class="code"></div>
+    <div class="share"><a id="shareLink" href="#"></a><button id="copyBtn" class="alt">Share invite link</button></div>
+    <div id="hostCtl" class="stack">
+      <button id="startBtn" class="go">Start the race</button>
+      <div class="muted" id="startNote"></div>
+    </div>
+    <div id="guestNote" class="muted">You're on the grid. Waiting for the host to start the race…</div>
+    <button id="leaveBtn" class="alt">Leave room</button>
+  </div>
+  <div class="card stack">
+    <h2>Drivers</h2>
+    <ul id="plist" class="players"></ul>
+  </div>
+</section>
+
+<!-- RACE -->
+<section id="race" class="race hide">
+  <div class="track" aria-label="Race track, 100 metres">
+    <div class="road">
+      <div class="scale" id="scale"></div>
+      <div class="marks" id="marks"></div>
+      <div id="lanes"></div>
+    </div>
+  </div>
+  <div class="hud" id="hud">
+    <div class="card"><small>Your distance</small><b id="hDist">0 m</b></div>
+    <div class="card"><small>Fuel</small><b id="hFuel">100</b><div class="gauge"><i id="fuelBar"></i></div></div>
+    <div class="card"><small>Question</small><b id="hQ">1</b></div>
+  </div>
+  <div class="card" id="qcard">
+    <div class="qhead"><span><span class="pill easy" id="qLvl">Easy · +2 m</span> <span class="topic" id="qTopic"></span></span></div>
+    <div class="q" id="qText" aria-live="polite"></div>
+    <div class="opts" id="opts"></div>
+    <div class="qfoot"><div class="timer"><i id="timerBar"></i></div><span id="tsec">20s</span><button id="passBtn" class="alt">Pass ›</button></div>
+    <div class="fb" id="fb" aria-live="polite"></div>
+  </div>
+  <div class="card hide" id="stopCard"><h2 id="stopTitle">Out of fuel</h2><p class="muted" id="stopText">Your car has stopped. Watch the others finish.</p><button class="alt revBtn">Review my answers</button></div>
+  <div class="card hide" id="specCard"><h2>Race in progress</h2><p class="muted">You joined mid-race, so you're watching this one. You'll be on the grid for the next race.</p></div>
+</section>
+</main>
+
+<div id="countOv" class="overlay hide"><div class="big" id="countNum">3</div></div>
+<div id="resOv" class="overlay hide"><div class="card">
+  <h2 id="resTitle">Winner!</h2>
+  <ol class="podium" id="podium"></ol>
+  <div class="row"><button id="againBtn" class="go">Race again</button><button class="alt revBtn">Review answers</button><button id="homeBtn" class="alt">Leave</button></div>
+  <div class="muted" id="resNote"></div>
+</div></div>
+
+<div id="revOv" class="overlay hide"><div class="card revCard">
+  <h2>Your answers</h2>
+  <div class="revSum" id="revSum"></div>
+  <ol class="revList" id="revList"></ol>
+  <button id="revClose" class="go" style="width:100%">Close</button>
+</div></div>
+
+<script src="mqtt.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const COLORS=['#e63946','#1d6fe0','#1f9d55','#f08c00','#8a3ffc','#00a3a3','#d6336c','#5c5f66'];
+const GOAL=100,FUEL=100,FUEL_MS=10000,WRONG_FUEL=5,STREAK_N=3,STREAK_FUEL=2;
+const LEVEL={easy:{m:2,t:20000,name:'Easy'},med:{m:3,t:35000,name:'Medium'},hard:{m:5,t:50000,name:'Hard'}};
+const N_EASY=7,N_MED=15;
+
+/* ---------- random ---------- */
+function mulberry(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+let R=Math.random;
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* ---------- question bank ----------
+   Each row: [topic, question, correct answer, wrong 1, wrong 2, wrong 3].
+   The topic starts with the JEE Main subject: Maths, Physics or Chemistry.
+   Questions follow the JEE Main syllabus and the style of its previous year papers, kept short enough to solve inside each timer.
+   Every player in a race gets the same questions in the same order (picked from the race seed),
+   mixed so that each stage follows the JEE Main weightage: Maths 25, Physics 25, Chemistry 25 out of 75 questions. */
+const EASY=[
+ /* Maths */
+ ['Maths · Quadratic equations','If α and β are the roots of x² − 5x + 6 = 0, then α + β = ?','5','6','−5','1'],
+ ['Maths · Trigonometry','sin²30° + cos²60° = ?','1/2','1','1/4','3/4'],
+ ['Maths · Limits','lim (x→0) sin 3x / x = ?','3','1','0','1/3'],
+ ['Maths · Differentiation','If y = x³, then dy/dx at x = 2 is:','12','8','6','4'],
+ ['Maths · Integration','∫₀¹ 2x dx = ?','1','2','1/2','0'],
+ ['Maths · Complex numbers','i⁴ + i⁵ + i⁶ + i⁷ = ?  (i = √−1)','0','1','i','−1'],
+ ['Maths · Sequences & series','The 10th term of the AP 3, 7, 11, … is:','39','43','40','35'],
+ ['Maths · Permutations & combinations','⁵C₂ = ?','10','20','5','25'],
+ ['Maths · Straight lines','The slope of the line 2x + 3y = 6 is:','−2/3','2/3','−3/2','3/2'],
+ ['Maths · Matrices & determinants','A is the 2×2 matrix with rows (2, 1) and (3, 4). det A = ?','5','11','−5','2'],
+ ['Maths · Sets','n(A) = 5, n(B) = 4 and n(A ∩ B) = 2. Then n(A ∪ B) = ?','7','9','11','3'],
+ ['Maths · Circles','The radius of the circle x² + y² − 4x − 6y + 12 = 0 is:','1','2','√13','3'],
+ ['Maths · Probability','A fair die is thrown. The probability of getting a prime number is:','1/2','1/3','2/3','1/6'],
+ /* Physics */
+ ['Physics · Units & dimensions','The dimensional formula of force is:','[MLT⁻²]','[MLT⁻¹]','[ML²T⁻²]','[ML⁻¹T⁻²]'],
+ ['Physics · Kinematics','A body starts from rest with acceleration 2 m/s². Its velocity after 5 s is:','10 m/s','5 m/s','25 m/s','2.5 m/s'],
+ ['Physics · Laws of motion','A net force of 10 N acts on a 2 kg mass. Its acceleration is:','5 m/s²','20 m/s²','0.2 m/s²','12 m/s²'],
+ ['Physics · Work, energy & power','The kinetic energy of a 2 kg body moving at 3 m/s is:','9 J','6 J','18 J','3 J'],
+ ['Physics · Gravitation','The escape velocity from the Earth’s surface is about:','11.2 km/s','7.9 km/s','9.8 km/s','3 km/s'],
+ ['Physics · Current electricity','Two 6 Ω resistors are joined in parallel. The equivalent resistance is:','3 Ω','12 Ω','6 Ω','1.5 Ω'],
+ ['Physics · Ray optics','The power of a convex lens of focal length 50 cm is:','+2 D','+0.5 D','+50 D','−2 D'],
+ ['Physics · Electrostatics','The SI unit of electric field is:','N/C','C/N','N·C','J·C'],
+ ['Physics · Thermodynamics','In an isothermal process on an ideal gas, which quantity stays constant?','Temperature','Pressure','Volume','Entropy'],
+ ['Physics · Waves','A sound wave has frequency 500 Hz and wavelength 0.68 m. Its speed is:','340 m/s','735 m/s','500 m/s','170 m/s'],
+ ['Physics · Magnetism','The SI unit of magnetic field B is the:','Tesla','Weber','Henry','Gauss'],
+ ['Physics · Semiconductors','In a p-type semiconductor the majority charge carriers are:','Holes','Electrons','Protons','Positive ions'],
+ ['Physics · Atoms & nuclei','Which of these particles carries no charge?','Neutron','Proton','Electron','Alpha particle'],
+ /* Chemistry */
+ ['Chemistry · Mole concept','How many moles are there in 36 g of water?','2','1','3','0.5'],
+ ['Chemistry · Atomic structure','The maximum number of electrons in the shell with n = 3 is:','18','8','32','9'],
+ ['Chemistry · Periodic table','Which element has the highest electronegativity?','Fluorine','Oxygen','Chlorine','Nitrogen'],
+ ['Chemistry · Chemical bonding','The shape of the methane (CH₄) molecule is:','Tetrahedral','Square planar','Trigonal planar','Linear'],
+ ['Chemistry · Hybridisation','The hybridisation of carbon in ethyne (C₂H₂) is:','sp','sp²','sp³','dsp²'],
+ ['Chemistry · Ionic equilibrium','The pH of 0.01 M HCl is:','2','1','12','0.01'],
+ ['Chemistry · Nomenclature','The IUPAC name of CH₃CH₂OH is:','Ethanol','Methanol','Ethanal','Ethanoic acid'],
+ ['Chemistry · Redox reactions','The oxidation state of Mn in KMnO₄ is:','+7','+6','+5','+4'],
+ ['Chemistry · States of matter','The volume of 1 mol of an ideal gas at 273 K and 1 atm is:','22.4 L','11.2 L','44.8 L','2.24 L'],
+ ['Chemistry · s-block','Which alkali metal reacts most vigorously with water?','Cs','Li','Na','K'],
+ ['Chemistry · Hydrocarbons','The general formula of alkenes is:','CₙH₂ₙ','CₙH₂ₙ₊₂','CₙH₂ₙ₋₂','CₙHₙ'],
+ ['Chemistry · Coordination compounds','The coordination number of Fe in [Fe(CN)₆]⁴⁻ is:','6','4','3','2'],
+ ['Chemistry · Chemical kinetics','The unit of the rate constant of a first order reaction is:','s⁻¹','mol L⁻¹ s⁻¹','L mol⁻¹ s⁻¹','mol L⁻¹'],
+];
+
+const MED=[
+ /* Maths */
+ ['Maths · Quadratic equations','α and β are the roots of x² − 3x + 1 = 0. Then α² + β² = ?','7','9','5','11'],
+ ['Maths · Complex numbers','(1 + i)⁸ = ?','16','16i','−16','8'],
+ ['Maths · Sequences & series','The sum of the infinite GP 1 + 1/3 + 1/9 + … is:','3/2','3','4/3','2'],
+ ['Maths · Binomial theorem','The coefficient of x² in (1 + x)¹⁰ is:','45','10','90','120'],
+ ['Maths · Permutations & combinations','In how many ways can the letters of APPLE be arranged?','60','120','24','30'],
+ ['Maths · Limits','lim (x→∞) (1 + 2/x)ˣ = ?','e²','e','2','1'],
+ ['Maths · Differentiation','If y = x·eˣ, then dy/dx at x = 0 is:','1','0','e','2'],
+ ['Maths · Definite integrals','∫₀^(π/2) sin²x dx = ?','π/4','π/2','1/2','1'],
+ ['Maths · Definite integrals','∫₋₁¹ |x| dx = ?','1','0','2','1/2'],
+ ['Maths · Matrices & determinants','A is a 3×3 matrix with |A| = 4. Then |2A| = ?','32','8','16','64'],
+ ['Maths · Matrices & determinants','A is a 3×3 matrix with |A| = 3. Then |adj A| = ?','9','3','27','1/3'],
+ ['Maths · Straight lines','The distance of the point (3, 4) from the line 3x + 4y − 5 = 0 is:','4','5','20','3'],
+ ['Maths · Circles','The line y = x + c touches the circle x² + y² = 8. Then c = ?','±4','±2','±8','±2√2'],
+ ['Maths · Conic sections','The eccentricity of the ellipse x²/25 + y²/16 = 1 is:','3/5','4/5','5/3','3/4'],
+ ['Maths · Conic sections','The focus of the parabola y² = 12x is:','(3, 0)','(0, 3)','(12, 0)','(−3, 0)'],
+ ['Maths · Probability','Two cards are drawn from a pack of 52 without replacement. The probability that both are aces is:','1/221','1/169','1/13','2/221'],
+ ['Maths · Vector algebra','If a = i + 2j + 2k, then |a| = ?','3','5','9','√5'],
+ ['Maths · Vector algebra','The angle between the vectors i + j and j + k is:','60°','90°','45°','30°'],
+ ['Maths · Trigonometry','The maximum value of 3 sin x + 4 cos x is:','5','7','4','1'],
+ ['Maths · Inverse trigonometry','tan⁻¹1 + tan⁻¹2 + tan⁻¹3 = ?','π','π/2','π/4','3π/4'],
+ ['Maths · Statistics','The variance of 2, 4, 6, 8, 10 is:','8','10','4','6'],
+ ['Maths · Relations & functions','How many relations are there from a set with 2 elements to a set with 3 elements?','64','6','8','9'],
+ ['Maths · Relations & functions','The domain of f(x) = √(x − 2) + 1/(x − 3) is:','[2, ∞) − {3}','(2, ∞)','[2, 3)','[3, ∞)'],
+ ['Maths · Differential equations','The order and degree of (d²y/dx²)³ + (dy/dx)⁴ + y = 0 are:','Order 2, degree 3','Order 3, degree 2','Order 2, degree 4','Order 4, degree 3'],
+ /* Physics */
+ ['Physics · Kinematics','A ball is thrown straight up at 20 m/s. Its maximum height is (g = 10 m/s²):','20 m','40 m','10 m','2 m'],
+ ['Physics · Projectile motion','A projectile is fired at 20 m/s at 45° to the ground. Its range is (g = 10 m/s²):','40 m','20 m','80 m','10 m'],
+ ['Physics · Laws of motion','A 5 kg block on a rough floor (μ = 0.4) is pushed with a horizontal force of 30 N. Its acceleration is (g = 10 m/s²):','2 m/s²','6 m/s²','4 m/s²','0'],
+ ['Physics · Circular motion','A 0.5 kg stone on a 1 m string is whirled in a horizontal circle at 4 m/s (ignore gravity). The tension is:','8 N','2 N','4 N','16 N'],
+ ['Physics · Work, energy & power','A 2 kg body falls freely from 5 m. Its kinetic energy just before hitting the ground is (g = 10 m/s²):','100 J','50 J','10 J','200 J'],
+ ['Physics · Rotational motion','The moment of inertia of a thin uniform ring (mass M, radius R) about a diameter is:','MR²/2','MR²','2MR²/5','MR²/4'],
+ ['Physics · Rotational motion','A solid sphere rolls without slipping. What fraction of its total kinetic energy is rotational?','2/7','2/5','5/7','1/2'],
+ ['Physics · Gravitation','If the Earth shrank to half its radius with the same mass, g at its surface would become:','4g','2g','g/2','g/4'],
+ ['Physics · Oscillations','A simple pendulum has period 2 s. If its length is made 4 times, the new period is:','4 s','8 s','2 s','1 s'],
+ ['Physics · Fluids','Water flows through a pipe whose area narrows from 4 cm² to 1 cm². If the speed in the wide part is 2 m/s, the speed in the narrow part is:','8 m/s','4 m/s','0.5 m/s','16 m/s'],
+ ['Physics · Thermodynamics','A Carnot engine works between 500 K and 300 K. Its efficiency is:','40%','60%','25%','67%'],
+ ['Physics · Kinetic theory','The rms speed of gas molecules is v at temperature T. At 4T it becomes:','2v','4v','v/2','√2 v'],
+ ['Physics · Electrostatics','Two point charges exert a force F on each other. If both charges and the distance are all doubled, the force becomes:','F','2F','F/2','4F'],
+ ['Physics · Capacitors','Capacitors of 3 μF and 6 μF are joined in series. The equivalent capacitance is:','2 μF','9 μF','4.5 μF','18 μF'],
+ ['Physics · Current electricity','A wire of resistance R is stretched to twice its length (volume unchanged). The new resistance is:','4R','2R','R/2','R'],
+ ['Physics · Magnetic effects of current','The magnetic field at the centre of a circular loop of radius R carrying current I is:','μ₀I/2R','μ₀I/2πR','μ₀I/4R','μ₀IR/2'],
+ ['Physics · Electromagnetic induction','The flux through a one-turn coil falls from 5 Wb to 1 Wb in 0.2 s. The average induced emf is:','20 V','4 V','0.8 V','30 V'],
+ ['Physics · Alternating current','In a purely inductive AC circuit, the current:','Lags the voltage by 90°','Leads the voltage by 90°','Is in phase with the voltage','Lags the voltage by 180°'],
+ ['Physics · Ray optics','The critical angle for light going from glass of refractive index √2 into air is:','45°','30°','60°','90°'],
+ ['Physics · Wave optics','In Young’s double slit experiment, the slit separation is doubled and the screen distance halved. The fringe width becomes:','β/4','β/2','4β','Unchanged'],
+ ['Physics · Dual nature of matter','Light of photon energy 6 eV falls on a metal of work function 4 eV. The stopping potential is:','2 V','10 V','4 V','6 V'],
+ ['Physics · Nuclei','A sample has a half-life of 10 days. What fraction remains after 30 days?','1/8','1/3','1/4','1/6'],
+ ['Physics · Atoms','The energy of the electron in the n = 2 orbit of hydrogen is:','−3.4 eV','−13.6 eV','−1.51 eV','−6.8 eV'],
+ ['Physics · Semiconductors','Which logic gate gives output 1 only when both inputs are 0?','NOR','NAND','AND','XOR'],
+ /* Chemistry */
+ ['Chemistry · Mole concept','What mass of oxygen is needed to burn 16 g of methane completely?','64 g','32 g','16 g','48 g'],
+ ['Chemistry · Atomic structure','The number of radial nodes in a 3s orbital is:','2','1','3','0'],
+ ['Chemistry · Atomic structure','Which set of quantum numbers is NOT allowed?','n = 2, l = 2, m = 0','n = 3, l = 2, m = −2','n = 2, l = 1, m = 0','n = 4, l = 0, m = 0'],
+ ['Chemistry · Periodic table','Which of these has the largest radius?','N³⁻','O²⁻','F⁻','Na⁺'],
+ ['Chemistry · Chemical bonding','The bond order of the superoxide ion O₂⁻ is:','1.5','2','2.5','1'],
+ ['Chemistry · Chemical bonding','The shape of XeF₄ is:','Square planar','Tetrahedral','See-saw','Octahedral'],
+ ['Chemistry · Chemical bonding','Which of these is paramagnetic?','O₂','N₂','F₂','CO'],
+ ['Chemistry · Thermodynamics','A reaction has ΔH = −40 kJ/mol and ΔS = −100 J/(mol·K). Above what temperature is it non-spontaneous?','400 K','40 K','4000 K','250 K'],
+ ['Chemistry · Equilibrium','For N₂ + 3H₂ ⇌ 2NH₃, Kp and Kc are related by:','Kp = Kc(RT)⁻²','Kp = Kc(RT)²','Kp = Kc(RT)','Kp = Kc'],
+ ['Chemistry · Ionic equilibrium','The pH of a 10⁻⁸ M HCl solution is about:','6.98','8','6','7.02'],
+ ['Chemistry · Electrochemistry','E°(Zn²⁺/Zn) = −0.76 V and E°(Cu²⁺/Cu) = +0.34 V. E° of the Daniell cell is:','1.10 V','0.42 V','−1.10 V','0.76 V'],
+ ['Chemistry · Chemical kinetics','A first order reaction has a half-life of 20 min. The time for 75% completion is:','40 min','30 min','60 min','80 min'],
+ ['Chemistry · Solutions','Which 0.1 M aqueous solution has the highest boiling point?','K₂SO₄','NaCl','Glucose','Urea'],
+ ['Chemistry · Solutions','4 g of NaOH is dissolved in 500 g of water. The molality is:','0.2 m','0.1 m','0.4 m','2 m'],
+ ['Chemistry · General organic chemistry','Which carbocation is the most stable?','(CH₃)₃C⁺','CH₃⁺','CH₃CH₂⁺','(CH₃)₂CH⁺'],
+ ['Chemistry · General organic chemistry','Which is the strongest acid?','CCl₃COOH','CH₃COOH','ClCH₂COOH','Cl₂CHCOOH'],
+ ['Chemistry · Hydrocarbons','Adding HBr to propene (no peroxide) gives mainly:','2-Bromopropane','1-Bromopropane','1,2-Dibromopropane','Propane'],
+ ['Chemistry · Haloalkanes','An alkyl halide heated with alcoholic KOH mainly gives an:','Alkene','Alcohol','Ether','Alkane'],
+ ['Chemistry · Aldehydes & ketones','Which reagent tells an aldehyde apart from a ketone?','Tollens’ reagent','NaHCO₃','2,4-DNP','Conc. H₂SO₄'],
+ ['Chemistry · Amines','Which compound gives a positive carbylamine test?','Aniline','N-Methylaniline','N,N-Dimethylaniline','Triethylamine'],
+ ['Chemistry · Coordination compounds','The number of unpaired electrons in [Fe(CN)₆]³⁻ is:','1','5','3','0'],
+ ['Chemistry · d & f block','Which ion is colourless in water?','Zn²⁺','Cu²⁺','Fe³⁺','Ni²⁺'],
+ ['Chemistry · p-block','The oxidation state of S in H₂SO₅ (Caro’s acid) is:','+6','+8','+7','+5'],
+ ['Chemistry · Biomolecules','Glucose (an aldose) and fructose (a ketose) are:','Functional isomers','Anomers','Epimers','Enantiomers'],
+];
+
+const HARD=[
+ /* Maths */
+ ['Maths · Quadratic equations','Both roots of x² − 2kx + k² + k − 5 = 0 are less than 5. Then k lies in:','(−∞, 4)','(4, 5]','[5, 6]','(5, ∞)'],
+ ['Maths · Complex numbers','If z = (√3 + i)/2, then z⁶ = ?','−1','1','i','−i'],
+ ['Maths · Complex numbers','ω is a non-real cube root of unity. (1 + ω − ω²)⁷ = ?','−128ω²','128ω','−128ω','128ω²'],
+ ['Maths · Sequences & series','1·2 + 2·3 + 3·4 + … + n(n + 1) = ?','n(n+1)(n+2)/3','n(n+1)(2n+1)/6','n²(n+1)²/4','n(n+1)(n+2)/6'],
+ ['Maths · Sequences & series','1/(1·2) + 1/(2·3) + 1/(3·4) + … + 1/(20·21) = ?','20/21','21/20','19/20','1'],
+ ['Maths · Binomial theorem','The term independent of x in (x² + 1/x)⁹ is:','84','126','36','9'],
+ ['Maths · Binomial theorem','The remainder when 7¹⁰³ is divided by 25 is:','18','7','1','24'],
+ ['Maths · Permutations & combinations','In how many ways can 5 boys and 3 girls sit in a row so that no two girls sit together?','14400','2880','720','40320'],
+ ['Maths · Permutations & combinations','10 points lie in a plane, and exactly 4 of them are collinear. How many triangles can they form?','116','120','112','96'],
+ ['Maths · Probability','A and B toss a coin in turn, A first. Whoever gets the first head wins. P(A wins) = ?','2/3','1/2','1/3','3/4'],
+ ['Maths · Probability','Bag I has 3 red and 2 black balls; Bag II has 2 red and 3 black. A bag is picked at random and a red ball is drawn. P(it came from Bag I) = ?','3/5','2/5','1/2','3/10'],
+ ['Maths · Limits','lim (x→0) (1 − cos 2x)/x² = ?','2','1','1/2','4'],
+ ['Maths · Limits','lim (x→0) (tan x − sin x)/x³ = ?','1/2','1','1/6','0'],
+ ['Maths · Continuity & differentiability','At how many points is f(x) = |x − 1| + |x − 2| not differentiable?','2','1','0','3'],
+ ['Maths · Differentiation','If y = xˣ, then dy/dx at x = 1 is:','1','0','e','2'],
+ ['Maths · Differentiation','If x = a cos t and y = a sin t, then d²y/dx² at t = π/4 is:','−2√2/a','2√2/a','−√2/a','−1/a'],
+ ['Maths · Application of derivatives','f(x) = x³ − 3x has a local maximum at:','x = −1','x = 1','x = 0','x = √3'],
+ ['Maths · Application of derivatives','A circle’s radius grows at 2 cm/s. How fast is its area growing when the radius is 5 cm?','20π cm²/s','10π cm²/s','25π cm²/s','50π cm²/s'],
+ ['Maths · Indefinite integrals','∫ eˣ (sin x + cos x) dx = ?','eˣ sin x + C','eˣ cos x + C','eˣ (sin x − cos x) + C','−eˣ cos x + C'],
+ ['Maths · Indefinite integrals','∫ dx/(x² + 4) = ?','(1/2) tan⁻¹(x/2) + C','tan⁻¹(x/2) + C','(1/4) tan⁻¹(x/2) + C','(1/2) tan⁻¹(2x) + C'],
+ ['Maths · Definite integrals','∫₀^(π/2) sin x/(sin x + cos x) dx = ?','π/4','π/2','1','π'],
+ ['Maths · Definite integrals','∫₀^π x sin x dx = ?','π','2π','π/2','0'],
+ ['Maths · Area under curves','The area enclosed between y = x² and y = x is:','1/6','1/3','1/2','1/12'],
+ ['Maths · Differential equations','The integrating factor of dy/dx + y tan x = sec x is:','sec x','cos x','tan x','e^(tan x)'],
+ ['Maths · Differential equations','The general solution of dy/dx = e^(x − y) is:','eʸ = eˣ + C','e^(x + y) = C','e⁻ʸ = eˣ + C','y = x + C'],
+ ['Maths · Matrices & determinants','A square matrix A satisfies A² − A + I = O. Then A⁻¹ = ?','I − A','A − I','A','A + I'],
+ ['Maths · Matrices & determinants','A is a 3×3 matrix with |A| = 2. Then |adj(adj A)| = ?','16','4','8','256'],
+ ['Maths · Matrices & determinants','The determinant with rows (1, a, a²), (1, b, b²), (1, c, c²) equals:','(a − b)(b − c)(c − a)','(a + b)(b + c)(c + a)','abc','0'],
+ ['Maths · Straight lines','The line through (2, 3) perpendicular to 3x − 4y + 5 = 0 is:','4x + 3y − 17 = 0','3x − 4y + 6 = 0','4x − 3y + 1 = 0','4x + 3y + 17 = 0'],
+ ['Maths · Circles','The length of the tangent from (5, 4) to the circle x² + y² − 2x − 4y − 4 = 0 is:','√11','11','√21','5'],
+ ['Maths · Conic sections','The eccentricity of the hyperbola x²/16 − y²/9 = 1 is:','5/4','4/5','5/3','3/4'],
+ ['Maths · Conic sections','The tangent to the parabola y² = 8x with slope 1 is:','y = x + 2','y = x − 2','y = x + 8','y = x + 1/2'],
+ ['Maths · Vector algebra','The volume of the parallelepiped with edges i + j, j + k and k + i is:','2','1','3','0'],
+ ['Maths · 3D geometry','The angle between the planes x + y + z = 1 and x − y = 0 is:','90°','60°','45°','0°'],
+ ['Maths · 3D geometry','The distance of the point (1, 2, 3) from the plane 2x − y + 2z + 3 = 0 is:','3','9','1','2'],
+ ['Maths · Trigonometry','cos 20° · cos 40° · cos 80° = ?','1/8','1/4','1/2','√3/8'],
+ ['Maths · Statistics','10 observations have mean 20 and variance 9. Each is multiplied by 2 and then 3 is added. The new variance is:','36','21','18','39'],
+ ['Maths · Relations & functions','How many reflexive relations are there on a set with 3 elements?','64','512','8','27'],
+ ['Maths · Relations & functions','If f(x) = (x − 1)/(x + 1), then f(f(x)) = ?','−1/x','x','1/x','−x'],
+ ['Maths · Sequences & series','The 3rd and 6th terms of a GP are 4 and 32. Its first term is:','1','2','1/2','4'],
+ ['Maths · Complex numbers','In the complex plane, |z − 2| = |z + 2| describes:','The imaginary axis','The real axis','A circle','The line x = 2'],
+ ['Maths · Probability','A and B are independent with P(A) = 0.4 and P(B) = 0.5. P(A ∪ B) = ?','0.7','0.9','0.2','0.5'],
+ ['Maths · Binomial theorem','The sum of the coefficients in the expansion of (3x − 2y)⁵ is:','1','32','−1','243'],
+ ['Maths · Trigonometry','tan A = 1/2 and tan B = 1/3, with A and B acute. Then A + B = ?','π/4','π/3','π/6','π/2'],
+ ['Maths · Limits','lim (x→2) (x³ − 8)/(x − 2) = ?','12','8','4','6'],
+ ['Maths · Continuity & differentiability','f(x) = (sin 2x)/x for x ≠ 0 and f(0) = k. f is continuous at 0 when k = ?','2','1','0','1/2'],
+ ['Maths · Vector algebra','|a| = 3, |b| = 4 and a · b = 6. The angle between a and b is:','60°','30°','45°','90°'],
+ /* Physics */
+ ['Physics · Units & dimensions','E, M, J and G are energy, mass, angular momentum and the gravitational constant. The quantity EJ²/(M⁵G²) has the dimensions of:','Nothing (it is dimensionless)','Time','Length','Mass'],
+ ['Physics · Errors in measurement','Q = a²b/c. The errors in a, b and c are 1%, 2% and 3%. The maximum percentage error in Q is:','7%','6%','4%','1%'],
+ ['Physics · Kinematics','x = t³ − 6t² + 9t (SI units). The acceleration when the velocity first becomes zero is:','−6 m/s²','6 m/s²','0','−12 m/s²'],
+ ['Physics · Kinematics','A stone dropped from a tower covers 25 m in the last second of its fall. The tower’s height is (g = 10 m/s²):','45 m','25 m','80 m','125 m'],
+ ['Physics · Projectile motion','A projectile’s maximum height equals its horizontal range. The angle of projection is:','tan⁻¹(4)','tan⁻¹(2)','45°','tan⁻¹(1/4)'],
+ ['Physics · Relative motion','A swimmer swims at 5 km/h in still water. The river is 1 km wide and flows at 3 km/h. How long does it take to cross straight across?','15 min','12 min','20 min','7.5 min'],
+ ['Physics · Laws of motion','Blocks of 2 kg and 3 kg touch on a frictionless floor. A 10 N force pushes the 2 kg block. The contact force between them is:','6 N','4 N','10 N','5 N'],
+ ['Physics · Laws of motion','An Atwood machine holds masses of 3 kg and 5 kg on a light pulley. The acceleration is (g = 10 m/s²):','2.5 m/s²','2 m/s²','5 m/s²','1.25 m/s²'],
+ ['Physics · Friction','A block just begins to slide down an incline of 30°. The coefficient of static friction is:','1/√3','√3','1/2','√3/2'],
+ ['Physics · Circular motion','The minimum speed at the top of a vertical circle of radius 2.5 m that keeps the string taut is (g = 10 m/s²):','5 m/s','2.5 m/s','10 m/s','25 m/s'],
+ ['Physics · Circular motion','A road of radius 10 m is banked at 45°. The speed for a safe turn with no friction is (g = 10 m/s²):','10 m/s','5 m/s','14.1 m/s','20 m/s'],
+ ['Physics · Work, energy & power','A pump lifts 600 kg of water through 10 m in 1 minute. Its power is (g = 10 m/s²):','1000 W','6000 W','100 W','600 W'],
+ ['Physics · Collisions','A 1 kg body at 6 m/s hits and sticks to a 2 kg body at rest. The kinetic energy lost is:','12 J','6 J','18 J','9 J'],
+ ['Physics · Rotational motion','A wheel rolls without slipping with centre speed v. The speed of its topmost point is:','2v','v','√2 v','0'],
+ ['Physics · Rotational motion','A solid cylinder (2 kg, radius 0.5 m) spins at 10 rad/s about its axis. Its angular momentum is:','2.5 kg m²/s','5 kg m²/s','1.25 kg m²/s','25 kg m²/s'],
+ ['Physics · Rotational motion','A solid sphere rolls without slipping down an incline of angle θ. Its acceleration is:','(5/7) g sin θ','(2/3) g sin θ','(1/2) g sin θ','g sin θ'],
+ ['Physics · Gravitation','At what height above the Earth’s surface does g fall to g/4? (R = Earth’s radius)','R','2R','R/2','4R'],
+ ['Physics · Gravitation','A satellite orbiting just above the Earth’s surface has speed v. The escape speed from the surface is:','√2 v','2v','v/√2','v'],
+ ['Physics · Gravitation','A planet’s orbit has 4 times the radius of the Earth’s orbit. Its year lasts:','8 Earth years','16 Earth years','4 Earth years','2 Earth years'],
+ ['Physics · Elasticity','A wire stretches 1 mm under a load. A wire of the same material, twice as long and twice the radius, under the same load stretches:','0.5 mm','1 mm','2 mm','0.25 mm'],
+ ['Physics · Fluids','A small sphere falls through a viscous liquid with terminal speed v. A sphere of the same material with twice the radius falls at:','4v','2v','8v','v/2'],
+ ['Physics · Surface tension','The excess pressure inside a soap bubble of radius r (surface tension T) is:','4T/r','2T/r','T/r','8T/r'],
+ ['Physics · Thermal properties','A metal rod gets 0.1% longer when heated by 50 °C. Its coefficient of linear expansion is:','2 × 10⁻⁵ /°C','2 × 10⁻⁴ /°C','5 × 10⁻⁵ /°C','1 × 10⁻⁵ /°C'],
+ ['Physics · Thermodynamics','An ideal gas (γ = 5/3) is compressed adiabatically to 1/8 of its volume. Its pressure becomes:','32 times','8 times','16 times','64 times'],
+ ['Physics · Thermodynamics','Over one full cycle a gas takes in a net 500 J of heat. The net work done by the gas is:','500 J','0','−500 J','1000 J'],
+ ['Physics · Kinetic theory','For a diatomic ideal gas at room temperature, Cp/Cv = ?','7/5','5/3','4/3','9/7'],
+ ['Physics · Oscillations','In SHM of amplitude A, at what displacement are kinetic and potential energy equal?','A/√2','A/2','A/4','√3A/2'],
+ ['Physics · Oscillations','A 1 kg mass hangs on a spring of k = 100 N/m. Its period of oscillation is:','π/5 s','π/10 s','2π s','10π s'],
+ ['Physics · Waves','An open pipe has fundamental frequency 300 Hz. If one end is closed, the fundamental becomes:','150 Hz','600 Hz','300 Hz','75 Hz'],
+ ['Physics · Doppler effect','A 500 Hz source moves at 30 m/s toward a still listener. Sound travels at 330 m/s. The listener hears:','550 Hz','545 Hz','450 Hz','455 Hz'],
+ ['Physics · Waves','A 256 Hz fork and an unknown fork give 4 beats/s. Putting wax on the unknown fork cuts this to 2 beats/s. The unknown frequency was:','260 Hz','252 Hz','254 Hz','258 Hz'],
+ ['Physics · Electrostatics','A charge q sits at the centre of a cube. The electric flux through one face is:','q/6ε₀','q/ε₀','q/8ε₀','q/24ε₀'],
+ ['Physics · Electrostatics','The electric field inside a uniformly charged thin spherical shell is:','Zero','kQ/r²','kQ/R²','Infinite'],
+ ['Physics · Capacitors','A 10 μF capacitor is charged to 100 V. The energy stored is:','0.05 J','0.1 J','0.5 J','0.005 J'],
+ ['Physics · Current electricity','A cell of emf 2 V and internal resistance 0.5 Ω drives a 3.5 Ω resistor. The terminal voltage is:','1.75 V','2 V','0.25 V','1.5 V'],
+ ['Physics · Current electricity','In a metre bridge, 4 Ω is in the left gap and the null point is at 40 cm from the left end. The resistance in the right gap is:','6 Ω','2.67 Ω','10 Ω','1.6 Ω'],
+ ['Physics · Magnetic effects of current','A proton and an alpha particle enter a uniform magnetic field at right angles with the same speed. The ratio of radii r(proton) : r(alpha) is:','1 : 2','2 : 1','1 : 4','1 : 1'],
+ ['Physics · Magnetic effects of current','A galvanometer of 100 Ω deflects fully at 1 mA. To make it a 10 V voltmeter, connect:','9900 Ω in series','9900 Ω in parallel','10000 Ω in series','0.01 Ω in parallel'],
+ ['Physics · Electromagnetic induction','A 1 m rod moves at 5 m/s at right angles to a 0.2 T field. The induced emf is:','1 V','0.04 V','25 V','5 V'],
+ ['Physics · Alternating current','In a series LCR circuit at resonance, the power factor is:','1','0','0.5','1/√2'],
+ ['Physics · Alternating current','A transformer has 100 primary and 500 secondary turns, with 220 V AC input. The output voltage is:','1100 V','44 V','220 V','500 V'],
+ ['Physics · Ray optics','An object is 30 cm in front of a convex lens of focal length 20 cm. The image forms at:','60 cm','12 cm','40 cm','20 cm'],
+ ['Physics · Ray optics','Thin lenses of power +5 D and −3 D are placed in contact. The focal length of the pair is:','50 cm','20 cm','12.5 cm','25 cm'],
+ ['Physics · Ray optics','A prism of angle 60° gives a minimum deviation of 30°. Its refractive index is:','√2','√3','1.5','2'],
+ ['Physics · Wave optics','In single slit diffraction with slit width 2λ, the first minimum appears at:','30°','60°','45°','90°'],
+ ['Physics · Wave optics','Unpolarised light of intensity I₀ passes through two polarisers whose axes are 60° apart. The intensity that comes out is:','I₀/8','I₀/4','I₀/2','3I₀/8'],
+ ['Physics · Dual nature of matter','The de Broglie wavelength of an electron accelerated through 100 V is about:','1.227 Å','12.27 Å','0.1227 Å','122.7 Å'],
+ ['Physics · Dual nature of matter','If the frequency of light on a photo-sensitive metal is doubled, the maximum kinetic energy of the photoelectrons:','Becomes more than double','Exactly doubles','Stays the same','Halves'],
+ ['Physics · Atoms','The ratio of wavelengths of the first Lyman line to the first Balmer line of hydrogen is:','5/27','27/5','4/9','3/4'],
+ ['Physics · Nuclei','A nucleus emits one alpha particle and then two beta-minus particles. The final nucleus is:','An isotope of the original','An isobar of the original','An isotone of the original','An element with Z two less'],
+ ['Physics · Semiconductors','A full-wave rectifier is fed 50 Hz AC. The ripple frequency of the output is:','100 Hz','50 Hz','25 Hz','200 Hz'],
+ /* Chemistry */
+ ['Chemistry · Mole concept','What volume of 0.1 M H₂SO₄ neutralises 20 mL of 0.2 M NaOH?','20 mL','40 mL','10 mL','5 mL'],
+ ['Chemistry · Mole concept','4 g of H₂ reacts with 16 g of O₂. The mass of water formed is:','18 g','36 g','20 g','9 g'],
+ ['Chemistry · Mole concept','A compound has 40% C, 6.7% H and 53.3% O by mass. Its empirical formula is:','CH₂O','CHO','C₂H₄O','CH₂O₂'],
+ ['Chemistry · Redox reactions','The n-factor of KMnO₄ in acidic medium is:','5','3','1','7'],
+ ['Chemistry · Atomic structure','In a sample of hydrogen atoms, electrons fall from n = 5 to n = 1. The maximum number of spectral lines is:','10','4','5','15'],
+ ['Chemistry · Atomic structure','The ratio of the radius of the 2nd Bohr orbit of He⁺ to the 1st Bohr orbit of H is:','2 : 1','1 : 2','4 : 1','1 : 1'],
+ ['Chemistry · Atomic structure','Which ion has the most unpaired electrons?','Fe³⁺','Co²⁺','Ni²⁺','Cu²⁺'],
+ ['Chemistry · Periodic table','The correct order of first ionisation enthalpy is:','N > O > C','O > N > C','C > N > O','O > C > N'],
+ ['Chemistry · Periodic table','The correct order of electron gain enthalpy (most negative first) is:','Cl > F > Br > I','F > Cl > Br > I','I > Br > Cl > F','F > Cl > I > Br'],
+ ['Chemistry · Chemical bonding','Which molecule has zero dipole moment?','BF₃','NH₃','H₂O','NF₃'],
+ ['Chemistry · Chemical bonding','The hybridisation and shape of SF₄ are:','sp³d, see-saw','sp³, tetrahedral','sp³d², square planar','dsp², square planar'],
+ ['Chemistry · Chemical bonding','Which species has the highest bond order?','NO⁺','NO','O₂⁺','O₂'],
+ ['Chemistry · Chemical bonding','Which molecule has three-centre two-electron (banana) bonds?','B₂H₆','C₂H₆','Al₂Cl₆','N₂H₄'],
+ ['Chemistry · Thermodynamics','An ideal gas expands isothermally and reversibly at 300 K from 1 L to 10 L. Which is zero?','ΔU','Work done','Heat absorbed','ΔS'],
+ ['Chemistry · Thermochemistry','C + O₂ → CO₂, ΔH = −393 kJ; CO + ½O₂ → CO₂, ΔH = −283 kJ. ΔH for C + ½O₂ → CO is:','−110 kJ','−676 kJ','+110 kJ','−283 kJ'],
+ ['Chemistry · Thermochemistry','For N₂(g) + 3H₂(g) → 2NH₃(g) at 300 K, ΔH − ΔU is (R = 8.3 J/mol K):','−4.98 kJ','+4.98 kJ','−2.49 kJ','0'],
+ ['Chemistry · Equilibrium','For PCl₅ ⇌ PCl₃ + Cl₂ at equilibrium, an inert gas is added at constant volume. The equilibrium:','Does not change','Shifts forward','Shifts backward','Gets a larger Kc'],
+ ['Chemistry · Ionic equilibrium','A buffer has 0.1 M CH₃COOH and 0.1 M CH₃COONa (pKa = 4.74). Its pH is:','4.74','9.26','7','2.37'],
+ ['Chemistry · Ionic equilibrium','Ksp of AgCl is 1.6 × 10⁻¹⁰. Its solubility in pure water is about:','1.26 × 10⁻⁵ M','1.6 × 10⁻⁵ M','4 × 10⁻⁵ M','8 × 10⁻¹¹ M'],
+ ['Chemistry · Ionic equilibrium','Which salt gives a basic solution in water?','CH₃COONa','NH₄Cl','NaCl','CuSO₄'],
+ ['Chemistry · Electrochemistry','How much charge deposits 1 mol of Al from Al³⁺?','289500 C','96500 C','193000 C','32167 C'],
+ ['Chemistry · Electrochemistry','The potential of a hydrogen electrode (1 atm H₂) at pH 3 and 25 °C is:','−0.177 V','+0.177 V','−0.059 V','0 V'],
+ ['Chemistry · Electrochemistry','A cell has n = 2 and E° = 1.1 V (F = 96500 C/mol). ΔG° is:','−212.3 kJ','−106.15 kJ','+212.3 kJ','−2123 kJ'],
+ ['Chemistry · Chemical kinetics','A rate doubles for every 10 °C rise. From 20 °C to 60 °C the rate rises:','16 times','8 times','4 times','32 times'],
+ ['Chemistry · Chemical kinetics','For a zero order reaction, the half-life is:','Proportional to initial concentration','Independent of initial concentration','Inversely proportional to initial concentration','Proportional to the square of initial concentration'],
+ ['Chemistry · Chemical kinetics','Rate = k[A]²[B]. If [A] is doubled and [B] is halved, the rate becomes:','2 times','4 times','Unchanged','Half'],
+ ['Chemistry · Solutions','The van’t Hoff factor of K₄[Fe(CN)₆] at complete dissociation is:','5','4','6','11'],
+ ['Chemistry · Solutions','The relative lowering of vapour pressure of a dilute solution equals the:','Mole fraction of solute','Molality','Molarity','Mole fraction of solvent'],
+ ['Chemistry · General organic chemistry','The correct order of basic strength in water is:','(CH₃)₂NH > CH₃NH₂ > (CH₃)₃N > NH₃','(CH₃)₃N > (CH₃)₂NH > CH₃NH₂ > NH₃','NH₃ > CH₃NH₂ > (CH₃)₂NH > (CH₃)₃N','CH₃NH₂ > (CH₃)₂NH > NH₃ > (CH₃)₃N'],
+ ['Chemistry · General organic chemistry','Which is the most acidic?','p-Nitrophenol','Phenol','p-Cresol','p-Methoxyphenol'],
+ ['Chemistry · Isomerism','How many structural isomers of C₄H₁₀O are alcohols?','4','3','7','2'],
+ ['Chemistry · Isomerism','Which compound can show optical isomerism?','Butan-2-ol','Propan-2-ol','2-Methylpropan-2-ol','Ethanol'],
+ ['Chemistry · Hydrocarbons','Ozonolysis of but-2-ene gives:','Two molecules of ethanal','Propanal and methanal','Propanone','Ethanal and methanal'],
+ ['Chemistry · Aromatic compounds','Nitration of nitrobenzene mainly gives:','m-Dinitrobenzene','o-Dinitrobenzene','p-Dinitrobenzene','1,3,5-Trinitrobenzene'],
+ ['Chemistry · Haloalkanes','The correct order of SN2 reactivity is:','CH₃Cl > CH₃CH₂Cl > (CH₃)₂CHCl > (CH₃)₃CCl','(CH₃)₃CCl > (CH₃)₂CHCl > CH₃CH₂Cl > CH₃Cl','CH₃CH₂Cl > CH₃Cl > (CH₃)₃CCl > (CH₃)₂CHCl','(CH₃)₂CHCl > CH₃Cl > CH₃CH₂Cl > (CH₃)₃CCl'],
+ ['Chemistry · Named reactions','Benzaldehyde with conc. NaOH gives benzyl alcohol and sodium benzoate. This is the:','Cannizzaro reaction','Aldol condensation','Clemmensen reduction','Wurtz reaction'],
+ ['Chemistry · Named reactions','An amide heated with Br₂ and NaOH gives a primary amine with one carbon less. This is the:','Hofmann bromamide degradation','Gabriel phthalimide synthesis','Sandmeyer reaction','Reimer–Tiemann reaction'],
+ ['Chemistry · Named reactions','Phenol treated with CHCl₃ and NaOH, then acidified, mainly gives:','Salicylaldehyde','Salicylic acid','Benzaldehyde','Chlorobenzene'],
+ ['Chemistry · Named reactions','A benzene diazonium salt is turned into chlorobenzene with CuCl/HCl. This is the:','Sandmeyer reaction','Wurtz–Fittig reaction','Friedel–Crafts reaction','Etard reaction'],
+ ['Chemistry · Aldehydes & ketones','Which compound gives the iodoform test?','Ethanol','Methanol','Propan-1-ol','Pentan-3-one'],
+ ['Chemistry · Coordination compounds','The IUPAC name of [Co(NH₃)₆]Cl₃ is:','Hexaamminecobalt(III) chloride','Hexaamminecobalt(II) chloride','Cobalt hexaammine chloride','Hexaamminecobaltate(III) chloride'],
+ ['Chemistry · Coordination compounds','How many geometrical isomers does square planar [Pt(NH₃)₂Cl₂] have?','2','1','3','0'],
+ ['Chemistry · Coordination compounds','Which complex is diamagnetic?','[Co(NH₃)₆]³⁺','[CoF₆]³⁻','[Fe(H₂O)₆]²⁺','[Ni(H₂O)₆]²⁺'],
+ ['Chemistry · d & f block','The spin-only magnetic moment of Mn²⁺ is about:','5.92 BM','4.90 BM','3.87 BM','1.73 BM'],
+ ['Chemistry · d & f block','Lanthanoid contraction is caused by:','Poor shielding by 4f electrons','Poor shielding by 5d electrons','Extra s electrons','Falling nuclear charge'],
+ ['Chemistry · p-block','Which is the strongest acid in water?','HI','HF','HCl','HBr'],
+ ['Chemistry · p-block','The basicity of phosphorous acid, H₃PO₃, is:','2','3','1','0'],
+ ['Chemistry · Biomolecules','Which vitamin is water-soluble?','Vitamin C','Vitamin A','Vitamin D','Vitamin K'],
+ ['Chemistry · Practical chemistry','Which cation gives a crimson-red flame?','Sr²⁺','Na⁺','Cu²⁺','K⁺'],
+];
+
+/* JEE Main weightage: Maths 25, Physics 25, Chemistry 25 out of 75 questions */
+const SECTIONS=[['Maths',25],['Physics',25],['Chemistry',25]];
+const SEC_TOTAL=SECTIONS.reduce((s,x)=>s+x[1],0);
+const mk=lvl=>r=>({lvl,topic:r[0],q:r[1],a:r[2],opts:shuffle(r.slice(2))});
+/* Pick n questions (or all, if n is not given) from a bank, keeping each subject close to its JEE Main share at every point of the stage */
+function weighted(bank,lvl,n){
+  const pools=SECTIONS.map(([s])=>shuffle(bank.filter(r=>r[0].startsWith(s+' ')).slice()));
+  const got=SECTIONS.map(()=>0),out=[];
+  if(n==null)n=pools.reduce((s,p)=>s+p.length,0);
+  while(out.length<n){
+    const k=out.length+1;
+    const open=SECTIONS.map((x,i)=>i).filter(i=>pools[i].length);
+    if(!open.length)break;
+    const gap=i=>SECTIONS[i][1]/SEC_TOTAL*k-got[i];
+    const best=Math.max(...open.map(gap));
+    const cands=open.filter(i=>gap(i)>best-1);
+    const i=cands[Math.floor(R()*cands.length)];
+    out.push(mk(lvl)(pools[i].pop()));got[i]++;
+  }
+  return out;
+}
+/* The race's question list is the same for every player, in the same order: it comes from the race's shared seed */
+function buildSet(seed){
+  R=mulberry(seed);
+  const out=[...weighted(EASY,'easy',N_EASY),...weighted(MED,'med',N_MED),...weighted(HARD,'hard')];
+  R=Math.random;return out;
+}
+
+/* ---------- state ---------- */
+let mode='home',me={n:'',d:0},curRace=null,startAt=0,set=[],qi=0,curQ=null,locked=false,ended=false,stopped=false;
+let myPen=0,streak=0,review=[],qTimer=null,fuelTimer=null,qStart=0,bots=[],timers=[];
+try{$('nameIn').value=localStorage.getItem('cr-name')||''}catch(e){}
+const urlRoom=(new URLSearchParams(location.search).get('room')||'').toUpperCase().replace(/[^A-Z]/g,'').slice(0,4);
+if(urlRoom)$('codeIn').value=urlRoom;
+
+function show(id){for(const s of['home','lobby','race'])$(s).classList.toggle('hide',s!==id)}
+const myName=()=>$('nameIn').value.trim().slice(0,12);
+const err=m=>$('homeErr').textContent=m;
+const colorOf=i=>COLORS[i%COLORS.length];
+
+/* ---------- network: rooms over a public MQTT relay (no sign-in, no server of our own) ---------- */
+const BROKERS=(new URLSearchParams(location.search).get('broker')||'wss://broker.hivemq.com:8884/mqtt|wss://broker.emqx.io:8084/mqtt').split('|');
+const PID=Math.random().toString(36).slice(2,10);
+let client=null,base='',peerMap=new Map(),gState=null,firstG=true,lateId=null,pending=false;
+const PKEYS=['n','j','d','fin','out','t','rid'];
+function tryBroker(url){
+  return new Promise((res,rej)=>{
+    const c=mqtt.connect(url,{clientId:'cr_'+PID+'_'+Math.random().toString(36).slice(2,6),keepalive:20,reconnectPeriod:2000,connectTimeout:8000,clean:true,
+      will:{topic:base+'/p/'+PID,payload:'',retain:true,qos:1}});
+    const t=setTimeout(()=>{c.end(true);rej(new Error('timeout'))},9000);
+    c.once('connect',()=>{clearTimeout(t);res(c)});
+    c.once('error',e=>{clearTimeout(t);c.end(true);rej(e)});
+  });
+}
+async function connectNet(){
+  for(const u of BROKERS){try{return await tryBroker(u)}catch(e){}}
+  throw new Error('offline');
+}
+function onMsg(topic,buf){
+  if(!topic.startsWith(base+'/'))return;
+  const rest=topic.slice(base.length+1);let v=null;
+  try{v=buf&&buf.length?JSON.parse(buf.toString()):null}catch(e){v=null}
+  if(rest==='g'){
+    if(v&&typeof v==='object'){if(firstG&&v.st==='race')lateId=v.id;firstG=false;gState=v}
+  }else if(rest.startsWith('p/')){
+    const id=rest.slice(2);
+    if(id===PID)return;
+    if(v&&typeof v.n==='string')peerMap.set(id,v);else peerMap.delete(id);
+  }else return;
+  if(!pending){pending=true;requestAnimationFrame(()=>{pending=false;onPeers()})}
+}
+function pubMe(){if(!client)return;const o={};PKEYS.forEach(k=>o[k]=me[k]??null);client.publish(base+'/p/'+PID,JSON.stringify(o),{retain:true,qos:1})}
+function setG(g){gState=g;firstG=false;if(client)client.publish(base+'/g',JSON.stringify(g),{retain:true,qos:1})}
+
+function players(){
+  if(mode==='bots')return[{key:'me',n:me.n,d:me.d,fin:me.fin??null,out:!!me.out,t:me.t||0,me:true,j:0},...bots.map((b,i)=>({key:'b'+i,n:b.n,d:b.d,fin:b.fin,out:b.out,t:b.t,j:i+1}))];
+  if(!client)return[];
+  const list=[...peerMap].map(([id,p])=>({key:id,n:String(p.n).slice(0,12),d:+p.d||0,fin:p.fin??null,out:!!p.out,t:+p.t||0,rid:p.rid,j:+p.j||0}));
+  list.push({key:PID,n:me.n,d:me.d||0,fin:me.fin??null,out:!!me.out,t:me.t||0,rid:me.rid,j:me.j,me:true});
+  return list.sort((a,b)=>a.j-b.j||(a.key<b.key?-1:1));
+}
+const host=()=>players()[0];
+const amHost=()=>mode==='bots'||!!(host()&&host().me);
+function setP(patch){Object.assign(me,patch);if(mode==='room')pubMe()}
+
+const note=t=>$('netNote').textContent=t;
+note(typeof mqtt==='undefined'?'The live race code did not load. Check your internet connection and reload.':'Live races work over the internet. No sign-up needed, just share the room code or link.');
+
+const CH='ABCDEFGHJKLMNPQRSTUVWXYZ';
+async function enter(code,creating){
+  const n=myName();if(!n){err('Type your name first, it goes on your car.');$('nameIn').focus();return}
+  if(typeof mqtt==='undefined'){err('The live race code did not load. Reload the page.');return}
+  try{localStorage.setItem('cr-name',n)}catch(e){}
+  err('');$('createBtn').disabled=$('joinBtn').disabled=true;note('Connecting to the race server…');
+  base='jeeracing/v1/'+code;peerMap=new Map();gState=null;firstG=true;lateId=null;
+  try{client=await connectNet()}
+  catch(e){client=null;err('Could not reach the race server. Check your internet and try again.');$('createBtn').disabled=$('joinBtn').disabled=false;note('');return}
+  client.on('message',onMsg);
+  client.on('offline',()=>note('Connection lost, reconnecting…'));
+  client.on('connect',()=>{note('Connected.');pubMe()});
+  await new Promise(r=>client.subscribe(base+'/#',{qos:1},()=>r()));
+  mode='room';me={n,d:0,j:Date.now(),fin:null,out:false,t:0,rid:null};
+  if(creating)setG({id:Math.random().toString(36).slice(2,9),st:'lobby'});
+  else{
+    await new Promise(r=>setTimeout(r,1800));
+    if(!gState&&!peerMap.size){err('No room found with code '+code+'. Check the code with your friend.');await leave(true);return}
+  }
+  pubMe();
+  $('createBtn').disabled=$('joinBtn').disabled=false;note('Connected.');
+  $('lobbyCode').textContent=code;$('hdrInfo').textContent='Room '+code;
+  const link=location.origin+location.pathname+'?room='+code;
+  $('shareLink').textContent=link;$('shareLink').href=link;
+  show('lobby');renderLobby();onPeers();
+}
+$('createBtn').onclick=()=>{let c='';for(let i=0;i<4;i++)c+=CH[Math.floor(Math.random()*CH.length)];enter(c,true)};
+$('joinBtn').onclick=()=>{const c=$('codeIn').value.trim().toUpperCase();if(!/^[A-Z]{4}$/.test(c)){err('Room codes are 4 letters.');return}enter(c,false)};
+$('codeIn').addEventListener('keydown',e=>{if(e.key==='Enter')$('joinBtn').click()});
+$('leaveBtn').onclick=()=>leave();$('homeBtn').onclick=()=>leave();
+$('copyBtn').onclick=async()=>{const l=$('shareLink').href;try{if(navigator.share){await navigator.share({title:'JEE Racing',text:'Join my JEE Racing room '+$('lobbyCode').textContent,url:l});return}await navigator.clipboard.writeText(l);$('copyBtn').textContent='Copied!';setTimeout(()=>$('copyBtn').textContent='Share invite link',1500)}catch(e){}};
+async function leave(keepErr){
+  stopAll();$('resOv').classList.add('hide');
+  if(client){const c=client;client=null;try{c.publish(base+'/p/'+PID,'',{retain:true,qos:1});await new Promise(r=>setTimeout(r,200));c.end()}catch(e){}}
+  mode='home';curRace=null;ended=false;$('hdrInfo').textContent='';show('home');
+  $('createBtn').disabled=$('joinBtn').disabled=false;
+  if(!keepErr)err('');
+}
+addEventListener('pagehide',()=>{if(client)try{client.publish(base+'/p/'+PID,'',{retain:true,qos:1})}catch(e){}});
+
+function onPeers(){
+  if(mode!=='room')return;
+  const g=gState;
+  if(g&&g.st==='race'&&g.id!==curRace){beginRace(g,g.id!==lateId)}
+  else if(g&&g.st==='lobby'&&curRace){toLobby()}
+  if(!$('lobby').classList.contains('hide'))renderLobby();
+  if(curRace){renderTrack();checkEnd()}
+}
+function toLobby(){stopAll();curRace=null;ended=false;$('resOv').classList.add('hide');show('lobby');setP({d:0,fin:null,out:false,t:0,rid:null});renderLobby()}
+
+function renderLobby(){
+  const ps=players();
+  $('plist').innerHTML=ps.map((p,i)=>`<li><span class="dot" style="background:${colorOf(i)}"></span>${esc(p.n)}<span class="tag">${[i===0?'host':'',p.me?'you':''].filter(Boolean).join(' · ')}</span></li>`).join('');
+  const h=amHost();
+  $('hostCtl').classList.toggle('hide',!h);$('guestNote').classList.toggle('hide',h);
+  $('startBtn').disabled=ps.length<2;
+  $('startNote').textContent=ps.length<2?'Waiting for at least one more driver to join.':ps.length+' drivers on the grid.';
+}
+$('startBtn').onclick=()=>{setG({id:Math.random().toString(36).slice(2,9),seed:Math.floor(Math.random()*1e9),st:'race',at:Date.now()});onPeers()};
+
+/* ---------- practice bots ---------- */
+const BOT_LEVELS={
+  easy:{name:'Easy',hint:'Like a class 11 student just starting JEE prep: slow on numericals and often guesses. Good for learning the game.',acc:{easy:.65,med:.48,hard:.32},time:{easy:[.40,.85],med:[.45,.90],hard:[.50,.95]}},
+  normal:{name:'Normal',hint:'Like a typical JEE Main aspirant: strong on NCERT basics, shakier on tricky numericals. Usually finishes in 8 to 11 minutes.',acc:{easy:.88,med:.76,hard:.64},time:{easy:[.22,.50],med:[.25,.55],hard:[.28,.58]}},
+  hard:{name:'Hard',hint:'Like a JEE topper at the 99.9 percentile: quick and accurate in Maths, Physics and Chemistry. Usually finishes in 7 to 9 minutes.',acc:{easy:.95,med:.88,hard:.78},time:{easy:[.15,.40],med:[.20,.45],hard:[.25,.55]}}
+};
+let botLvl='normal';try{const v=localStorage.getItem('cr-botlvl');if(BOT_LEVELS[v])botLvl=v}catch(e){}
+function paintBotLvl(){document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lv===botLvl)));$('botHint').textContent=BOT_LEVELS[botLvl].hint;$('botBtn').textContent='Practice against '+BOT_LEVELS[botLvl].name.toLowerCase()+' computer cars'}
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{botLvl=b.dataset.lv;try{localStorage.setItem('cr-botlvl',botLvl)}catch(e){}paintBotLvl()});
+paintBotLvl();
+$('botBtn').onclick=()=>{
+  const n=myName()||'You';try{localStorage.setItem('cr-name',n)}catch(e){}
+  mode='bots';me={n,d:0};
+  bots=['Robo','Turbo','Pixel'].map((x,i)=>({n:x,d:0,fin:null,out:false,t:0,qi:0,pen:0,streak:0,ao:[.05,0,-.07][i],ts:[.9,1,1.1][i]}));
+  $('hdrInfo').textContent='Practice race · '+BOT_LEVELS[botLvl].name+' computers';
+  beginRace({id:'bot'+Date.now(),seed:Math.floor(Math.random()*1e9)},true);
+};
+function runBots(){
+  bots.forEach(b=>{
+    const step=()=>{
+      if(ended||b.out||b.fin!=null)return;
+      const q=set[b.qi];if(!q){b.out=true;renderTrack();checkEnd();return}
+      const L=LEVEL[q.lvl],P=BOT_LEVELS[botLvl],tr=P.time[q.lvl];
+      timers.push(setTimeout(()=>{
+        if(ended)return;
+        if(fuelLeft(b.pen)<=0){b.out=true;renderTrack();checkEnd();return}
+        if(Math.random()<Math.min(.99,P.acc[q.lvl]+b.ao)){b.d=Math.min(GOAL,b.d+L.m);b.t=Date.now()-startAt;if(b.d>=GOAL)b.fin=b.t;if(++b.streak%STREAK_N===0)b.pen=Math.max(b.pen-STREAK_FUEL,-burned())}
+        else if((b.streak=0,Math.random()<.7)){b.pen+=WRONG_FUEL;if(fuelLeft(b.pen)<=0){b.out=true;renderTrack();checkEnd();return}}
+        b.qi++;renderTrack();checkEnd();step();
+      },L.t*(tr[0]+Math.random()*(tr[1]-tr[0]))*b.ts));
+    };step();
+  });
+}
+
+/* ---------- race ---------- */
+const burned=()=>startAt?Math.floor((Date.now()-startAt)/FUEL_MS):0;
+const fuelLeft=(pen=myPen)=>Math.max(0,FUEL-pen-(startAt?Math.floor((Date.now()-startAt)/FUEL_MS):0));
+function beginRace(g,play){
+  stopAll();curRace=g.id;ended=false;stopped=false;startAt=0;qi=0;myPen=0;streak=0;review=[];$('revOv').classList.add('hide');
+  set=buildSet(g.seed);
+  setP({d:0,fin:null,out:false,t:0,rid:play?g.id:null});
+  show('race');$('resOv').classList.add('hide');
+  $('qcard').classList.toggle('hide',!play);$('hud').classList.toggle('hide',!play);
+  $('specCard').classList.toggle('hide',play);$('stopCard').classList.add('hide');
+  paintFuel(FUEL);$('hDist').textContent='0 m';$('hQ').textContent='1';$('opts').innerHTML='';$('qText').textContent='';$('fb').textContent='';
+  buildScale();$('lanes').innerHTML='';renderTrack();
+  if(!play)return;
+  let c=3;$('countNum').textContent=c;$('countOv').classList.remove('hide');SND.sfx('tick');
+  const iv=setInterval(()=>{c--;if(c>0){$('countNum').textContent=c;SND.sfx('tick')}else if(c===0){$('countNum').textContent='GO!';SND.sfx('go')}else{clearInterval(iv);$('countOv').classList.add('hide');go()}},800);
+  timers.push({iv});
+}
+function flashFuel(c){const e=$('hFuel');e.classList.remove('hit','gain');void e.offsetWidth;e.classList.add(c)}
+function paintFuel(f){$('hFuel').textContent=f;const b=$('fuelBar');b.style.width=f+'%';b.style.background=f>50?'#1f9d55':f>20?'#f08c00':'#e63946'}
+function go(){
+  startAt=Date.now();
+  fuelTimer=setInterval(()=>{const f=fuelLeft();paintFuel(f);if(f<=0)stopMe('Out of fuel','Your car has stopped at '+me.d+' m. That is your final position.')},500);
+  if(mode==='bots')runBots();
+  nextQ();
+}
+function stopAll(){clearInterval(qTimer);clearInterval(fuelTimer);timers.forEach(t=>t&&t.iv?clearInterval(t.iv):clearTimeout(t));timers=[];$('countOv').classList.add('hide')}
+function stopMe(title,text){
+  if(stopped)return;stopped=true;clearInterval(qTimer);clearInterval(fuelTimer);
+  setP({out:true});if(title==='Out of fuel')SND.sfx('out');
+  $('qcard').classList.add('hide');$('stopCard').classList.remove('hide');$('stopTitle').textContent=title;$('stopText').textContent=text;
+  renderTrack();checkEnd();
+}
+
+function buildScale(){
+  $('scale').innerHTML=[0,20,40,60,80,100].map(m=>`<span style="left:${m}%">${m} m</span>`).join('');
+  $('marks').innerHTML=[10,20,30,40,50,60,70,80,90].map(m=>`<i style="left:calc(10px + (100% - 10px - var(--cw) * .45) * ${m/100})"></i>`).join('');
+}
+function racers(){const ps=players();return mode==='bots'?ps:ps.filter(p=>p.rid===curRace)}
+const carSVG=col=>`<svg viewBox="0 0 104 48" aria-hidden="true"><ellipse cx="53" cy="45" rx="48" ry="3.5" fill="rgba(0,0,0,.35)"/><path d="M4 34 C4 26 9 23 18 22 L32 21 L44 11 C47 8 50 8 54 8 L72 8 C77 8 80 10 83 14 L90 21 C98 22 102 26 102 32 L102 37 L4 37 Z" fill="${col}"/><path d="M4 31 L102 31 L102 34 L4 34 Z" fill="rgba(255,255,255,.25)"/><path d="M46 12 L54 12 L54 21 L37 21 Z M58 12 L71 12 C74 12 76 13 78 16 L82 21 L58 21 Z" fill="#cfe8ff" opacity=".9"/><circle cx="24" cy="38" r="8.5" fill="#111"/><circle cx="24" cy="38" r="3.5" fill="#c9c9c9"/><circle cx="82" cy="38" r="8.5" fill="#111"/><circle cx="82" cy="38" r="3.5" fill="#c9c9c9"/><rect x="97" y="24" width="5" height="4" rx="1" fill="#ffe066"/><rect x="3" y="25" width="4" height="4" rx="1" fill="#ff4d4d"/></svg>`;
+function renderTrack(){
+  const ps=racers(),L=$('lanes'),all=players();
+  const keys=new Set(ps.map(p=>p.key));
+  [...L.children].forEach(el=>{if(!keys.has(el.dataset.k))el.remove()});
+  ps.forEach((p,i)=>{
+    let lane=[...L.children].find(e=>e.dataset.k===p.key);
+    if(!lane){
+      lane=document.createElement('div');lane.className='lane';lane.dataset.k=p.key;lane.dataset.d='0';
+      lane.innerHTML=`<div class="startl"></div><div class="finish"></div><div class="car${p.me?' me':''}"><span class="speed"></span>${carSVG(colorOf(Math.max(0,all.findIndex(x=>x.key===p.key))))}<span class="nm"></span><span class="m"></span>${p.me?'<span class="tagme">you</span>':''}<span class="st hide">stopped</span></div>`;
+      L.appendChild(lane);
+    }
+    lane.style.order=i;
+    const car=lane.querySelector('.car');
+    car.querySelector('.nm').textContent=p.n;
+    const d=Math.max(0,Math.min(GOAL,p.d));
+    car.querySelector('.m').textContent=d+' m';
+    const st=p.out&&p.fin==null;
+    car.classList.toggle('out',st);car.querySelector('.st').classList.toggle('hide',!st);
+    if(+lane.dataset.d!==d){lane.dataset.d=d;car.classList.remove('zoom');void car.offsetWidth;car.classList.add('zoom')}
+    car.style.transform=`translateX(calc((${lane.clientWidth||600}px - 10px - var(--cw) * 1.45 + 14px) * ${d/GOAL}))`;
+  });
+}
+addEventListener('resize',()=>curRace&&renderTrack());
+
+function nextQ(){
+  if(ended||stopped)return;
+  curQ=set[qi];
+  if(!curQ){stopMe('No questions left','You have been through every question. Your car stays at '+me.d+' m.');return}
+  locked=false;const L=LEVEL[curQ.lvl];
+  $('qLvl').className='pill '+curQ.lvl;$('qLvl').textContent=L.name+' · +'+L.m+' m';
+  $('qTopic').textContent=curQ.topic;$('hQ').textContent=qi+1;
+  $('qText').textContent=curQ.q;$('qText').classList.toggle('long',curQ.q.length>110);$('fb').textContent='';$('passBtn').disabled=false;
+  $('opts').innerHTML='';
+  curQ.opts.forEach(o=>{const b=document.createElement('button');b.textContent=o;b.onclick=()=>answer(o,b);$('opts').appendChild(b)});
+  qStart=Date.now();clearInterval(qTimer);
+  const tick=()=>{const left=L.t-(Date.now()-qStart);$('timerBar').style.width=Math.max(0,left/L.t*100)+'%';$('tsec').textContent=Math.max(0,Math.ceil(left/1000))+'s';if(left<=0){clearInterval(qTimer);answer(null,null)}};
+  tick();qTimer=setInterval(tick,100);
+}
+function answer(o,btn){
+  if(locked||ended||stopped)return;locked=true;clearInterval(qTimer);$('passBtn').disabled=true;
+  const L=LEVEL[curQ.lvl];
+  [...$('opts').children].forEach(b=>{b.disabled=true});
+  let wait=600;
+  const rec={n:qi+1,q:curQ.q,lvl:L.name,topic:curQ.topic,pick:o,a:curQ.a};review.push(rec);
+  if(o!=='pass'&&o!==curQ.a)streak=0;
+  if(o==='pass'){streak=0;rec.res='pass';$('fb').textContent='Passed. Next question!';wait=250;SND.sfx('pass')}
+  else{
+    [...$('opts').children].forEach(b=>{if(b.textContent===curQ.a)b.classList.add('right')});
+    if(o===null){rec.res='time';$('fb').textContent="Time's up! The answer was "+curQ.a+'. Your car stays put.';wait=1400;SND.sfx('time')}
+    else if(o===curQ.a){
+      const d=Math.min(GOAL,me.d+L.m),t=Date.now()-startAt,patch={d,t};if(d>=GOAL)patch.fin=t;
+      setP(patch);rec.res='right';streak++;$('hDist').textContent=d+' m';
+      if(streak%STREAK_N===0){myPen=Math.max(myPen-STREAK_FUEL,-burned());paintFuel(fuelLeft());flashFuel('gain');SND.sfx('bonus');
+        $('fb').innerHTML='Correct! +'+L.m+' m <span class="streak">🔥 '+streak+' in a row: +'+STREAK_FUEL+' fuel</span>'}
+      else{SND.sfx('right');$('fb').innerHTML='Correct! +'+L.m+' m'+(streak>1?' <span class="streak">🔥 '+streak+' in a row</span>':'')}
+    }else{btn.classList.add('wrong');rec.res='wrong';myPen+=WRONG_FUEL;const f=fuelLeft();paintFuel(f);flashFuel('hit');SND.sfx('wrong');
+      $('fb').textContent='Not quite, the answer was '+curQ.a+'. Your car stays put and loses '+WRONG_FUEL+' fuel.';wait=1400;
+      if(f<=0){timers.push(setTimeout(()=>stopMe('Out of fuel','Your car has stopped at '+me.d+' m. That is your final position.'),wait));renderTrack();return}}
+  }
+  renderTrack();checkEnd();qi++;
+  if(!ended)timers.push(setTimeout(nextQ,wait));
+}
+$('passBtn').onclick=()=>answer('pass',null);
+
+function checkEnd(){
+  if(ended||!curRace)return;
+  const ps=racers();if(!ps.length)return;
+  const winner=ps.some(p=>p.fin!=null),allOut=ps.every(p=>p.out||p.fin!=null);
+  if(!winner&&!allOut)return;
+  ended=true;stopAll();
+  const order=[...ps].sort((a,b)=>(a.fin??1e12)-(b.fin??1e12)||b.d-a.d||(a.t||1e12)-(b.t||1e12));
+  const w=order[0];
+  $('resTitle').textContent=w.me?'You win!':w.n+' wins!';
+  if(me.rid===curRace||mode==='bots')setTimeout(()=>SND.sfx(w.me?'win':'finish'),900);
+  $('podium').innerHTML=order.map((p,i)=>`<li><b>${i+1}</b>${esc(p.n)}${p.me?' (you)':''}<span class="tag">${p.fin!=null?'100 m in '+fmt(p.fin):Math.max(0,p.d)+' m'}</span></li>`).join('');
+  const h=amHost();
+  $('againBtn').classList.toggle('hide',!h);
+  $('resNote').textContent=mode==='bots'?'':h?'Race again takes everyone back to the room.':'Waiting for the host to start the next race.';
+  $('qcard').classList.add('hide');
+  setTimeout(()=>$('resOv').classList.remove('hide'),1000);
+}
+function showReview(){
+  const c={right:0,wrong:0,pass:0,time:0};review.forEach(r=>c[r.res]++);
+  $('revSum').innerHTML=`<span>✅ ${c.right} right</span><span>❌ ${c.wrong} wrong</span><span>⏭ ${c.pass} passed</span><span>⏱ ${c.time} timed out</span>`;
+  const lab={right:'✅ Right',wrong:'❌ Wrong',pass:'⏭ Passed',time:'⏱ Time ran out'};
+  $('revList').innerHTML=review.length?review.map(r=>`<li class="${r.res}"><div class="rm">Q${r.n} · ${esc(r.lvl)} · ${esc(r.topic)} · ${lab[r.res]}</div><div class="rq">${esc(r.q)}</div><div class="ra">${r.res==='wrong'?'Your answer: <b>'+esc(r.pick)+'</b><br>':''}Correct answer: <b>${esc(r.a)}</b></div></li>`).join(''):'<li>You did not answer any questions this race.</li>';
+  $('revOv').classList.remove('hide');$('revOv').querySelector('.revCard').scrollTop=0;
+}
+document.querySelectorAll('.revBtn').forEach(b=>b.onclick=showReview);
+$('revClose').onclick=()=>$('revOv').classList.add('hide');
+const fmt=ms=>{const s=Math.round(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+$('againBtn').onclick=()=>{
+  if(mode==='bots'){$('resOv').classList.add('hide');$('botBtn').click();return}
+  setG({id:Math.random().toString(36).slice(2,9),st:'lobby'});
+  toLobby();
+};
+/* ---------- sound, music and vibration ---------- */
+const DEFAULT_TRACK='circuit',MUSIC_KEY='jr-music';
+const TRACKS={
+  circuit:{name:'Circuit Pulse',bpm:122,lo:12,leadType:'triangle',leadVol:.13,bassType:'square',bassVol:.07,pad:.025,
+    chords:[[62,65,69],[58,62,65],[60,64,67],[57,61,64]],
+    lead:[0,-1,2,-1,1,4,-1,2,-1,0,3,-1,2,-1,1,-1],bass:[1,0,0,1,0,0,1,0,1,0,0,1,0,0,1,0],
+    kick:'x..x..x.x..x..x.',snare:'....x.......x..x',hat:'.x.x.x.x.x.x.x.x'}
+};
+const SND=(()=>{
+  const get=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}};
+  const put=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+  let ctx=null,sfxBus=null,musBus=null,noiseBuf=null,seq=null;
+  let sfxOn=get('mrg-sfx','1')==='1',musicOn=get(MUSIC_KEY,'on')!=='off';const track=DEFAULT_TRACK;
+  function init(){
+    if(ctx){if(ctx.state==='suspended')ctx.resume();return true}
+    const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;
+    try{ctx=new AC()}catch(e){return false}
+    const out=ctx.createDynamicsCompressor();out.connect(ctx.destination);
+    sfxBus=ctx.createGain();sfxBus.gain.value=.6;sfxBus.connect(out);
+    musBus=ctx.createGain();musBus.gain.value=.5;musBus.connect(out);
+    noiseBuf=ctx.createBuffer(1,ctx.sampleRate*.5,ctx.sampleRate);
+    const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+    return true;
+  }
+  const hz=m=>440*Math.pow(2,(m-69)/12);
+  function tone(bus,m,t,dur,type,vol,slideTo){
+    const o=ctx.createOscillator(),g=ctx.createGain();
+    o.type=type;o.frequency.setValueAtTime(hz(m),t);
+    if(slideTo!=null)o.frequency.exponentialRampToValueAtTime(hz(slideTo),t+dur);
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    o.connect(g);g.connect(bus);o.start(t);o.stop(t+dur+.05);
+  }
+  function noise(bus,t,dur,vol,freq){
+    const s=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();
+    s.buffer=noiseBuf;f.type='highpass';f.frequency.value=freq;
+    g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    s.connect(f);f.connect(g);g.connect(bus);s.start(t);s.stop(t+dur+.02);
+  }
+  function kick(t,vol){
+    const o=ctx.createOscillator(),g=ctx.createGain();
+    o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(45,t+.15);
+    g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+.2);
+    o.connect(g);g.connect(musBus);o.start(t);o.stop(t+.25);
+  }
+  function playStep(T,step,t,sp){
+    const s=step%16,ch=T.chords[Math.floor(step/16)%T.chords.length],soft=T.soft?.45:1;
+    const li=T.lead[s];
+    if(li>=0)tone(musBus,ch[li%3]+12*Math.floor(li/3)+T.lo,t,sp*(T.soft?3.5:1.6),T.leadType,T.leadVol);
+    if(T.bass[s])tone(musBus,ch[0]-12,t,sp*1.8,T.bassType,T.bassVol);
+    if(T.pad&&s===0)ch.forEach(n=>tone(musBus,n,t,sp*16,'triangle',T.pad));
+    if(T.kick[s]==='x')kick(t,.55*soft);
+    if(T.snare[s]==='x')noise(musBus,t,.14,.18*soft,1500);
+    if(T.hat[s]==='x')noise(musBus,t,.04,.06*soft,7000);
+  }
+  function stopMusic(){clearInterval(seq);seq=null}
+  function startMusic(){
+    stopMusic();
+    if(!ctx||!musicOn||document.hidden)return;
+    const T=TRACKS[track];if(!T)return;
+    const sp=60/T.bpm/4;let step=0,next=ctx.currentTime+.08;
+    seq=setInterval(()=>{if(next<ctx.currentTime)next=ctx.currentTime+.02;while(next<ctx.currentTime+.15){playStep(T,step,next,sp);step++;next+=sp}},30);
+  }
+  const SFX={
+    right:t=>{tone(sfxBus,76,t,.12,'square',.18);tone(sfxBus,83,t+.09,.2,'square',.18)},
+    wrong:t=>{tone(sfxBus,52,t,.35,'sawtooth',.22,44);tone(sfxBus,51,t,.35,'square',.12,43)},
+    bonus:t=>{[79,83,86,91].forEach((m,i)=>tone(sfxBus,m,t+i*.07,.16,'triangle',.3))},
+    pass:t=>tone(sfxBus,67,t,.09,'triangle',.18),
+    time:t=>{tone(sfxBus,60,t,.15,'square',.12);tone(sfxBus,55,t+.15,.25,'square',.12)},
+    tick:t=>tone(sfxBus,69,t,.14,'square',.2),
+    go:t=>tone(sfxBus,81,t,.4,'square',.22),
+    win:t=>{[72,76,79,84].forEach((m,i)=>tone(sfxBus,m,t+i*.13,.18,'square',.2));tone(sfxBus,84,t+.55,.6,'square',.2);tone(sfxBus,88,t+.55,.6,'triangle',.2)},
+    finish:t=>{[72,67,64,60].forEach((m,i)=>tone(sfxBus,m,t+i*.15,.2,'triangle',.25))},
+    out:t=>tone(sfxBus,62,t,.8,'sawtooth',.2,36)
+  };
+  const VIB={right:30,wrong:[80,60,80],bonus:[30,40,30,40,60],go:80,win:[100,60,100,60,250],finish:120,out:[300],time:[50,50,50]};
+  function sfx(name){
+    if(!sfxOn)return;
+    if(VIB[name]&&navigator.vibrate)try{navigator.vibrate(VIB[name])}catch(e){}
+    if(!init())return;
+    SFX[name]&&SFX[name](ctx.currentTime+.01);
+  }
+  function paint(){
+    const b=document.getElementById('sfxBtn'),m=document.getElementById('musicBtn');
+    if(b){b.textContent=sfxOn?'🔊 Sound on':'🔇 Sound off';b.setAttribute('aria-pressed',String(sfxOn))}
+    if(m){m.textContent=musicOn?'🎵 Music on':'🎵 Music off';m.setAttribute('aria-pressed',String(musicOn))}
+  }
+  function setup(){
+    document.getElementById('musicBtn').onclick=()=>{musicOn=!musicOn;put(MUSIC_KEY,musicOn?'on':'off');paint();if(init())startMusic()};
+    document.getElementById('sfxBtn').onclick=()=>{sfxOn=!sfxOn;put('mrg-sfx',sfxOn?'1':'0');paint();if(sfxOn)sfx('right')};
+    const unlock=()=>{if(init()&&!seq)startMusic()};
+    addEventListener('pointerdown',unlock);addEventListener('keydown',unlock);
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)stopMusic();else if(ctx)startMusic()});
+    paint();
+  }
+  return {sfx,setup};
+})();
+SND.setup();
+}
+</script>
+</body>
+</html>
