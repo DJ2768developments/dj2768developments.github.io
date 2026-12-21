@@ -116,12 +116,26 @@ label{font-weight:600;display:block;margin:0 0 6px}
 .err{color:var(--bad);font-weight:700;min-height:22px}
 .share{display:grid;gap:8px}.share a{color:var(--ink);font-size:14px;overflow-wrap:anywhere}
 #hFuel{display:inline-block;transform-origin:left center}#hFuel.hit{animation:fuelHit .6s}@keyframes fuelHit{0%,100%{color:inherit}30%{color:#e63946;transform:scale(1.25)}}
+.hdrR{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.hdrR button,.hdrR select{min-height:40px;padding:6px 12px;font-size:14px;border-radius:10px}
+.hdrR select{font:inherit;font-size:14px;font-weight:700;border:2px solid var(--ink);background:var(--panel);color:var(--ink);cursor:pointer}
+#hFuel.gain{animation:fuelGain .7s}@keyframes fuelGain{0%,100%{color:inherit}30%{color:#1f9d55;transform:scale(1.3)}}
+.streak{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:999px;background:#ff8c00;color:#fff;font-size:13px;font-weight:800;vertical-align:2px}
+.revCard{max-height:88vh;overflow:auto;text-align:left!important}
+.revSum{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}
+.revSum span{padding:4px 10px;border-radius:999px;font-weight:800;font-size:14px;background:rgba(127,127,127,.15)}
+.revList{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:10px}
+.revList li{padding:12px 14px;border-radius:12px;background:rgba(127,127,127,.1);border-left:6px solid var(--mute)}
+.revList li.right{border-color:#1f9d55}.revList li.wrong{border-color:#e63946}.revList li.pass,.revList li.time{border-color:#f08c00}
+.revList .rq{font-weight:700;margin:4px 0 6px;white-space:pre-line}
+.revList .rm{font-size:13px;color:var(--mute);font-weight:700}
+.revList .ra{font-size:15px}
 </style>
 </head>
 <body>
 <header>
   <h1><span class="flag"></span>Maths Racing</h1>
-  <div id="hdrInfo" class="muted"></div>
+  <div class="hdrR"><div id="hdrInfo" class="muted"></div><button id="sfxBtn" class="alt" aria-pressed="true">🔊 Sound on</button><select id="musicSel" aria-label="Background music"></select></div>
 </header>
 <main>
 
@@ -148,7 +162,7 @@ label{font-weight:600;display:block;margin:0 0 6px}
     <ul class="steps">
       <li><b class="n">1</b><span>One player creates a room and shares the 4 letter code or invite link. Friends join from their own phone or laptop, no sign-up needed.</span></li>
       <li><b class="n">2</b><span>Everyone gets the same questions in the same order: 7 easy, then 15 medium, then hard ones till the end.</span></li>
-      <li><b class="n">3</b><span>A right answer drives your car forward. A wrong answer keeps it where it is <b>and costs 5 fuel</b>. Running out of time just keeps it where it is. Not sure? Press <b>Pass</b>, it costs nothing.</span></li>
+      <li><b class="n">3</b><span>A right answer drives your car forward. A wrong answer keeps it where it is <b>and costs 5 fuel</b>. Running out of time just keeps it where it is. Not sure? Press <b>Pass</b>, it costs nothing. Get <b>3 right in a row</b> and you win back <b>2 fuel</b>.</span></li>
       <li><b class="n">4</b><span>Your fuel starts at 100 and drops by 1 every 10 seconds, plus 5 for every wrong answer. At 0 your car stops for good.</span></li>
       <li><b class="n">5</b><span>First to 100 m wins. If everyone runs dry, the car that got furthest wins. You only see the other cars move, never their answers.</span></li>
     </ul>
@@ -200,7 +214,7 @@ label{font-weight:600;display:block;margin:0 0 6px}
     <div class="qfoot"><div class="timer"><i id="timerBar"></i></div><span id="tsec">20s</span><button id="passBtn" class="alt">Pass ›</button></div>
     <div class="fb" id="fb" aria-live="polite"></div>
   </div>
-  <div class="card hide" id="stopCard"><h2 id="stopTitle">Out of fuel</h2><p class="muted" id="stopText">Your car has stopped. Watch the others finish.</p></div>
+  <div class="card hide" id="stopCard"><h2 id="stopTitle">Out of fuel</h2><p class="muted" id="stopText">Your car has stopped. Watch the others finish.</p><button class="alt revBtn">Review my answers</button></div>
   <div class="card hide" id="specCard"><h2>Race in progress</h2><p class="muted">You joined mid-race, so you're watching this one. You'll be on the grid for the next race.</p></div>
 </section>
 </main>
@@ -209,8 +223,15 @@ label{font-weight:600;display:block;margin:0 0 6px}
 <div id="resOv" class="overlay hide"><div class="card">
   <h2 id="resTitle">Winner!</h2>
   <ol class="podium" id="podium"></ol>
-  <div class="row"><button id="againBtn" class="go">Race again</button><button id="homeBtn" class="alt">Leave</button></div>
+  <div class="row"><button id="againBtn" class="go">Race again</button><button class="alt revBtn">Review answers</button><button id="homeBtn" class="alt">Leave</button></div>
   <div class="muted" id="resNote"></div>
+</div></div>
+
+<div id="revOv" class="overlay hide"><div class="card revCard">
+  <h2>Your answers</h2>
+  <div class="revSum" id="revSum"></div>
+  <ol class="revList" id="revList"></ol>
+  <button id="revClose" class="go" style="width:100%">Close</button>
 </div></div>
 
 <script src="mqtt.min.js"></script>
@@ -219,7 +240,7 @@ label{font-weight:600;display:block;margin:0 0 6px}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const COLORS=['#e63946','#1d6fe0','#1f9d55','#f08c00','#8a3ffc','#00a3a3','#d6336c','#5c5f66'];
-const GOAL=100,FUEL=100,FUEL_MS=10000,WRONG_FUEL=5;
+const GOAL=100,FUEL=100,FUEL_MS=10000,WRONG_FUEL=5,STREAK_N=3,STREAK_FUEL=2;
 const LEVEL={easy:{m:2,t:20000,name:'Easy'},med:{m:3,t:35000,name:'Medium'},hard:{m:5,t:50000,name:'Hard'}};
 const N_EASY=7,N_MED=15,N_HARD=90;
 
@@ -321,7 +342,7 @@ function buildSet(seed){
 
 /* ---------- state ---------- */
 let mode='home',me={n:'',d:0},curRace=null,startAt=0,set=[],qi=0,curQ=null,locked=false,ended=false,stopped=false;
-let myPen=0,qTimer=null,fuelTimer=null,qStart=0,bots=[],timers=[];
+let myPen=0,streak=0,review=[],qTimer=null,fuelTimer=null,qStart=0,bots=[],timers=[];
 try{$('nameIn').value=localStorage.getItem('mr-name')||''}catch(e){}
 const urlRoom=(new URLSearchParams(location.search).get('room')||'').toUpperCase().replace(/[^A-Z]/g,'').slice(0,4);
 if(urlRoom)$('codeIn').value=urlRoom;
@@ -443,7 +464,7 @@ $('startBtn').onclick=()=>{setG({id:Math.random().toString(36).slice(2,9),seed:M
 $('botBtn').onclick=()=>{
   const n=myName()||'You';try{localStorage.setItem('mr-name',n)}catch(e){}
   mode='bots';me={n,d:0};
-  bots=['Robo','Turbo','Pixel'].map((x,i)=>({n:x,d:0,fin:null,out:false,t:0,qi:0,pen:0,skill:[.8,.65,.5][i]}));
+  bots=['Robo','Turbo','Pixel'].map((x,i)=>({n:x,d:0,fin:null,out:false,t:0,qi:0,pen:0,streak:0,skill:[.8,.65,.5][i]}));
   $('hdrInfo').textContent='Practice race';
   beginRace({id:'bot'+Date.now(),seed:Math.floor(Math.random()*1e9)},true);
 };
@@ -456,8 +477,8 @@ function runBots(){
       timers.push(setTimeout(()=>{
         if(ended)return;
         if(fuelLeft(b.pen)<=0){b.out=true;renderTrack();checkEnd();return}
-        if(Math.random()<b.skill){b.d=Math.min(GOAL,b.d+L.m);b.t=Date.now()-startAt;if(b.d>=GOAL)b.fin=b.t}
-        else if(Math.random()<.7){b.pen+=WRONG_FUEL;if(fuelLeft(b.pen)<=0){b.out=true;renderTrack();checkEnd();return}}
+        if(Math.random()<b.skill){b.d=Math.min(GOAL,b.d+L.m);b.t=Date.now()-startAt;if(b.d>=GOAL)b.fin=b.t;if(++b.streak%STREAK_N===0)b.pen=Math.max(b.pen-STREAK_FUEL,-burned())}
+        else if((b.streak=0,Math.random()<.7)){b.pen+=WRONG_FUEL;if(fuelLeft(b.pen)<=0){b.out=true;renderTrack();checkEnd();return}}
         b.qi++;renderTrack();checkEnd();step();
       },L.t*(.2+Math.random()*.5)));
     };step();
@@ -465,9 +486,10 @@ function runBots(){
 }
 
 /* ---------- race ---------- */
+const burned=()=>startAt?Math.floor((Date.now()-startAt)/FUEL_MS):0;
 const fuelLeft=(pen=myPen)=>Math.max(0,FUEL-pen-(startAt?Math.floor((Date.now()-startAt)/FUEL_MS):0));
 function beginRace(g,play){
-  stopAll();curRace=g.id;ended=false;stopped=false;startAt=0;qi=0;myPen=0;
+  stopAll();curRace=g.id;ended=false;stopped=false;startAt=0;qi=0;myPen=0;streak=0;review=[];$('revOv').classList.add('hide');
   set=buildSet(g.seed);
   setP({d:0,fin:null,out:false,t:0,rid:play?g.id:null});
   show('race');$('resOv').classList.add('hide');
@@ -476,10 +498,11 @@ function beginRace(g,play){
   paintFuel(FUEL);$('hDist').textContent='0 m';$('hQ').textContent='1';$('opts').innerHTML='';$('qText').textContent='';$('fb').textContent='';
   buildScale();$('lanes').innerHTML='';renderTrack();
   if(!play)return;
-  let c=3;$('countNum').textContent=c;$('countOv').classList.remove('hide');
-  const iv=setInterval(()=>{c--;if(c>0)$('countNum').textContent=c;else if(c===0)$('countNum').textContent='GO!';else{clearInterval(iv);$('countOv').classList.add('hide');go()}},800);
+  let c=3;$('countNum').textContent=c;$('countOv').classList.remove('hide');SND.sfx('tick');
+  const iv=setInterval(()=>{c--;if(c>0){$('countNum').textContent=c;SND.sfx('tick')}else if(c===0){$('countNum').textContent='GO!';SND.sfx('go')}else{clearInterval(iv);$('countOv').classList.add('hide');go()}},800);
   timers.push({iv});
 }
+function flashFuel(c){const e=$('hFuel');e.classList.remove('hit','gain');void e.offsetWidth;e.classList.add(c)}
 function paintFuel(f){$('hFuel').textContent=f;const b=$('fuelBar');b.style.width=f+'%';b.style.background=f>50?'#1f9d55':f>20?'#f08c00':'#e63946'}
 function go(){
   startAt=Date.now();
@@ -490,7 +513,7 @@ function go(){
 function stopAll(){clearInterval(qTimer);clearInterval(fuelTimer);timers.forEach(t=>t&&t.iv?clearInterval(t.iv):clearTimeout(t));timers=[];$('countOv').classList.add('hide')}
 function stopMe(title,text){
   if(stopped)return;stopped=true;clearInterval(qTimer);clearInterval(fuelTimer);
-  setP({out:true});
+  setP({out:true});if(title==='Out of fuel')SND.sfx('out');
   $('qcard').classList.add('hide');$('stopCard').classList.remove('hide');$('stopTitle').textContent=title;$('stopText').textContent=text;
   renderTrack();checkEnd();
 }
@@ -544,14 +567,19 @@ function answer(o,btn){
   const L=LEVEL[curQ.lvl];
   [...$('opts').children].forEach(b=>{b.disabled=true});
   let wait=600;
-  if(o==='pass'){$('fb').textContent='Passed. Next question!';wait=250}
+  const rec={n:qi+1,q:curQ.q,lvl:L.name,topic:curQ.topic,pick:o,a:curQ.a};review.push(rec);
+  if(o!=='pass'&&o!==curQ.a)streak=0;
+  if(o==='pass'){streak=0;rec.res='pass';$('fb').textContent='Passed. Next question!';wait=250;SND.sfx('pass')}
   else{
     [...$('opts').children].forEach(b=>{if(b.textContent===curQ.a)b.classList.add('right')});
-    if(o===null){$('fb').textContent="Time's up! The answer was "+curQ.a+'. Your car stays put.';wait=1400}
+    if(o===null){rec.res='time';$('fb').textContent="Time's up! The answer was "+curQ.a+'. Your car stays put.';wait=1400;SND.sfx('time')}
     else if(o===curQ.a){
       const d=Math.min(GOAL,me.d+L.m),t=Date.now()-startAt,patch={d,t};if(d>=GOAL)patch.fin=t;
-      setP(patch);$('fb').textContent='Correct! +'+L.m+' m';$('hDist').textContent=d+' m';
-    }else{btn.classList.add('wrong');myPen+=WRONG_FUEL;const f=fuelLeft();paintFuel(f);$('hFuel').classList.remove('hit');void $('hFuel').offsetWidth;$('hFuel').classList.add('hit');
+      setP(patch);rec.res='right';streak++;$('hDist').textContent=d+' m';
+      if(streak%STREAK_N===0){myPen=Math.max(myPen-STREAK_FUEL,-burned());paintFuel(fuelLeft());flashFuel('gain');SND.sfx('bonus');
+        $('fb').innerHTML='Correct! +'+L.m+' m <span class="streak">🔥 '+streak+' in a row: +'+STREAK_FUEL+' fuel</span>'}
+      else{SND.sfx('right');$('fb').innerHTML='Correct! +'+L.m+' m'+(streak>1?' <span class="streak">🔥 '+streak+' in a row</span>':'')}
+    }else{btn.classList.add('wrong');rec.res='wrong';myPen+=WRONG_FUEL;const f=fuelLeft();paintFuel(f);flashFuel('hit');SND.sfx('wrong');
       $('fb').textContent='Not quite, the answer was '+curQ.a+'. Your car stays put and loses '+WRONG_FUEL+' fuel.';wait=1400;
       if(f<=0){timers.push(setTimeout(()=>stopMe('Out of fuel','Your car has stopped at '+me.d+' m. That is your final position.'),wait));renderTrack();return}}
   }
@@ -569,6 +597,7 @@ function checkEnd(){
   const order=[...ps].sort((a,b)=>(a.fin??1e12)-(b.fin??1e12)||b.d-a.d||(a.t||1e12)-(b.t||1e12));
   const w=order[0];
   $('resTitle').textContent=w.me?'You win!':w.n+' wins!';
+  if(me.rid===curRace||mode==='bots')setTimeout(()=>SND.sfx(w.me?'win':'finish'),900);
   $('podium').innerHTML=order.map((p,i)=>`<li><b>${i+1}</b>${esc(p.n)}${p.me?' (you)':''}<span class="tag">${p.fin!=null?'100 m in '+fmt(p.fin):Math.max(0,p.d)+' m'}</span></li>`).join('');
   const h=amHost();
   $('againBtn').classList.toggle('hide',!h);
@@ -576,12 +605,133 @@ function checkEnd(){
   $('qcard').classList.add('hide');
   setTimeout(()=>$('resOv').classList.remove('hide'),1000);
 }
+function showReview(){
+  const c={right:0,wrong:0,pass:0,time:0};review.forEach(r=>c[r.res]++);
+  $('revSum').innerHTML=`<span>✅ ${c.right} right</span><span>❌ ${c.wrong} wrong</span><span>⏭ ${c.pass} passed</span><span>⏱ ${c.time} timed out</span>`;
+  const lab={right:'✅ Right',wrong:'❌ Wrong',pass:'⏭ Passed',time:'⏱ Time ran out'};
+  $('revList').innerHTML=review.length?review.map(r=>`<li class="${r.res}"><div class="rm">Q${r.n} · ${esc(r.lvl)} · ${esc(r.topic)} · ${lab[r.res]}</div><div class="rq">${esc(r.q)}</div><div class="ra">${r.res==='wrong'?'Your answer: <b>'+esc(r.pick)+'</b><br>':''}Correct answer: <b>${esc(r.a)}</b></div></li>`).join(''):'<li>You did not answer any questions this race.</li>';
+  $('revOv').classList.remove('hide');$('revOv').querySelector('.revCard').scrollTop=0;
+}
+document.querySelectorAll('.revBtn').forEach(b=>b.onclick=showReview);
+$('revClose').onclick=()=>$('revOv').classList.add('hide');
 const fmt=ms=>{const s=Math.round(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 $('againBtn').onclick=()=>{
   if(mode==='bots'){$('resOv').classList.add('hide');$('botBtn').click();return}
   setG({id:Math.random().toString(36).slice(2,9),st:'lobby'});
   toLobby();
 };
+/* ---------- sound, music and vibration ---------- */
+const DEFAULT_TRACK='arcade';
+const TRACKS={
+  arcade:{name:'Arcade Dash',bpm:140,lo:12,leadType:'square',leadVol:.10,bassType:'triangle',bassVol:.22,
+    chords:[[60,64,67],[57,60,64],[53,57,60],[55,59,62]],
+    lead:[0,1,2,3,2,1,0,1,2,3,4,3,2,1,2,-1],bass:[1,0,0,0,1,0,1,0,1,0,0,0,1,0,1,0],
+    kick:'x...x...x...x...',snare:'....x.......x...',hat:'x.x.x.x.x.x.x.x.'},
+  night:{name:'Night Drive',bpm:100,lo:12,leadType:'sawtooth',leadVol:.06,bassType:'sawtooth',bassVol:.10,pad:.035,
+    chords:[[57,60,64],[53,57,60],[60,64,67],[55,59,62]],
+    lead:[0,-1,-1,1,-1,-1,2,-1,-1,1,-1,-1,0,-1,4,-1],bass:[1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0],
+    kick:'x...x...x...x...',snare:'....x.......x...',hat:'..x...x...x...x.'},
+  chill:{name:'Chill Study',bpm:78,lo:12,leadType:'sine',leadVol:.10,bassType:'sine',bassVol:.25,pad:.04,soft:1,
+    chords:[[65,69,72],[64,67,71],[62,65,69],[60,64,67]],
+    lead:[2,-1,-1,-1,1,-1,-1,-1,0,-1,-1,1,-1,-1,-1,-1],bass:[1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0],
+    kick:'x.........x.....',snare:'....x.......x...',hat:'x.x.x.x.x.x.x.x.'},
+  turbo:{name:'Turbo Rush',bpm:168,lo:12,leadType:'square',leadVol:.08,bassType:'sawtooth',bassVol:.11,
+    chords:[[64,67,71],[60,64,67],[62,66,69],[59,63,66]],
+    lead:[0,1,2,1,3,2,1,2,0,1,2,4,3,2,1,0],bass:[1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0],
+    kick:'x...x...x...x.x.',snare:'....x.......x...',hat:'xxxxxxxxxxxxxxxx'}
+};
+const SND=(()=>{
+  const get=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}};
+  const put=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+  let ctx=null,sfxBus=null,musBus=null,noiseBuf=null,seq=null;
+  let sfxOn=get('mrg-sfx','1')==='1',track=get('mrg-music',DEFAULT_TRACK);
+  if(track!=='off'&&!TRACKS[track])track=DEFAULT_TRACK;
+  function init(){
+    if(ctx){if(ctx.state==='suspended')ctx.resume();return true}
+    const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;
+    try{ctx=new AC()}catch(e){return false}
+    const out=ctx.createDynamicsCompressor();out.connect(ctx.destination);
+    sfxBus=ctx.createGain();sfxBus.gain.value=.6;sfxBus.connect(out);
+    musBus=ctx.createGain();musBus.gain.value=.5;musBus.connect(out);
+    noiseBuf=ctx.createBuffer(1,ctx.sampleRate*.5,ctx.sampleRate);
+    const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+    return true;
+  }
+  const hz=m=>440*Math.pow(2,(m-69)/12);
+  function tone(bus,m,t,dur,type,vol,slideTo){
+    const o=ctx.createOscillator(),g=ctx.createGain();
+    o.type=type;o.frequency.setValueAtTime(hz(m),t);
+    if(slideTo!=null)o.frequency.exponentialRampToValueAtTime(hz(slideTo),t+dur);
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    o.connect(g);g.connect(bus);o.start(t);o.stop(t+dur+.05);
+  }
+  function noise(bus,t,dur,vol,freq){
+    const s=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();
+    s.buffer=noiseBuf;f.type='highpass';f.frequency.value=freq;
+    g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    s.connect(f);f.connect(g);g.connect(bus);s.start(t);s.stop(t+dur+.02);
+  }
+  function kick(t,vol){
+    const o=ctx.createOscillator(),g=ctx.createGain();
+    o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(45,t+.15);
+    g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+.2);
+    o.connect(g);g.connect(musBus);o.start(t);o.stop(t+.25);
+  }
+  function playStep(T,step,t,sp){
+    const s=step%16,ch=T.chords[Math.floor(step/16)%T.chords.length],soft=T.soft?.45:1;
+    const li=T.lead[s];
+    if(li>=0)tone(musBus,ch[li%3]+12*Math.floor(li/3)+T.lo,t,sp*(T.soft?3.5:1.6),T.leadType,T.leadVol);
+    if(T.bass[s])tone(musBus,ch[0]-12,t,sp*1.8,T.bassType,T.bassVol);
+    if(T.pad&&s===0)ch.forEach(n=>tone(musBus,n,t,sp*16,'triangle',T.pad));
+    if(T.kick[s]==='x')kick(t,.55*soft);
+    if(T.snare[s]==='x')noise(musBus,t,.14,.18*soft,1500);
+    if(T.hat[s]==='x')noise(musBus,t,.04,.06*soft,7000);
+  }
+  function stopMusic(){clearInterval(seq);seq=null}
+  function startMusic(){
+    stopMusic();
+    if(!ctx||track==='off'||document.hidden)return;
+    const T=TRACKS[track];if(!T)return;
+    const sp=60/T.bpm/4;let step=0,next=ctx.currentTime+.08;
+    seq=setInterval(()=>{if(next<ctx.currentTime)next=ctx.currentTime+.02;while(next<ctx.currentTime+.15){playStep(T,step,next,sp);step++;next+=sp}},30);
+  }
+  const SFX={
+    right:t=>{tone(sfxBus,76,t,.12,'square',.18);tone(sfxBus,83,t+.09,.2,'square',.18)},
+    wrong:t=>{tone(sfxBus,52,t,.35,'sawtooth',.22,44);tone(sfxBus,51,t,.35,'square',.12,43)},
+    bonus:t=>{[79,83,86,91].forEach((m,i)=>tone(sfxBus,m,t+i*.07,.16,'triangle',.3))},
+    pass:t=>tone(sfxBus,67,t,.09,'triangle',.18),
+    time:t=>{tone(sfxBus,60,t,.15,'square',.12);tone(sfxBus,55,t+.15,.25,'square',.12)},
+    tick:t=>tone(sfxBus,69,t,.14,'square',.2),
+    go:t=>tone(sfxBus,81,t,.4,'square',.22),
+    win:t=>{[72,76,79,84].forEach((m,i)=>tone(sfxBus,m,t+i*.13,.18,'square',.2));tone(sfxBus,84,t+.55,.6,'square',.2);tone(sfxBus,88,t+.55,.6,'triangle',.2)},
+    finish:t=>{[72,67,64,60].forEach((m,i)=>tone(sfxBus,m,t+i*.15,.2,'triangle',.25))},
+    out:t=>tone(sfxBus,62,t,.8,'sawtooth',.2,36)
+  };
+  const VIB={right:30,wrong:[80,60,80],bonus:[30,40,30,40,60],go:80,win:[100,60,100,60,250],finish:120,out:[300],time:[50,50,50]};
+  function sfx(name){
+    if(!sfxOn)return;
+    if(VIB[name]&&navigator.vibrate)try{navigator.vibrate(VIB[name])}catch(e){}
+    if(!init())return;
+    SFX[name]&&SFX[name](ctx.currentTime+.01);
+  }
+  function paint(){
+    const b=document.getElementById('sfxBtn'),s=document.getElementById('musicSel');
+    if(b){b.textContent=sfxOn?'🔊 Sound on':'🔇 Sound off';b.setAttribute('aria-pressed',String(sfxOn))}
+    if(s)s.value=track;
+  }
+  function setup(){
+    const s=document.getElementById('musicSel');
+    s.innerHTML='<option value="off">🎵 Music off</option>'+Object.entries(TRACKS).map(([k,T])=>`<option value="${k}">🎵 ${T.name}</option>`).join('');
+    s.onchange=()=>{track=s.value;put('mrg-music',track);if(init())startMusic()};
+    document.getElementById('sfxBtn').onclick=()=>{sfxOn=!sfxOn;put('mrg-sfx',sfxOn?'1':'0');paint();if(sfxOn)sfx('right')};
+    const unlock=()=>{if(init()&&!seq)startMusic()};
+    addEventListener('pointerdown',unlock);addEventListener('keydown',unlock);
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)stopMusic();else if(ctx)startMusic()});
+    paint();
+  }
+  return {sfx,setup};
+})();
+SND.setup();
 }
 </script>
 </body>
