@@ -1,0 +1,1745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HSTRY Racing</title>
+<meta name="description" content="HSTRY Racing is a multiplayer racing quiz on history. Two or more players join a room code from their own phones or laptops, and each car moves forward for correct answers to easy, medium and hard questions from NCERT history (class 6 to 12) and general Indian history: ancient, medieval, modern and the freedom struggle. Practise against computer cars too.">
+<meta name="theme-color" content="#e07a5f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e07a5f,#131a2b);--panel:light-dark(#ffffff,#1e2538);--ink:light-dark(#16181d,#f3f3f0);--mute:light-dark(#555,#a8abb5);--soft:light-dark(#fbe4dc,#2a3146);--red:#a4161a;--ok:#1f9d55;--bad:#d62839;--cw:104px;--ch:48px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,.disp{font-family:"Russo One",Inter,sans-serif;font-weight:400;line-height:1.05;margin:0}
+h1{font-size:clamp(30px,6vw,52px)}
+h2{font-size:clamp(22px,3.5vw,30px)}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px clamp(12px,3vw,32px);max-width:1240px;margin:0 auto}
+.flag{display:inline-block;width:34px;height:24px;vertical-align:-3px;margin-right:10px;background:conic-gradient(#111 25%,#fff 0 50%,#111 0 75%,#fff 0) 0 0/12px 12px;border:2px solid #111;border-radius:3px}
+main{max-width:1240px;margin:0 auto;padding:0 clamp(10px,3vw,32px) 40px}
+.card{background:var(--panel);border-radius:18px;padding:clamp(14px,3vw,28px);box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.hide{display:none!important}
+button,input{font:inherit;font-size:16px}
+button{min-height:48px;border:0;border-radius:12px;padding:10px 18px;font-weight:800;cursor:pointer;background:var(--ink);color:var(--panel)}
+button.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+button.go{background:var(--red);color:#fff}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+input{min-height:48px;border-radius:12px;border:2px solid var(--ink);padding:8px 14px;background:var(--panel);color:var(--ink);width:100%}
+label{font-weight:600;display:block;margin:0 0 6px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+.row>*{flex:1 1 160px}
+.muted{color:var(--mute);font-size:14px}
+.code{font-family:"Russo One",monospace;font-size:clamp(44px,10vw,68px);letter-spacing:.12em;line-height:1}
+.home{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:820px){.home{grid-template-columns:minmax(0,1fr)}}
+.stack{display:grid;gap:16px}
+.steps{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.steps li{display:flex;gap:12px;align-items:flex-start}
+.steps b.n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-family:"Russo One";font-weight:400}
+.lv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.lv div{border-radius:12px;padding:10px;text-align:center;background:var(--soft);font-size:14px}
+.lv b{display:block;font-family:"Russo One";font-weight:400;font-size:20px}
+.lv .e b{color:#1f9d55}.lv .m b{color:#f08c00}.lv .h b{color:#e63946}
+
+/* track */
+.track{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 6px 0 rgba(0,0,0,.25);background:#3a8f3e;padding:16px 0}
+.track::before,.track::after{content:"";position:absolute;left:0;right:0;height:8px;background:repeating-linear-gradient(90deg,#e63946 0 22px,#fff 22px 44px)}
+.track::before{top:4px}.track::after{bottom:4px}
+.road{position:relative;background:linear-gradient(#34373f,#2a2d34);padding:4px 0}
+.scale{position:relative;height:18px;margin:0 calc(var(--cw)*.45) 0 10px;color:#d8dbe2;font-size:11px;font-weight:700}
+.scale span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.scale span:first-child{transform:none}.scale span:last-child{transform:translateX(-80%)}
+.marks{position:absolute;inset:22px 0 4px 0;pointer-events:none}
+.marks i{position:absolute;top:0;bottom:0;width:1px;background:rgba(255,255,255,.12)}
+#lanes{display:flex;flex-direction:column}
+.lane{position:relative;height:calc(var(--ch) + 16px);border-bottom:2px dashed rgba(255,255,255,.35)}
+.lane:last-child{border-bottom:0}
+.finish{position:absolute;top:0;bottom:0;right:calc(var(--cw)*.45 - 14px);width:28px;background:conic-gradient(#111 25%,#fff 0 50%,#111 0 75%,#fff 0) 0 0/14px 14px;opacity:.95}
+.startl{position:absolute;top:0;bottom:0;left:10px;width:3px;background:#f5f5f0}
+.car{position:absolute;top:8px;left:10px;width:var(--cw);height:var(--ch);transition:transform .9s cubic-bezier(.3,1.3,.5,1);will-change:transform}
+.car svg{width:100%;height:100%;display:block;overflow:visible}
+.car .nm{position:absolute;left:16%;right:19%;top:36%;text-align:center;font:800 12px/1 Inter,sans-serif;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 2px rgba(0,0,0,.7)}
+.car .m{position:absolute;left:calc(100% + 4px);top:30%;color:#fff;font:800 12px/1 Inter,sans-serif;white-space:nowrap;text-shadow:0 1px 2px #000}
+.car .tagme{position:absolute;left:2px;top:-8px;background:#ffd23f;color:#111;font:800 10px/1 Inter;padding:2px 5px;border-radius:5px}
+.car .st{position:absolute;left:0;bottom:-6px;background:#111;color:#ffd23f;font:800 9px/1 Inter;padding:2px 4px;border-radius:4px;white-space:nowrap}
+.car .speed{position:absolute;right:100%;top:30%;width:0;height:40%;background:repeating-linear-gradient(#fff 0 2px,transparent 2px 7px);opacity:0}
+.car.zoom .speed{animation:zoom .9s ease-out forwards}
+@keyframes zoom{0%{width:44px;opacity:.7}100%{opacity:0;width:8px}}
+.car.zoom svg{animation:bump .9s ease-out}
+@keyframes bump{20%{transform:rotate(-3deg)}60%{transform:rotate(1deg)}}
+.car.out svg{filter:grayscale(.8) brightness(.8)}
+@media(prefers-reduced-motion:reduce){.car{transition:none}.car.zoom .speed,.car.zoom svg{animation:none}}
+@media(max-width:640px){:root{--cw:74px;--ch:36px}.car .nm,.car .m{font-size:10px}}
+
+.race{display:grid;gap:14px}
+.hud{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.hud .card{padding:10px 14px;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.hud small{display:block;color:var(--mute);font-weight:700;font-size:13px}
+.hud b{font-family:"Russo One";font-weight:400;font-size:clamp(20px,4vw,28px);line-height:1.1}
+.gauge{height:10px;border-radius:10px;background:rgba(127,127,127,.25);overflow:hidden;margin-top:4px}
+.gauge i{display:block;height:100%;width:100%;border-radius:10px;background:#1f9d55;transition:width .5s,background .5s}
+.qhead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:6px}
+.pill{display:inline-block;border-radius:999px;padding:4px 12px;font-weight:800;font-size:13px;color:#fff}
+.pill.easy{background:#1f9d55}.pill.med{background:#f08c00}.pill.hard{background:#e63946}
+.topic{font-weight:700;color:var(--mute);font-size:14px}
+.q{font-size:clamp(18px,2.6vw,24px);font-weight:800;line-height:1.35;margin:6px 0 14px;overflow-wrap:anywhere;white-space:pre-line}
+.q.long{font-size:clamp(16px,2vw,19px);font-weight:600}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:480px){.opts{grid-template-columns:minmax(0,1fr)}}
+.opts button{min-height:60px;font-size:16px;line-height:1.3;text-align:left;font-weight:700;background:var(--soft);color:var(--ink);box-shadow:inset 0 0 0 2px rgba(127,127,127,.3);overflow-wrap:anywhere}
+.opts button.right{background:var(--ok);color:#fff}
+.opts button.wrong{background:var(--bad);color:#fff}
+.qfoot{display:flex;gap:12px;align-items:center;margin-top:12px}
+.qfoot .timer{flex:1;height:10px;border-radius:10px;background:rgba(127,127,127,.25);overflow:hidden}
+.timer i{display:block;height:100%;background:var(--red);width:100%}
+#tsec{font-family:"Russo One";min-width:44px;text-align:right}
+#passBtn{min-width:110px;flex:none}
+.fb{min-height:26px;font-weight:800;margin-top:10px}
+.players{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.players li{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:rgba(127,127,127,.12);font-weight:600}
+.dot{width:16px;height:16px;border-radius:50%;flex:none}
+.tag{margin-left:auto;font-size:13px;font-weight:800;color:var(--mute)}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);display:grid;place-items:center;padding:16px;z-index:5}
+.overlay .card{max-width:520px;width:100%;text-align:center}
+.big{font-family:"Russo One";font-size:clamp(80px,20vw,160px);color:#fff;text-shadow:0 6px 0 rgba(0,0,0,.35)}
+.podium{list-style:none;padding:0;margin:16px 0;display:grid;gap:8px;text-align:left}
+.podium li{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;background:rgba(127,127,127,.12)}
+.podium li:first-child{background:#ffd23f;color:#111}
+.podium li:first-child .tag{color:#111}
+.podium b{font-family:"Russo One";font-weight:400;width:28px}
+.err{color:var(--bad);font-weight:700;min-height:22px}
+.share{display:grid;gap:8px}.share a{color:var(--ink);font-size:14px;overflow-wrap:anywhere}
+#hFuel{display:inline-block;transform-origin:left center}#hFuel.hit{animation:fuelHit .6s}@keyframes fuelHit{0%,100%{color:inherit}30%{color:#e63946;transform:scale(1.25)}}
+.hdrR{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.hdrR button{min-height:40px;padding:6px 12px;font-size:14px;border-radius:10px}
+#hFuel.gain{animation:fuelGain .7s}@keyframes fuelGain{0%,100%{color:inherit}30%{color:#1f9d55;transform:scale(1.3)}}
+.streak{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:999px;background:#ff8c00;color:#fff;font-size:13px;font-weight:800;vertical-align:2px}
+.revCard{max-height:88vh;overflow:auto;text-align:left!important}
+.revSum{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}
+.revSum span{padding:4px 10px;border-radius:999px;font-weight:800;font-size:14px;background:rgba(127,127,127,.15)}
+.revList{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:10px}
+.revList li{padding:12px 14px;border-radius:12px;background:rgba(127,127,127,.1);border-left:6px solid var(--mute)}
+.revList li.right{border-color:#1f9d55}.revList li.wrong{border-color:#e63946}.revList li.pass,.revList li.time{border-color:#f08c00}
+.revList .rq{font-weight:700;margin:4px 0 6px;white-space:pre-line}
+.revList .rm{font-size:13px;color:var(--mute);font-weight:700}
+.revList .ra{font-size:15px}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.seg button{min-height:40px;padding:6px 8px;font-size:14px;background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--panel)}
+.botBox{display:grid;gap:8px;padding:12px;border-radius:14px;background:var(--soft)}
+</style>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QYGLG8908R"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-QYGLG8908R',{game_name:'hstry'});
+function gaTrack(n,p){try{gtag('event',n,Object.assign({game_name:'hstry'},p||{}))}catch(e){}}</script>
+</head>
+<body>
+<header>
+  <h1><span class="flag"></span>HSTRY Racing</h1>
+  <div class="hdrR"><div id="hdrInfo" class="muted"></div><button id="sfxBtn" class="alt" aria-pressed="true">🔊 Sound on</button><button id="musicBtn" class="alt" aria-pressed="true">🎵 Music on</button></div>
+</header>
+<main>
+
+<!-- HOME -->
+<section id="home" class="home">
+  <div class="card stack">
+    <h2>Race your friends on Indian history</h2>
+    <div>
+      <label for="nameIn">Your name (it goes on your car)</label>
+      <input id="nameIn" maxlength="12" placeholder="e.g. Dev" autocomplete="nickname">
+    </div>
+    <button id="createBtn" class="go">Create a race room</button>
+    <div class="row">
+      <div><label for="codeIn">Got a room code from a friend?</label><input id="codeIn" maxlength="4" placeholder="ABCD" style="text-transform:uppercase" autocomplete="off"></div>
+      <button id="joinBtn">Join room</button>
+    </div>
+    <div class="botBox">
+      <label id="botLbl">Computer cars level</label>
+      <div class="seg" role="group" aria-labelledby="botLbl"><button data-lv="easy">Easy</button><button data-lv="normal">Normal</button><button data-lv="hard">Hard</button></div>
+      <div class="muted" id="botHint"></div>
+      <button id="botBtn" class="alt">Practice against computer cars</button>
+    </div>
+    <div id="homeErr" class="err" role="alert"></div>
+    <div id="netNote" class="muted"></div>
+    <div class="muted" id="installTip">Tip: on your phone, use "Add to Home Screen" in the browser menu to play it like an app.</div>
+  </div>
+  <div class="card stack">
+    <h2>How to play</h2>
+    <ul class="steps">
+      <li><b class="n">1</b><span>One player creates a room and shares the 4 letter code or invite link. Friends join from their own phone or laptop, no sign-up needed.</span></li>
+      <li><b class="n">2</b><span>Everyone gets the same questions in the same order: 7 easy, then 15 medium, then hard ones till the end. Topics: NCERT history from class 6 to 12 and general Indian history: ancient, medieval, modern India, the freedom struggle, world history and art &amp; culture.</span></li>
+      <li><b class="n">3</b><span>A right answer drives your car forward. A wrong answer keeps it where it is <b>and costs 5 fuel</b>. Running out of time just keeps it where it is. Not sure? Press <b>Pass</b>, it costs nothing. Get <b>3 right in a row</b> and you win back <b>2 fuel</b>.</span></li>
+      <li><b class="n">4</b><span>Your fuel starts at 100 and drops by 1 every 10 seconds, plus 5 for every wrong answer. At 0 your car stops for good.</span></li>
+      <li><b class="n">5</b><span>First to 100 m wins. If everyone runs dry, the car that got furthest wins. You only see the other cars move, never their answers.</span></li>
+    </ul>
+    <div class="lv">
+      <div class="e"><b>+2 m</b>Easy · 20 s</div>
+      <div class="m"><b>+3 m</b>Medium · 35 s</div>
+      <div class="h"><b>+5 m</b>Hard · 50 s</div>
+    </div>
+  </div>
+</section>
+
+<!-- LOBBY -->
+<section id="lobby" class="home hide">
+  <div class="card stack">
+    <div class="muted">Room code. Friends type this on their device to join.</div>
+    <div id="lobbyCode" class="code"></div>
+    <div class="share"><a id="shareLink" href="#"></a><button id="copyBtn" class="alt">Share invite link</button></div>
+    <div id="hostCtl" class="stack">
+      <button id="startBtn" class="go">Start the race</button>
+      <div class="muted" id="startNote"></div>
+    </div>
+    <div id="guestNote" class="muted">You're on the grid. Waiting for the host to start the race…</div>
+    <button id="leaveBtn" class="alt">Leave room</button>
+  </div>
+  <div class="card stack">
+    <h2>Drivers</h2>
+    <ul id="plist" class="players"></ul>
+  </div>
+</section>
+
+<!-- RACE -->
+<section id="race" class="race hide">
+  <div class="track" aria-label="Race track, 100 metres">
+    <div class="road">
+      <div class="scale" id="scale"></div>
+      <div class="marks" id="marks"></div>
+      <div id="lanes"></div>
+    </div>
+  </div>
+  <div class="hud" id="hud">
+    <div class="card"><small>Your distance</small><b id="hDist">0 m</b></div>
+    <div class="card"><small>Fuel</small><b id="hFuel">100</b><div class="gauge"><i id="fuelBar"></i></div></div>
+    <div class="card"><small>Question</small><b id="hQ">1</b></div>
+  </div>
+  <div class="card" id="qcard">
+    <div class="qhead"><span><span class="pill easy" id="qLvl">Easy · +2 m</span> <span class="topic" id="qTopic"></span></span></div>
+    <div class="q" id="qText" aria-live="polite"></div>
+    <div class="opts" id="opts"></div>
+    <div class="qfoot"><div class="timer"><i id="timerBar"></i></div><span id="tsec">20s</span><button id="passBtn" class="alt">Pass ›</button></div>
+    <div class="fb" id="fb" aria-live="polite"></div>
+  </div>
+  <div class="card hide" id="stopCard"><h2 id="stopTitle">Out of fuel</h2><p class="muted" id="stopText">Your car has stopped. Watch the others finish.</p><button class="alt revBtn">Review my answers</button></div>
+  <div class="card hide" id="specCard"><h2>Race in progress</h2><p class="muted">You joined mid-race, so you're watching this one. You'll be on the grid for the next race.</p></div>
+</section>
+</main>
+
+<div id="countOv" class="overlay hide"><div class="big" id="countNum">3</div></div>
+<div id="resOv" class="overlay hide"><div class="card">
+  <h2 id="resTitle">Winner!</h2>
+  <ol class="podium" id="podium"></ol>
+  <div class="row"><button id="againBtn" class="go">Race again</button><button class="alt revBtn">Review answers</button><button id="homeBtn" class="alt">Leave</button></div>
+  <div class="muted" id="resNote"></div>
+</div></div>
+
+<div id="revOv" class="overlay hide"><div class="card revCard">
+  <h2>Your answers</h2>
+  <div class="revSum" id="revSum"></div>
+  <ol class="revList" id="revList"></ol>
+  <button id="revClose" class="go" style="width:100%">Close</button>
+</div></div>
+
+<script src="mqtt.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const COLORS=['#e63946','#1d6fe0','#1f9d55','#f08c00','#8a3ffc','#00a3a3','#d6336c','#5c5f66'];
+const GOAL=100,FUEL=100,FUEL_MS=10000,WRONG_FUEL=5,STREAK_N=3,STREAK_FUEL=2;
+const LEVEL={easy:{m:2,t:20000,name:'Easy'},med:{m:3,t:35000,name:'Medium'},hard:{m:5,t:50000,name:'Hard'}};
+const N_EASY=7,N_MED=15;
+
+/* ---------- random ---------- */
+function mulberry(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+let R=Math.random;
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* ---------- question bank ----------
+   HSTRY Racing: NCERT history from class 6 to 12 (Our Pasts I-III, India and the Contemporary World I-II,
+   Themes in World History, Themes in Indian History I-III) plus general Indian history:
+   ancient, medieval, modern, the freedom struggle, world history and art & culture.
+   Easy = well-known facts, Medium = NCERT detail, Hard = exam-style statements, sequences and finer facts.
+   Each row: [topic, question, correct answer, wrong 1, wrong 2, wrong 3].
+   Every player in a race gets the same questions in the same order (shuffled from the race seed). */
+const EASY=[
+ /* ---- Ancient India ---- */
+ ["Ancient India","Early humans of the Palaeolithic (Old Stone) Age lived mainly as…","Hunter-gatherers","Settled farmers","Traders in cities","Herders of horses"],
+ ["Ancient India","The Bhimbetka rock shelters, famous for prehistoric paintings, are in…","Madhya Pradesh","Rajasthan","Karnataka","Bihar"],
+ ["Ancient India","Which was the first metal that humans learnt to use?","Copper","Iron","Silver","Aluminium"],
+ ["Ancient India","The Harappan civilisation is also called the…","Indus Valley civilisation","Vedic civilisation","Gangetic civilisation","Dravidian empire"],
+ ["Ancient India","Harappa, the first Indus site to be discovered, lies in present-day…","Pakistan","India","Afghanistan","Bangladesh"],
+ ["Ancient India","Which Harappan city in Gujarat is known for its dockyard?","Lothal","Mohenjo-daro","Kalibangan","Rakhigarhi"],
+ ["Ancient India","Which metal was NOT known to the Harappans?","Iron","Copper","Bronze","Gold"],
+ ["Ancient India","Which is the oldest of the four Vedas?","Rigveda","Samaveda","Yajurveda","Atharvaveda"],
+ ["Ancient India","How many Mahajanapadas are listed in Buddhist and Jaina texts?","16","8","12","24"],
+ ["Ancient India","Which Mahajanapada grew into the most powerful kingdom and later an empire?","Magadha","Kosala","Avanti","Vatsa"],
+ ["Ancient India","Pataliputra, the capital of Magadha, is today's…","Patna","Varanasi","Prayagraj","Gaya"],
+ ["Ancient India","Gautama Buddha was born at…","Lumbini","Sarnath","Bodh Gaya","Vaishali"],
+ ["Ancient India","Gautama Buddha attained enlightenment at…","Bodh Gaya","Sarnath","Lumbini","Kushinagar"],
+ ["Ancient India","Gautama Buddha passed away (mahaparinirvana) at…","Kushinagar","Sarnath","Rajagriha","Lumbini"],
+ ["Ancient India","The Buddha taught in which language of the ordinary people?","Prakrit","Sanskrit","Persian","Greek"],
+ ["Ancient India","Who was the 24th and last Tirthankara of Jainism?","Vardhamana Mahavira","Rishabhanatha","Parshvanatha","Neminatha"],
+ ["Ancient India","Which idea lies at the centre of Jaina teaching?","Ahimsa (non-violence)","Animal sacrifice","Fire worship","Ancestor worship"],
+ ["Ancient India","The Buddhist scriptures are collected in the…","Tripitaka","Vedas","Upanishads","Avesta"],
+ ["Ancient India","Who founded the Maurya Empire?","Chandragupta Maurya","Ashoka","Bindusara","Bimbisara"],
+ ["Ancient India","Who helped Chandragupta Maurya as his adviser and is said to have written the Arthashastra?","Chanakya (Kautilya)","Kalidasa","Megasthenes","Banabhatta"],
+ ["Ancient India","Which war made Ashoka give up war and spread dhamma?","Kalinga war","Battle of the Hydaspes","Battle of Tarain","Battle of Panipat"],
+ ["Ancient India","Kalinga, conquered by Ashoka, is in present-day…","Odisha","Bihar","Andhra Pradesh","West Bengal"],
+ ["Ancient India","India's national emblem is taken from Ashoka's Lion Capital found at…","Sarnath","Sanchi","Lumbini","Kaushambi"],
+ ["Ancient India","The Great Stupa at Sanchi is in which state?","Madhya Pradesh","Uttar Pradesh","Bihar","Maharashtra"],
+ ["Ancient India","Megasthenes, who wrote 'Indica', was an ambassador from…","Greece (Seleucus Nicator)","China","Persia","Rome"],
+ ["Ancient India","Alexander of Macedon invaded north-west India around…","326 BCE","1526 CE","712 CE","1000 BCE"],
+ ["Ancient India","Kanishka was the most famous ruler of which dynasty?","Kushanas","Guptas","Mauryas","Satavahanas"],
+ ["Ancient India","The Gupta period is often called the… of ancient India.","Golden Age","Dark Age","Iron Age","Stone Age"],
+ ["Ancient India","Aryabhata of the Gupta age is best known as a…","Mathematician and astronomer","Playwright","Physician","Sculptor"],
+ ["Ancient India","Who wrote the play 'Abhijnana Shakuntalam'?","Kalidasa","Banabhatta","Bhasa","Tulsidas"],
+ ["Ancient India","The Ramayana in Sanskrit was composed by…","Valmiki","Ved Vyasa","Kalidasa","Tulsidas"],
+ ["Ancient India","The Mahabharata is traditionally said to have been composed by…","Ved Vyasa","Valmiki","Kalidasa","Kautilya"],
+ ["Ancient India","The Chinese pilgrim who came to India in the time of Harshavardhana was…","Xuanzang (Hiuen Tsang)","Fa-Hien","I-Tsing","Megasthenes"],
+ ["Ancient India","The ancient university of Nalanda was in present-day…","Bihar","Uttar Pradesh","Odisha","Gujarat"],
+ ["Ancient India","Sangam literature was written in which language?","Tamil","Telugu","Kannada","Malayalam"],
+ ["Ancient India","The Ajanta caves, famous for paintings, are in which state?","Maharashtra","Madhya Pradesh","Karnataka","Odisha"],
+ ["Ancient India","Which south Indian dynasty built a strong navy and sent expeditions to South-East Asia?","Cholas","Pandyas","Kakatiyas","Hoysalas"],
+ ["Ancient India","The Mahabalipuram (Mamallapuram) monuments were built by the…","Pallavas","Cholas","Chalukyas","Kushanas"],
+ ["Ancient India","In which subject did ancient India give the world the place-value system with zero?","Mathematics","Medicine","Music","Architecture"],
+ ["Ancient India","Charaka is remembered as a famous ancient writer on…","Medicine","Grammar","Astronomy","Drama"],
+ ["Ancient India","Panini is famous for writing a book on…","Sanskrit grammar","Statecraft","Medicine","Astronomy"],
+ ["Ancient India","Which river was most important to the Harappan civilisation?","Indus","Ganga","Narmada","Kaveri"],
+ ["Ancient India","Who was the first Tirthankara of Jainism according to Jaina tradition?","Rishabhanatha","Mahavira","Parshvanatha","Neminatha"],
+ ["Ancient India","Harshavardhana's capital was at…","Kanauj","Pataliputra","Ujjain","Taxila"],
+
+ /* ---- Medieval India ---- */
+ ["Medieval India","Prithviraj Chauhan lost the Second Battle of Tarain (1192) to…","Muhammad Ghori","Mahmud of Ghazni","Qutb-ud-din Aibak","Babur"],
+ ["Medieval India","The Delhi Sultanate was founded in 1206 by…","Qutb-ud-din Aibak","Iltutmish","Balban","Muhammad Ghori"],
+ ["Medieval India","Who was the first and only woman ruler of the Delhi Sultanate?","Razia Sultan","Nur Jahan","Rani Durgavati","Chand Bibi"],
+ ["Medieval India","Which was the last dynasty of the Delhi Sultanate?","Lodi","Khalji","Tughlaq","Sayyid"],
+ ["Medieval India","Which Sultan shifted his capital from Delhi to Daulatabad?","Muhammad bin Tughlaq","Alauddin Khalji","Iltutmish","Firoz Shah Tughlaq"],
+ ["Medieval India","Who founded the Mughal Empire in India?","Babur","Humayun","Akbar","Sher Shah Suri"],
+ ["Medieval India","Babur won the First Battle of Panipat in the year…","1526","1556","1761","1192"],
+ ["Medieval India","Babur's memoirs are known as the…","Baburnama","Akbarnama","Ain-i-Akbari","Humayun-nama"],
+ ["Medieval India","Which Afghan ruler defeated Humayun and ruled from Delhi?","Sher Shah Suri","Ibrahim Lodi","Hemu","Bahlul Lodi"],
+ ["Medieval India","The Battle of Haldighati (1576) was fought between Akbar's army and…","Maharana Pratap","Rana Sanga","Shivaji","Hemu"],
+ ["Medieval India","Which Mughal emperor built Fatehpur Sikri?","Akbar","Shah Jahan","Jahangir","Humayun"],
+ ["Medieval India","Who wrote the Akbarnama?","Abul Fazl","Badauni","Faizi","Birbal"],
+ ["Medieval India","Tansen, the great singer, was a jewel of whose court?","Akbar","Shah Jahan","Aurangzeb","Babur"],
+ ["Medieval India","The Taj Mahal was built by…","Shah Jahan","Akbar","Jahangir","Aurangzeb"],
+ ["Medieval India","The Taj Mahal was built in memory of…","Mumtaz Mahal","Nur Jahan","Jahanara","Jodha Bai"],
+ ["Medieval India","Who built the Red Fort in Delhi?","Shah Jahan","Akbar","Aurangzeb","Humayun"],
+ ["Medieval India","Which Mughal empress was famous for her influence over Jahangir?","Nur Jahan","Mumtaz Mahal","Gulbadan Begum","Jahanara"],
+ ["Medieval India","Who was the last Mughal emperor?","Bahadur Shah Zafar","Aurangzeb","Shah Alam II","Akbar II"],
+ ["Medieval India","Chhatrapati Shivaji founded which kingdom?","Maratha","Sikh","Mysore","Vijayanagara"],
+ ["Medieval India","Who founded Sikhism?","Guru Nanak","Guru Gobind Singh","Guru Arjan Dev","Guru Angad"],
+ ["Medieval India","Which Sikh Guru founded the Khalsa in 1699?","Guru Gobind Singh","Guru Tegh Bahadur","Guru Arjan Dev","Guru Har Gobind"],
+ ["Medieval India","The Harmandir Sahib (Golden Temple) is in…","Amritsar","Anandpur Sahib","Lahore","Patiala"],
+ ["Medieval India","Kabir, Mirabai and Surdas are linked with which movement?","Bhakti movement","Wahabi movement","Arya Samaj","Brahmo Samaj"],
+ ["Medieval India","Mirabai was a devotee of…","Krishna","Rama","Shiva","Durga"],
+ ["Medieval India","Who wrote the Ramcharitmanas?","Tulsidas","Surdas","Kabir","Valmiki"],
+ ["Medieval India","The greatest ruler of the Vijayanagara Empire was…","Krishnadeva Raya","Harihara I","Bukka I","Rama Raya"],
+ ["Medieval India","The ruins of Hampi belong to which empire?","Vijayanagara","Bahmani","Chola","Maratha"],
+ ["Medieval India","The dargah of Khwaja Moinuddin Chishti is at…","Ajmer","Delhi","Fatehpur Sikri","Lahore"],
+ ["Medieval India","Muhammad bin Tughlaq is remembered for introducing…","Token currency","The Mansabdari system","Paper money from China","The rupiya coin"],
+ ["Medieval India","Which Mughal emperor brought in the Mansabdari system?","Akbar","Babur","Jahangir","Shah Jahan"],
+ ["Medieval India","Which traveller from Morocco served as a qazi in Delhi under Muhammad bin Tughlaq?","Ibn Battuta","Al-Biruni","Marco Polo","François Bernier"],
+ ["Medieval India","Mahmud of Ghazni is famous for raiding the temple at…","Somnath","Puri","Madurai","Konark"],
+ ["Medieval India","Who was Akbar's finance minister known for land revenue reforms?","Todar Mal","Birbal","Abul Fazl","Man Singh"],
+ ["Medieval India","Who was the Ahom general that defeated the Mughals at Saraighat (1671)?","Lachit Borphukan","Rudra Singha","Sukaphaa","Bir Chilarai"],
+ ["Medieval India","The Ahom kingdom was located in present-day…","Assam","Manipur","Bengal","Odisha"],
+ ["Medieval India","The Qutub Minar is in…","Delhi","Agra","Lahore","Ajmer"],
+ ["Medieval India","Which Mughal emperor wrote his memoirs called 'Tuzuk-i-Jahangiri'?","Jahangir","Babur","Akbar","Shah Jahan"],
+ ["Medieval India","Who was the Mughal emperor when Shivaji was crowned in 1674?","Aurangzeb","Shah Jahan","Jahangir","Bahadur Shah I"],
+
+ /* ---- Modern India ---- */
+ ["Modern India","Robert Clive won the Battle of Plassey (1757) against…","Siraj-ud-Daulah","Mir Qasim","Tipu Sultan","Shuja-ud-Daulah"],
+ ["Modern India","Who was called the 'Tiger of Mysore'?","Tipu Sultan","Hyder Ali","Krishnaraja Wodeyar","Haidar Jung"],
+ ["Modern India","Which Europeans were the first to reach India by sea and set up trading posts?","The Portuguese","The British","The French","The Danish"],
+ ["Modern India","Vasco da Gama reached Calicut in…","1498","1600","1526","1757"],
+ ["Modern India","The English East India Company got its charter in…","1600","1498","1757","1858"],
+ ["Modern India","The Revolt of 1857 broke out first among the sepoys at…","Meerut","Delhi","Kanpur","Lucknow"],
+ ["Modern India","Rani Lakshmibai led the 1857 revolt at…","Jhansi","Gwalior","Kanpur","Awadh"],
+ ["Modern India","After the Revolt of 1857, the rule of India passed from the Company to the…","British Crown","French","Mughal emperor","Indian princes"],
+ ["Modern India","Who founded the Brahmo Samaj and campaigned against sati?","Raja Ram Mohan Roy","Ishwar Chandra Vidyasagar","Keshab Chandra Sen","Swami Vivekananda"],
+ ["Modern India","Sati was declared illegal in 1829 by Governor-General…","Lord William Bentinck","Lord Dalhousie","Lord Cornwallis","Lord Canning"],
+ ["Modern India","Who founded the Arya Samaj?","Swami Dayanand Saraswati","Swami Vivekananda","Raja Ram Mohan Roy","Sri Aurobindo"],
+ ["Modern India","Who founded the Ramakrishna Mission?","Swami Vivekananda","Ramakrishna Paramahamsa","Dayanand Saraswati","Keshab Chandra Sen"],
+ ["Modern India","Swami Vivekananda gave his famous speech at the Parliament of the World's Religions (1893) in…","Chicago","London","New York","Paris"],
+ ["Modern India","Who campaigned for the Widow Remarriage Act of 1856?","Ishwar Chandra Vidyasagar","Raja Ram Mohan Roy","Jyotirao Phule","M.G. Ranade"],
+ ["Modern India","Who, with her husband, opened a school for girls in Pune in 1848?","Savitribai Phule","Pandita Ramabai","Tarabai Shinde","Begum Rokeya"],
+ ["Modern India","Who founded the Muhammadan Anglo-Oriental College at Aligarh?","Sir Syed Ahmad Khan","Maulana Azad","Muhammad Iqbal","Badruddin Tyabji"],
+ ["Modern India","India's first passenger train ran in 1853 between…","Bombay and Thane","Calcutta and Delhi","Madras and Arcot","Howrah and Hooghly"],
+ ["Modern India","The Indian National Congress was founded in the year…","1885","1857","1905","1906"],
+ ["Modern India","Who said 'Swaraj is my birthright and I shall have it'?","Bal Gangadhar Tilak","Mahatma Gandhi","Lala Lajpat Rai","Gopal Krishna Gokhale"],
+ ["Modern India","The radical trio 'Lal-Bal-Pal' was Lajpat Rai, Bal Gangadhar Tilak and…","Bipin Chandra Pal","Gopal Krishna Gokhale","Aurobindo Ghosh","Surendranath Banerjee"],
+ ["Modern India","Bengal was partitioned by the British in the year…","1905","1911","1919","1947"],
+ ["Modern India","Who is known as the 'Grand Old Man of India'?","Dadabhai Naoroji","Gopal Krishna Gokhale","A.O. Hume","Pherozeshah Mehta"],
+ ["Modern India","Who was known as the 'Iron Man of India'?","Sardar Vallabhbhai Patel","Subhas Chandra Bose","Bal Gangadhar Tilak","Lala Lajpat Rai"],
+ ["Modern India","Who was known as 'Frontier Gandhi'?","Khan Abdul Ghaffar Khan","Maulana Azad","Hakim Ajmal Khan","M.A. Ansari"],
+ ["Modern India","Who was called the 'Nightingale of India'?","Sarojini Naidu","Annie Besant","Aruna Asaf Ali","Kamala Nehru"],
+ ["Modern India","Who wrote 'Vande Mataram'?","Bankim Chandra Chattopadhyay","Rabindranath Tagore","Sri Aurobindo","Muhammad Iqbal"],
+ ["Modern India","Who wrote India's national anthem 'Jana Gana Mana'?","Rabindranath Tagore","Bankim Chandra Chattopadhyay","Sarojini Naidu","Muhammad Iqbal"],
+ ["Modern India","Who wrote 'Saare Jahan Se Achha'?","Muhammad Iqbal","Rabindranath Tagore","Bankim Chandra Chattopadhyay","Faiz Ahmad Faiz"],
+ ["Modern India","The last Viceroy of British India was…","Lord Mountbatten","Lord Wavell","Lord Linlithgow","Lord Irwin"],
+ ["Modern India","Who was the first Prime Minister of India?","Jawaharlal Nehru","Sardar Patel","Rajendra Prasad","Lal Bahadur Shastri"],
+ ["Modern India","Who was the first President of India?","Rajendra Prasad","S. Radhakrishnan","Zakir Husain","V.V. Giri"],
+ ["Modern India","The Constitution of India came into force on…","26 January 1950","15 August 1947","26 November 1949","30 January 1948"],
+ ["Modern India","Who chaired the Drafting Committee of the Indian Constitution?","B.R. Ambedkar","Rajendra Prasad","Jawaharlal Nehru","B.N. Rau"],
+ ["Modern India","Who was President of the Constituent Assembly?","Rajendra Prasad","B.R. Ambedkar","Jawaharlal Nehru","Sardar Patel"],
+ ["Modern India","Mahatma Gandhi was assassinated on…","30 January 1948","15 August 1947","2 October 1948","26 January 1950"],
+ ["Modern India","Who led the merger of the princely states into India after 1947?","Sardar Vallabhbhai Patel","Jawaharlal Nehru","B.R. Ambedkar","Maulana Azad"],
+
+ /* ---- Freedom struggle ---- */
+ ["Freedom struggle","Gandhi returned to India from South Africa in…","1915","1909","1919","1920"],
+ ["Freedom struggle","Gandhi's first satyagraha in India (1917) was at…","Champaran","Kheda","Ahmedabad","Bardoli"],
+ ["Freedom struggle","The Jallianwala Bagh massacre took place in…","Amritsar","Lahore","Delhi","Jalandhar"],
+ ["Freedom struggle","Who ordered the firing at Jallianwala Bagh?","General Reginald Dyer","Michael O'Dwyer","Lord Chelmsford","Lord Irwin"],
+ ["Freedom struggle","Gandhi called off the Non-Cooperation Movement after the violence at…","Chauri Chaura","Jallianwala Bagh","Bardoli","Champaran"],
+ ["Freedom struggle","The Simon Commission was greeted in India with the slogan…","Simon Go Back","Quit India","Do or Die","Inquilab Zindabad"],
+ ["Freedom struggle","The Salt March of 1930 started from Sabarmati Ashram and ended at…","Dandi","Porbandar","Surat","Ahmedabad"],
+ ["Freedom struggle","The Quit India Movement was launched in…","1942","1930","1920","1947"],
+ ["Freedom struggle","Who gave the slogan 'Give me blood, and I will give you freedom'?","Subhas Chandra Bose","Bhagat Singh","Chandra Shekhar Azad","Bal Gangadhar Tilak"],
+ ["Freedom struggle","Bhagat Singh was hanged in 1931 along with…","Rajguru and Sukhdev","Ashfaqulla Khan and Bismil","Chandra Shekhar Azad and Batukeshwar Dutt","Udham Singh and Madan Lal Dhingra"],
+ ["Freedom struggle","Where did the Congress pass the Purna Swaraj (complete independence) resolution in 1929?","Lahore","Karachi","Lucknow","Calcutta"],
+ ["Freedom struggle","Which day was celebrated as 'Independence Day' from 1930 onwards before 1947?","26 January","15 August","2 October","9 August"],
+ ["Freedom struggle","Which leader is called 'Netaji'?","Subhas Chandra Bose","Jawaharlal Nehru","Bhagat Singh","Sardar Patel"],
+ ["Freedom struggle","The Non-Cooperation Movement was launched in…","1920","1930","1942","1919"],
+ ["Freedom struggle","Who led the Muslim League in the 1940s and became Pakistan's first Governor-General?","M.A. Jinnah","Liaquat Ali Khan","Sir Syed Ahmad Khan","Muhammad Iqbal"],
+ ["Freedom struggle","India became independent on…","15 August 1947","26 January 1950","26 January 1947","15 August 1950"],
+ ["Freedom struggle","Which leader went on the famous Dandi March at the age of 61?","Mahatma Gandhi","Sardar Patel","Jawaharlal Nehru","Motilal Nehru"],
+ ["Freedom struggle","Who was called the 'Lion of Punjab' (Punjab Kesari)?","Lala Lajpat Rai","Bhagat Singh","Ranjit Singh","Udham Singh"],
+ ["Freedom struggle","Who founded the Azad Hind Radio and led the INA from Singapore?","Subhas Chandra Bose","Rash Behari Bose","Mohan Singh","Shah Nawaz Khan"],
+ ["Freedom struggle","Which revolutionary shot himself at Alfred Park, Allahabad, in 1931 rather than be caught?","Chandra Shekhar Azad","Bhagat Singh","Ram Prasad Bismil","Jatin Das"],
+ ["Freedom struggle","Who killed Michael O'Dwyer in London in 1940 to avenge Jallianwala Bagh?","Udham Singh","Madan Lal Dhingra","Bhagat Singh","Kartar Singh Sarabha"],
+ ["Freedom struggle","The Khilafat Movement was linked with the treatment of the…","Caliph of Turkey","King of Afghanistan","Shah of Iran","Nizam of Hyderabad"],
+ ["Freedom struggle","Gandhi's Sabarmati Ashram is in…","Ahmedabad","Wardha","Pune","Porbandar"],
+ ["Freedom struggle","Gandhi was born in 1869 at…","Porbandar","Rajkot","Ahmedabad","Wardha"],
+
+ /* ---- World history ---- */
+ ["World history","The French Revolution began in the year…","1789","1776","1815","1848"],
+ ["World history","On 14 July 1789 a crowd in Paris stormed the…","Bastille","Palace of Versailles","Louvre","Eiffel Tower"],
+ ["World history","The slogan of the French Revolution was…","Liberty, Equality, Fraternity","Peace, Land, Bread","Blood and Iron","No taxation without representation"],
+ ["World history","Who was the king of France when the Revolution began?","Louis XVI","Louis XIV","Napoleon Bonaparte","Charles X"],
+ ["World history","The Russian Revolution that brought the Bolsheviks to power happened in…","1917","1905","1789","1945"],
+ ["World history","Who led the Bolsheviks in the October Revolution?","Vladimir Lenin","Joseph Stalin","Leon Trotsky","Tsar Nicholas II"],
+ ["World history","Who was the last Tsar of Russia?","Nicholas II","Alexander II","Peter the Great","Ivan IV"],
+ ["World history","The Nazi Party in Germany was led by…","Adolf Hitler","Otto von Bismarck","Benito Mussolini","Kaiser William II"],
+ ["World history","The First World War was fought from…","1914 to 1918","1939 to 1945","1904 to 1908","1918 to 1922"],
+ ["World history","The Second World War was fought from…","1939 to 1945","1914 to 1918","1935 to 1940","1941 to 1949"],
+ ["World history","The Industrial Revolution first began in…","Britain","France","Germany","USA"],
+ ["World history","Who made the printing press with movable metal type in Europe around 1450?","Johannes Gutenberg","William Caxton","James Watt","Galileo Galilei"],
+ ["World history","The Renaissance began in…","Italy","England","Spain","Russia"],
+ ["World history","Who painted the 'Mona Lisa'?","Leonardo da Vinci","Michelangelo","Raphael","Rembrandt"],
+ ["World history","Who led the unification of Germany as its Chancellor?","Otto von Bismarck","Giuseppe Mazzini","Kaiser William II","Count Cavour"],
+ ["World history","Mesopotamia lay between which two rivers?","Tigris and Euphrates","Nile and Congo","Indus and Ganga","Volga and Danube"],
+ ["World history","Genghis Khan was the leader of the…","Mongols","Turks","Huns","Persians"],
+ ["World history","Which treaty ended the First World War with Germany?","Treaty of Versailles","Treaty of Vienna","Treaty of Paris (1763)","Treaty of Westphalia"],
+ ["World history","The mass murder of Jews by Nazi Germany is called the…","Holocaust","Reign of Terror","Crusade","Inquisition"],
+ ["World history","Who led the Communist revolution in China in 1949?","Mao Zedong","Sun Yat-sen","Chiang Kai-shek","Deng Xiaoping"],
+ ["World history","Napoleon Bonaparte was finally defeated in 1815 at…","Waterloo","Trafalgar","Austerlitz","Leipzig"],
+ ["World history","The United Nations was set up in…","1945","1919","1939","1950"],
+ ["World history","Which ancient civilisation built the pyramids at Giza?","Egyptian","Mesopotamian","Chinese","Roman"],
+ ["World history","Who invented the spinning jenny, an early textile machine?","James Hargreaves","James Watt","Richard Arkwright","Samuel Crompton"],
+ ["World history","Who greatly improved the steam engine in 1769?","James Watt","Thomas Newcomen","George Stephenson","Henry Ford"],
+ ["World history","The American Declaration of Independence was made in…","1776","1789","1812","1865"],
+
+ /* ---- Art & culture ---- */
+ ["Art & culture","The Konark Sun Temple is in which state?","Odisha","West Bengal","Gujarat","Tamil Nadu"],
+ ["Art & culture","The Ellora caves are in which state?","Maharashtra","Karnataka","Madhya Pradesh","Andhra Pradesh"],
+ ["Art & culture","The Khajuraho temples are in which state?","Madhya Pradesh","Uttar Pradesh","Rajasthan","Odisha"],
+ ["Art & culture","The Brihadeshwara temple is in…","Thanjavur","Madurai","Kanchipuram","Hampi"],
+ ["Art & culture","The Charminar is in…","Hyderabad","Bijapur","Golconda","Aurangabad"],
+ ["Art & culture","The Gol Gumbaz is in…","Vijayapura (Bijapur)","Hyderabad","Gulbarga","Bidar"],
+ ["Art & culture","Which is the classical dance of Kerala known for elaborate make-up and masks?","Kathakali","Bharatanatyam","Odissi","Kathak"],
+ ["Art & culture","Bharatanatyam is the classical dance of…","Tamil Nadu","Kerala","Odisha","Manipur"],
+ ["Art & culture","The Buland Darwaza is at…","Fatehpur Sikri","Agra Fort","Delhi","Lahore"],
+ ["Art & culture","The Hawa Mahal is in…","Jaipur","Udaipur","Jodhpur","Bikaner"],
+ ["Art & culture","Humayun's Tomb is in…","Delhi","Agra","Lahore","Fatehpur Sikri"],
+ ["Art & culture","The Gateway of India was built to mark the visit of…","King George V","Queen Victoria","Lord Curzon","Prince Albert"],
+];
+const MED=[
+ /* ---- Ancient India ---- */
+ ["Ancient India","Who discovered Harappa in 1921?","Daya Ram Sahni","R.D. Banerji","John Marshall","Mortimer Wheeler"],
+ ["Ancient India","Mohenjo-daro was discovered in 1922 by…","R.D. Banerji","Daya Ram Sahni","Alexander Cunningham","James Prinsep"],
+ ["Ancient India","Who was Director-General of the ASI when the Indus civilisation was announced to the world in 1924?","John Marshall","Alexander Cunningham","Mortimer Wheeler","S.R. Rao"],
+ ["Ancient India","Which is considered the largest Harappan site in India?","Rakhigarhi","Lothal","Kalibangan","Banawali"],
+ ["Ancient India","Evidence of a ploughed field has been found at which Harappan site in Rajasthan?","Kalibangan","Lothal","Chanhudaro","Dholavira"],
+ ["Ancient India","Dholavira, known for its water reservoirs, is in…","Kutch, Gujarat","Haryana","Sindh, Pakistan","Punjab, India"],
+ ["Ancient India","Most Harappan seals were made of…","Steatite (soapstone)","Iron","Gold","Terracotta glazed with lead"],
+ ["Ancient India","The famous bronze 'Dancing Girl' was found at…","Mohenjo-daro","Harappa","Lothal","Kalibangan"],
+ ["Ancient India","Which Harappan site had a bead-making factory, with no citadel?","Chanhudaro","Kalibangan","Dholavira","Harappa"],
+ ["Ancient India","Mehrgarh, one of the earliest farming villages of the subcontinent, is in…","Balochistan, Pakistan","Kashmir","Gujarat","Afghanistan"],
+ ["Ancient India","At which Neolithic site in Kashmir were dogs buried with their masters, and pit houses found?","Burzahom","Mehrgarh","Chirand","Inamgaon"],
+ ["Ancient India","Which god is praised in the largest number of Rigvedic hymns?","Indra","Vishnu","Shiva","Brahma"],
+ ["Ancient India","The Gayatri Mantra comes from the…","Rigveda","Samaveda","Atharvaveda","Mahabharata"],
+ ["Ancient India","The Upanishads are also called…","Vedanta","Smritis","Puranas","Agamas"],
+ ["Ancient India","India's national motto 'Satyameva Jayate' is taken from the…","Mundaka Upanishad","Rigveda","Bhagavad Gita","Arthashastra"],
+ ["Ancient India","Large stones placed on burial sites, common in south India, are called…","Megaliths","Stupas","Chaityas","Menhirs of the Ganga plain"],
+ ["Ancient India","Gautama Buddha belonged to which clan?","Shakya","Lichchhavi","Malla","Koliya"],
+ ["Ancient India","Mahavira was a prince of the Lichchhavis, who were part of which sangha?","Vajji","Malla","Shakya","Kosala"],
+ ["Ancient India","Vaishali was the capital of which ancient republic (gana-sangha)?","Vajji","Malla","Shakya","Kuru"],
+ ["Ancient India","Bimbisara of Magadha belonged to which dynasty?","Haryanka","Nanda","Maurya","Shishunaga"],
+ ["Ancient India","The first capital of Magadha, before Pataliputra, was…","Rajagriha (Rajgir)","Vaishali","Champa","Ujjain"],
+ ["Ancient India","The two main sects of Jainism are…","Digambara and Shvetambara","Hinayana and Mahayana","Shaiva and Vaishnava","Theravada and Vajrayana"],
+ ["Ancient India","The giant statue of Gommateshwara (Bahubali) stands at…","Shravanabelagola","Mount Abu","Palitana","Sanchi"],
+ ["Ancient India","Who wrote the Greek account 'Indica' about Mauryan India?","Megasthenes","Herodotus","Ptolemy","Strabo"],
+ ["Ancient India","Chandragupta Maurya defeated which Greek general, who later sent Megasthenes?","Seleucus Nicator","Alexander","Menander","Demetrius"],
+ ["Ancient India","Ashoka called himself in his inscriptions…","Devanampiya Piyadasi","Vikramaditya","Maharajadhiraja","Kaviraja"],
+ ["Ancient India","Who deciphered the Brahmi script of Ashoka's inscriptions in 1838?","James Prinsep","Alexander Cunningham","William Jones","John Marshall"],
+ ["Ancient India","Ashoka appointed special officers to spread dhamma, called…","Dhamma mahamattas","Amatyas","Rajukas only","Samahartas"],
+ ["Ancient India","Ashoka sent his son Mahinda and daughter Sanghamitra to spread Buddhism in…","Sri Lanka","Tibet","China","Burma"],
+ ["Ancient India","The Third Buddhist Council was held at Pataliputra in the reign of…","Ashoka","Ajatashatru","Kanishka","Kalashoka"],
+ ["Ancient India","The Fourth Buddhist Council was held in Kashmir under…","Kanishka","Ashoka","Harsha","Menander"],
+ ["Ancient India","The last Mauryan ruler, Brihadratha, was killed by his general…","Pushyamitra Shunga","Vasudeva Kanva","Simuka","Kharavela"],
+ ["Ancient India","Who founded the Nanda dynasty of Magadha?","Mahapadma Nanda","Dhana Nanda","Shishunaga","Udayin"],
+ ["Ancient India","Gandhara art blended Indian themes with which style?","Greek (Hellenistic)","Persian","Chinese","Egyptian"],
+ ["Ancient India","The Mathura school of sculpture flourished mainly under the…","Kushanas","Mauryas","Cholas","Palas"],
+ ["Ancient India","Which rulers are known for using their mothers' names, as in Gautamiputra Satakarni?","Satavahanas","Kushanas","Guptas","Pallavas"],
+ ["Ancient India","The Saka era, used in India's national calendar, began in…","78 CE","57 BCE","320 CE","606 CE"],
+ ["Ancient India","The Vikram Samvat era began in…","57 BCE","78 CE","320 CE","1 CE"],
+ ["Ancient India","The Gupta era is counted from the year…","320 CE","78 CE","57 BCE","606 CE"],
+ ["Ancient India","The Chinese pilgrim Fa-Hien visited India during the reign of…","Chandragupta II","Harshavardhana","Samudragupta","Kumaragupta I"],
+ ["Ancient India","The Prayag Prashasti praising Samudragupta was composed by his court poet…","Harishena","Kalidasa","Banabhatta","Ravikirti"],
+ ["Ancient India","Which Gupta ruler is called the 'Napoleon of India' by historians?","Samudragupta","Chandragupta I","Chandragupta II","Skandagupta"],
+ ["Ancient India","Which Gupta ruler took the title 'Vikramaditya'?","Chandragupta II","Samudragupta","Kumaragupta I","Skandagupta"],
+ ["Ancient India","Who wrote the 'Harshacharita', a biography of Harshavardhana?","Banabhatta","Kalidasa","Harishena","Bilhana"],
+ ["Ancient India","Harshavardhana was stopped from moving south at the Narmada by the Chalukya king…","Pulakeshin II","Vikramaditya I","Kirtivarman","Mangalesha"],
+ ["Ancient India","The capital of the Pallavas was…","Kanchipuram","Vatapi","Madurai","Thanjavur"],
+ ["Ancient India","The capital of the early (Badami) Chalukyas was…","Vatapi (Badami)","Kanchipuram","Manyakheta","Kalyani"],
+ ["Ancient India","Who wrote the 'Aryabhatiya'?","Aryabhata","Varahamihira","Brahmagupta","Bhaskaracharya"],
+ ["Ancient India","Who wrote the 'Brihat Samhita', an encyclopedia on astronomy and more?","Varahamihira","Aryabhata","Charaka","Kalidasa"],
+ ["Ancient India","Sushruta of ancient India is remembered for writing on…","Surgery","Grammar","Politics","Music"],
+ ["Ancient India","Nalanda University was destroyed around 1200 CE by…","Bakhtiyar Khalji","Mahmud of Ghazni","Muhammad Ghori","Alauddin Khalji"],
+ ["Ancient India","The 'tripartite struggle' was a fight for control of…","Kanauj","Pataliputra","Ujjain","Delhi"],
+ ["Ancient India","Which three dynasties fought the tripartite struggle?","Palas, Pratiharas and Rashtrakutas","Cholas, Cheras and Pandyas","Mauryas, Shungas and Kanvas","Guptas, Huns and Vakatakas"],
+ ["Ancient India","Which Chola king built the Brihadeshwara temple at Thanjavur?","Rajaraja I","Rajendra I","Kulottunga I","Parantaka I"],
+ ["Ancient India","Which Chola ruler took the title 'Gangaikonda Chola' after reaching the Ganga?","Rajendra I","Rajaraja I","Vijayalaya","Karikala"],
+ ["Ancient India","The Tamil epic 'Silappadikaram' was written by…","Ilango Adigal","Thiruvalluvar","Kamban","Sattanar"],
+ ["Ancient India","Who wrote the Tamil classic 'Tirukkural'?","Thiruvalluvar","Ilango Adigal","Kamban","Avvaiyar"],
+ ["Ancient India","The Sangam assemblies of poets were held at…","Madurai","Kanchipuram","Thanjavur","Uraiyur"],
+ ["Ancient India","The Kailasa temple at Ellora was carved under the Rashtrakuta king…","Krishna I","Amoghavarsha","Dantidurga","Govinda III"],
+ ["Ancient India","Which rulers issued gold coins in large numbers about 2000 years ago, helped by Silk Route trade?","Kushanas","Mauryas","Guptas","Satavahanas"],
+ ["Ancient India","The 'Silk Route' trade was largely controlled around 2000 years ago by the…","Kushanas","Cholas","Mauryas","Pallavas"],
+ ["Ancient India","Which Buddhist school spread to China, Korea and Japan and worships Bodhisattvas?","Mahayana","Theravada","Jaina","Ajivika"],
+ ["Ancient India","The Ajivika sect was founded by…","Makkhali Gosala","Mahavira","Ajita Kesakambalin","Nagarjuna"],
+ ["Ancient India","The Mauryan Empire's main centre of political power was…","Pataliputra","Taxila","Ujjain","Suvarnagiri"],
+ ["Ancient India","Taxila, a great centre of learning, lies in present-day…","Pakistan","Afghanistan","India (Punjab)","Iran"],
+ ["Ancient India","The Iron Pillar at Mehrauli, which has not rusted, is linked with which ruler?","Chandragupta II","Ashoka","Samudragupta","Harsha"],
+ ["Ancient India","The famous university of Vikramashila was set up by the Pala king…","Dharmapala","Devapala","Gopala","Mahipala"],
+ ["Ancient India","Who wrote the Sanskrit play 'Mrichchhakatika' (The Little Clay Cart)?","Shudraka","Kalidasa","Bhasa","Vishakhadatta"],
+ ["Ancient India","Which ancient Indian text deals mainly with polity and economy?","Arthashastra","Natyashastra","Kamasutra","Panchatantra"],
+ ["Ancient India","The Panchatantra stories are credited to…","Vishnu Sharma","Kalidasa","Valmiki","Somadeva"],
+ ["Ancient India","The 'Natyashastra', a classic on drama and dance, is credited to…","Bharata Muni","Panini","Patanjali","Kautilya"],
+
+ /* ---- Medieval India ---- */
+ ["Medieval India","Muhammad bin Qasim conquered Sind in…","712 CE","1001 CE","1192 CE","1206 CE"],
+ ["Medieval India","Mahmud of Ghazni raided India about how many times?","17","5","10","25"],
+ ["Medieval India","Who wrote 'Kitab-ul-Hind' about India after coming with Mahmud of Ghazni?","Al-Biruni","Ibn Battuta","Amir Khusrau","Minhaj-us-Siraj"],
+ ["Medieval India","The First Battle of Tarain (1191) was won by…","Prithviraj Chauhan","Muhammad Ghori","Jaichand","Qutb-ud-din Aibak"],
+ ["Medieval India","Who completed the Qutub Minar begun by Aibak?","Iltutmish","Balban","Alauddin Khalji","Razia Sultan"],
+ ["Medieval India","Which Sultan set up the iqta system and the group of nobles called 'the Forty'?","Iltutmish","Balban","Aibak","Alauddin Khalji"],
+ ["Medieval India","Which Sultan saw himself as 'Zil-i-Ilahi' (shadow of God) and broke the power of the Forty?","Balban","Iltutmish","Jalaluddin Khalji","Firoz Shah Tughlaq"],
+ ["Medieval India","Who brought in strict price control in the markets of Delhi?","Alauddin Khalji","Muhammad bin Tughlaq","Balban","Sikandar Lodi"],
+ ["Medieval India","The Alai Darwaza near the Qutub Minar was built by…","Alauddin Khalji","Iltutmish","Firoz Shah Tughlaq","Sher Shah Suri"],
+ ["Medieval India","Alauddin Khalji's general who led raids deep into south India was…","Malik Kafur","Khusrau Khan","Zafar Khan","Ulugh Khan"],
+ ["Medieval India","The fort city of Tughlaqabad was built by…","Ghiyasuddin Tughlaq","Muhammad bin Tughlaq","Firoz Shah Tughlaq","Alauddin Khalji"],
+ ["Medieval India","Which Sultan dug canals and brought two Ashokan pillars to Delhi?","Firoz Shah Tughlaq","Muhammad bin Tughlaq","Alauddin Khalji","Balban"],
+ ["Medieval India","Timur invaded India and sacked Delhi in…","1398","1526","1192","1739"],
+ ["Medieval India","Who founded the Lodi dynasty?","Bahlul Lodi","Sikandar Lodi","Ibrahim Lodi","Daulat Khan Lodi"],
+ ["Medieval India","Which Lodi Sultan founded the city of Agra?","Sikandar Lodi","Bahlul Lodi","Ibrahim Lodi","Khizr Khan"],
+ ["Medieval India","Babur defeated Rana Sanga at the Battle of…","Khanwa (1527)","Panipat (1526)","Ghaghra (1529)","Chanderi (1528)"],
+ ["Medieval India","Sher Shah Suri first defeated Humayun at the Battle of Chausa in…","1539","1526","1556","1576"],
+ ["Medieval India","Who was Akbar's guardian and commander at the Second Battle of Panipat?","Bairam Khan","Man Singh","Todar Mal","Munim Khan"],
+ ["Medieval India","Akbar's army defeated which ruler at the Second Battle of Panipat (1556)?","Hemu","Ibrahim Lodi","Rana Sanga","Sher Shah Suri"],
+ ["Medieval India","Akbar's policy of 'peace with all' is called…","Sulh-i-kul","Din-i-Ilahi","Zabt","Mahzar"],
+ ["Medieval India","Akbar held religious debates in the Ibadat Khana at…","Fatehpur Sikri","Agra Fort","Lahore","Delhi"],
+ ["Medieval India","The Persian translation of the Mahabharata made in Akbar's time is called…","Razmnama","Shahnama","Humayun-nama","Tuti-nama"],
+ ["Medieval India","Who wrote the 'Ain-i-Akbari'?","Abul Fazl","Faizi","Badauni","Nizamuddin Ahmad"],
+ ["Medieval India","The 'Humayun-nama' was written by Humayun's sister…","Gulbadan Begum","Jahanara","Roshanara","Zeb-un-Nissa"],
+ ["Medieval India","Akbar's Buland Darwaza marks his victory over…","Gujarat","Bengal","Mewar","Kashmir"],
+ ["Medieval India","Which Englishman got Jahangir's permission to set up English factories?","Sir Thomas Roe","Vasco da Gama","Job Charnock","Robert Clive"],
+ ["Medieval India","Mughal miniature painting reached its peak under…","Jahangir","Babur","Aurangzeb","Bahadur Shah I"],
+ ["Medieval India","Shah Jahan built a new capital in Delhi called…","Shahjahanabad","Din-panah","Siri","Firozabad"],
+ ["Medieval India","The Jama Masjid of Delhi was built by…","Shah Jahan","Akbar","Aurangzeb","Humayun"],
+ ["Medieval India","Who carried away the Peacock Throne from Delhi in 1739?","Nadir Shah","Ahmad Shah Abdali","Timur","Mahmud of Ghazni"],
+ ["Medieval India","Aurangzeb reimposed the jizya tax in…","1679","1658","1707","1564"],
+ ["Medieval India","Which Sikh Guru was executed in Delhi on Aurangzeb's orders in 1675?","Guru Tegh Bahadur","Guru Arjan Dev","Guru Gobind Singh","Guru Har Rai"],
+ ["Medieval India","Which Sikh Guru compiled the Adi Granth in 1604?","Guru Arjan Dev","Guru Nanak","Guru Gobind Singh","Guru Ram Das"],
+ ["Medieval India","Shivaji's council of eight ministers was called the…","Ashtapradhan","Navaratna","Panch","Diwan-i-Am"],
+ ["Medieval India","Shivaji was crowned Chhatrapati in 1674 at…","Raigad","Pune","Sinhagad","Satara"],
+ ["Medieval India","In 1666 Shivaji escaped from Mughal custody at…","Agra","Delhi","Aurangabad","Purandar"],
+ ["Medieval India","The Marathas lost the Third Battle of Panipat (1761) to…","Ahmad Shah Abdali","Nadir Shah","the British","Hyder Ali"],
+ ["Medieval India","The Vijayanagara Empire was founded in 1336 by…","Harihara and Bukka","Krishnadeva Raya","Rama Raya","Deva Raya"],
+ ["Medieval India","Vijayanagara's power was broken at the Battle of Talikota (Rakshasi-Tangadi) in…","1565","1526","1336","1610"],
+ ["Medieval India","Krishnadeva Raya wrote which Telugu work?","Amuktamalyada","Manucharitam","Raghuvamsha","Kavirajamarga"],
+ ["Medieval India","The eight great Telugu poets known as the 'Ashtadiggajas' adorned the court of…","Krishnadeva Raya","Akbar","Raja Bhoja","Rajendra Chola"],
+ ["Medieval India","The Bahmani kingdom was founded in 1347 with its first capital at…","Gulbarga","Bidar","Bijapur","Golconda"],
+ ["Medieval India","Who was the famous Persian minister of the Bahmani kingdom who built a madrasa at Bidar?","Mahmud Gawan","Malik Ambar","Mir Jumla","Asaf Khan"],
+ ["Medieval India","Who is called 'Tuti-i-Hind' (Parrot of India)?","Amir Khusrau","Abul Fazl","Faizi","Mirza Ghalib"],
+ ["Medieval India","Amir Khusrau was a disciple of the Sufi saint…","Nizamuddin Auliya","Moinuddin Chishti","Baba Farid","Salim Chishti"],
+ ["Medieval India","The tomb of Sufi saint Salim Chishti is at…","Fatehpur Sikri","Ajmer","Delhi","Pakpattan"],
+ ["Medieval India","Which philosopher propounded Advaita (non-dualism)?","Shankaracharya","Ramanuja","Madhvacharya","Vallabhacharya"],
+ ["Medieval India","Ramanuja is linked with which school of thought?","Vishishtadvaita","Advaita","Dvaita","Shuddhadvaita"],
+ ["Medieval India","The Alvars were Tamil saints devoted to Vishnu; the Nayanars were devoted to…","Shiva","Murugan","Krishna","Devi"],
+ ["Medieval India","Basavanna founded which movement in Karnataka?","Virashaiva (Lingayat)","Varkari","Mahanubhava","Ramnami"],
+ ["Medieval India","The Varkari saints worshipped Vitthala at…","Pandharpur","Nasik","Puri","Dwarka"],
+ ["Medieval India","Who wrote the 'Jnaneshwari', a Marathi commentary on the Gita?","Jnaneshwar","Tukaram","Namdev","Eknath"],
+ ["Medieval India","Chaitanya Mahaprabhu spread Krishna bhakti mainly in…","Bengal and Odisha","Maharashtra","Tamil Nadu","Punjab"],
+ ["Medieval India","Sankaradeva, who started the satra (monastery) tradition, was a saint of…","Assam","Bengal","Odisha","Manipur"],
+ ["Medieval India","Which French doctor wrote 'Travels in the Mogul Empire'?","François Bernier","Jean-Baptiste Tavernier","Niccolao Manucci","Duarte Barbosa"],
+ ["Medieval India","Rana Kumbha built the Vijay Stambha (Victory Tower) at…","Chittorgarh","Udaipur","Mandu","Ranthambore"],
+ ["Medieval India","The capital of Maharaja Ranjit Singh's Sikh kingdom was…","Lahore","Amritsar","Patiala","Peshawar"],
+ ["Medieval India","Warangal was the capital of the…","Kakatiyas","Hoysalas","Yadavas","Pandyas"],
+ ["Medieval India","The temples of Belur and Halebidu were built by the…","Hoysalas","Kakatiyas","Rashtrakutas","Cholas"],
+ ["Medieval India","The Jagannath temple at Puri was built by the Eastern Ganga king…","Anantavarman Chodaganga","Narasimhadeva I","Kharavela","Kapilendra Deva"],
+ ["Medieval India","The Konark Sun Temple was built by the Eastern Ganga king…","Narasimhadeva I","Anantavarman Chodaganga","Kharavela","Raja Bhoja"],
+ ["Medieval India","Who wrote the Kashmiri chronicle 'Rajatarangini'?","Kalhana","Bilhana","Jonaraja","Banabhatta"],
+ ["Medieval India","Who was the Abyssinian minister of Ahmadnagar famous for land revenue settlement and fighting the Mughals?","Malik Ambar","Mahmud Gawan","Mahabat Khan","Mir Jumla"],
+ ["Medieval India","Chand Bibi defended Ahmadnagar against the armies of…","Akbar","Aurangzeb","Shah Jahan","Jahangir"],
+ ["Medieval India","Rani Durgavati of Gondwana died fighting the forces of…","Akbar","Aurangzeb","Sher Shah Suri","Alauddin Khalji"],
+ ["Medieval India","Which Mughal emperor wrote his memoir in Turkish?","Babur","Akbar","Jahangir","Shah Jahan"],
+ ["Medieval India","In Mughal administration, the 'zat' rank of a mansabdar showed his…","Personal rank and salary","Number of horses only","Religion","Province"],
+ ["Medieval India","The Ahom state used a system of forced labour where people were called…","Paiks","Ryots","Mansabdars","Iqtadars"],
+
+ /* ---- Modern India ---- */
+ ["Modern India","The Battle of Buxar was fought in…","1764","1757","1799","1857"],
+ ["Modern India","At Buxar the Company defeated Mir Qasim, Shuja-ud-Daulah of Awadh and…","Mughal emperor Shah Alam II","Tipu Sultan","Nizam of Hyderabad","Maratha Peshwa"],
+ ["Modern India","The Company got the Diwani (revenue rights) of Bengal through the Treaty of…","Allahabad (1765)","Salbai (1782)","Bassein (1802)","Amritsar (1809)"],
+ ["Modern India","Who was the first Governor-General of Bengal?","Warren Hastings","Robert Clive","Lord Cornwallis","Lord Wellesley"],
+ ["Modern India","Which Act of 1773 first brought the Company's rule under the British Parliament's control?","Regulating Act","Pitt's India Act","Charter Act","Government of India Act"],
+ ["Modern India","The Permanent Settlement (1793) fixed revenue with the…","Zamindars","Ryots directly","Village communities","Moneylenders"],
+ ["Modern India","The Ryotwari system was first brought in by…","Thomas Munro","Lord Cornwallis","Holt Mackenzie","Warren Hastings"],
+ ["Modern India","The Mahalwari settlement, made with village communities, was devised by…","Holt Mackenzie","Thomas Munro","Lord Cornwallis","Alexander Read"],
+ ["Modern India","Who brought in the Subsidiary Alliance system?","Lord Wellesley","Lord Dalhousie","Lord Cornwallis","Lord Hastings"],
+ ["Modern India","Which Governor-General is linked with the 'Doctrine of Lapse'?","Lord Dalhousie","Lord Canning","Lord Wellesley","Lord Bentinck"],
+ ["Modern India","Awadh was annexed in 1856 on the grounds of…","Misgovernment","Lapse (no heir)","Non-payment of tribute","Rebellion"],
+ ["Modern India","Tipu Sultan died in 1799 defending his capital…","Seringapatam","Mysore city","Bangalore","Bednur"],
+ ["Modern India","The Punjab was annexed by the British in…","1849","1839","1857","1818"],
+ ["Modern India","The sepoys of 1857 objected to the cartridges of which new rifle?","Enfield rifle","Brown Bess musket","Martini-Henry","Lee-Enfield .303"],
+ ["Modern India","Mangal Pandey attacked his officers in March 1857 at…","Barrackpore","Meerut","Ambala","Dum Dum"],
+ ["Modern India","Who led the 1857 revolt at Kanpur?","Nana Saheb","Kunwar Singh","Rani Lakshmibai","Maulvi Ahmadullah"],
+ ["Modern India","Kunwar Singh led the revolt of 1857 in…","Bihar","Awadh","Rohilkhand","Jhansi"],
+ ["Modern India","Begum Hazrat Mahal led the 1857 revolt in…","Lucknow","Delhi","Jhansi","Bareilly"],
+ ["Modern India","After 1857, Bahadur Shah Zafar was exiled to…","Rangoon","Andaman Islands","Mandalay","Colombo"],
+ ["Modern India","Who was the first Viceroy of India after 1858?","Lord Canning","Lord Dalhousie","Lord Elgin","Lord Lawrence"],
+ ["Modern India","Macaulay's Minute of 1835 argued for…","English education","Sanskrit and Persian education","Vocational training","Free primary schools in Indian languages"],
+ ["Modern India","Wood's Despatch (1854) is about…","Education","Railways","Land revenue","Army"],
+ ["Modern India","The universities of Calcutta, Bombay and Madras were set up in…","1857","1835","1885","1905"],
+ ["Modern India","Which Viceroy is called the 'father of local self-government' in India?","Lord Ripon","Lord Curzon","Lord Lytton","Lord Mayo"],
+ ["Modern India","The Indigo Revolt of 1859–60 took place in…","Bengal","Madras","Gujarat","Punjab"],
+ ["Modern India","Which Bengali play exposed the cruelty of indigo planters?","Neel Darpan","Anandamath","Gora","Chandalika"],
+ ["Modern India","The Santhal rebellion of 1855–56 was led by…","Sidhu and Kanhu","Birsa Munda","Tilka Manjhi","Alluri Sitarama Raju"],
+ ["Modern India","Birsa Munda's movement (Ulgulan) took place in…","Chotanagpur","Bastar","Malabar","Khasi hills"],
+ ["Modern India","Who founded the Young Bengal movement at Hindu College?","Henry Vivian Derozio","Raja Ram Mohan Roy","David Hare","Keshab Chandra Sen"],
+ ["Modern India","Who led the movement 'One caste, one religion, one God for all' in Kerala?","Sree Narayana Guru","Ayyankali","Chattampi Swamikal","E.V. Ramasamy"],
+ ["Modern India","Who started the Self-Respect Movement in Tamil Nadu?","E.V. Ramasamy 'Periyar'","C.N. Annadurai","Sree Narayana Guru","Ayothee Thass"],
+ ["Modern India","Who wrote 'Sultana's Dream', imagining a land ruled by women?","Begum Rokeya Sakhawat Hossain","Pandita Ramabai","Tarabai Shinde","Sarojini Naidu"],
+ ["Modern India","Jyotirao Phule founded which organisation in 1873?","Satyashodhak Samaj","Prarthana Samaj","Arya Samaj","Paramahansa Mandali"],
+ ["Modern India","The first session of the Indian National Congress (1885) was held at…","Bombay","Calcutta","Madras","Poona"],
+ ["Modern India","Who presided over the first session of the Indian National Congress?","W.C. Bonnerjee","Dadabhai Naoroji","A.O. Hume","Surendranath Banerjee"],
+ ["Modern India","The Congress split into Moderates and Extremists at the Surat session in…","1907","1905","1911","1916"],
+ ["Modern India","Which Viceroy partitioned Bengal?","Lord Curzon","Lord Minto","Lord Hardinge","Lord Ripon"],
+ ["Modern India","The partition of Bengal was cancelled in…","1911","1907","1919","1905"],
+ ["Modern India","The All-India Muslim League was founded in 1906 at…","Dhaka","Aligarh","Lucknow","Lahore"],
+ ["Modern India","The Morley-Minto Reforms are another name for the…","Indian Councils Act, 1909","Government of India Act, 1919","Government of India Act, 1935","Indian Councils Act, 1892"],
+ ["Modern India","The Montagu-Chelmsford Reforms led to the…","Government of India Act, 1919","Indian Councils Act, 1909","Government of India Act, 1935","Regulating Act"],
+ ["Modern India","Who founded the Servants of India Society?","Gopal Krishna Gokhale","Bal Gangadhar Tilak","Annie Besant","M.G. Ranade"],
+ ["Modern India","Who founded the Indian Association in 1876 with Ananda Mohan Bose?","Surendranath Banerjee","Dadabhai Naoroji","W.C. Bonnerjee","Pherozeshah Mehta"],
+ ["Modern India","Dadabhai Naoroji's 'drain of wealth' theory is in his book…","Poverty and Un-British Rule in India","Hind Swaraj","Gita Rahasya","Discovery of India"],
+ ["Modern India","The first Indian newspaper, the 'Bengal Gazette' (1780), was started by…","James Augustus Hickey","Raja Ram Mohan Roy","Bal Gangadhar Tilak","Dwarkanath Tagore"],
+ ["Modern India","Bal Gangadhar Tilak edited which Marathi newspaper?","Kesari","Bengalee","Amrita Bazar Patrika","Navajivan"],
+ ["Modern India","Tilak popularised which public festivals to build national feeling?","Ganapati and Shivaji festivals","Durga Puja and Kali Puja","Onam and Pongal","Baisakhi and Lohri"],
+
+ /* ---- Freedom struggle ---- */
+ ["Freedom struggle","The Swadeshi Movement began as a protest against…","The partition of Bengal","The Rowlatt Act","The Simon Commission","Jallianwala Bagh"],
+ ["Freedom struggle","Who founded the Home Rule League in 1916 along with Tilak's league?","Annie Besant","Sarojini Naidu","Madame Cama","Sister Nivedita"],
+ ["Freedom struggle","The Lucknow Pact of 1916 was between…","Congress and the Muslim League","Moderates and Extremists only","Gandhi and Ambedkar","Congress and the British"],
+ ["Freedom struggle","Gandhi's first hunger strike in India (1918) was for the workers of…","Ahmedabad cotton mills","Bombay docks","Jamshedpur steel works","Assam tea gardens"],
+ ["Freedom struggle","The Kheda Satyagraha (1918) was by peasants who could not pay…","Land revenue after crop failure","Salt tax","Water tax","Grazing fees"],
+ ["Freedom struggle","The Rowlatt Act of 1919 allowed the government to…","Jail people without trial","Ban Indian newspapers","Partition Bengal","Raise the salt tax"],
+ ["Freedom struggle","Which committee enquired into the Jallianwala Bagh massacre?","Hunter Committee","Simon Commission","Butler Committee","Sadler Commission"],
+ ["Freedom struggle","Who renounced his knighthood in protest against the Jallianwala Bagh massacre?","Rabindranath Tagore","Mahatma Gandhi","Motilal Nehru","Jawaharlal Nehru"],
+ ["Freedom struggle","The Khilafat Movement was led by the Ali brothers, Mohammad Ali and…","Shaukat Ali","Asaf Ali","Liaquat Ali","Ahmad Ali"],
+ ["Freedom struggle","Chauri Chaura, where a police station was burned in 1922, is in…","Uttar Pradesh","Bihar","Bengal","Punjab"],
+ ["Freedom struggle","The Swaraj Party was formed in 1923 by C.R. Das and…","Motilal Nehru","Jawaharlal Nehru","Vallabhbhai Patel","Rajendra Prasad"],
+ ["Freedom struggle","Why was the Simon Commission (1928) boycotted by Indians?","It had no Indian member","It proposed partition","It banned the Congress","It raised the salt tax"],
+ ["Freedom struggle","Lala Lajpat Rai died after a police lathi charge during a protest against…","The Simon Commission","The Rowlatt Act","Partition of Bengal","The salt tax"],
+ ["Freedom struggle","The Nehru Report (1928) was prepared by a committee led by…","Motilal Nehru","Jawaharlal Nehru","B.R. Ambedkar","Subhas Chandra Bose"],
+ ["Freedom struggle","Who led the Bardoli Satyagraha (1928) and earned the title 'Sardar'?","Vallabhbhai Patel","Rajendra Prasad","J.B. Kripalani","Mahadev Desai"],
+ ["Freedom struggle","Who presided over the Lahore session of 1929?","Jawaharlal Nehru","Motilal Nehru","Mahatma Gandhi","Subhas Chandra Bose"],
+ ["Freedom struggle","The Gandhi–Irwin Pact was signed in…","1931","1930","1932","1935"],
+ ["Freedom struggle","Gandhi represented the Congress at which Round Table Conference in London?","Second (1931)","First (1930)","Third (1932)","All three"],
+ ["Freedom struggle","The Poona Pact (1932) was signed between Gandhi and…","B.R. Ambedkar","M.A. Jinnah","Lord Irwin","Ramsay MacDonald"],
+ ["Freedom struggle","Which Act gave provincial autonomy and was the base for the 1937 elections?","Government of India Act, 1935","Government of India Act, 1919","Indian Councils Act, 1909","Indian Independence Act, 1947"],
+ ["Freedom struggle","The Muslim League's Lahore Resolution of 1940 called for…","Separate independent states for Muslims","Dominion status for India","A federal court","Joint electorates"],
+ ["Freedom struggle","Who was chosen by Gandhi as the first individual satyagrahi in 1940?","Vinoba Bhave","Jawaharlal Nehru","Vallabhbhai Patel","C. Rajagopalachari"],
+ ["Freedom struggle","The Quit India resolution was passed in 1942 at the Congress session in…","Bombay","Wardha","Delhi","Lahore"],
+ ["Freedom struggle","Who ran a secret Congress radio during the Quit India Movement?","Usha Mehta","Aruna Asaf Ali","Sucheta Kripalani","Kamaladevi Chattopadhyay"],
+ ["Freedom struggle","Who hoisted the Congress flag at Gowalia Tank Maidan on 9 August 1942?","Aruna Asaf Ali","Usha Mehta","Sarojini Naidu","Vijaya Lakshmi Pandit"],
+ ["Freedom struggle","The Cripps Mission came to India in…","1942","1940","1945","1946"],
+ ["Freedom struggle","The Cabinet Mission came to India in…","1946","1942","1945","1947"],
+ ["Freedom struggle","The Muslim League called for 'Direct Action Day' on…","16 August 1946","3 June 1947","15 August 1947","23 March 1940"],
+ ["Freedom struggle","The plan for the partition of India was announced on…","3 June 1947","15 August 1947","16 August 1946","26 January 1947"],
+ ["Freedom struggle","The line dividing India and Pakistan was drawn by…","Cyril Radcliffe","Lord Mountbatten","Stafford Cripps","Lord Wavell"],
+ ["Freedom struggle","The Kakori train robbery (1925) was carried out by members of the…","Hindustan Republican Association","Ghadar Party","Anushilan Samiti","Indian National Army"],
+ ["Freedom struggle","Who threw bombs in the Central Legislative Assembly in 1929 with Bhagat Singh?","Batukeshwar Dutt","Sukhdev","Rajguru","Chandra Shekhar Azad"],
+ ["Freedom struggle","Who led the Chittagong Armoury Raid of 1930?","Surya Sen","Jatin Das","Bagha Jatin","Rash Behari Bose"],
+ ["Freedom struggle","Khudiram Bose was hanged for a bomb attack (1908) at…","Muzaffarpur","Alipore","Chittagong","Midnapore"],
+ ["Freedom struggle","Who founded the secret society 'Abhinav Bharat'?","V.D. Savarkar","Aurobindo Ghosh","Lala Har Dayal","Bhagat Singh"],
+ ["Freedom struggle","India House in London, a centre for Indian revolutionaries, was set up by…","Shyamji Krishna Varma","Madame Bhikaji Cama","V.D. Savarkar","Madan Lal Dhingra"],
+ ["Freedom struggle","Who unfurled an early Indian national flag at Stuttgart, Germany, in 1907?","Madame Bhikaji Cama","Annie Besant","Sister Nivedita","Sarojini Naidu"],
+ ["Freedom struggle","The Ghadar Party was founded in 1913 mainly by Indians living in…","North America","Japan","Germany","South Africa"],
+ ["Freedom struggle","The Vaikom Satyagraha (1924–25) demanded…","Use of temple roads by lower castes","Lower land revenue","Release of political prisoners","Abolition of the salt tax"],
+ ["Freedom struggle","Ambedkar's Mahad Satyagraha (1927) was for the right to…","Draw water from a public tank","Enter temples","Vote","Own land"],
+ ["Freedom struggle","Rani Gaidinliu led a movement against the British among the…","Nagas","Khasis","Santhals","Mizos"],
+ ["Freedom struggle","Alluri Sitarama Raju led the Rampa rebellion in…","Andhra (Godavari hills)","Kerala","Odisha","Chhattisgarh"],
+ ["Freedom struggle","Who called Gandhi 'Father of the Nation' in a radio address in 1944?","Subhas Chandra Bose","Jawaharlal Nehru","Sardar Patel","Rabindranath Tagore"],
+ ["Freedom struggle","The INA officers were put on trial in 1945 at…","Red Fort, Delhi","Lahore Fort","Fort William, Calcutta","Andaman Cellular Jail"],
+ ["Freedom struggle","The Royal Indian Navy revolt of February 1946 began at…","Bombay","Karachi","Calcutta","Madras"],
+ ["Freedom struggle","Who wrote 'Hind Swaraj' (1909)?","Mahatma Gandhi","Jawaharlal Nehru","Aurobindo Ghosh","Bal Gangadhar Tilak"],
+ ["Freedom struggle","Who wrote 'The Discovery of India'?","Jawaharlal Nehru","Mahatma Gandhi","Maulana Azad","Rajendra Prasad"],
+ ["Freedom struggle","Gandhi's weekly papers in India included 'Young India' and…","Harijan","Kesari","Bande Mataram","The Hindu"],
+ ["Freedom struggle","Who was the President of the Congress from 1940 to 1946?","Maulana Abul Kalam Azad","Jawaharlal Nehru","Subhas Chandra Bose","Rajendra Prasad"],
+ ["Freedom struggle","Subhas Chandra Bose resigned as Congress President and formed which party in 1939?","Forward Bloc","Swaraj Party","Congress Socialist Party","Indian National Army"],
+ ["Freedom struggle","The Indian National Army was first formed in 1942 under…","Captain Mohan Singh","Subhas Chandra Bose","Lala Har Dayal","Shah Nawaz Khan"],
+
+ /* ---- World history ---- */
+ ["World history","In June 1789 the Third Estate declared itself the National Assembly and took the…","Tennis Court Oath","Oath of Versailles","Bastille Pledge","Jacobin Vow"],
+ ["World history","Who led the Jacobins during the Reign of Terror in France?","Maximilien Robespierre","Napoleon Bonaparte","Georges Danton","Jean-Paul Marat"],
+ ["World history","Which philosopher wrote 'The Social Contract'?","Jean-Jacques Rousseau","Montesquieu","John Locke","Voltaire"],
+ ["World history","Montesquieu's 'The Spirit of the Laws' proposed…","Separation of powers","Abolition of property","Rule by the Church","Absolute monarchy"],
+ ["World history","Before the Revolution, the tithe in France was a tax paid to the…","Church","King","Nobles","Army"],
+ ["World history","Napoleon crowned himself Emperor of France in…","1804","1799","1815","1789"],
+ ["World history","The 'Bloody Sunday' massacre that sparked the 1905 revolution happened in…","Russia","France","Germany","Britain"],
+ ["World history","The Russian parliament set up after 1905 was called the…","Duma","Reichstag","Soviet","Estates-General"],
+ ["World history","The Bolsheviks' popular slogan in 1917 was…","Peace, Land, Bread","Liberty, Equality, Fraternity","Blood and Iron","Workers of the world, unite"],
+ ["World history","Stalin's collective farms in the USSR were called…","Kolkhoz","Kulaks","Dumas","Mir"],
+ ["World history","Wealthy peasants targeted by Stalin's collectivisation were called…","Kulaks","Kolkhoz","Mensheviks","Boyars"],
+ ["World history","The democratic republic set up in Germany after the First World War was the…","Weimar Republic","Third Reich","Holy Roman Empire","Frankfurt Parliament"],
+ ["World history","Hitler became Chancellor of Germany in…","1933","1929","1939","1923"],
+ ["World history","Nazi Germany's secret state police was called the…","Gestapo","Cheka","Stasi","KGB"],
+ ["World history","The 'Lebensraum' idea of the Nazis meant…","Living space for Germans","Racial purity laws","A single party state","Youth training"],
+ ["World history","The Congress of Vienna (1815) was hosted by Austrian Chancellor…","Metternich","Bismarck","Cavour","Garibaldi"],
+ ["World history","Who founded the secret society 'Young Italy'?","Giuseppe Mazzini","Giuseppe Garibaldi","Count Cavour","Victor Emmanuel II"],
+ ["World history","Who led the volunteer 'Red Shirts' in the unification of Italy?","Giuseppe Garibaldi","Giuseppe Mazzini","Count Cavour","Napoleon III"],
+ ["World history","Who was proclaimed the first king of united Italy in 1861?","Victor Emmanuel II","Garibaldi","Cavour","Charles Albert"],
+ ["World history","Kaiser William I was proclaimed German Emperor in 1871 in the Hall of Mirrors at…","Versailles","Berlin","Frankfurt","Vienna"],
+ ["World history","The Frankfurt Parliament met in…","1848","1815","1871","1830"],
+ ["World history","The Great Depression began with the Wall Street crash of…","1929","1919","1933","1939"],
+ ["World history","The Bretton Woods conference (1944) set up the IMF and the…","World Bank","United Nations","WTO","League of Nations"],
+ ["World history","Who invented the water frame and set up early cotton mills?","Richard Arkwright","James Hargreaves","Samuel Crompton","Edmund Cartwright"],
+ ["World history","Who nailed his 'Ninety-Five Theses' in 1517, starting the Reformation?","Martin Luther","John Calvin","Erasmus","Thomas More"],
+ ["World history","Who proposed that the Earth moves around the Sun?","Nicolaus Copernicus","Ptolemy","Aristotle","Isaac Newton"],
+ ["World history","Christopher Columbus reached the Americas in…","1492","1498","1453","1519"],
+ ["World history","The 'Black Death' plague swept Europe in the…","14th century","10th century","17th century","12th century"],
+ ["World history","The Hijra, the Prophet Muhammad's move from Mecca to Medina, took place in…","622 CE","570 CE","632 CE","711 CE"],
+ ["World history","The Code of Hammurabi comes from…","Babylon","Egypt","China","Greece"],
+ ["World history","Cuneiform writing was developed in…","Mesopotamia","Egypt","China","Indus Valley"],
+ ["World history","Who was the first Roman emperor?","Augustus","Julius Caesar","Constantine","Nero"],
+ ["World history","Constantine moved the capital of the Roman Empire to…","Constantinople","Rome","Alexandria","Athens"],
+ ["World history","Genghis Khan's original name was…","Temujin","Kublai","Ogodei","Batu"],
+ ["World history","In medieval Europe the 'three orders' were clergy, nobility and…","Peasants","Merchants","Kings","Monks"],
+ ["World history","The Meiji Restoration of 1868 modernised…","Japan","China","Korea","Thailand"],
+ ["World history","The Opium Wars were fought between Britain and…","China","Japan","India","Burma"],
+ ["World history","Who founded the Republic of China after the 1911 revolution?","Sun Yat-sen","Mao Zedong","Chiang Kai-shek","Yuan Shikai"],
+ ["World history","The Maasai pastoralists live mainly in…","Kenya and Tanzania","Mongolia","India","Australia"],
+ ["World history","The original inhabitants of Australia are called…","Aborigines","Maori","Inuit","Sami"],
+ ["World history","The Maori are the native people of…","New Zealand","Australia","Canada","Hawaii"],
+ ["World history","Who was the first Inspector General of Forests in India?","Dietrich Brandis","Robert Clive","Lord Curzon","William Jones"],
+ ["World history","The Gujjar Bakarwals, a pastoral group in NCERT, are from…","Jammu and Kashmir","Rajasthan","Maharashtra","Uttarakhand"],
+ ["World history","Which famous printer brought printing to England in the 1470s?","William Caxton","Johannes Gutenberg","Aldus Manutius","Benjamin Franklin"],
+
+ /* ---- Art & culture ---- */
+ ["Art & culture","The Sanchi Stupa's gateways are called…","Toranas","Chaityas","Viharas","Gopurams"],
+ ["Art & culture","A Buddhist prayer hall is called a…","Chaitya","Vihara","Stupa","Mandapa"],
+ ["Art & culture","The towering gateways of south Indian temples are called…","Gopurams","Shikharas","Toranas","Mandapas"],
+ ["Art & culture","The northern style of Hindu temple architecture is called…","Nagara","Dravida","Vesara","Indo-Saracenic"],
+ ["Art & culture","Which temple style, mixing north and south, is linked with the Chalukyas and Hoysalas?","Vesara","Nagara","Dravida","Kalinga only"],
+ ["Art & culture","The Dilwara Jain temples are at…","Mount Abu","Palitana","Shravanabelagola","Ranakpur"],
+ ["Art & culture","Odissi is the classical dance of…","Odisha","West Bengal","Assam","Andhra Pradesh"],
+ ["Art & culture","Kuchipudi is the classical dance of…","Andhra Pradesh","Karnataka","Kerala","Tamil Nadu"],
+ ["Art & culture","Manipuri dance is mostly based on the stories of…","Radha and Krishna","Rama and Sita","Shiva and Parvati","The Buddha"],
+ ["Art & culture","The Victoria Memorial is in…","Kolkata","Mumbai","Chennai","Delhi"],
+ ["Art & culture","The Lotus Mahal and the Elephant Stables are at…","Hampi","Fatehpur Sikri","Golconda","Mandu"],
+ ["Art & culture","The Jantar Mantar observatories were built by…","Sawai Jai Singh II","Akbar","Shah Jahan","Maharaja Ranjit Singh"],
+ ["Art & culture","Who designed New Delhi's Rashtrapati Bhavan?","Edwin Lutyens","Robert Chisholm","Le Corbusier","Charles Correa"],
+ ["Art & culture","Indo-Saracenic buildings like the Gateway of India were built in the…","British colonial period","Mughal period","Maratha period","Delhi Sultanate period"],
+];
+const HARD=[
+ /* ---- Ancient India ---- */
+ ["Ancient India","Consider:\n1. Harappan cities were usually divided into a citadel and a lower town.\n2. The Harappans used iron tools widely.\nWhich is/are correct?","1 only","2 only","Both 1 and 2","Neither 1 nor 2"],
+ ["Ancient India","Which Harappan city was divided into three parts, not two?","Dholavira","Mohenjo-daro","Harappa","Kalibangan"],
+ ["Ancient India","The Harappan script…","Has not been deciphered yet","Was deciphered by James Prinsep","Is an early form of Brahmi","Was written left to right in Kharosthi"],
+ ["Ancient India","The so-called 'Proto-Shiva' or Pashupati seal was found at…","Mohenjo-daro","Harappa","Lothal","Banawali"],
+ ["Ancient India","The Rigvedic river 'Parushni' is today's…","Ravi","Beas","Sutlej","Chenab"],
+ ["Ancient India","The Rigvedic river 'Vitasta' is today's…","Jhelum","Chenab","Ravi","Beas"],
+ ["Ancient India","The 'Battle of Ten Kings' in the Rigveda was won by…","Sudas of the Bharatas","Divodasa","Purukutsa","Trasadasyu"],
+ ["Ancient India","Which Veda is mainly a collection of spells, charms and remedies?","Atharvaveda","Samaveda","Yajurveda","Rigveda"],
+ ["Ancient India","Consider:\n1. The Rigveda was written down soon after it was composed.\n2. The Rigveda was composed in Prakrit.\nWhich is/are correct?","Neither 1 nor 2","1 only","2 only","Both 1 and 2"],
+ ["Ancient India","The dialogue between Nachiketa and Yama, the god of death, is in the…","Katha Upanishad","Chandogya Upanishad","Isha Upanishad","Brihadaranyaka Upanishad"],
+ ["Ancient India","The Buddha's first sermon at Sarnath is called…","Dhammachakkappavattana (turning the wheel of dhamma)","Mahaparinibbana","Sigalovada","Tevijja"],
+ ["Ancient India","The First Buddhist Council at Rajagriha was held under the patronage of…","Ajatashatru","Ashoka","Kalashoka","Kanishka"],
+ ["Ancient India","The Second Buddhist Council was held at…","Vaishali","Rajagriha","Pataliputra","Kashmir"],
+ ["Ancient India","Consider:\n1. The Jaina teachings were finally written down at Valabhi in Gujarat.\n2. Mahavira was the first Tirthankara.\nWhich is/are correct?","1 only","2 only","Both 1 and 2","Neither 1 nor 2"],
+ ["Ancient India","Which Mauryan ruler was called 'Amitrochates' (slayer of foes) by the Greeks?","Bindusara","Chandragupta Maurya","Ashoka","Dasharatha"],
+ ["Ancient India","Which Ashokan edict describes the suffering of the Kalinga war?","Major Rock Edict XIII","Major Rock Edict I","Pillar Edict VII","Minor Rock Edict I"],
+ ["Ancient India","The name 'Ashoka' (not just 'Piyadasi') appears in his inscription at…","Maski","Sarnath","Girnar","Lauriya Nandangarh"],
+ ["Ancient India","Ashoka's inscriptions in Greek and Aramaic were found at…","Kandahar","Kalsi","Dhauli","Jaugada"],
+ ["Ancient India","The Kharosthi script, used in the north-west, was written…","Right to left","Left to right","Top to bottom","In both directions alternately"],
+ ["Ancient India","Consider:\n1. Megasthenes described Pataliputra as surrounded by a wooden wall.\n2. Megasthenes wrote that Indian society had seven classes.\nWhich is/are correct?","Both 1 and 2","1 only","2 only","Neither 1 nor 2"],
+ ["Ancient India","The Hathigumpha inscription tells us about…","Kharavela of Kalinga","Ashoka","Gautamiputra Satakarni","Rudradaman"],
+ ["Ancient India","The Heliodorus pillar at Besnagar records a Greek envoy who became a devotee of…","Vasudeva (Vishnu)","Shiva","The Buddha","Mahavira"],
+ ["Ancient India","King Menander's dialogue with the monk Nagasena is recorded in…","Milindapanho","Dipavamsa","Mahavamsa","Jataka tales"],
+ ["Ancient India","Ashvaghosha, who wrote the 'Buddhacharita', lived at the court of…","Kanishka","Ashoka","Harsha","Chandragupta II"],
+ ["Ancient India","Nagarjuna, the Mahayana philosopher, is linked with which school?","Madhyamika","Yogachara","Theravada","Sautrantika"],
+ ["Ancient India","Rudradaman's Junagadh inscription is famous as the first long inscription in…","Sanskrit","Prakrit","Tamil","Greek"],
+ ["Ancient India","The Sudarshana lake repaired by Rudradaman was first built in the time of…","Chandragupta Maurya","Ashoka","Samudragupta","Kanishka"],
+ ["Ancient India","Which Gupta ruler pushed back the Huna (Hun) invasions?","Skandagupta","Samudragupta","Chandragupta I","Budhagupta"],
+ ["Ancient India","Which Gupta ruler is shown playing the veena on his coins?","Samudragupta","Chandragupta II","Kumaragupta I","Skandagupta"],
+ ["Ancient India","Nalanda Mahavihara is believed to have been founded by the Gupta king…","Kumaragupta I","Samudragupta","Chandragupta II","Skandagupta"],
+ ["Ancient India","Harshavardhana wrote which three Sanskrit plays?","Ratnavali, Nagananda and Priyadarshika","Malavikagnimitram, Vikramorvashiyam and Shakuntalam","Mudrarakshasa, Devichandraguptam and Uttararamacharita","Svapnavasavadattam, Charudatta and Urubhanga"],
+ ["Ancient India","Harsha held a great religious assembly every five years at…","Prayag","Kanauj","Thanesar","Nalanda"],
+ ["Ancient India","The Aihole inscription of Pulakeshin II was composed by…","Ravikirti","Harishena","Banabhatta","Kalidasa"],
+ ["Ancient India","Which Pallava king defeated Pulakeshin II and took the title 'Vatapikonda'?","Narasimhavarman I","Mahendravarman I","Narasimhavarman II","Nandivarman II"],
+ ["Ancient India","The Kailasanatha temple at Kanchipuram was built by…","Narasimhavarman II (Rajasimha)","Rajaraja Chola I","Mahendravarman I","Krishna I"],
+ ["Ancient India","The satirical play 'Mattavilasa Prahasana' was written by the Pallava king…","Mahendravarman I","Narasimhavarman I","Nandivarman III","Simhavishnu"],
+ ["Ancient India","In Chola villages, the assembly of brahmin landholders (brahmadeya) was called the…","Sabha","Ur","Nagaram","Nadu"],
+ ["Ancient India","The Uttaramerur inscriptions describe how members were chosen for the…","Chola village sabha","Mauryan council of ministers","Gupta royal court","Pallava army"],
+ ["Ancient India","Which Chola ruler sent a naval expedition against Srivijaya in South-East Asia?","Rajendra I","Rajaraja I","Kulottunga I","Parantaka I"],
+ ["Ancient India","Rajendra I built a new Chola capital called…","Gangaikondacholapuram","Thanjavur","Uraiyur","Kaveripattinam"],
+ ["Ancient India","The Pala dynasty began when the nobles of Bengal chose as king…","Gopala","Dharmapala","Devapala","Shashanka"],
+ ["Ancient India","The 'Kavirajamarga', an early Kannada work on poetics, is linked with the Rashtrakuta king…","Amoghavarsha I","Krishna I","Dantidurga","Govinda III"],
+ ["Ancient India","Arrange in time order:\n1. Kushanas\n2. Mauryas\n3. Harshavardhana\n4. Guptas","2, 1, 4, 3","1, 2, 4, 3","2, 4, 1, 3","4, 2, 1, 3"],
+ ["Ancient India","The capital of the Mahajanapada of Avanti was…","Ujjayini","Kaushambi","Shravasti","Champa"],
+ ["Ancient India","Kaushambi was the capital of which Mahajanapada?","Vatsa","Kosala","Avanti","Kuru"],
+ ["Ancient India","Shravasti was a capital of which Mahajanapada?","Kosala","Vatsa","Magadha","Anga"],
+ ["Ancient India","In Mauryan administration, the 'samaharta' was in charge of…","Collecting revenue","The army","Foreign affairs","Justice"],
+ ["Ancient India","Patanjali's 'Mahabhashya' is a commentary on…","Panini's grammar","The Arthashastra","The Yoga Sutras","The Rigveda"],
+ ["Ancient India","The ancient port of Muziris, which traded with Rome, was in present-day…","Kerala","Tamil Nadu","Gujarat","Odisha"],
+ ["Ancient India","Arikamedu, where Roman pottery and coins were found, is near…","Puducherry","Kochi","Visakhapatnam","Mangaluru"],
+ ["Ancient India","Consider:\n1. Some Satavahana coins show ships.\n2. The Kushanas built a large navy for the Bay of Bengal.\nWhich is/are correct?","1 only","2 only","Both 1 and 2","Neither 1 nor 2"],
+ ["Ancient India","The Chinese pilgrim I-Tsing (Yijing) studied for years at…","Nalanda","Taxila","Vikramashila","Valabhi"],
+ ["Ancient India","Xuanzang's account of his travels is known as…","Si-yu-ki","Fo-kuo-ki","Rihla","Indica"],
+ ["Ancient India","The Lomas Rishi cave, an early rock-cut cave, is in the…","Barabar hills, Bihar","Western Ghats","Nilgiri hills","Satpura range"],
+ ["Ancient India","Mauryan polish, a mirror-like shine on stone, is seen on the…","Didarganj Yakshi","Dancing Girl of Mohenjo-daro","Gommateshwara statue","Bodhisattva paintings of Ajanta"],
+ ["Ancient India","Most of the famous Ajanta paintings belong to the time of the…","Vakatakas (Gupta age)","Mauryas","Cholas","Mughals"],
+ ["Ancient India","The group of monuments at Pattadakal was built mainly by the…","Chalukyas of Badami","Rashtrakutas only","Hoysalas","Kakatiyas"],
+ ["Ancient India","In Sangam texts, the 'Muvendar' (three crowned kings) were the…","Cheras, Cholas and Pandyas","Pallavas, Cholas and Chalukyas","Satavahanas, Kushanas and Shakas","Cheras, Pallavas and Kadambas"],
+
+ /* ---- Medieval India ---- */
+ ["Medieval India","Which Sultan introduced the silver 'tanka' and copper 'jital' coins?","Iltutmish","Balban","Alauddin Khalji","Muhammad bin Tughlaq"],
+ ["Medieval India","Which Delhi Sultan received a letter of investiture from the Abbasid Caliph in 1229?","Iltutmish","Aibak","Balban","Razia Sultan"],
+ ["Medieval India","Which Sultan brought in the court customs of 'sijda' and 'paibos'?","Balban","Iltutmish","Alauddin Khalji","Firoz Shah Tughlaq"],
+ ["Medieval India","The Diwan-i-Kohi, a department of agriculture, was set up by…","Muhammad bin Tughlaq","Firoz Shah Tughlaq","Alauddin Khalji","Sikandar Lodi"],
+ ["Medieval India","The Diwan-i-Khairat, a department of charity, was set up by…","Firoz Shah Tughlaq","Muhammad bin Tughlaq","Balban","Iltutmish"],
+ ["Medieval India","Branding of horses (dagh) and descriptive rolls of soldiers (huliya/chehra) were started by…","Alauddin Khalji","Balban","Iltutmish","Firoz Shah Tughlaq"],
+ ["Medieval India","Ibn Battuta's travel account is called the…","Rihla","Kitab-ul-Hind","Tarikh-i-Firoz Shahi","Tabaqat-i-Nasiri"],
+ ["Medieval India","The 'Tabaqat-i-Nasiri' was written by…","Minhaj-us-Siraj","Ziauddin Barani","Amir Khusrau","Hasan Nizami"],
+ ["Medieval India","Ziauddin Barani wrote…","Tarikh-i-Firoz Shahi","Tabaqat-i-Nasiri","Tuzuk-i-Baburi","Futuh-us-Salatin"],
+ ["Medieval India","Who founded the Sayyid dynasty?","Khizr Khan","Bahlul Lodi","Mubarak Shah","Alam Shah"],
+ ["Medieval India","Arrange the Delhi Sultanate dynasties in order:\n1. Tughlaq\n2. Lodi\n3. Khalji\n4. Sayyid","3, 1, 4, 2","1, 3, 4, 2","3, 1, 2, 4","3, 4, 1, 2"],
+ ["Medieval India","Alauddin Khalji captured Ranthambore from…","Hammir Dev","Rana Ratan Singh","Rana Sanga","Prithviraj Chauhan"],
+ ["Medieval India","The Suhrawardi Sufi order was established in India by…","Bahauddin Zakariya","Moinuddin Chishti","Nizamuddin Auliya","Sheikh Ahmad Sirhindi"],
+ ["Medieval India","Sheikh Ahmad Sirhindi, a critic of Akbar's religious policy, belonged to which order?","Naqshbandi","Chishti","Suhrawardi","Qadiri"],
+ ["Medieval India","Sher Shah Suri's tomb is at…","Sasaram","Delhi","Agra","Chunar"],
+ ["Medieval India","Arrange these battles in time order:\n1. Haldighati\n2. Khanwa\n3. Second Battle of Panipat\n4. Chausa","2, 4, 3, 1","4, 2, 3, 1","2, 3, 4, 1","2, 4, 1, 3"],
+ ["Medieval India","Humayun regained Delhi in 1555 after winning the Battle of…","Sirhind","Kannauj","Chausa","Ghaghra"],
+ ["Medieval India","Akbar's 'Mahzar' decree of 1579 gave him the power to…","Decide on disputed religious questions","Collect jizya","Appoint governors","Mint gold coins"],
+ ["Medieval India","Which of these was NOT one of Akbar's 'Navaratnas'?","Amir Khusrau","Birbal","Todar Mal","Abdul Rahim Khan-i-Khanan"],
+ ["Medieval India","Who translated the Baburnama from Turkish into Persian?","Abdul Rahim Khan-i-Khanan","Abul Fazl","Faizi","Badauni"],
+ ["Medieval India","Akbar's land revenue system based on the average produce of ten years is called…","Dahsala","Batai","Nasaq","Kankut"],
+ ["Medieval India","The Ain-i-Akbari is the third volume of…","The Akbarnama","The Baburnama","The Padshahnama","The Tuzuk-i-Jahangiri"],
+ ["Medieval India","Badauni's history, critical of Akbar, is called…","Muntakhab-ut-Tawarikh","Tabaqat-i-Akbari","Iqbalnama","Akbarnama"],
+ ["Medieval India","The practice of 'jharokha darshan' (appearing to the public at a balcony) was started by…","Akbar","Babur","Jahangir","Aurangzeb"],
+ ["Medieval India","The illustrated 'Hamzanama' was produced in the studio of…","Akbar","Jahangir","Shah Jahan","Aurangzeb"],
+ ["Medieval India","Ustad Mansur, a painter in Jahangir's court, was famous for painting…","Birds and animals","Battle scenes","Portraits of Europeans","Maps"],
+ ["Medieval India","The 'Padshahnama', the official history of Shah Jahan's reign, was written by…","Abdul Hamid Lahori","Abul Fazl","Mutamad Khan","Khafi Khan"],
+ ["Medieval India","In the Battle of Samugarh (1658), Aurangzeb defeated…","Dara Shikoh","Shah Shuja","Murad Bakhsh","Shah Jahan"],
+ ["Medieval India","Dara Shikoh's Persian translation of the Upanishads is called…","Sirr-i-Akbar","Majma-ul-Bahrain","Razmnama","Tuti-nama"],
+ ["Medieval India","Aurangzeb died in 1707 at…","Ahmednagar","Delhi","Aurangabad","Agra"],
+ ["Medieval India","Shivaji killed the Bijapur general Afzal Khan in 1659 at…","Pratapgarh","Purandar","Raigad","Torna"],
+ ["Medieval India","The Treaty of Purandar (1665) was signed between Shivaji and…","Raja Jai Singh","Shaista Khan","Afzal Khan","Aurangzeb in person"],
+ ["Medieval India","Which Peshwa first made the office of Peshwa powerful and hereditary?","Balaji Vishwanath","Baji Rao I","Balaji Baji Rao","Madhav Rao I"],
+ ["Medieval India","'Chauth', collected by the Marathas, was…","One-fourth of the land revenue","One-tenth of the land revenue","A tax on salt","A pilgrim tax"],
+ ["Medieval India","Which Sikh leader was executed in Delhi in 1716 by the Mughals?","Banda Singh Bahadur","Guru Tegh Bahadur","Ranjit Singh","Jassa Singh Ahluwalia"],
+ ["Medieval India","Nadir Shah defeated the Mughal emperor Muhammad Shah at the Battle of…","Karnal (1739)","Panipat (1761)","Plassey (1757)","Samugarh (1658)"],
+ ["Medieval India","The Mughal farman of 1717 that gave the English duty-free trade in Bengal was issued by…","Farrukhsiyar","Aurangzeb","Bahadur Shah I","Muhammad Shah"],
+ ["Medieval India","Who wrote the Awadhi poem 'Padmavat'?","Malik Muhammad Jayasi","Tulsidas","Amir Khusrau","Kabir"],
+ ["Medieval India","Guru Nanak was born at Talwandi, now called…","Nankana Sahib","Kartarpur","Anandpur Sahib","Goindwal"],
+ ["Medieval India","Lal Ded (Lalleshwari) was a woman saint-poet of…","Kashmir","Karnataka","Maharashtra","Bengal"],
+ ["Medieval India","Andal was a woman saint among the…","Alvars","Nayanars","Virashaivas","Varkaris"],
+ ["Medieval India","Karaikkal Ammaiyar was a woman saint among the…","Nayanars","Alvars","Varkaris","Sufis"],
+ ["Medieval India","Akka Mahadevi was a Virashaiva saint-poet from…","Karnataka","Tamil Nadu","Kerala","Andhra Pradesh"],
+ ["Medieval India","Madhvacharya propounded which philosophy?","Dvaita","Advaita","Vishishtadvaita","Shuddhadvaita"],
+ ["Medieval India","Vallabhacharya propounded which philosophy?","Shuddhadvaita","Dvaita","Dvaitadvaita","Advaita"],
+ ["Medieval India","In the Vijayanagara Empire, 'amara-nayakas' were…","Military commanders given territories to govern","Temple priests","Foreign merchants","Village headmen elected by the people"],
+ ["Medieval India","Arrange the dynasties of Vijayanagara in order:\n1. Tuluva\n2. Sangama\n3. Aravidu\n4. Saluva","2, 4, 1, 3","2, 1, 4, 3","4, 2, 1, 3","2, 4, 3, 1"],
+ ["Medieval India","Krishnadeva Raya belonged to which Vijayanagara dynasty?","Tuluva","Sangama","Saluva","Aravidu"],
+ ["Medieval India","Who first surveyed the ruins of Hampi in 1800 and became the first Surveyor General of India?","Colin Mackenzie","Alexander Cunningham","James Prinsep","William Lambton"],
+ ["Medieval India","Which Portuguese traveller left a detailed account of Vijayanagara under Krishnadeva Raya?","Domingo Paes","Vasco da Gama","Francisco de Almeida","Afonso de Albuquerque"],
+ ["Medieval India","The Persian ambassador who described Vijayanagara in the 15th century was…","Abdur Razzaq","Ibn Battuta","Al-Biruni","Nicolo de Conti"],
+ ["Medieval India","Consider:\n1. François Bernier believed there was no private property in land in Mughal India.\n2. Bernier praised the Mughal system as better than that of Europe.\nWhich is/are correct?","1 only","2 only","Both 1 and 2","Neither 1 nor 2"],
+ ["Medieval India","Who founded the independent state of Hyderabad in 1724?","Nizam-ul-Mulk Asaf Jah","Murshid Quli Khan","Saadat Khan","Alivardi Khan"],
+ ["Medieval India","Who founded the autonomous state of Awadh in the 18th century?","Saadat Khan Burhan-ul-Mulk","Safdar Jang","Shuja-ud-Daulah","Asaf-ud-Daulah"],
+ ["Medieval India","Who made Bengal practically independent of the Mughals in the early 18th century?","Murshid Quli Khan","Siraj-ud-Daulah","Mir Jafar","Shuja-ud-Din"],
+ ["Medieval India","Under Suraj Mal, the Jats built a strong state centred at…","Bharatpur","Mathura","Alwar","Jaipur"],
+ ["Medieval India","Raja Man Singh Tomar of Gwalior is known as a great patron of which music style?","Dhrupad","Khayal","Thumri","Qawwali"],
+ ["Medieval India","The tomb of Itimad-ud-Daulah at Agra was built by…","Nur Jahan","Jahangir","Shah Jahan","Mumtaz Mahal"],
+ ["Medieval India","Akbar's tomb is at…","Sikandra","Fatehpur Sikri","Lahore","Delhi"],
+ ["Medieval India","Jahangir's tomb is at…","Shahdara, Lahore","Agra","Delhi","Kashmir"],
+ ["Medieval India","The Mughal stone inlay work seen on the Taj Mahal is called…","Pietra dura","Fresco","Bidriware","Mosaic tile (kashi)"],
+ ["Medieval India","The Mughal four-part garden plan is called…","Char bagh","Hasht bihisht","Baradari","Diwan-i-Khas"],
+ ["Medieval India","The famous 'Bani Thani' painting belongs to which school?","Kishangarh","Kangra","Mughal","Basohli"],
+ ["Medieval India","The Modhera Sun Temple in Gujarat was built under the…","Solankis (Chalukyas of Gujarat)","Paramaras","Chandelas","Pratiharas"],
+ ["Medieval India","Who was the 'Raja Bhoja' famous in legends?","A Paramara king of Malwa","A Chola king","A Pala king of Bengal","A Rajput king of Mewar"],
+ ["Medieval India","Who wrote the 'Prithviraj Raso' about Prithviraj Chauhan?","Chand Bardai","Jayanaka","Kalhana","Somadeva"],
+ ["Medieval India","Which Mughal emperor wrote the 'Tuzuk' in Persian and was fond of natural history?","Jahangir","Babur","Humayun","Aurangzeb"],
+ ["Medieval India","The Sikh Guru who built Amritsar's Harmandir Sahib and placed the Adi Granth there was…","Guru Arjan Dev","Guru Ram Das","Guru Amar Das","Guru Har Gobind"],
+ ["Medieval India","The Akal Takht was set up by…","Guru Har Gobind","Guru Arjan Dev","Guru Gobind Singh","Guru Tegh Bahadur"],
+
+ /* ---- Modern India ---- */
+ ["Modern India","The Battle of Wandiwash (1760) was fought between…","The British and the French","The British and the Marathas","The French and the Dutch","The Marathas and the Afghans"],
+ ["Modern India","Arrange in time order:\n1. Battle of Buxar\n2. Battle of Plassey\n3. Third Battle of Panipat\n4. Battle of Wandiwash","2, 4, 3, 1","2, 3, 4, 1","4, 2, 3, 1","2, 4, 1, 3"],
+ ["Modern India","The Treaty of Salbai (1782) ended the…","First Anglo-Maratha War","Second Anglo-Mysore War","Third Anglo-Maratha War","First Anglo-Sikh War"],
+ ["Modern India","The Treaty of Mangalore (1784) ended the…","Second Anglo-Mysore War","First Anglo-Mysore War","Third Anglo-Mysore War","First Anglo-Maratha War"],
+ ["Modern India","By the Treaty of Bassein (1802), Peshwa Baji Rao II accepted…","The Subsidiary Alliance","The Doctrine of Lapse","The Permanent Settlement","Dual government"],
+ ["Modern India","The Treaty of Amritsar (1809) was signed between the British and…","Ranjit Singh","Dalip Singh","Gulab Singh","Kharak Singh"],
+ ["Modern India","Pitt's India Act (1784) set up the…","Board of Control","Supreme Court at Calcutta","Indian Civil Service","Governor-General's council"],
+ ["Modern India","Which Act changed the title 'Governor-General of Bengal' to 'Governor-General of India'?","Charter Act of 1833","Regulating Act of 1773","Charter Act of 1813","Government of India Act of 1858"],
+ ["Modern India","Which Act opened the civil services to open competition?","Charter Act of 1853","Charter Act of 1833","Indian Councils Act of 1861","Charter Act of 1813"],
+ ["Modern India","Who was the first Indian to join the Indian Civil Service (1863)?","Satyendranath Tagore","Surendranath Banerjee","R.C. Dutt","Dwarkanath Tagore"],
+ ["Modern India","The Government of India Act, 1858 created the post of…","Secretary of State for India","Governor-General of India","Viceroy's Executive Council","Board of Control"],
+ ["Modern India","Who founded the Asiatic Society of Bengal in 1784?","William Jones","Warren Hastings","Charles Wilkins","H.T. Colebrooke"],
+ ["Modern India","Fort William College at Calcutta was set up in 1800 by…","Lord Wellesley","Lord Cornwallis","Warren Hastings","Lord Minto"],
+ ["Modern India","The Paika rebellion of 1817 took place in…","Odisha","Bengal","Assam","Bihar"],
+ ["Modern India","The Faraizi movement in Bengal was founded by…","Haji Shariatullah","Syed Ahmad of Rae Bareli","Titu Mir","Dudu Miyan"],
+ ["Modern India","The Wahabi movement in India was led by…","Syed Ahmad of Rae Bareli","Sir Syed Ahmad Khan","Haji Shariatullah","Maulana Mohammad Ali"],
+ ["Modern India","The Kuka (Namdhari) movement in Punjab was led by…","Baba Ram Singh","Baba Dayal Das","Bhai Maharaj Singh","Baba Kharak Singh"],
+ ["Modern India","The Deccan Riots of 1875 were mainly directed against…","Moneylenders (sahukars)","Indigo planters","Zamindars of Bengal","Railway officials"],
+ ["Modern India","Who led the rebels in Delhi as their commander in 1857?","Bakht Khan","Nana Saheb","Kunwar Singh","Khan Bahadur Khan"],
+ ["Modern India","Maulvi Ahmadullah Shah was a leader of the 1857 revolt at…","Faizabad","Bareilly","Kanpur","Jhansi"],
+ ["Modern India","Who first called the revolt of 1857 'the First War of Indian Independence'?","V.D. Savarkar","Jawaharlal Nehru","Karl Marx","R.C. Majumdar"],
+ ["Modern India","The Child Marriage Restraint Act of 1929 is better known as the…","Sarda Act","Age of Consent Act","Hindu Widow Remarriage Act","Special Marriage Act"],
+ ["Modern India","The Age of Consent Act of 1891 followed the campaign of…","Behramji Malabari","Raja Ram Mohan Roy","Ishwar Chandra Vidyasagar","Keshab Chandra Sen"],
+ ["Modern India","The first full (synchronous) census of India was held in 1881 under…","Lord Ripon","Lord Mayo","Lord Curzon","Lord Lytton"],
+ ["Modern India","At the Delhi Durbar of 1877, Queen Victoria was proclaimed…","Empress of India","Queen of Great Britain and India only","Protector of the Princes","Emperor of Hindustan"],
+ ["Modern India","Which Viceroy passed the Ancient Monuments Preservation Act, 1904?","Lord Curzon","Lord Minto","Lord Ripon","Lord Lytton"],
+ ["Modern India","The East India Association was founded in London in 1866 by…","Dadabhai Naoroji","W.C. Bonnerjee","A.O. Hume","Pherozeshah Mehta"],
+ ["Modern India","The Poona Sarvajanik Sabha (1870) is linked with…","M.G. Ranade","Bal Gangadhar Tilak","G.K. Gokhale","Jyotirao Phule"],
+ ["Modern India","At which Congress session (1906) did Dadabhai Naoroji declare 'Swaraj' as the goal?","Calcutta","Surat","Benares","Lahore"],
+ ["Modern India","Tilak's English newspaper was…","The Mahratta","The Bengalee","Young India","The Leader"],
+ ["Modern India","In the Alipore bomb case (1908), the accused Aurobindo Ghosh was defended by…","C.R. Das","Motilal Nehru","M.A. Jinnah","Tej Bahadur Sapru"],
+ ["Modern India","The bomb attack on Viceroy Hardinge in Delhi in 1912 was planned by…","Rash Behari Bose","Bagha Jatin","Khudiram Bose","Sachindranath Sanyal"],
+ ["Modern India","The Vernacular Press Act of 1878 was modelled on the…","Irish Press Laws","French censorship laws","Licensing Act of 1823","US Sedition Act"],
+ ["Modern India","The first printing press in India was brought to Goa in the mid-1500s by…","Portuguese missionaries","Dutch traders","Danish missionaries at Serampore","The English East India Company"],
+ ["Modern India","Raja Ram Mohan Roy published which Bengali weekly from 1821?","Sambad Kaumudi","Samachar Chandrika","Bengal Gazette","Amrita Bazar Patrika"],
+ ["Modern India","The first cotton mill in Bombay came up in…","1854","1818","1880","1905"],
+ ["Modern India","The first jute mill in India was set up in 1855 at…","Rishra, Bengal","Kanpur","Ahmedabad","Surat"],
+ ["Modern India","TISCO began producing steel in 1912 at…","Jamshedpur","Bhilai","Bokaro","Durgapur"],
+
+ /* ---- Freedom struggle ---- */
+ ["Freedom struggle","Consider:\n1. The Swadeshi Movement began in response to the partition of Bengal.\n2. The All-India Muslim League was founded at Dhaka in 1906.\nWhich is/are correct?","Both 1 and 2","1 only","2 only","Neither 1 nor 2"],
+ ["Freedom struggle","Arrange in time order:\n1. Surat split\n2. Morley-Minto Reforms\n3. Partition of Bengal\n4. Founding of the Muslim League","3, 4, 1, 2","4, 3, 1, 2","3, 1, 4, 2","3, 4, 2, 1"],
+ ["Freedom struggle","The ship 'Komagata Maru' carrying Indian migrants was turned back in 1914 from…","Vancouver, Canada","San Francisco, USA","Singapore","Durban, South Africa"],
+ ["Freedom struggle","Gandhi's Tolstoy Farm was set up near…","Johannesburg","Durban","Cape Town","Pietermaritzburg"],
+ ["Freedom struggle","The Non-Cooperation programme was first adopted at a special Congress session in September 1920 at…","Calcutta","Nagpur","Amritsar","Ahmedabad"],
+ ["Freedom struggle","The only Congress session presided over by Gandhi was at…","Belgaum (1924)","Lahore (1929)","Karachi (1931)","Haripura (1938)"],
+ ["Freedom struggle","Who presided over the Haripura session of Congress (1938)?","Subhas Chandra Bose","Jawaharlal Nehru","Maulana Azad","Rajendra Prasad"],
+ ["Freedom struggle","At the Tripuri session (1939), Subhas Chandra Bose defeated Gandhi's candidate…","Pattabhi Sitaramayya","Rajendra Prasad","J.B. Kripalani","Vallabhbhai Patel"],
+ ["Freedom struggle","The Congress Socialist Party (1934) was founded by Jayaprakash Narayan and…","Acharya Narendra Dev","Subhas Chandra Bose","M.N. Roy","Sardar Patel"],
+ ["Freedom struggle","Who was the first president of the All India Kisan Sabha (1936)?","Swami Sahajanand Saraswati","N.G. Ranga","Jayaprakash Narayan","Baba Ramchandra"],
+ ["Freedom struggle","Who was the first president of the All India Trade Union Congress (1920)?","Lala Lajpat Rai","N.M. Joshi","V.V. Giri","S.A. Dange"],
+ ["Freedom struggle","The Communist Party of India was first formed in 1920 at Tashkent by…","M.N. Roy","S.A. Dange","Muzaffar Ahmad","P.C. Joshi"],
+ ["Freedom struggle","Who coined the word 'Pakistan' in 1933?","Choudhry Rahmat Ali","Muhammad Iqbal","M.A. Jinnah","Liaquat Ali Khan"],
+ ["Freedom struggle","Muhammad Iqbal proposed a Muslim state in north-west India in his 1930 address at…","Allahabad","Lahore","Lucknow","Aligarh"],
+ ["Freedom struggle","The 'C.R. Formula' of 1944 was put forward by…","C. Rajagopalachari","C.R. Das","C.R. Reddy","C.R. Attlee"],
+ ["Freedom struggle","The Simla Conference of 1945 was called by Viceroy…","Lord Wavell","Lord Linlithgow","Lord Mountbatten","Lord Willingdon"],
+ ["Freedom struggle","The 'August Offer' of 1940 was made by Viceroy…","Lord Linlithgow","Lord Wavell","Lord Irwin","Lord Willingdon"],
+ ["Freedom struggle","The Communal Award of 1932 was announced by…","Ramsay MacDonald","Winston Churchill","Lord Irwin","Samuel Hoare"],
+ ["Freedom struggle","Arrange in time order:\n1. Poona Pact\n2. Simon Commission\n3. Cripps Mission\n4. Rowlatt Act","4, 2, 1, 3","2, 4, 1, 3","4, 1, 2, 3","4, 2, 3, 1"],
+ ["Freedom struggle","Arrange in time order:\n1. Champaran Satyagraha\n2. Chauri Chaura\n3. Lucknow Pact\n4. Jallianwala Bagh","3, 1, 4, 2","1, 3, 4, 2","3, 4, 1, 2","1, 4, 3, 2"],
+ ["Freedom struggle","Consider:\n1. The Cripps Mission offered dominion status after the war.\n2. Gandhi called the Cripps offer 'a post-dated cheque'.\nWhich is/are correct?","Both 1 and 2","1 only","2 only","Neither 1 nor 2"],
+ ["Freedom struggle","Consider:\n1. The Gandhi-Irwin Pact was signed before the Second Round Table Conference.\n2. The Congress took part in the First Round Table Conference.\nWhich is/are correct?","1 only","2 only","Both 1 and 2","Neither 1 nor 2"],
+ ["Freedom struggle","Consider:\n1. The Government of India Act, 1935 brought in provincial autonomy.\n2. Its proposed all-India federation never came into force.\nWhich is/are correct?","Both 1 and 2","1 only","2 only","Neither 1 nor 2"],
+ ["Freedom struggle","Consider:\n1. The Hindustan Socialist Republican Association was founded in 1928.\n2. Bhagat Singh was one of its members.\nWhich is/are correct?","Both 1 and 2","1 only","2 only","Neither 1 nor 2"],
+ ["Freedom struggle","Jatin Das died in 1929 after a long hunger strike in…","Lahore jail","Cellular Jail, Andaman","Yerwada jail","Alipore jail"],
+ ["Freedom struggle","Who killed Curzon Wyllie in London in 1909?","Madan Lal Dhingra","Udham Singh","V.D. Savarkar","Shyamji Krishna Varma"],
+ ["Freedom struggle","The 'Prati Sarkar' (parallel government) during the Quit India Movement was set up in…","Satara","Ballia","Tamluk","Talcher"],
+ ["Freedom struggle","The Jatiya Sarkar during the Quit India Movement was set up at…","Tamluk (Midnapore)","Satara","Ballia","Patna"],
+ ["Freedom struggle","In the interim government of 1946, who was Vice-President of the Viceroy's Executive Council, in effect its leader?","Jawaharlal Nehru","M.A. Jinnah","Liaquat Ali Khan","Sardar Patel"],
+ ["Freedom struggle","Who was the temporary President at the first meeting of the Constituent Assembly (9 December 1946)?","Sachchidananda Sinha","Rajendra Prasad","B.R. Ambedkar","H.C. Mookerjee"],
+ ["Freedom struggle","The Objectives Resolution in the Constituent Assembly was moved by…","Jawaharlal Nehru","B.R. Ambedkar","Rajendra Prasad","Sardar Patel"],
+ ["Freedom struggle","The Constitution of India was adopted by the Constituent Assembly on…","26 November 1949","26 January 1950","15 August 1947","9 December 1946"],
+ ["Freedom struggle","Who was the constitutional adviser to the Constituent Assembly?","B.N. Rau","K.M. Munshi","Alladi Krishnaswami Ayyar","N. Gopalaswami Ayyangar"],
+ ["Freedom struggle","The Indian Independence Act was passed by the British Parliament in…","July 1947","June 1947","August 1946","January 1948"],
+ ["Freedom struggle","Who signed the Instrument of Accession for Jammu and Kashmir in October 1947?","Maharaja Hari Singh","Sheikh Abdullah","Karan Singh","Maharaja Gulab Singh"],
+ ["Freedom struggle","Hyderabad was merged into India in 1948 through…","Operation Polo","Operation Vijay","A plebiscite","The Instrument of Accession signed in 1947"],
+ ["Freedom struggle","Which princely state joined India after a plebiscite in February 1948?","Junagadh","Hyderabad","Travancore","Bhopal"],
+ ["Freedom struggle","Who chaired the States Reorganisation Commission (1953)?","Fazl Ali","K.M. Panikkar","H.N. Kunzru","S.K. Dhar"],
+ ["Freedom struggle","Potti Sriramulu died fasting for the creation of which state?","Andhra","Tamil Nadu","Karnataka","Kerala"],
+ ["Freedom struggle","Goa was freed from Portuguese rule in 1961 through…","Operation Vijay","Operation Polo","Operation Blue Star","A plebiscite"],
+ ["Freedom struggle","Who said 'At the stroke of the midnight hour, when the world sleeps, India will awake to life and freedom'?","Jawaharlal Nehru","Mahatma Gandhi","Sardar Patel","Rajendra Prasad"],
+ ["Freedom struggle","Who warned in 1949 that Indians must give up the 'grammar of anarchy'?","B.R. Ambedkar","Jawaharlal Nehru","Sardar Patel","Rajendra Prasad"],
+ ["Freedom struggle","Consider:\n1. Ambedkar was Chairman of the Drafting Committee.\n2. Ambedkar was also the first Law Minister of independent India.\nWhich is/are correct?","Both 1 and 2","1 only","2 only","Neither 1 nor 2"],
+ ["Freedom struggle","The Indian flag was adopted by the Constituent Assembly on…","22 July 1947","15 August 1947","26 January 1950","24 January 1950"],
+
+ /* ---- World history ---- */
+ ["World history","The French poor of the cities, who wore long trousers instead of knee breeches, were called…","Sans-culottes","Jacobins","Girondins","Émigrés"],
+ ["World history","Who wrote the 'Declaration of the Rights of Woman and the Female Citizen' (1791)?","Olympe de Gouges","Mary Wollstonecraft","Marie Antoinette","Madame Roland"],
+ ["World history","After the fall of the Jacobins, France was run by a five-member executive called the…","Directory","Convention","Consulate","Estates-General"],
+ ["World history","Slavery in the French colonies was finally abolished in…","1848","1794","1804","1815"],
+ ["World history","The French national anthem 'La Marseillaise' was composed by…","Roget de L'Isle","Rousseau","Voltaire","Victor Hugo"],
+ ["World history","On the Gregorian calendar, the 'October Revolution' took place on…","7 November 1917","25 October 1917","1 May 1917","9 January 1905"],
+ ["World history","The Russian Social Democratic party split into Bolsheviks and Mensheviks in…","1903","1898","1905","1917"],
+ ["World history","Lenin's New Economic Policy was brought in during…","1921","1917","1928","1914"],
+ ["World history","The Enabling Act of 1933 gave Hitler…","Power to rule by decree","Command of the Russian front","Control of Austria","A seat in the League of Nations"],
+ ["World history","Who co-wrote 'The Communist Manifesto' with Karl Marx?","Friedrich Engels","Vladimir Lenin","Robert Owen","Louis Blanc"],
+ ["World history","The 'Zollverein' (1834) in the German states was a…","Customs union","Military alliance","Workers' union","Parliament"],
+ ["World history","The Treaty of Constantinople (1832) recognised which country as independent?","Greece","Italy","Belgium","Poland"],
+ ["World history","Which German philosopher said true German culture lay among the common people (das volk)?","Johann Gottfried Herder","Hegel","Kant","Bismarck"],
+ ["World history","The female figure 'Marianne' was used to represent…","France","Germany","Italy","Britain"],
+ ["World history","Which cattle disease swept Africa in the 1890s, as described in NCERT?","Rinderpest","Anthrax","Foot-and-mouth disease","Mad cow disease"],
+ ["World history","Which American industrialist made the moving assembly line famous?","Henry Ford","Thomas Edison","Andrew Carnegie","John D. Rockefeller"],
+ ["World history","Some of the earliest known writing comes from which Mesopotamian city?","Uruk","Babylon","Ur","Nineveh"],
+ ["World history","Genghis Khan's code of law was called the…","Yasa","Sharia","Code of Hammurabi","Digest"],
+ ["World history","Who is called the 'father of humanism' of the Renaissance?","Francesco Petrarch","Dante Alighieri","Erasmus","Machiavelli"],
+ ["World history","Who wrote 'Utopia' (1516)?","Thomas More","Niccolò Machiavelli","Erasmus","Francis Bacon"],
+ ["World history","Commodore Matthew Perry arrived in Japan with warships demanding trade in…","1853","1868","1842","1905"],
+ ["World history","China's May Fourth Movement (1919) protested against the…","Treaty of Versailles terms","Opium trade","Boxer Protocol","Japanese surrender"],
+ ["World history","The British idea that Australia was 'empty land' before they came is called…","Terra nullius","Manifest destiny","Laissez-faire","Lebensraum"],
+ ["World history","The first Indian Forest Act was passed in…","1865","1878","1927","1806"],
+ ["World history","Who led the Bastar rebellion of 1910?","Gunda Dhur","Birsa Munda","Alluri Sitarama Raju","Tantia Bhil"],
+ ["World history","The Saminist movement against Dutch forest control took place in…","Java","Sumatra","Malaya","Borneo"],
+ ["World history","In NCERT, the Dhangars are a pastoral community of…","Maharashtra","Rajasthan","Himachal Pradesh","Karnataka's coast"],
+ ["World history","The Gaddi shepherds, who move between summer and winter pastures, are from…","Himachal Pradesh","Rajasthan","Gujarat","Maharashtra"],
+ ["World history","Arrange in time order:\n1. Unification of Germany\n2. Congress of Vienna\n3. French Revolution\n4. Unification of Italy (kingdom proclaimed)","3, 2, 4, 1","3, 2, 1, 4","2, 3, 4, 1","3, 4, 2, 1"],
+ ["World history","Arrange in time order:\n1. Russian Revolution\n2. Great Depression begins\n3. Hitler becomes Chancellor\n4. Treaty of Versailles","1, 4, 2, 3","4, 1, 2, 3","1, 2, 4, 3","1, 4, 3, 2"],
+ ["World history","The Jacobin club got its name from…","A former convent of St Jacob in Paris","Its founder Jacob Delacroix","A Jacobean English king","The Latin word for 'equality'"],
+ ["World history","Who said 'When France sneezes, the rest of Europe catches cold'?","Metternich","Bismarck","Napoleon","Mazzini"],
+ ["World history","The Holy Roman Emperor who was humbled at Canossa (1077) by the Pope was…","Henry IV","Charlemagne","Frederick Barbarossa","Otto I"],
+ ["World history","The Ottoman Turks captured Constantinople in…","1453","1492","1204","1517"],
+];
+EASY.push(
+ ["Ancient India","The Indus people are known for their well-planned cities with…","Covered drains and straight streets","Huge iron gates","Temples with tall towers","Pagodas"],
+ ["Ancient India","Which animal is shown most often on Harappan seals?","Unicorn-like bull","Horse","Camel","Lion"],
+ ["Ancient India","The 'Jataka' tales are stories about the…","Earlier lives of the Buddha","Mughal emperors","Gupta kings","Vedic gods"],
+ ["Ancient India","Buddhist monks lived in monasteries called…","Viharas","Gurukuls","Madrasas","Mathas of the Jainas"],
+ ["Ancient India","Who was Ashoka's grandfather?","Chandragupta Maurya","Bindusara","Bimbisara","Ajatashatru"],
+ ["Ancient India","Who was Ashoka's father?","Bindusara","Chandragupta Maurya","Kunala","Dasharatha"],
+ ["Ancient India","Ancient Indian kings who performed the ashvamedha let loose a…","Horse","Elephant","Bull","Tiger"],
+ ["Ancient India","The famous Ellora cave temple of Kailasa is dedicated to…","Shiva","Vishnu","The Buddha","Mahavira"],
+ ["Ancient India","The Gupta Empire was founded by…","Sri Gupta","Samudragupta","Chandragupta II","Skandagupta"],
+ ["Ancient India","Which Gupta king was the first to take the title 'Maharajadhiraja'?","Chandragupta I","Sri Gupta","Ghatotkacha","Skandagupta"],
+ ["Medieval India","The Quwwat-ul-Islam mosque in Delhi was begun by…","Qutb-ud-din Aibak","Iltutmish","Akbar","Balban"],
+ ["Medieval India","Which Sultan was known as 'Lakh Baksh' for his generosity?","Qutb-ud-din Aibak","Iltutmish","Balban","Firoz Shah Tughlaq"],
+ ["Medieval India","The Mughal dynasty belonged originally to which region?","Central Asia","Arabia","Persia","Anatolia (Turkey)"],
+ ["Medieval India","Akbar's famous minister known for wit and stories was…","Birbal","Todar Mal","Man Singh","Bairam Khan"],
+ ["Medieval India","Shivaji's mother, who shaped his early life, was…","Jijabai","Tarabai","Ahilyabai","Yesubai"],
+ ["Medieval India","Ahilyabai Holkar ruled from…","Maheshwar (Indore state)","Pune","Gwalior","Nagpur"],
+ ["Medieval India","Guru Nanak's teachings are part of which holy book?","Guru Granth Sahib","Bijak","Ramcharitmanas","Gita Govinda"],
+ ["Medieval India","Who wrote the 'Gita Govinda'?","Jayadeva","Kalidasa","Tulsidas","Surdas"],
+ ["Medieval India","Surdas wrote poems mainly in praise of…","Krishna","Rama","Shiva","Durga"],
+ ["Medieval India","Which Mughal emperor was blind in his last years under Maratha and Afghan control?","Shah Alam II","Akbar II","Bahadur Shah I","Muhammad Shah"],
+ ["Modern India","Who was the founder of the Sikh empire in Punjab?","Maharaja Ranjit Singh","Guru Gobind Singh","Banda Bahadur","Dalip Singh"],
+ ["Modern India","The famous Kohinoor diamond was in the treasury of which Sikh ruler before the British took it?","Maharaja Ranjit Singh (later Dalip Singh)","Hyder Ali","Bahadur Shah Zafar","Tipu Sultan"],
+ ["Modern India","Who founded the Brahmo Samaj in 1828?","Raja Ram Mohan Roy","Debendranath Tagore","Keshab Chandra Sen","Dwarkanath Tagore"],
+ ["Modern India","Calcutta was the capital of British India until…","1911","1857","1947","1877"],
+ ["Modern India","Which city became the capital of British India after Calcutta?","Delhi","Bombay","Shimla","Lucknow"],
+ ["Modern India","Kittur Chennamma fought the British in…","Karnataka","Tamil Nadu","Kerala","Maharashtra"],
+ ["Modern India","Who is known as the father of the Indian Constitution?","B.R. Ambedkar","Jawaharlal Nehru","Rajendra Prasad","Sardar Patel"],
+ ["Modern India","Who was the first woman Prime Minister of India?","Indira Gandhi","Sarojini Naidu","Vijaya Lakshmi Pandit","Sucheta Kripalani"],
+ ["Modern India","Who was independent India's first Governor-General of Indian origin?","C. Rajagopalachari","Rajendra Prasad","Sardar Patel","S. Radhakrishnan"],
+ ["Modern India","Who was the first Indian to win a Nobel Prize (1913)?","Rabindranath Tagore","C.V. Raman","Mahatma Gandhi","Mother Teresa"],
+ ["Freedom struggle","'Inquilab Zindabad' was made popular by…","Bhagat Singh and his comrades","Mahatma Gandhi","Jawaharlal Nehru","Sardar Patel"],
+ ["Freedom struggle","Who gave the slogan 'Jai Jawan Jai Kisan'?","Lal Bahadur Shastri","Jawaharlal Nehru","Indira Gandhi","Mahatma Gandhi"],
+ ["Freedom struggle","Who gave the slogan 'Do or Die' during Quit India?","Mahatma Gandhi","Subhas Chandra Bose","Jawaharlal Nehru","Sardar Patel"],
+ ["Freedom struggle","The Cellular Jail, where many freedom fighters were imprisoned, is in…","Port Blair","Lahore","Pune","Mandalay"],
+ ["Freedom struggle","Who is called the 'Mother of the Indian Revolution' for her work abroad?","Madame Bhikaji Cama","Annie Besant","Sarojini Naidu","Aruna Asaf Ali"],
+ ["Freedom struggle","Gandhi's famous experiment with satyagraha first took place in…","South Africa","England","Champaran","Burma"],
+ ["Freedom struggle","Gandhi called his autobiography…","The Story of My Experiments with Truth","Hind Swaraj","Discovery of India","Wings of Fire"],
+ ["Freedom struggle","Which leader was known as 'Deshbandhu'?","C.R. Das","Rajendra Prasad","Lajpat Rai","Bipin Chandra Pal"],
+ ["Freedom struggle","Who was known as 'Lokmanya'?","Bal Gangadhar Tilak","Gopal Krishna Gokhale","Lala Lajpat Rai","Madan Mohan Malaviya"],
+ ["Freedom struggle","Who founded the Banaras Hindu University?","Madan Mohan Malaviya","Lala Lajpat Rai","Sir Syed Ahmad Khan","Rabindranath Tagore"],
+ ["Freedom struggle","Who founded Shantiniketan's Visva-Bharati?","Rabindranath Tagore","Mahatma Gandhi","Sri Aurobindo","Swami Vivekananda"],
+ ["World history","Which empire had Rome as its capital and was ruled by Augustus and his successors?","Roman Empire","Persian Empire","Mongol Empire","Ottoman Empire"],
+ ["World history","Napoleon was the ruler of…","France","Britain","Russia","Spain"],
+ ["World history","The 'Communist Manifesto' was written by Karl Marx and…","Friedrich Engels","Lenin","Stalin","Mao Zedong"],
+ ["World history","Who was the Italian dictator allied with Hitler?","Benito Mussolini","Francisco Franco","Garibaldi","Mazzini"],
+ ["World history","Atomic bombs were dropped on Hiroshima and Nagasaki in…","1945","1939","1942","1950"],
+ ["Art & culture","The Ajanta and Ellora caves are near which city?","Aurangabad (Chhatrapati Sambhajinagar)","Pune","Nagpur","Nashik"],
+ ["Art & culture","Which Mughal building is a UNESCO World Heritage Site in Agra besides the Taj Mahal?","Agra Fort","Red Fort","Humayun's Tomb","Jama Masjid of Delhi"],
+);
+MED.push(
+ ["Ancient India","In NCERT Class 12, the Harappan civilisation is dated mainly to about…","2600 to 1900 BCE","1500 to 500 BCE","600 to 300 BCE","4000 to 3000 BCE"],
+ ["Ancient India","Which Harappan site in Haryana gave evidence of a toy plough?","Banawali","Rakhigarhi","Kalibangan","Mitathal"],
+ ["Ancient India","Harappan seals were mainly used for…","Trade, to mark goods","Paying wages","Religious coins","Making jewellery"],
+ ["Ancient India","Which Harappan site was found by Mortimer Wheeler to have a 'Great Granary' in the citadel?","Mohenjo-daro","Lothal","Kalibangan","Chanhudaro"],
+ ["Ancient India","The Mahabharata in NCERT Class 12 is described as having been compiled over about…","1000 years (c. 500 BCE onwards)","50 years","2000 years","100 years"],
+ ["Ancient India","The critical edition of the Mahabharata was prepared under the leadership of…","V.S. Sukthankar","Rajendralal Mitra","Max Müller","D.D. Kosambi"],
+ ["Ancient India","In the Mahabharata, the Kauravas and Pandavas belonged to which lineage?","Kuru","Ikshvaku","Yadu","Surya"],
+ ["Ancient India","The rule that a person must marry outside their own gotra is called…","Exogamy","Endogamy","Polygyny","Polyandry"],
+ ["Ancient India","Draupadi's marriage to five Pandavas is an example of…","Polyandry","Polygyny","Monogamy","Endogamy"],
+ ["Ancient India","Who wrote the 'Manusmriti' according to tradition?","Manu","Vyasa","Kautilya","Panini"],
+ ["Ancient India","The Sanchi stupa was saved from ruin mainly by the help of the Begums of…","Bhopal","Hyderabad","Awadh","Rampur"],
+ ["Ancient India","Which archaeologist wrote 'The Bhilsa Topes' (1854) on Sanchi and nearby stupas?","Alexander Cunningham","Colin Mackenzie","James Prinsep","John Marshall"],
+ ["Ancient India","The Amaravati stupa was in present-day…","Andhra Pradesh","Madhya Pradesh","Bihar","Odisha"],
+ ["Ancient India","The Ajivikas, Jainas and Buddhists all rejected the authority of the…","Vedas","Kings","Merchants","Gana-sanghas"],
+ ["Ancient India","The 'Sutta Pitaka' contains the Buddha's…","Teachings","Rules for monks","Philosophy only","Biography by Ashvaghosha"],
+ ["Ancient India","The 'Vinaya Pitaka' contains…","Rules for the Buddhist sangha","Jataka stories","Teachings of Mahavira","Hymns to Agni"],
+ ["Ancient India","The Therigatha is a collection of verses by…","Buddhist nuns","Jaina monks","Vedic priests","Tamil kings"],
+ ["Ancient India","Which Buddhist woman, the Buddha's foster mother, was the first woman ordained as a nun?","Mahapajapati Gotami","Yashodhara","Sanghamitra","Amrapali"],
+ ["Ancient India","The Mauryan capital Pataliputra was at the meeting point of the Ganga and the…","Son","Yamuna","Gandak","Kosi"],
+ ["Ancient India","The earliest punch-marked coins in India were mostly made of…","Silver","Gold","Iron","Bronze"],
+ ["Ancient India","Which ruler built the 'Sudarshana' lake, according to Rudradaman's inscription, through his governor Pushyagupta?","Chandragupta Maurya","Ashoka","Bindusara","Rudradaman himself"],
+ ["Ancient India","The 'Periplus of the Erythraean Sea' describes…","Sea trade of the Indian Ocean","Wars of the Mauryas","Life at Nalanda","The Mughal court"],
+ ["Ancient India","Which Satavahana ruler called himself 'destroyer of the Shakas'?","Gautamiputra Satakarni","Simuka","Hala","Vashishthiputra Pulumavi"],
+ ["Ancient India","The 'Gatha Saptashati', a collection of Prakrit poems, is credited to the Satavahana king…","Hala","Simuka","Gautamiputra Satakarni","Yajna Sri Satakarni"],
+ ["Ancient India","Kalidasa's 'Meghaduta' is a poem in which a cloud is sent as a…","Messenger","Warrior","King","Teacher"],
+ ["Ancient India","The Huna ruler who invaded Gupta lands and was known for cruelty was…","Mihirakula","Kanishka","Menander","Rudradaman"],
+ ["Ancient India","Which dynasty ruled from Vengi in Andhra?","Eastern Chalukyas","Pallavas","Kadambas","Gangas"],
+ ["Ancient India","Who founded the Kadamba dynasty of Banavasi?","Mayurasharma","Pulakeshin I","Simhavishnu","Dantidurga"],
+ ["Ancient India","Which Pallava king was a Jaina who later became a Shaiva under Appar's influence?","Mahendravarman I","Narasimhavarman I","Simhavishnu","Nandivarman II"],
+ ["Ancient India","The Rashtrakuta capital was…","Manyakheta","Vatapi","Kanchipuram","Kalyani"],
+ ["Ancient India","Which Pratihara king took the title 'Adivaraha'?","Mihira Bhoja","Nagabhata I","Vatsaraja","Mahendrapala"],
+ ["Medieval India","Who was the Ghurid ruler's slave-general who became Delhi's first Sultan?","Qutb-ud-din Aibak","Iltutmish","Nasir-ud-din Qabacha","Taj-ud-din Yildiz"],
+ ["Medieval India","Razia Sultan was the daughter of…","Iltutmish","Balban","Aibak","Nasir-ud-din Mahmud"],
+ ["Medieval India","Who ruled the Delhi Sultanate the longest among the Tughlaqs?","Firoz Shah Tughlaq","Muhammad bin Tughlaq","Ghiyasuddin Tughlaq","Nasir-ud-din Mahmud"],
+ ["Medieval India","Under the Delhi Sultans, the holders of revenue assignments were called…","Muqtis (iqtadars)","Mansabdars","Zamindars","Amara-nayakas"],
+ ["Medieval India","The 'Hauz Khas' reservoir in Delhi was first built by…","Alauddin Khalji","Firoz Shah Tughlaq","Iltutmish","Sher Shah Suri"],
+ ["Medieval India","The 'Hauz-i-Sultani' tank at Mehrauli was built by…","Iltutmish","Alauddin Khalji","Balban","Aibak"],
+ ["Medieval India","The Mongols attacked Delhi Sultanate heavily during the reigns of Alauddin Khalji and…","Muhammad bin Tughlaq","Firoz Shah Tughlaq","Ibrahim Lodi","Razia Sultan"],
+ ["Medieval India","Who built the Purana Qila in Delhi, begun by Humayun?","Sher Shah Suri","Akbar","Shah Jahan","Ibrahim Lodi"],
+ ["Medieval India","Sher Shah's land revenue system was based on…","Measurement of land","Fixed tribute from zamindars","Crop sharing only","Village elections"],
+ ["Medieval India","Who rebuilt and extended the Grand Trunk Road with sarais along it?","Sher Shah Suri","Akbar","Ashoka","Shah Jahan"],
+ ["Medieval India","Akbar's Rajput general who commanded at Haldighati was…","Raja Man Singh","Raja Todar Mal","Raja Birbal","Rana Amar Singh"],
+ ["Medieval India","Akbar married the daughter of which Rajput ruler of Amber?","Raja Bharmal","Raja Man Singh","Rana Pratap","Raja Uday Singh"],
+ ["Medieval India","Akbar was born at…","Umarkot","Agra","Kabul","Delhi"],
+ ["Medieval India","The Mughal emperor who lost Kandahar to Persia for good in 1649 was…","Shah Jahan","Jahangir","Aurangzeb","Akbar"],
+ ["Medieval India","Which Mughal emperor built the Shalimar Bagh in Srinagar?","Jahangir","Shah Jahan","Akbar","Babur"],
+ ["Medieval India","The Moti Masjid inside the Red Fort, Delhi, was built by…","Aurangzeb","Shah Jahan","Jahangir","Bahadur Shah Zafar"],
+ ["Medieval India","Aurangzeb's daughter, a poet who wrote under the name 'Makhfi', was…","Zeb-un-Nissa","Jahanara","Roshanara","Gauhar Ara"],
+ ["Medieval India","Which of Shah Jahan's daughters looked after him during his imprisonment at Agra?","Jahanara","Roshanara","Gauhar Ara","Zeb-un-Nissa"],
+ ["Medieval India","Who succeeded Shivaji as Maratha king?","Sambhaji","Rajaram","Shahu","Shivaji II"],
+ ["Medieval India","Tarabai led Maratha resistance against Aurangzeb as regent for her son…","Shivaji II","Sambhaji","Shahu","Rajaram"],
+ ["Medieval India","Under the Peshwas, the Maratha capital was at…","Pune","Satara","Raigad","Kolhapur"],
+ ["Medieval India","Which Maratha family ruled from Gwalior?","Scindia (Shinde)","Holkar","Gaekwad","Bhonsle"],
+ ["Medieval India","Which Maratha family ruled from Baroda (Vadodara)?","Gaekwad","Scindia","Holkar","Bhonsle"],
+ ["Medieval India","Which Maratha family ruled from Nagpur?","Bhonsle","Holkar","Scindia","Gaekwad"],
+ ["Medieval India","Guru Gobind Singh's four sons are remembered as the…","Sahibzades","Panj Pyare","Misls","Khalsa sardars"],
+ ["Medieval India","After the Gurus, the Sikhs organised into bands called…","Misls","Gurdwaras","Pargana","Sarkars"],
+ ["Medieval India","Who popularised the 'Ram-Sita' bhakti in north India and wrote in Awadhi?","Tulsidas","Ramananda","Kabir","Raidas"],
+ ["Medieval India","Who was the guru of Kabir according to tradition?","Ramananda","Ramanuja","Vallabhacharya","Namdev"],
+ ["Medieval India","Raidas (Ravidas), a bhakti saint, was by profession a…","Leather worker","Weaver","Tailor","Potter"],
+ ["Medieval India","Kabir was by profession a…","Weaver","Barber","Potter","Leather worker"],
+ ["Medieval India","Tukaram, the Varkari saint, wrote devotional songs called…","Abhangas","Vachanas","Dohas","Ghazals"],
+ ["Medieval India","The Virashaiva saints wrote short poems called…","Vachanas","Abhangas","Dohas","Kirtans"],
+ ["Medieval India","The Sufi 'khanqah' was a…","Hospice where a Sufi master lived with disciples","Royal palace","Fort","Market"],
+ ["Medieval India","Which Sufi saint said to have told a Sultan 'Delhi is still far away' (Hanoz Dilli dur ast)?","Nizamuddin Auliya","Moinuddin Chishti","Baba Farid","Bakhtiyar Kaki"],
+ ["Medieval India","The verses of Baba Farid are included in the…","Guru Granth Sahib","Bijak","Ramcharitmanas","Ain-i-Akbari"],
+ ["Medieval India","The Lodi Garden tombs and the Moth ki Masjid belong to the…","Lodi period","Mughal period","Tughlaq period","Khalji period"],
+ ["Medieval India","Golconda was the capital of which Deccan sultanate?","Qutb Shahi","Adil Shahi","Nizam Shahi","Barid Shahi"],
+ ["Medieval India","Bijapur was the capital of which Deccan sultanate?","Adil Shahi","Qutb Shahi","Imad Shahi","Nizam Shahi"],
+ ["Medieval India","Ahmadnagar was the capital of which Deccan sultanate?","Nizam Shahi","Adil Shahi","Qutb Shahi","Barid Shahi"],
+ ["Medieval India","The Kohinoor diamond is said to have come from the mines of…","Golconda","Kolar","Panna","Bijapur"],
+ ["Modern India","Serampore near Calcutta was a settlement of the…","Danes","The French","The Dutch","The Portuguese"],
+ ["Modern India","The French East India Company's main settlement in India was…","Pondicherry","Goa","Cochin","Surat"],
+ ["Modern India","Who was the French governor who fought the British in the Carnatic wars?","Joseph François Dupleix","Afonso de Albuquerque","Francis Day","Job Charnock"],
+ ["Modern India","The Dutch were defeated by the British at the Battle of…","Bedara (Chinsura), 1759","Plassey, 1757","Wandiwash, 1760","Colachel, 1741"],
+ ["Modern India","At the Battle of Colachel (1741), the Dutch were defeated by…","Travancore under Marthanda Varma","The British","The Marathas","The Mughals"],
+ ["Modern India","Who was the Nawab put on the throne of Bengal by the British after Plassey?","Mir Jafar","Mir Qasim","Najm-ud-Daulah","Alivardi Khan"],
+ ["Modern India","Who founded Calcutta as an English settlement in 1690?","Job Charnock","Robert Clive","Gerald Aungier","Francis Day"],
+ ["Modern India","Madras (Fort St George) was founded by the English in 1639 under…","Francis Day","Job Charnock","Gerald Aungier","Thomas Roe"],
+ ["Modern India","Bombay came to the English as part of the dowry of…","Catherine of Braganza","Queen Victoria","Mary Stuart","Anne Boleyn"],
+ ["Modern India","The Fourth Anglo-Mysore War ended in…","1799","1792","1784","1767"],
+ ["Modern India","The Third Anglo-Maratha War (1817–18) ended with the end of…","The Peshwaship","The Mughal Empire","Sikh rule","Mysore state"],
+ ["Modern India","The Gurkhas were defeated by the British in the Anglo-Nepal War, ending with the Treaty of…","Sugauli (1816)","Salbai (1782)","Gandamak (1879)","Yandabo (1826)"],
+ ["Modern India","The First Anglo-Burmese War ended with the Treaty of…","Yandabo (1826)","Sugauli (1816)","Lahore (1846)","Amritsar (1809)"],
+ ["Modern India","Under the Permanent Settlement, a zamindar's estate could be auctioned under the…","Sunset law","Doctrine of Lapse","Ryotwari rules","Subsidiary Alliance"],
+ ["Modern India","In NCERT Class 12, the rich peasants of Bengal villages who often bought zamindari land were called…","Jotedars","Ryots","Bargadars","Mahajans"],
+ ["Modern India","The Paharias of the Rajmahal hills mainly lived by…","Shifting cultivation and forest produce","Sea trade","Weaving","Mining"],
+ ["Modern India","The Santhals were settled by the British in an area called…","Damin-i-koh","Malabar","Bastar","Terai"],
+ ["Modern India","Francis Buchanan is remembered for…","Detailed surveys of eastern India for the Company","Founding Calcutta","Writing Hind Swaraj","Leading the Ghadar Party"],
+ ["Modern India","In 1857, Bahadur Shah Zafar was declared leader by sepoys who reached Delhi from…","Meerut","Kanpur","Lucknow","Ambala"],
+ ["Modern India","The 'Hill Stations' like Shimla were developed by the British largely for…","Troops and officials in summer","Tea trade only","Indian princes","Missionary schools only"],
+ ["Modern India","Which city was the summer capital of British India?","Shimla","Darjeeling","Ooty","Mussoorie"],
+ ["Modern India","The 'White Town' and 'Black Town' division was seen in which colonial city in NCERT?","Madras","Shimla","Ahmedabad","Lucknow"],
+ ["Modern India","Who wrote 'Gulamgiri' (Slavery) in 1873?","Jyotirao Phule","B.R. Ambedkar","Periyar","Narayana Guru"],
+ ["Modern India","Who founded the Deoband seminary (1867)?","Muhammad Qasim Nanautavi and Rashid Ahmad Gangohi","Sir Syed Ahmad Khan","Maulana Azad","Shah Waliullah"],
+ ["Modern India","The Theosophical Society was founded in New York (1875) by Madame Blavatsky and…","Henry Steel Olcott","Annie Besant","A.O. Hume","William Jones"],
+ ["Modern India","Who founded the Prarthana Samaj (1867) in Bombay?","Atmaram Pandurang","Jyotirao Phule","Debendranath Tagore","Dayanand Saraswati"],
+ ["Modern India","Pandita Ramabai set up a home for widows in Pune called…","Sharada Sadan","Shanti Kunj","Mahila Ashram","Anand Bhavan"],
+ ["Modern India","Who wrote 'Stripurushtulana', criticising the treatment of women?","Tarabai Shinde","Pandita Ramabai","Rassundari Debi","Savitribai Phule"],
+ ["Modern India","Who wrote 'Amar Jiban', one of the first autobiographies in Bengali, by a woman?","Rassundari Debi","Begum Rokeya","Kailashbashini Debi","Sarala Devi"],
+ ["Freedom struggle","The 'Bande Mataram' became the theme song of the…","Swadeshi Movement","Quit India Movement","Khilafat Movement","Salt Satyagraha"],
+ ["Freedom struggle","Who led the Swadeshi movement in the Madras Presidency, starting a shipping company at Tuticorin?","V.O. Chidambaram Pillai","Subramania Bharati","C. Rajagopalachari","S. Satyamurti"],
+ ["Freedom struggle","The Tamil poet who wrote patriotic songs during the Swadeshi period was…","Subramania Bharati","Thiruvalluvar","Bharathidasan","Kamban"],
+ ["Freedom struggle","Who wrote the patriotic song 'Sarfaroshi ki tamanna'?","Bismil Azimabadi","Ram Prasad Bismil","Muhammad Iqbal","Bhagat Singh"],
+ ["Freedom struggle","The Hindustan Republican Association was founded in 1924 mainly by…","Sachindranath Sanyal","Bhagat Singh","Chandra Shekhar Azad","Sukhdev"],
+ ["Freedom struggle","Which British official did Bhagat Singh and Rajguru shoot in 1928, mistaking him for Scott?","J.P. Saunders","Michael O'Dwyer","Curzon Wyllie","Reginald Dyer"],
+ ["Freedom struggle","Who was the young revolutionary from Punjab, hanged at 19 in the Lahore Conspiracy Case of 1915?","Kartar Singh Sarabha","Bhagat Singh","Udham Singh","Sohan Singh Bhakna"],
+ ["Freedom struggle","Who led the women's wing (Rani of Jhansi regiment) of the INA?","Lakshmi Sahgal (Captain Lakshmi)","Aruna Asaf Ali","Usha Mehta","Sucheta Kripalani"],
+ ["Freedom struggle","Who broke the salt law at Dharasana, leading satyagrahis after Gandhi's arrest?","Sarojini Naidu","Kasturba Gandhi","Annie Besant","Kamala Nehru"],
+ ["Freedom struggle","Who led the salt march on the east coast from Trichinopoly to Vedaranyam?","C. Rajagopalachari","K. Kamaraj","E.V. Ramasamy","S. Satyamurti"],
+ ["Freedom struggle","Who led the salt satyagraha in Kerala, marching to Payyanur?","K. Kelappan","E.M.S. Namboodiripad","A.K. Gopalan","T.K. Madhavan"],
+ ["Freedom struggle","The 'Red Shirts' (Khudai Khidmatgars) were led by…","Khan Abdul Ghaffar Khan","Maulana Azad","Khan Abdul Jabbar Khan","Mohammad Ali Jauhar"],
+ ["Freedom struggle","Which Viceroy signed a pact with Gandhi in 1931?","Lord Irwin","Lord Willingdon","Lord Reading","Lord Chelmsford"],
+ ["Freedom struggle","Who was Viceroy when the Quit India Movement was launched?","Lord Linlithgow","Lord Wavell","Lord Willingdon","Lord Mountbatten"],
+ ["Freedom struggle","Who was the British Prime Minister when India became independent?","Clement Attlee","Winston Churchill","Neville Chamberlain","Ramsay MacDonald"],
+ ["Freedom struggle","The Cabinet Mission of 1946 was led by…","Lord Pethick-Lawrence","Lord Linlithgow","Clement Attlee","Lord Wavell"],
+ ["Freedom struggle","Who moved the Quit India resolution at the AICC in Bombay in 1942?","Jawaharlal Nehru","Mahatma Gandhi","Maulana Azad","Sardar Patel"],
+ ["World history","Which French king was called the 'Sun King' and built Versailles into a grand palace?","Louis XIV","Louis XVI","Louis XVIII","Charles X"],
+ ["World history","Marie Antoinette was the queen of…","Louis XVI","Louis XIV","Napoleon","Louis XVIII"],
+ ["World history","The Russian revolutionary group that wanted a party of only disciplined professionals was the…","Bolsheviks","Mensheviks","Socialist Revolutionaries","Kadets"],
+ ["World history","Who headed the Provisional Government in Russia before the Bolsheviks took over?","Alexander Kerensky","Lenin","Trotsky","Nicholas II"],
+ ["World history","Who succeeded Lenin as leader of the USSR?","Joseph Stalin","Leon Trotsky","Nikita Khrushchev","Kerensky"],
+ ["World history","The Nazi propaganda minister was…","Joseph Goebbels","Heinrich Himmler","Hermann Göring","Rudolf Hess"],
+ ["World history","Germany invaded which country on 1 September 1939, starting the Second World War?","Poland","France","Czechoslovakia","Austria"],
+ ["World history","The USA entered the Second World War after Japan attacked…","Pearl Harbor","Hiroshima","Manila","Singapore"],
+ ["World history","Who was the US President who launched the 'New Deal' after the Great Depression?","Franklin D. Roosevelt","Woodrow Wilson","Herbert Hoover","Harry Truman"],
+ ["World history","The 'Silk Road' connected China mainly with…","Central Asia, Persia and the Mediterranean","Africa's west coast","The Americas","Australia"],
+ ["World history","Who was the Chinese sage whose teachings stress family and good conduct?","Confucius","Laozi","Sun Tzu","Kublai Khan"],
+ ["World history","The ancient Greek city famous for democracy was…","Athens","Sparta","Troy","Corinth"],
+ ["World history","Which Roman general crossed the Rubicon in 49 BCE?","Julius Caesar","Augustus","Pompey","Mark Antony"],
+ ["World history","Who led the Protestant Reformation in Switzerland at Geneva?","John Calvin","Martin Luther","Erasmus","Henry VIII"],
+ ["World history","The 'Spinning Mule' was invented by…","Samuel Crompton","Richard Arkwright","James Hargreaves","Edmund Cartwright"],
+ ["World history","Who invented the 'Flying Shuttle' (1733)?","John Kay","James Watt","Samuel Crompton","Abraham Darby"],
+ ["World history","Who was the leader of Vietnam's independence struggle?","Ho Chi Minh","Sukarno","Aung San","Sun Yat-sen"],
+ ["World history","Which country did Vasco da Gama sail for?","Portugal","Spain","Netherlands","England"],
+ ["Art & culture","Which dance form is linked with Uttar Pradesh and the courts of Lucknow and Jaipur?","Kathak","Odissi","Manipuri","Mohiniyattam"],
+ ["Art & culture","Mohiniyattam is a classical dance of…","Kerala","Tamil Nadu","Karnataka","Assam"],
+ ["Art & culture","The 'Thanjavur' style of painting is known for its use of…","Gold foil","Charcoal only","Natural indigo only","Black ink only"],
+ ["Art & culture","Pattachitra is a traditional painting style of…","Odisha","Bihar","Gujarat","Punjab"],
+ ["Art & culture","Warli painting comes from…","Maharashtra","Odisha","Bihar","Madhya Pradesh's Gonds"],
+ ["Art & culture","The Rani ki Vav stepwell is in…","Patan, Gujarat","Jaipur","Bundi","Hampi"],
+ ["Art & culture","The Sun Temple at Konark is designed in the shape of a…","Chariot with wheels","Lotus","Boat","Mountain"],
+ ["Art & culture","The Lingaraja temple is in…","Bhubaneswar","Puri","Konark","Cuttack"],
+ ["Art & culture","The Elephanta Caves near Mumbai are famous for the sculpture of…","Trimurti (Sadashiva)","The reclining Buddha","Gommateshwara","Bodhisattva Padmapani"],
+);
+HARD.push(
+ ["Ancient India","Consider:\n1. The Great Bath was found at Mohenjo-daro.\n2. A dockyard was found at Kalibangan.\nWhich is/are correct?","1 only","2 only","Both 1 and 2","Neither 1 nor 2"],
+ ["Ancient India","Consider:\n1. Harappan weights were usually made of chert and cubical in shape.\n2. Harappan weights followed a binary system at the lower end (1, 2, 4, 8…).\nWhich is/are correct?","Both 1 and 2","1 only","2 only","Neither 1 nor 2"],
+ ["Ancient India","Consider:\n1. Shortughai, a Harappan site, is in Afghanistan.\n2. Harappans got lapis lazuli from that region.\nWhich is/are correct?","Both 1 and 2","1 only","2 only","Neither 1 nor 2"],
+ ["Ancient India","Harappans got copper mainly from which region of Rajasthan?","Khetri","Bikaner","Jaisalmer","Bundi"],
+ ["Ancient India","The 'Ganeshwar-Jodhpura' culture of Rajasthan is linked with Harappan supply of…","Copper","Lapis lazuli","Shell","Carnelian"],
+ ["Ancient India","Magan, mentioned in Mesopotamian texts, is probably present-day…","Oman","Bahrain","Iraq","Iran"],
+ ["Ancient India","Dilmun, a trading partner of the Harappans, is probably present-day…","Bahrain","Oman","Yemen","Kuwait"],
+ ["Ancient India","In Mesopotamian texts, the Harappan region is probably called…","Meluhha","Magan","Dilmun","Elam"],
+ ["Ancient India","Consider:\n1. Ashoka's inscriptions were first deciphered in the 1830s.\n2. Ashoka's Pillar Edicts are mostly found in north India.\nWhich is/are correct?","Both 1 and 2","1 only","2 only","Neither 1 nor 2"],
+ ["Ancient India","The Rummindei pillar inscription of Ashoka marks…","The Buddha's birthplace at Lumbini","The Kalinga war","The Third Buddhist Council","The Buddha's death"],
+ ["Ancient India","The 'Separate Kalinga Edicts' of Ashoka are found at…","Dhauli and Jaugada","Girnar and Kalsi","Sarnath and Sanchi","Maski and Brahmagiri"],
+ ["Ancient India","Consider:\n1. The Sangam texts mention the 'Velir' chiefs.\n2. The Sangam poems are divided into 'akam' (inner) and 'puram' (outer) themes.\nWhich is/are correct?","Both 1 and 2","1 only","2 only","Neither 1 nor 2"],
+ ["Ancient India","Which Tamil text, written after the Silappadikaram, is a Buddhist epic?","Manimekalai","Jivaka Chintamani","Tolkappiyam","Kural"],
+ ["Ancient India","The earliest Tamil grammar is the…","Tolkappiyam","Tirukkural","Manimekalai","Silappadikaram"],
+ ["Ancient India","Consider:\n1. Fa-Hien visited India in the reign of Chandragupta II.\n2. Xuanzang visited India in the reign of Harshavardhana.\nWhich is/are correct?","Both 1 and 2","1 only","2 only","Neither 1 nor 2"],
+ ["Ancient India","Arrange the Chinese travellers by when they came to India:\n1. Xuanzang\n2. I-Tsing\n3. Fa-Hien","3, 1, 2","1, 3, 2","3, 2, 1","2, 3, 1"],
+ ["Ancient India","Which Vakataka queen, a daughter of Chandragupta II, ruled as regent?","Prabhavati Gupta","Kumaradevi","Dhruvadevi","Rajyashri"],
+ ["Ancient India","Chandragupta I strengthened his power by marrying a princess of the…","Lichchhavis","Vakatakas","Kadambas","Nagas"],
+ ["Ancient India","Which Gupta coin type shows Chandragupta I with queen Kumaradevi?","King-queen type","Archer type","Lion-slayer type","Ashvamedha type"],
+ ["Ancient India","Arrange the Gupta kings in order:\n1. Skandagupta\n2. Chandragupta II\n3. Samudragupta\n4. Kumaragupta I","3, 2, 4, 1","2, 3, 4, 1","3, 4, 2, 1","3, 2, 1, 4"],
+ ["Ancient India","Arrange the Mauryan rulers in order:\n1. Ashoka\n2. Bindusara\n3. Chandragupta Maurya\n4. Brihadratha","3, 2, 1, 4","2, 3, 1, 4","3, 1, 2, 4","3, 2, 4, 1"],
+ ["Ancient India","Which ruler of Magadha moved the capital to Pataliputra, according to tradition?","Udayin","Bimbisara","Ajatashatru","Mahapadma Nanda"],
+ ["Ancient India","Which dynasty did Ajatashatru belong to?","Haryanka","Shishunaga","Nanda","Maurya"],
+ ["Ancient India","Who was the Buddha's chief disciple and attendant who remembered his sermons?","Ananda","Sariputta","Moggallana","Upali"],
+ ["Ancient India","At the First Buddhist Council, the Vinaya Pitaka was recited by…","Upali","Ananda","Mahakassapa","Moggallana"],
+ ["Medieval India","Consider:\n1. Muhammad bin Tughlaq planned an expedition to Khurasan.\n2. Muhammad bin Tughlaq built the city of Jahanpanah.\nWhich is/are correct?","Both 1 and 2","1 only","2 only","Neither 1 nor 2"],
+ ["Medieval India","Which of the 'seven cities of Delhi' was built by Alauddin Khalji?","Siri","Jahanpanah","Firozabad","Tughlaqabad"],
+ ["Medieval India","Firozabad in Delhi, with the Kotla, was built by…","Firoz Shah Tughlaq","Firuz Shah Khalji","Alauddin Khalji","Sher Shah Suri"],
+ ["Medieval India","Arrange in time order:\n1. Timur's invasion\n2. Babur's victory at Panipat\n3. Alauddin's conquest of Chittor\n4. Mahmud's raid on Somnath","4, 3, 1, 2","3, 4, 1, 2","4, 1, 3, 2","4, 3, 2, 1"],
+ ["Medieval India","Consider:\n1. Alauddin Khalji fixed land revenue at half of the produce.\n2. He measured land to assess revenue in the doab.\nWhich is/are correct?","Both 1 and 2","1 only","2 only","Neither 1 nor 2"],
+ ["Medieval India","Who wrote 'Futuh-us-Salatin', a verse history of the Sultans?","Isami","Barani","Minhaj","Afif"],
+ ["Medieval India","Who wrote 'Tarikh-i-Firoz Shahi' as a continuation of Barani, focusing on Firoz Shah?","Shams-i-Siraj Afif","Isami","Yahya Sirhindi","Nizamuddin Ahmad"],
+ ["Medieval India","Which Mughal-era work lists the provinces (subas), revenue and statistics of Akbar's empire?","Ain-i-Akbari","Akbarnama","Tabaqat-i-Akbari","Muntakhab-ut-Tawarikh"],
+ ["Medieval India","Consider:\n1. Akbar abolished the pilgrimage tax in 1563.\n2. Akbar abolished the jizya in 1564.\nWhich is/are correct?","Both 1 and 2","1 only","2 only","Neither 1 nor 2"],
+ ["Medieval India","Consider:\n1. Jahangir's empress Nur Jahan issued coins in her name.\n2. Shah Jahan was Nur Jahan's son.\nWhich is/are correct?","1 only","2 only","Both 1 and 2","Neither 1 nor 2"],
+ ["Medieval India","Which Mughal prince rebelled against Akbar and later became emperor?","Salim (Jahangir)","Khusrau","Khurram","Daniyal"],
+ ["Medieval India","Which son of Jahangir rebelled and was blinded, later dying under Khurram's custody?","Khusrau","Parvez","Shahryar","Daniyal"],
+ ["Medieval India","The Mughal 'mansab' system ranks had two parts: zat and…","Sawar","Jagir","Khalisa","Iqta"],
+ ["Medieval India","Land whose revenue went directly to the Mughal treasury was called…","Khalisa","Jagir","Inam","Madad-i-maash"],
+ ["Medieval India","Revenue-free land grants given to scholars and holy men by the Mughals were called…","Madad-i-maash","Khalisa","Jagir","Watan jagir"],
+ ["Medieval India","In Mughal India, peasants who cultivated their own village land were called…","Khud-kashta","Pahi-kashta","Muzarian","Jotedars"],
+ ["Medieval India","In Mughal India, peasants who cultivated land in other villages were called…","Pahi-kashta","Khud-kashta","Raiyat-i-khas","Balutedar"],
+ ["Medieval India","In Mughal India, the village headman was usually called the…","Muqaddam (mandal)","Patwari","Amil","Faujdar"],
+ ["Medieval India","In Mughal India, the village accountant was called the…","Patwari","Muqaddam","Qazi","Kotwal"],
+ ["Medieval India","Arrange the Mughal emperors in order:\n1. Shah Jahan\n2. Jahangir\n3. Aurangzeb\n4. Humayun","4, 2, 1, 3","2, 4, 1, 3","4, 1, 2, 3","4, 2, 3, 1"],
+ ["Medieval India","Who was the founder of the Qutb Shahi dynasty of Golconda?","Sultan Quli Qutb Shah","Muhammad Quli Qutb Shah","Abul Hasan Tana Shah","Ibrahim Qutb Shah"],
+ ["Medieval India","Who was the last Qutb Shahi ruler of Golconda, defeated by Aurangzeb in 1687?","Abul Hasan (Tana Shah)","Sultan Quli","Muhammad Quli","Abdullah Qutb Shah"],
+ ["Medieval India","Ibrahim Adil Shah II of Bijapur wrote a book of songs called…","Kitab-i-Nauras","Diwan-i-Hafiz","Rag Darpan","Sangit Ratnakara"],
+ ["Medieval India","Who wrote the 'Sangita Ratnakara', a major text on music, in the 13th century?","Sarangadeva","Bharata","Tansen","Amir Khusrau"],
+ ["Medieval India","Consider:\n1. The Vijayanagara rulers called themselves 'Raya'.\n2. Vijayanagara stood on the banks of the Tungabhadra.\nWhich is/are correct?","Both 1 and 2","1 only","2 only","Neither 1 nor 2"],
+ ["Medieval India","The Hazara Rama temple at Hampi was used mainly by…","The king and his family","Foreign merchants","Jaina monks","Common pilgrims only"],
+ ["Medieval India","The 'Lotus Mahal' at Hampi was so named by…","British travellers in the 19th century","Krishnadeva Raya","Abdur Razzaq","Domingo Paes"],
+ ["Medieval India","Which Russian merchant visited the Bahmani kingdom in the 15th century?","Afanasii Nikitin","Nicolo de Conti","Abdur Razzaq","Ludovico di Varthema"],
+ ["Medieval India","Which Italian traveller visited Vijayanagara in the 1420s?","Nicolo de Conti","Marco Polo","Niccolao Manucci","Pietro della Valle"],
+ ["Medieval India","Which Venetian traveller visited Kakatiya-ruled Motupalli in the 13th century?","Marco Polo","Nicolo de Conti","Ibn Battuta","Abdur Razzaq"],
+ ["Medieval India","Consider:\n1. Ibn Battuta travelled from Delhi to China as the Sultan's envoy.\n2. He described the postal system of the Sultanate.\nWhich is/are correct?","Both 1 and 2","1 only","2 only","Neither 1 nor 2"],
+ ["Medieval India","Which Mughal-era Italian wrote 'Storia do Mogor'?","Niccolao Manucci","François Bernier","Jean-Baptiste Tavernier","Peter Mundy"],
+ ["Medieval India","Which French jeweller visited India six times in the 17th century?","Jean-Baptiste Tavernier","François Bernier","Jean de Thévenot","Niccolao Manucci"],
+ ["Medieval India","Arrange the Sikh Gurus in order:\n1. Guru Arjan Dev\n2. Guru Angad\n3. Guru Ram Das\n4. Guru Amar Das","2, 4, 3, 1","2, 3, 4, 1","4, 2, 3, 1","2, 4, 1, 3"],
+ ["Medieval India","Which Sikh Guru created the Gurmukhi script in its standard form, according to tradition?","Guru Angad","Guru Nanak","Guru Arjan Dev","Guru Amar Das"],
+ ["Medieval India","The 'Dasam Granth' is linked with…","Guru Gobind Singh","Guru Arjan Dev","Guru Tegh Bahadur","Guru Nanak"],
+ ["Modern India","Consider:\n1. The Battle of Plassey was won mainly through the betrayal of Mir Jafar.\n2. The Battle of Buxar confirmed British power in Bengal and beyond.\nWhich is/are correct?","Both 1 and 2","1 only","2 only","Neither 1 nor 2"],
+ ["Modern India","Consider:\n1. Dual government in Bengal was set up by Robert Clive.\n2. It was abolished by Warren Hastings in 1772.\nWhich is/are correct?","Both 1 and 2","1 only","2 only","Neither 1 nor 2"],
+ ["Modern India","Who was impeached in Britain for his conduct as Governor-General, in a trial led by Edmund Burke?","Warren Hastings","Robert Clive","Lord Cornwallis","Lord Wellesley"],
+ ["Modern India","The great Bengal famine during Company rule, which killed about a third of the people, took place in…","1770","1757","1793","1857"],
+ ["Modern India","The 'Fifth Report' (1813) submitted to the British Parliament was about…","The Company's administration in India","The Revolt of 1857","Indian railways","The Morley-Minto reforms"],
+ ["Modern India","Consider:\n1. The Ryotwari system was introduced in Madras and Bombay presidencies.\n2. Under Ryotwari, revenue was fixed permanently.\nWhich is/are correct?","1 only","2 only","Both 1 and 2","Neither 1 nor 2"],
+ ["Modern India","Which Act of 1856 required new sepoys to be ready to serve overseas?","General Service Enlistment Act","Indian Councils Act","Arms Act","Doctrine of Lapse Act"],
+ ["Modern India","Consider:\n1. Lord Canning was Governor-General during the Revolt of 1857.\n2. Lord Canning became the first Viceroy of India.\nWhich is/are correct?","Both 1 and 2","1 only","2 only","Neither 1 nor 2"],
+ ["Modern India","Which British officer captured Bahadur Shah Zafar and shot his sons in 1857?","William Hodson","Henry Havelock","Colin Campbell","John Nicholson"],
+ ["Modern India","Tantia Tope was captured and executed in 1859 after being betrayed by…","Man Singh of Narwar","Mir Jafar","Scindia of Gwalior","Nana Saheb"],
+ ["Modern India","Arrange the Governors-General in order:\n1. Lord Dalhousie\n2. Lord Cornwallis\n3. Lord William Bentinck\n4. Lord Wellesley","2, 4, 3, 1","4, 2, 3, 1","2, 3, 4, 1","2, 4, 1, 3"],
+ ["Modern India","Arrange the Viceroys in order:\n1. Lord Curzon\n2. Lord Ripon\n3. Lord Lytton\n4. Lord Minto (II)","3, 2, 1, 4","2, 3, 1, 4","3, 1, 2, 4","3, 2, 4, 1"],
+ ["Modern India","Consider:\n1. The Indian Councils Act of 1892 introduced indirect elections in a limited way.\n2. The Indian Councils Act of 1909 introduced separate electorates for Muslims.\nWhich is/are correct?","Both 1 and 2","1 only","2 only","Neither 1 nor 2"],
+ ["Modern India","Who was the first Indian to be appointed to the Viceroy's Executive Council (1909)?","Satyendra Prasanno Sinha","Gopal Krishna Gokhale","Dadabhai Naoroji","Pherozeshah Mehta"],
+ ["Modern India","Under the 1919 Act, 'reserved' and 'transferred' subjects were part of…","Dyarchy in the provinces","Provincial autonomy","Federal list","Separate electorates"],
+ ["Modern India","Consider:\n1. The Government of India Act, 1919 made the central legislature bicameral.\n2. It introduced dyarchy at the centre.\nWhich is/are correct?","1 only","2 only","Both 1 and 2","Neither 1 nor 2"],
+ ["Modern India","Consider:\n1. The Government of India Act, 1935 provided for a Federal Court.\n2. It provided for dyarchy at the centre.\nWhich is/are correct?","Both 1 and 2","1 only","2 only","Neither 1 nor 2"],
+ ["Modern India","Under the Permanent Settlement, the revenue demand on zamindars was…","Fixed for ever","Revised every 30 years","Revised every year","Linked to crop prices"],
+ ["Freedom struggle","Consider:\n1. The Home Rule Leagues were set up in 1916.\n2. Annie Besant became President of the Congress in 1917.\nWhich is/are correct?","Both 1 and 2","1 only","2 only","Neither 1 nor 2"],
+ ["Freedom struggle","Consider:\n1. The Rowlatt Satyagraha was Gandhi's first all-India movement.\n2. The Rowlatt Act was passed in 1919.\nWhich is/are correct?","Both 1 and 2","1 only","2 only","Neither 1 nor 2"],
+ ["Freedom struggle","Consider:\n1. The Non-Cooperation Movement included a boycott of foreign cloth.\n2. Gandhi was arrested in 1922 and sentenced to six years.\nWhich is/are correct?","Both 1 and 2","1 only","2 only","Neither 1 nor 2"],
+ ["Freedom struggle","Which session of the Congress in 1920 changed its goal to swaraj by peaceful and legitimate means and reorganised it on linguistic provinces?","Nagpur","Calcutta special session","Amritsar","Gaya"],
+ ["Freedom struggle","Consider:\n1. The Dandi March began on 12 March 1930.\n2. Gandhi broke the salt law at Dandi on 6 April 1930.\nWhich is/are correct?","Both 1 and 2","1 only","2 only","Neither 1 nor 2"],
+ ["Freedom struggle","Consider:\n1. The Karachi session of 1931 passed a resolution on Fundamental Rights and Economic Policy.\n2. It was presided over by Jawaharlal Nehru.\nWhich is/are correct?","1 only","2 only","Both 1 and 2","Neither 1 nor 2"],
+ ["Freedom struggle","In the 1937 provincial elections, the Congress formed ministries in how many of the 11 provinces (at first)?","7","5","9","11"],
+ ["Freedom struggle","Why did the Congress ministries resign in 1939?","India was dragged into the war without consulting Indians","The Muslim League demanded it","They lost elections","Gandhi began Quit India"],
+ ["Freedom struggle","The Muslim League celebrated the resignation of Congress ministries in 1939 as…","Day of Deliverance","Direct Action Day","Pakistan Day","Black Day"],
+ ["Freedom struggle","Consider:\n1. The Cabinet Mission proposed a three-tier federation with groups of provinces.\n2. It accepted the demand for a fully separate Pakistan.\nWhich is/are correct?","1 only","2 only","Both 1 and 2","Neither 1 nor 2"],
+ ["Freedom struggle","Consider:\n1. The INA fought alongside Japan on the Burma front.\n2. The INA reached Imphal and Kohima in 1944.\nWhich is/are correct?","Both 1 and 2","1 only","2 only","Neither 1 nor 2"],
+ ["Freedom struggle","Which three INA officers were tried together at the Red Fort in 1945?","Shah Nawaz Khan, Prem Sahgal and Gurbaksh Singh Dhillon","Mohan Singh, Shah Nawaz Khan and Lakshmi Sahgal","Prem Sahgal, Rash Behari Bose and Dhillon","Lakshmi Sahgal, Mohan Singh and Prem Sahgal"],
+ ["Freedom struggle","Who defended the INA officers at the Red Fort trials?","Bhulabhai Desai","M.A. Jinnah","C.R. Das","Motilal Nehru"],
+ ["Freedom struggle","Arrange in time order:\n1. Cabinet Mission\n2. Wavell Plan (Simla Conference)\n3. Cripps Mission\n4. Mountbatten Plan","3, 2, 1, 4","2, 3, 1, 4","3, 1, 2, 4","3, 2, 4, 1"],
+ ["Freedom struggle","Arrange in time order:\n1. Gandhi-Irwin Pact\n2. Dandi March\n3. Lahore session (Purna Swaraj)\n4. Poona Pact","3, 2, 1, 4","2, 3, 1, 4","3, 1, 2, 4","3, 2, 4, 1"],
+ ["Freedom struggle","Who was the first woman to preside over a session of the Indian National Congress?","Annie Besant","Sarojini Naidu","Nellie Sengupta","Indira Gandhi"],
+ ["Freedom struggle","Who was the first Indian woman to preside over the Indian National Congress (1925)?","Sarojini Naidu","Annie Besant","Nellie Sengupta","Kamala Nehru"],
+ ["Freedom struggle","Who was the first Muslim president of the Indian National Congress (1887)?","Badruddin Tyabji","Rahimtulla Sayani","Maulana Azad","Hakim Ajmal Khan"],
+ ["Freedom struggle","Who presided over the Congress session of 1907 at Surat, when the party split?","Rash Behari Ghosh","Gopal Krishna Gokhale","Dadabhai Naoroji","Bal Gangadhar Tilak"],
+ ["Freedom struggle","Who was the first Indian to be elected President of the Central Legislative Assembly (1925)?","Vithalbhai Patel","Motilal Nehru","Madan Mohan Malaviya","C.R. Das"],
+ ["Freedom struggle","Consider:\n1. The Muslim League's 'Direct Action Day' led to riots in Calcutta.\n2. Gandhi walked through Noakhali to restore peace in 1946–47.\nWhich is/are correct?","Both 1 and 2","1 only","2 only","Neither 1 nor 2"],
+ ["Freedom struggle","Where was Gandhi on 15 August 1947, working to stop communal violence?","Calcutta","Delhi","Noakhali","Wardha"],
+ ["World history","Consider:\n1. The French Constitution of 1791 made France a constitutional monarchy.\n2. It gave the vote to all adult women.\nWhich is/are correct?","1 only","2 only","Both 1 and 2","Neither 1 nor 2"],
+ ["World history","Consider:\n1. France was declared a republic in September 1792.\n2. Louis XVI was executed in January 1793.\nWhich is/are correct?","Both 1 and 2","1 only","2 only","Neither 1 nor 2"],
+ ["World history","Under the French Constitution of 1791, citizens who had the right to vote were called…","Active citizens","Passive citizens","Sans-culottes","Third Estate"],
+ ["World history","Consider:\n1. The Bolsheviks signed the Treaty of Brest-Litovsk with Germany.\n2. The Russian Civil War followed, between the 'Reds' and the 'Whites'.\nWhich is/are correct?","Both 1 and 2","1 only","2 only","Neither 1 nor 2"],
+ ["World history","Russia's first Five-Year Plan began in…","1928","1917","1921","1936"],
+ ["World history","Consider:\n1. The Weimar Republic was blamed by many Germans for the Treaty of Versailles.\n2. Germany faced hyperinflation in 1923.\nWhich is/are correct?","Both 1 and 2","1 only","2 only","Neither 1 nor 2"],
+ ["World history","The plan of 1924 that eased Germany's reparation payments was the…","Dawes Plan","Marshall Plan","Young Plan","Schlieffen Plan"],
+ ["World history","The Nazi youth group for boys aged 14 to 18 was the…","Hitler Youth","Jungvolk","SS","SA"],
+ ["World history","The 'Balkans' in the 19th century were largely under the rule of the…","Ottoman Empire","British Empire","Russian Empire","German Empire"],
+ ["World history","Consider:\n1. Mazzini founded 'Young Europe' in Berne.\n2. Mazzini was called 'the most dangerous enemy of our social order' by Metternich.\nWhich is/are correct?","Both 1 and 2","1 only","2 only","Neither 1 nor 2"],
+ ["World history","Consider:\n1. The Ottoman Empire's capital was Istanbul (Constantinople) after 1453.\n2. The Mughal emperor Babur was descended from Timur and Genghis Khan.\nWhich is/are correct?","Both 1 and 2","1 only","2 only","Neither 1 nor 2"],
+ ["World history","The 'Abbasid' caliphate had its capital at…","Baghdad","Damascus","Cairo","Medina"],
+ ["World history","The 'Umayyad' caliphate had its capital at…","Damascus","Baghdad","Cairo","Mecca"],
+ ["World history","The Constitution of the United States was drafted in…","1787","1776","1789","1803"],
+ ["World history","Arrange in time order:\n1. Meiji Restoration\n2. Opium War (first)\n3. Chinese Revolution of 1911\n4. Long March","2, 1, 3, 4","1, 2, 3, 4","2, 3, 1, 4","2, 1, 4, 3"],
+ ["World history","Which Japanese emperor's reign (1868–1912) saw rapid modernisation?","Meiji","Hirohito","Taisho","Akihito"],
+ ["World history","The 'Long March' of the Chinese Communists took place in…","1934–35","1911–12","1945–46","1949–50"],
+);
+
+const mk=lvl=>r=>({lvl,topic:r[0],q:r[1],a:r[2],opts:shuffle(r.slice(2))});
+/* The race's question list is the same for every player, in the same order: it comes from the race's shared seed */
+function buildSet(seed){
+  R=mulberry(seed);
+  const out=[...shuffle(EASY.slice()).slice(0,N_EASY).map(mk('easy')),...shuffle(MED.slice()).slice(0,N_MED).map(mk('med')),...shuffle(HARD.slice()).map(mk('hard'))];
+  R=Math.random;return out;
+}
+
+/* ---------- state ---------- */
+let mode='home',me={n:'',d:0},curRace=null,startAt=0,set=[],qi=0,curQ=null,locked=false,ended=false,stopped=false;
+let myPen=0,streak=0,review=[],qTimer=null,fuelTimer=null,qStart=0,bots=[],timers=[];
+try{$('nameIn').value=localStorage.getItem('hr-name')||''}catch(e){}
+const urlRoom=(new URLSearchParams(location.search).get('room')||'').toUpperCase().replace(/[^A-Z]/g,'').slice(0,4);
+if(urlRoom)$('codeIn').value=urlRoom;
+
+function show(id){for(const s of['home','lobby','race'])$(s).classList.toggle('hide',s!==id)}
+const myName=()=>$('nameIn').value.trim().slice(0,12);
+const err=m=>$('homeErr').textContent=m;
+const colorOf=i=>COLORS[i%COLORS.length];
+
+/* ---------- network: rooms over a public MQTT relay (no sign-in, no server of our own) ---------- */
+const BROKERS=(new URLSearchParams(location.search).get('broker')||'wss://broker.hivemq.com:8884/mqtt|wss://broker.emqx.io:8084/mqtt').split('|');
+const PID=Math.random().toString(36).slice(2,10);
+let client=null,base='',peerMap=new Map(),gState=null,firstG=true,lateId=null,pending=false;
+const PKEYS=['n','j','d','fin','out','t','rid'];
+function tryBroker(url){
+  return new Promise((res,rej)=>{
+    const c=mqtt.connect(url,{clientId:'hr_'+PID+'_'+Math.random().toString(36).slice(2,6),keepalive:20,reconnectPeriod:2000,connectTimeout:8000,clean:true,
+      will:{topic:base+'/p/'+PID,payload:'',retain:true,qos:1}});
+    const t=setTimeout(()=>{c.end(true);rej(new Error('timeout'))},9000);
+    c.once('connect',()=>{clearTimeout(t);res(c)});
+    c.once('error',e=>{clearTimeout(t);c.end(true);rej(e)});
+  });
+}
+async function connectNet(){
+  for(const u of BROKERS){try{return await tryBroker(u)}catch(e){}}
+  throw new Error('offline');
+}
+function onMsg(topic,buf){
+  if(!topic.startsWith(base+'/'))return;
+  const rest=topic.slice(base.length+1);let v=null;
+  try{v=buf&&buf.length?JSON.parse(buf.toString()):null}catch(e){v=null}
+  if(rest==='g'){
+    if(v&&typeof v==='object'){if(firstG&&v.st==='race')lateId=v.id;firstG=false;gState=v}
+  }else if(rest.startsWith('p/')){
+    const id=rest.slice(2);
+    if(id===PID)return;
+    if(v&&typeof v.n==='string')peerMap.set(id,v);else peerMap.delete(id);
+  }else return;
+  if(!pending){pending=true;requestAnimationFrame(()=>{pending=false;onPeers()})}
+}
+function pubMe(){if(!client)return;const o={};PKEYS.forEach(k=>o[k]=me[k]??null);client.publish(base+'/p/'+PID,JSON.stringify(o),{retain:true,qos:1})}
+function setG(g){gState=g;firstG=false;if(client)client.publish(base+'/g',JSON.stringify(g),{retain:true,qos:1})}
+
+function players(){
+  if(mode==='bots')return[{key:'me',n:me.n,d:me.d,fin:me.fin??null,out:!!me.out,t:me.t||0,me:true,j:0},...bots.map((b,i)=>({key:'b'+i,n:b.n,d:b.d,fin:b.fin,out:b.out,t:b.t,j:i+1}))];
+  if(!client)return[];
+  const list=[...peerMap].map(([id,p])=>({key:id,n:String(p.n).slice(0,12),d:+p.d||0,fin:p.fin??null,out:!!p.out,t:+p.t||0,rid:p.rid,j:+p.j||0}));
+  list.push({key:PID,n:me.n,d:me.d||0,fin:me.fin??null,out:!!me.out,t:me.t||0,rid:me.rid,j:me.j,me:true});
+  return list.sort((a,b)=>a.j-b.j||(a.key<b.key?-1:1));
+}
+const host=()=>players()[0];
+const amHost=()=>mode==='bots'||!!(host()&&host().me);
+function setP(patch){Object.assign(me,patch);if(mode==='room')pubMe()}
+
+const note=t=>$('netNote').textContent=t;
+note(typeof mqtt==='undefined'?'The live race code did not load. Check your internet connection and reload.':'Live races work over the internet. No sign-up needed, just share the room code or link.');
+
+const CH='ABCDEFGHJKLMNPQRSTUVWXYZ';
+async function enter(code,creating){
+  const n=myName();if(!n){err('Type your name first, it goes on your car.');$('nameIn').focus();return}
+  if(typeof mqtt==='undefined'){err('The live race code did not load. Reload the page.');return}
+  try{localStorage.setItem('hr-name',n)}catch(e){}
+  err('');$('createBtn').disabled=$('joinBtn').disabled=true;note('Connecting to the race server…');
+  base='hstryracing/v1/'+code;peerMap=new Map();gState=null;firstG=true;lateId=null;
+  try{client=await connectNet()}
+  catch(e){client=null;err('Could not reach the race server. Check your internet and try again.');$('createBtn').disabled=$('joinBtn').disabled=false;note('');return}
+  client.on('message',onMsg);
+  client.on('offline',()=>note('Connection lost, reconnecting…'));
+  client.on('connect',()=>{note('Connected.');pubMe()});
+  await new Promise(r=>client.subscribe(base+'/#',{qos:1},()=>r()));
+  mode='room';me={n,d:0,j:Date.now(),fin:null,out:false,t:0,rid:null};
+  if(creating)setG({id:Math.random().toString(36).slice(2,9),st:'lobby'});
+  else{
+    await new Promise(r=>setTimeout(r,1800));
+    if(!gState&&!peerMap.size){err('No room found with code '+code+'. Check the code with your friend.');await leave(true);return}
+  }
+  pubMe();
+  $('createBtn').disabled=$('joinBtn').disabled=false;note('Connected.');
+  $('lobbyCode').textContent=code;$('hdrInfo').textContent='Room '+code;
+  const link=location.origin+location.pathname+'?room='+code;
+  $('shareLink').textContent=link;$('shareLink').href=link;
+  gaTrack(creating?'room_create':'room_join');
+  show('lobby');renderLobby();onPeers();
+}
+$('createBtn').onclick=()=>{let c='';for(let i=0;i<4;i++)c+=CH[Math.floor(Math.random()*CH.length)];enter(c,true)};
+$('joinBtn').onclick=()=>{const c=$('codeIn').value.trim().toUpperCase();if(!/^[A-Z]{4}$/.test(c)){err('Room codes are 4 letters.');return}enter(c,false)};
+$('codeIn').addEventListener('keydown',e=>{if(e.key==='Enter')$('joinBtn').click()});
+$('leaveBtn').onclick=()=>leave();$('homeBtn').onclick=()=>leave();
+$('copyBtn').onclick=async()=>{gaTrack('share',{method:navigator.share?'native_share':'copy_link',content_type:'room_invite'});const l=$('shareLink').href;try{if(navigator.share){await navigator.share({title:'HSTRY Racing',text:'Join my HSTRY Racing room '+$('lobbyCode').textContent,url:l});return}await navigator.clipboard.writeText(l);$('copyBtn').textContent='Copied!';setTimeout(()=>$('copyBtn').textContent='Share invite link',1500)}catch(e){}};
+async function leave(keepErr){
+  stopAll();$('resOv').classList.add('hide');
+  if(client){const c=client;client=null;try{c.publish(base+'/p/'+PID,'',{retain:true,qos:1});await new Promise(r=>setTimeout(r,200));c.end()}catch(e){}}
+  mode='home';curRace=null;ended=false;$('hdrInfo').textContent='';show('home');
+  $('createBtn').disabled=$('joinBtn').disabled=false;
+  if(!keepErr)err('');
+}
+addEventListener('pagehide',()=>{if(client)try{client.publish(base+'/p/'+PID,'',{retain:true,qos:1})}catch(e){}});
+
+function onPeers(){
+  if(mode!=='room')return;
+  const g=gState;
+  if(g&&g.st==='race'&&g.id!==curRace){beginRace(g,g.id!==lateId)}
+  else if(g&&g.st==='lobby'&&curRace){toLobby()}
+  if(!$('lobby').classList.contains('hide'))renderLobby();
+  if(curRace){renderTrack();checkEnd()}
+}
+function toLobby(){stopAll();curRace=null;ended=false;$('resOv').classList.add('hide');show('lobby');setP({d:0,fin:null,out:false,t:0,rid:null});renderLobby()}
+
+function renderLobby(){
+  const ps=players();
+  $('plist').innerHTML=ps.map((p,i)=>`<li><span class="dot" style="background:${colorOf(i)}"></span>${esc(p.n)}<span class="tag">${[i===0?'host':'',p.me?'you':''].filter(Boolean).join(' · ')}</span></li>`).join('');
+  const h=amHost();
+  $('hostCtl').classList.toggle('hide',!h);$('guestNote').classList.toggle('hide',h);
+  $('startBtn').disabled=ps.length<2;
+  $('startNote').textContent=ps.length<2?'Waiting for at least one more driver to join.':ps.length+' drivers on the grid.';
+}
+$('startBtn').onclick=()=>{setG({id:Math.random().toString(36).slice(2,9),seed:Math.floor(Math.random()*1e9),st:'race',at:Date.now()});onPeers()};
+
+/* ---------- practice bots ---------- */
+const BOT_LEVELS={
+  easy:{name:'Easy',hint:'Knows only the famous dates and guesses a lot. Good for learning the game.',acc:{easy:.60,med:.45,hard:.35},time:{easy:[.30,.70],med:[.30,.70],hard:[.30,.70]}},
+  normal:{name:'Normal',hint:'Knows its NCERT textbooks but mixes up dates and dynasties. Usually finishes in 9 to 11 minutes.',acc:{easy:.78,med:.65,hard:.55},time:{easy:[.20,.50],med:[.20,.50],hard:[.25,.55]}},
+  hard:{name:'Hard',hint:'Reads fast and knows its history. Usually finishes in 4 to 6 minutes.',acc:{easy:.93,med:.85,hard:.75},time:{easy:[.12,.30],med:[.12,.30],hard:[.15,.35]}}
+};
+let botLvl='normal';try{const v=localStorage.getItem('hr-botlvl');if(BOT_LEVELS[v])botLvl=v}catch(e){}
+function paintBotLvl(){document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lv===botLvl)));$('botHint').textContent=BOT_LEVELS[botLvl].hint;$('botBtn').textContent='Practice against '+BOT_LEVELS[botLvl].name.toLowerCase()+' computer cars'}
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{botLvl=b.dataset.lv;try{localStorage.setItem('hr-botlvl',botLvl)}catch(e){}paintBotLvl()});
+paintBotLvl();
+$('botBtn').onclick=()=>{
+  const n=myName()||'You';try{localStorage.setItem('hr-name',n)}catch(e){}
+  mode='bots';me={n,d:0};
+  bots=['Robo','Turbo','Pixel'].map((x,i)=>({n:x,d:0,fin:null,out:false,t:0,qi:0,pen:0,streak:0,ao:[.05,0,-.07][i],ts:[.9,1,1.1][i]}));
+  $('hdrInfo').textContent='Practice race · '+BOT_LEVELS[botLvl].name+' computers';
+  beginRace({id:'bot'+Date.now(),seed:Math.floor(Math.random()*1e9)},true);
+};
+function runBots(){
+  bots.forEach(b=>{
+    const step=()=>{
+      if(ended||b.out||b.fin!=null)return;
+      const q=set[b.qi];if(!q){b.out=true;renderTrack();checkEnd();return}
+      const L=LEVEL[q.lvl],P=BOT_LEVELS[botLvl],tr=P.time[q.lvl];
+      timers.push(setTimeout(()=>{
+        if(ended)return;
+        if(fuelLeft(b.pen)<=0){b.out=true;renderTrack();checkEnd();return}
+        if(Math.random()<Math.min(.99,P.acc[q.lvl]+b.ao)){b.d=Math.min(GOAL,b.d+L.m);b.t=Date.now()-startAt;if(b.d>=GOAL)b.fin=b.t;if(++b.streak%STREAK_N===0)b.pen=Math.max(b.pen-STREAK_FUEL,-burned())}
+        else if((b.streak=0,Math.random()<.7)){b.pen+=WRONG_FUEL;if(fuelLeft(b.pen)<=0){b.out=true;renderTrack();checkEnd();return}}
+        b.qi++;renderTrack();checkEnd();step();
+      },L.t*(tr[0]+Math.random()*(tr[1]-tr[0]))*b.ts));
+    };step();
+  });
+}
+
+/* ---------- race ---------- */
+const burned=()=>startAt?Math.floor((Date.now()-startAt)/FUEL_MS):0;
+const fuelLeft=(pen=myPen)=>Math.max(0,FUEL-pen-(startAt?Math.floor((Date.now()-startAt)/FUEL_MS):0));
+function beginRace(g,play){
+  if(play)gaTrack('race_start',{race_mode:mode==='bots'?'practice':'multiplayer',difficulty:mode==='bots'?botLvl:'none'});
+  stopAll();curRace=g.id;ended=false;stopped=false;startAt=0;qi=0;myPen=0;streak=0;review=[];$('revOv').classList.add('hide');
+  set=buildSet(g.seed);
+  setP({d:0,fin:null,out:false,t:0,rid:play?g.id:null});
+  show('race');$('resOv').classList.add('hide');
+  $('qcard').classList.toggle('hide',!play);$('hud').classList.toggle('hide',!play);
+  $('specCard').classList.toggle('hide',play);$('stopCard').classList.add('hide');
+  paintFuel(FUEL);$('hDist').textContent='0 m';$('hQ').textContent='1';$('opts').innerHTML='';$('qText').textContent='';$('fb').textContent='';
+  buildScale();$('lanes').innerHTML='';renderTrack();
+  if(!play)return;
+  let c=3;$('countNum').textContent=c;$('countOv').classList.remove('hide');SND.sfx('tick');
+  const iv=setInterval(()=>{c--;if(c>0){$('countNum').textContent=c;SND.sfx('tick')}else if(c===0){$('countNum').textContent='GO!';SND.sfx('go')}else{clearInterval(iv);$('countOv').classList.add('hide');go()}},800);
+  timers.push({iv});
+}
+function flashFuel(c){const e=$('hFuel');e.classList.remove('hit','gain');void e.offsetWidth;e.classList.add(c)}
+function paintFuel(f){$('hFuel').textContent=f;const b=$('fuelBar');b.style.width=f+'%';b.style.background=f>50?'#1f9d55':f>20?'#f08c00':'#e63946'}
+function go(){
+  startAt=Date.now();
+  fuelTimer=setInterval(()=>{const f=fuelLeft();paintFuel(f);if(f<=0)stopMe('Out of fuel','Your car has stopped at '+me.d+' m. That is your final position.')},500);
+  if(mode==='bots')runBots();
+  nextQ();
+}
+function stopAll(){clearInterval(qTimer);clearInterval(fuelTimer);timers.forEach(t=>t&&t.iv?clearInterval(t.iv):clearTimeout(t));timers=[];$('countOv').classList.add('hide')}
+function stopMe(title,text){
+  if(stopped)return;stopped=true;clearInterval(qTimer);clearInterval(fuelTimer);
+  setP({out:true});if(title==='Out of fuel')SND.sfx('out');
+  $('qcard').classList.add('hide');$('stopCard').classList.remove('hide');$('stopTitle').textContent=title;$('stopText').textContent=text;
+  renderTrack();checkEnd();
+}
+
+function buildScale(){
+  $('scale').innerHTML=[0,20,40,60,80,100].map(m=>`<span style="left:${m}%">${m} m</span>`).join('');
+  $('marks').innerHTML=[10,20,30,40,50,60,70,80,90].map(m=>`<i style="left:calc(10px + (100% - 10px - var(--cw) * .45) * ${m/100})"></i>`).join('');
+}
+function racers(){const ps=players();return mode==='bots'?ps:ps.filter(p=>p.rid===curRace)}
+const carSVG=col=>`<svg viewBox="0 0 104 48" aria-hidden="true"><ellipse cx="53" cy="45" rx="48" ry="3.5" fill="rgba(0,0,0,.35)"/><path d="M4 34 C4 26 9 23 18 22 L32 21 L44 11 C47 8 50 8 54 8 L72 8 C77 8 80 10 83 14 L90 21 C98 22 102 26 102 32 L102 37 L4 37 Z" fill="${col}"/><path d="M4 31 L102 31 L102 34 L4 34 Z" fill="rgba(255,255,255,.25)"/><path d="M46 12 L54 12 L54 21 L37 21 Z M58 12 L71 12 C74 12 76 13 78 16 L82 21 L58 21 Z" fill="#cfe8ff" opacity=".9"/><circle cx="24" cy="38" r="8.5" fill="#111"/><circle cx="24" cy="38" r="3.5" fill="#c9c9c9"/><circle cx="82" cy="38" r="8.5" fill="#111"/><circle cx="82" cy="38" r="3.5" fill="#c9c9c9"/><rect x="97" y="24" width="5" height="4" rx="1" fill="#ffe066"/><rect x="3" y="25" width="4" height="4" rx="1" fill="#ff4d4d"/></svg>`;
+function renderTrack(){
+  const ps=racers(),L=$('lanes'),all=players();
+  const keys=new Set(ps.map(p=>p.key));
+  [...L.children].forEach(el=>{if(!keys.has(el.dataset.k))el.remove()});
+  ps.forEach((p,i)=>{
+    let lane=[...L.children].find(e=>e.dataset.k===p.key);
+    if(!lane){
+      lane=document.createElement('div');lane.className='lane';lane.dataset.k=p.key;lane.dataset.d='0';
+      lane.innerHTML=`<div class="startl"></div><div class="finish"></div><div class="car${p.me?' me':''}"><span class="speed"></span>${carSVG(colorOf(Math.max(0,all.findIndex(x=>x.key===p.key))))}<span class="nm"></span><span class="m"></span>${p.me?'<span class="tagme">you</span>':''}<span class="st hide">stopped</span></div>`;
+      L.appendChild(lane);
+    }
+    lane.style.order=i;
+    const car=lane.querySelector('.car');
+    car.querySelector('.nm').textContent=p.n;
+    const d=Math.max(0,Math.min(GOAL,p.d));
+    car.querySelector('.m').textContent=d+' m';
+    const st=p.out&&p.fin==null;
+    car.classList.toggle('out',st);car.querySelector('.st').classList.toggle('hide',!st);
+    if(+lane.dataset.d!==d){lane.dataset.d=d;car.classList.remove('zoom');void car.offsetWidth;car.classList.add('zoom')}
+    car.style.transform=`translateX(calc((${lane.clientWidth||600}px - 10px - var(--cw) * 1.45 + 14px) * ${d/GOAL}))`;
+  });
+}
+addEventListener('resize',()=>curRace&&renderTrack());
+
+function nextQ(){
+  if(ended||stopped)return;
+  curQ=set[qi];
+  if(!curQ){stopMe('No questions left','You have been through every question. Your car stays at '+me.d+' m.');return}
+  locked=false;const L=LEVEL[curQ.lvl];
+  $('qLvl').className='pill '+curQ.lvl;$('qLvl').textContent=L.name+' · +'+L.m+' m';
+  $('qTopic').textContent=curQ.topic;$('hQ').textContent=qi+1;
+  $('qText').textContent=curQ.q;$('qText').classList.toggle('long',curQ.q.length>110);$('fb').textContent='';$('passBtn').disabled=false;
+  $('opts').innerHTML='';
+  curQ.opts.forEach(o=>{const b=document.createElement('button');b.textContent=o;b.onclick=()=>answer(o,b);$('opts').appendChild(b)});
+  qStart=Date.now();clearInterval(qTimer);
+  const tick=()=>{const left=L.t-(Date.now()-qStart);$('timerBar').style.width=Math.max(0,left/L.t*100)+'%';$('tsec').textContent=Math.max(0,Math.ceil(left/1000))+'s';if(left<=0){clearInterval(qTimer);answer(null,null)}};
+  tick();qTimer=setInterval(tick,100);
+}
+function answer(o,btn){
+  if(locked||ended||stopped)return;locked=true;clearInterval(qTimer);$('passBtn').disabled=true;
+  const L=LEVEL[curQ.lvl];
+  [...$('opts').children].forEach(b=>{b.disabled=true});
+  let wait=600;
+  const rec={n:qi+1,q:curQ.q,lvl:L.name,topic:curQ.topic,pick:o,a:curQ.a};review.push(rec);
+  if(o!=='pass'&&o!==curQ.a)streak=0;
+  if(o==='pass'){streak=0;rec.res='pass';$('fb').textContent='Passed. Next question!';wait=250;SND.sfx('pass')}
+  else{
+    [...$('opts').children].forEach(b=>{if(b.textContent===curQ.a)b.classList.add('right')});
+    if(o===null){rec.res='time';$('fb').textContent="Time's up! The answer was "+curQ.a+'. Your car stays put.';wait=1400;SND.sfx('time')}
+    else if(o===curQ.a){
+      const d=Math.min(GOAL,me.d+L.m),t=Date.now()-startAt,patch={d,t};if(d>=GOAL)patch.fin=t;
+      setP(patch);rec.res='right';streak++;$('hDist').textContent=d+' m';
+      if(streak%STREAK_N===0){myPen=Math.max(myPen-STREAK_FUEL,-burned());paintFuel(fuelLeft());flashFuel('gain');SND.sfx('bonus');
+        $('fb').innerHTML='Correct! +'+L.m+' m <span class="streak">🔥 '+streak+' in a row: +'+STREAK_FUEL+' fuel</span>'}
+      else{SND.sfx('right');$('fb').innerHTML='Correct! +'+L.m+' m'+(streak>1?' <span class="streak">🔥 '+streak+' in a row</span>':'')}
+    }else{btn.classList.add('wrong');rec.res='wrong';myPen+=WRONG_FUEL;const f=fuelLeft();paintFuel(f);flashFuel('hit');SND.sfx('wrong');
+      $('fb').textContent='Not quite, the answer was '+curQ.a+'. Your car stays put and loses '+WRONG_FUEL+' fuel.';wait=1400;
+      if(f<=0){timers.push(setTimeout(()=>stopMe('Out of fuel','Your car has stopped at '+me.d+' m. That is your final position.'),wait));renderTrack();return}}
+  }
+  renderTrack();checkEnd();qi++;
+  if(!ended)timers.push(setTimeout(nextQ,wait));
+}
+$('passBtn').onclick=()=>answer('pass',null);
+
+function checkEnd(){
+  if(ended||!curRace)return;
+  const ps=racers();if(!ps.length)return;
+  const winner=ps.some(p=>p.fin!=null),allOut=ps.every(p=>p.out||p.fin!=null);
+  if(!winner&&!allOut)return;
+  ended=true;stopAll();
+  const order=[...ps].sort((a,b)=>(a.fin??1e12)-(b.fin??1e12)||b.d-a.d||(a.t||1e12)-(b.t||1e12));
+  const w=order[0];
+  if(me.rid===curRace||mode==='bots')gaTrack('race_finish',{race_mode:mode==='bots'?'practice':'multiplayer',difficulty:mode==='bots'?botLvl:'none',result:w.me?'win':'lose',position:order.findIndex(p=>p.me)+1,racers:order.length});
+  $('resTitle').textContent=w.me?'You win!':w.n+' wins!';
+  if(me.rid===curRace||mode==='bots')setTimeout(()=>SND.sfx(w.me?'win':'finish'),900);
+  $('podium').innerHTML=order.map((p,i)=>`<li><b>${i+1}</b>${esc(p.n)}${p.me?' (you)':''}<span class="tag">${p.fin!=null?'100 m in '+fmt(p.fin):Math.max(0,p.d)+' m'}</span></li>`).join('');
+  const h=amHost();
+  $('againBtn').classList.toggle('hide',!h);
+  $('resNote').textContent=mode==='bots'?'':h?'Race again takes everyone back to the room.':'Waiting for the host to start the next race.';
+  $('qcard').classList.add('hide');
+  setTimeout(()=>$('resOv').classList.remove('hide'),1000);
+}
+function showReview(){
+  const c={right:0,wrong:0,pass:0,time:0};review.forEach(r=>c[r.res]++);
+  $('revSum').innerHTML=`<span>✅ ${c.right} right</span><span>❌ ${c.wrong} wrong</span><span>⏭ ${c.pass} passed</span><span>⏱ ${c.time} timed out</span>`;
+  const lab={right:'✅ Right',wrong:'❌ Wrong',pass:'⏭ Passed',time:'⏱ Time ran out'};
+  $('revList').innerHTML=review.length?review.map(r=>`<li class="${r.res}"><div class="rm">Q${r.n} · ${esc(r.lvl)} · ${esc(r.topic)} · ${lab[r.res]}</div><div class="rq">${esc(r.q)}</div><div class="ra">${r.res==='wrong'?'Your answer: <b>'+esc(r.pick)+'</b><br>':''}Correct answer: <b>${esc(r.a)}</b></div></li>`).join(''):'<li>You did not answer any questions this race.</li>';
+  $('revOv').classList.remove('hide');$('revOv').querySelector('.revCard').scrollTop=0;
+}
+document.querySelectorAll('.revBtn').forEach(b=>b.onclick=showReview);
+$('revClose').onclick=()=>$('revOv').classList.add('hide');
+const fmt=ms=>{const s=Math.round(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+$('againBtn').onclick=()=>{
+  if(mode==='bots'){$('resOv').classList.add('hide');$('botBtn').click();return}
+  setG({id:Math.random().toString(36).slice(2,9),st:'lobby'});
+  toLobby();
+};
+/* ---------- sound, music and vibration ---------- */
+const DEFAULT_TRACK='chronicle',MUSIC_KEY='hr-music';
+const TRACKS={
+  /* Chronicle March: a steady minor-key march with a stately lead, made for HSTRY Racing */
+  chronicle:{name:'Chronicle March',bpm:104,lo:12,leadType:'square',leadVol:.07,bassType:'triangle',bassVol:.2,pad:.03,
+    chords:[[62,65,69],[60,64,67],[58,62,65],[57,61,64]],
+    lead:[0,-1,1,2,-1,1,0,-1,2,-1,3,4,-1,3,2,-1],bass:[1,0,0,1,0,0,0,0,1,0,0,1,0,0,1,0],
+    kick:'x..x....x..x....',snare:'....x..x....x.xx',hat:'x.x.x.x.x.x.x.x.'}
+};
+const SND=(()=>{
+  const get=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}};
+  const put=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+  let ctx=null,sfxBus=null,musBus=null,noiseBuf=null,seq=null;
+  let sfxOn=get('mrg-sfx','1')==='1',musicOn=get(MUSIC_KEY,'on')!=='off';const track=DEFAULT_TRACK;
+  function init(){
+    if(ctx){if(ctx.state==='suspended')ctx.resume();return true}
+    const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;
+    try{ctx=new AC()}catch(e){return false}
+    const out=ctx.createDynamicsCompressor();out.connect(ctx.destination);
+    sfxBus=ctx.createGain();sfxBus.gain.value=.6;sfxBus.connect(out);
+    musBus=ctx.createGain();musBus.gain.value=.5;musBus.connect(out);
+    noiseBuf=ctx.createBuffer(1,ctx.sampleRate*.5,ctx.sampleRate);
+    const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+    return true;
+  }
+  const hz=m=>440*Math.pow(2,(m-69)/12);
+  function tone(bus,m,t,dur,type,vol,slideTo){
+    const o=ctx.createOscillator(),g=ctx.createGain();
+    o.type=type;o.frequency.setValueAtTime(hz(m),t);
+    if(slideTo!=null)o.frequency.exponentialRampToValueAtTime(hz(slideTo),t+dur);
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    o.connect(g);g.connect(bus);o.start(t);o.stop(t+dur+.05);
+  }
+  function noise(bus,t,dur,vol,freq){
+    const s=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();
+    s.buffer=noiseBuf;f.type='highpass';f.frequency.value=freq;
+    g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    s.connect(f);f.connect(g);g.connect(bus);s.start(t);s.stop(t+dur+.02);
+  }
+  function kick(t,vol){
+    const o=ctx.createOscillator(),g=ctx.createGain();
+    o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(45,t+.15);
+    g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+.2);
+    o.connect(g);g.connect(musBus);o.start(t);o.stop(t+.25);
+  }
+  function playStep(T,step,t,sp){
+    const s=step%16,ch=T.chords[Math.floor(step/16)%T.chords.length],soft=T.soft?.45:1;
+    const li=T.lead[s];
+    if(li>=0)tone(musBus,ch[li%3]+12*Math.floor(li/3)+T.lo,t,sp*(T.soft?3.5:1.6),T.leadType,T.leadVol);
+    if(T.bass[s])tone(musBus,ch[0]-12,t,sp*1.8,T.bassType,T.bassVol);
+    if(T.pad&&s===0)ch.forEach(n=>tone(musBus,n,t,sp*16,'triangle',T.pad));
+    if(T.kick[s]==='x')kick(t,.55*soft);
+    if(T.snare[s]==='x')noise(musBus,t,.14,.18*soft,1500);
+    if(T.hat[s]==='x')noise(musBus,t,.04,.06*soft,7000);
+  }
+  function stopMusic(){clearInterval(seq);seq=null}
+  function startMusic(){
+    stopMusic();
+    if(!ctx||!musicOn||document.hidden)return;
+    const T=TRACKS[track];if(!T)return;
+    const sp=60/T.bpm/4;let step=0,next=ctx.currentTime+.08;
+    seq=setInterval(()=>{if(next<ctx.currentTime)next=ctx.currentTime+.02;while(next<ctx.currentTime+.15){playStep(T,step,next,sp);step++;next+=sp}},30);
+  }
+  const SFX={
+    right:t=>{tone(sfxBus,76,t,.12,'square',.18);tone(sfxBus,83,t+.09,.2,'square',.18)},
+    wrong:t=>{tone(sfxBus,52,t,.35,'sawtooth',.22,44);tone(sfxBus,51,t,.35,'square',.12,43)},
+    bonus:t=>{[79,83,86,91].forEach((m,i)=>tone(sfxBus,m,t+i*.07,.16,'triangle',.3))},
+    pass:t=>tone(sfxBus,67,t,.09,'triangle',.18),
+    time:t=>{tone(sfxBus,60,t,.15,'square',.12);tone(sfxBus,55,t+.15,.25,'square',.12)},
+    tick:t=>tone(sfxBus,69,t,.14,'square',.2),
+    go:t=>tone(sfxBus,81,t,.4,'square',.22),
+    win:t=>{[72,76,79,84].forEach((m,i)=>tone(sfxBus,m,t+i*.13,.18,'square',.2));tone(sfxBus,84,t+.55,.6,'square',.2);tone(sfxBus,88,t+.55,.6,'triangle',.2)},
+    finish:t=>{[72,67,64,60].forEach((m,i)=>tone(sfxBus,m,t+i*.15,.2,'triangle',.25))},
+    out:t=>tone(sfxBus,62,t,.8,'sawtooth',.2,36)
+  };
+  const VIB={right:30,wrong:[80,60,80],bonus:[30,40,30,40,60],go:80,win:[100,60,100,60,250],finish:120,out:[300],time:[50,50,50]};
+  function sfx(name){
+    if(!sfxOn)return;
+    if(VIB[name]&&navigator.vibrate)try{navigator.vibrate(VIB[name])}catch(e){}
+    if(!init())return;
+    SFX[name]&&SFX[name](ctx.currentTime+.01);
+  }
+  function paint(){
+    const b=document.getElementById('sfxBtn'),m=document.getElementById('musicBtn');
+    if(b){b.textContent=sfxOn?'🔊 Sound on':'🔇 Sound off';b.setAttribute('aria-pressed',String(sfxOn))}
+    if(m){m.textContent=musicOn?'🎵 Music on':'🎵 Music off';m.setAttribute('aria-pressed',String(musicOn))}
+  }
+  function setup(){
+    document.getElementById('musicBtn').onclick=()=>{musicOn=!musicOn;put(MUSIC_KEY,musicOn?'on':'off');paint();if(init())startMusic()};
+    document.getElementById('sfxBtn').onclick=()=>{sfxOn=!sfxOn;put('mrg-sfx',sfxOn?'1':'0');paint();if(sfxOn)sfx('right')};
+    const unlock=()=>{if(init()&&!seq)startMusic()};
+    addEventListener('pointerdown',unlock);addEventListener('keydown',unlock);
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)stopMusic();else if(ctx)startMusic()});
+    paint();
+  }
+  return {sfx,setup};
+})();
+SND.setup();
+}
+</script>
+</body>
+</html>

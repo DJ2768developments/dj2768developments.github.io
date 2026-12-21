@@ -13,6 +13,7 @@ Live at https://dj2768developments.github.io
 | NEET Racing | `neet-racing/` | Heartbeat |
 | IQ Racing | `iq-racing/` | Neon Synapse |
 | GEO Racing | `geo-racing/` | Globe Trotter |
+| HSTRY Racing | `hstry-racing/` | Chronicle March |
 
 Every game has one fixed background music track (players can only turn it on or off), and no two games share a track.
 All four tracks are now in use (their settings are in commit 141d002, `TRACKS` in either game).
