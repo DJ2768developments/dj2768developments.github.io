@@ -135,6 +135,10 @@ label{font-weight:600;display:block;margin:0 0 6px}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--panel)}
 .botBox{display:grid;gap:8px;padding:12px;border-radius:14px;background:var(--soft)}
 </style>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QYGLG8908R"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-QYGLG8908R',{game_name:'law'});
+function gaTrack(n,p){try{gtag('event',n,Object.assign({game_name:'law'},p||{}))}catch(e){}}</script>
 </head>
 <body>
 <header>
@@ -552,13 +556,14 @@ async function enter(code,creating){
   $('lobbyCode').textContent=code;$('hdrInfo').textContent='Room '+code;
   const link=location.origin+location.pathname+'?room='+code;
   $('shareLink').textContent=link;$('shareLink').href=link;
+  gaTrack(creating?'room_create':'room_join');
   show('lobby');renderLobby();onPeers();
 }
 $('createBtn').onclick=()=>{let c='';for(let i=0;i<4;i++)c+=CH[Math.floor(Math.random()*CH.length)];enter(c,true)};
 $('joinBtn').onclick=()=>{const c=$('codeIn').value.trim().toUpperCase();if(!/^[A-Z]{4}$/.test(c)){err('Room codes are 4 letters.');return}enter(c,false)};
 $('codeIn').addEventListener('keydown',e=>{if(e.key==='Enter')$('joinBtn').click()});
 $('leaveBtn').onclick=()=>leave();$('homeBtn').onclick=()=>leave();
-$('copyBtn').onclick=async()=>{const l=$('shareLink').href;try{if(navigator.share){await navigator.share({title:'Law Racing',text:'Join my Law Racing room '+$('lobbyCode').textContent,url:l});return}await navigator.clipboard.writeText(l);$('copyBtn').textContent='Copied!';setTimeout(()=>$('copyBtn').textContent='Share invite link',1500)}catch(e){}};
+$('copyBtn').onclick=async()=>{gaTrack('share',{method:navigator.share?'native_share':'copy_link',content_type:'room_invite'});const l=$('shareLink').href;try{if(navigator.share){await navigator.share({title:'Law Racing',text:'Join my Law Racing room '+$('lobbyCode').textContent,url:l});return}await navigator.clipboard.writeText(l);$('copyBtn').textContent='Copied!';setTimeout(()=>$('copyBtn').textContent='Share invite link',1500)}catch(e){}};
 async function leave(keepErr){
   stopAll();$('resOv').classList.add('hide');
   if(client){const c=client;client=null;try{c.publish(base+'/p/'+PID,'',{retain:true,qos:1});await new Promise(r=>setTimeout(r,200));c.end()}catch(e){}}
@@ -626,6 +631,7 @@ function runBots(){
 const burned=()=>startAt?Math.floor((Date.now()-startAt)/FUEL_MS):0;
 const fuelLeft=(pen=myPen)=>Math.max(0,FUEL-pen-(startAt?Math.floor((Date.now()-startAt)/FUEL_MS):0));
 function beginRace(g,play){
+  if(play)gaTrack('race_start',{race_mode:mode==='bots'?'practice':'multiplayer',difficulty:mode==='bots'?botLvl:'none'});
   stopAll();curRace=g.id;ended=false;stopped=false;startAt=0;qi=0;myPen=0;streak=0;review=[];$('revOv').classList.add('hide');
   set=buildSet(g.seed);
   setP({d:0,fin:null,out:false,t:0,rid:play?g.id:null});
@@ -733,6 +739,7 @@ function checkEnd(){
   ended=true;stopAll();
   const order=[...ps].sort((a,b)=>(a.fin??1e12)-(b.fin??1e12)||b.d-a.d||(a.t||1e12)-(b.t||1e12));
   const w=order[0];
+  if(me.rid===curRace||mode==='bots')gaTrack('race_finish',{race_mode:mode==='bots'?'practice':'multiplayer',difficulty:mode==='bots'?botLvl:'none',result:w.me?'win':'lose',position:order.findIndex(p=>p.me)+1,racers:order.length});
   $('resTitle').textContent=w.me?'You win!':w.n+' wins!';
   if(me.rid===curRace||mode==='bots')setTimeout(()=>SND.sfx(w.me?'win':'finish'),900);
   $('podium').innerHTML=order.map((p,i)=>`<li><b>${i+1}</b>${esc(p.n)}${p.me?' (you)':''}<span class="tag">${p.fin!=null?'100 m in '+fmt(p.fin):Math.max(0,p.d)+' m'}</span></li>`).join('');

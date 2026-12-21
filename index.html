@@ -40,6 +40,10 @@
   .wa svg{width:24px;height:24px}
   footer{margin-top:36px;opacity:.5;font-size:.85rem}
 </style>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QYGLG8908R"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-QYGLG8908R',{game_name:'home'});
+function gaTrack(n,p){try{gtag('event',n,Object.assign({game_name:'home'},p||{}))}catch(e){}}</script>
 </head>
 <body>
   <h1>🏁 Mind-Racing Games</h1>
@@ -84,6 +88,11 @@
     }catch(err){if(err.name==='AbortError')return;b.textContent=url}
     setTimeout(()=>b.textContent='🔗 Copy link',2000);
   };
+</script>
+<script>
+  document.getElementById('waBtn').addEventListener('click',()=>gaTrack('share',{method:'whatsapp',content_type:'site'}));
+  document.getElementById('cpBtn').addEventListener('click',()=>gaTrack('share',{method:'copy_link',content_type:'site'}));
+  document.querySelectorAll('a.card').forEach(a=>a.addEventListener('click',()=>gaTrack('select_game',{selected_game:a.getAttribute('href').replace('-racing/','')})));
 </script>
 </body>
 </html>
