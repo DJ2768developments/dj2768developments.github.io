@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UPSC (CSAT) Racing</title>
+<meta name="description" content="UPSC (CSAT) Racing is a multiplayer racing quiz where two or more players join a room code from their own phones or laptops. Each player's car carries their name on a shared 100 metre track and moves forward for correct answers to easy, medium and hard UPSC CSAT (Prelims Paper 2) questions from comprehension, numeracy, data interpretation, logical reasoning, mental ability and decision making, mixed in the same weightage as the real paper, while a fuel meter runs down. It plays like a racing trivia game, with a practice mode against computer cars.">
+<meta name="theme-color" content="#4fd1c5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#4fd1c5,#0f2326);--panel:light-dark(#ffffff,#1a3236);--ink:light-dark(#16181d,#f3f3f0);--mute:light-dark(#4a5a5c,#a5bfbf);--soft:light-dark(#dff7f4,#24403f);--red:#d1361f;--ok:#1f9d55;--bad:#d62839;--cw:104px;--ch:48px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,.disp{font-family:"Russo One",Inter,sans-serif;font-weight:400;line-height:1.05;margin:0}
+h1{font-size:clamp(30px,6vw,52px)}
+h2{font-size:clamp(22px,3.5vw,30px)}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px clamp(12px,3vw,32px);max-width:1240px;margin:0 auto}
+.flag{display:inline-block;width:34px;height:24px;vertical-align:-3px;margin-right:10px;background:conic-gradient(#111 25%,#fff 0 50%,#111 0 75%,#fff 0) 0 0/12px 12px;border:2px solid #111;border-radius:3px}
+main{max-width:1240px;margin:0 auto;padding:0 clamp(10px,3vw,32px) 40px}
+.card{background:var(--panel);border-radius:18px;padding:clamp(14px,3vw,28px);box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.hide{display:none!important}
+button,input{font:inherit;font-size:16px}
+button{min-height:48px;border:0;border-radius:12px;padding:10px 18px;font-weight:800;cursor:pointer;background:var(--ink);color:var(--panel)}
+button.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+button.go{background:var(--red);color:#fff}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+input{min-height:48px;border-radius:12px;border:2px solid var(--ink);padding:8px 14px;background:var(--panel);color:var(--ink);width:100%}
+label{font-weight:600;display:block;margin:0 0 6px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+.row>*{flex:1 1 160px}
+.muted{color:var(--mute);font-size:14px}
+.code{font-family:"Russo One",monospace;font-size:clamp(44px,10vw,68px);letter-spacing:.12em;line-height:1}
+.home{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:820px){.home{grid-template-columns:minmax(0,1fr)}}
+.stack{display:grid;gap:16px}
+.steps{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.steps li{display:flex;gap:12px;align-items:flex-start}
+.steps b.n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-family:"Russo One";font-weight:400}
+.lv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.lv div{border-radius:12px;padding:10px;text-align:center;background:var(--soft);font-size:14px}
+.lv b{display:block;font-family:"Russo One";font-weight:400;font-size:20px}
+.lv .e b{color:#1f9d55}.lv .m b{color:#f08c00}.lv .h b{color:#e63946}
+
+/* track */
+.track{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 6px 0 rgba(0,0,0,.25);background:#3a8f3e;padding:16px 0}
+.track::before,.track::after{content:"";position:absolute;left:0;right:0;height:8px;background:repeating-linear-gradient(90deg,#e63946 0 22px,#fff 22px 44px)}
+.track::before{top:4px}.track::after{bottom:4px}
+.road{position:relative;background:linear-gradient(#34373f,#2a2d34);padding:4px 0}
+.scale{position:relative;height:18px;margin:0 calc(var(--cw)*.45) 0 10px;color:#d8dbe2;font-size:11px;font-weight:700}
+.scale span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.scale span:first-child{transform:none}.scale span:last-child{transform:translateX(-80%)}
+.marks{position:absolute;inset:22px 0 4px 0;pointer-events:none}
+.marks i{position:absolute;top:0;bottom:0;width:1px;background:rgba(255,255,255,.12)}
+#lanes{display:flex;flex-direction:column}
+.lane{position:relative;height:calc(var(--ch) + 16px);border-bottom:2px dashed rgba(255,255,255,.35)}
+.lane:last-child{border-bottom:0}
+.finish{position:absolute;top:0;bottom:0;right:calc(var(--cw)*.45 - 14px);width:28px;background:conic-gradient(#111 25%,#fff 0 50%,#111 0 75%,#fff 0) 0 0/14px 14px;opacity:.95}
+.startl{position:absolute;top:0;bottom:0;left:10px;width:3px;background:#f5f5f0}
+.car{position:absolute;top:8px;left:10px;width:var(--cw);height:var(--ch);transition:transform .9s cubic-bezier(.3,1.3,.5,1);will-change:transform}
+.car svg{width:100%;height:100%;display:block;overflow:visible}
+.car .nm{position:absolute;left:16%;right:19%;top:36%;text-align:center;font:800 12px/1 Inter,sans-serif;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 2px rgba(0,0,0,.7)}
+.car .m{position:absolute;left:calc(100% + 4px);top:30%;color:#fff;font:800 12px/1 Inter,sans-serif;white-space:nowrap;text-shadow:0 1px 2px #000}
+.car .tagme{position:absolute;left:2px;top:-8px;background:#ffd23f;color:#111;font:800 10px/1 Inter;padding:2px 5px;border-radius:5px}
+.car .st{position:absolute;left:0;bottom:-6px;background:#111;color:#ffd23f;font:800 9px/1 Inter;padding:2px 4px;border-radius:4px;white-space:nowrap}
+.car .speed{position:absolute;right:100%;top:30%;width:0;height:40%;background:repeating-linear-gradient(#fff 0 2px,transparent 2px 7px);opacity:0}
+.car.zoom .speed{animation:zoom .9s ease-out forwards}
+@keyframes zoom{0%{width:44px;opacity:.7}100%{opacity:0;width:8px}}
+.car.zoom svg{animation:bump .9s ease-out}
+@keyframes bump{20%{transform:rotate(-3deg)}60%{transform:rotate(1deg)}}
+.car.out svg{filter:grayscale(.8) brightness(.8)}
+@media(prefers-reduced-motion:reduce){.car{transition:none}.car.zoom .speed,.car.zoom svg{animation:none}}
+@media(max-width:640px){:root{--cw:74px;--ch:36px}.car .nm,.car .m{font-size:10px}}
+
+.race{display:grid;gap:14px}
+.hud{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.hud .card{padding:10px 14px;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.hud small{display:block;color:var(--mute);font-weight:700;font-size:13px}
+.hud b{font-family:"Russo One";font-weight:400;font-size:clamp(20px,4vw,28px);line-height:1.1}
+.gauge{height:10px;border-radius:10px;background:rgba(127,127,127,.25);overflow:hidden;margin-top:4px}
+.gauge i{display:block;height:100%;width:100%;border-radius:10px;background:#1f9d55;transition:width .5s,background .5s}
+.qhead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:6px}
+.pill{display:inline-block;border-radius:999px;padding:4px 12px;font-weight:800;font-size:13px;color:#fff}
+.pill.easy{background:#1f9d55}.pill.med{background:#f08c00}.pill.hard{background:#e63946}
+.topic{font-weight:700;color:var(--mute);font-size:14px}
+.q{font-size:clamp(18px,2.6vw,24px);font-weight:800;line-height:1.35;margin:6px 0 14px;overflow-wrap:anywhere;white-space:pre-line}
+.q.long{font-size:clamp(16px,2vw,19px);font-weight:600}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:480px){.opts{grid-template-columns:minmax(0,1fr)}}
+.opts button{min-height:60px;font-size:16px;line-height:1.3;text-align:left;font-weight:700;background:var(--soft);color:var(--ink);box-shadow:inset 0 0 0 2px rgba(127,127,127,.3);overflow-wrap:anywhere}
+.opts button.right{background:var(--ok);color:#fff}
+.opts button.wrong{background:var(--bad);color:#fff}
+.qfoot{display:flex;gap:12px;align-items:center;margin-top:12px}
+.qfoot .timer{flex:1;height:10px;border-radius:10px;background:rgba(127,127,127,.25);overflow:hidden}
+.timer i{display:block;height:100%;background:var(--red);width:100%}
+#tsec{font-family:"Russo One";min-width:44px;text-align:right}
+#passBtn{min-width:110px;flex:none}
+.fb{min-height:26px;font-weight:800;margin-top:10px}
+.players{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.players li{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:rgba(127,127,127,.12);font-weight:600}
+.dot{width:16px;height:16px;border-radius:50%;flex:none}
+.tag{margin-left:auto;font-size:13px;font-weight:800;color:var(--mute)}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);display:grid;place-items:center;padding:16px;z-index:5}
+.overlay .card{max-width:520px;width:100%;text-align:center}
+.big{font-family:"Russo One";font-size:clamp(80px,20vw,160px);color:#fff;text-shadow:0 6px 0 rgba(0,0,0,.35)}
+.podium{list-style:none;padding:0;margin:16px 0;display:grid;gap:8px;text-align:left}
+.podium li{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;background:rgba(127,127,127,.12)}
+.podium li:first-child{background:#ffd23f;color:#111}
+.podium li:first-child .tag{color:#111}
+.podium b{font-family:"Russo One";font-weight:400;width:28px}
+.err{color:var(--bad);font-weight:700;min-height:22px}
+.share{display:grid;gap:8px}.share a{color:var(--ink);font-size:14px;overflow-wrap:anywhere}
+#hFuel{display:inline-block;transform-origin:left center}#hFuel.hit{animation:fuelHit .6s}@keyframes fuelHit{0%,100%{color:inherit}30%{color:#e63946;transform:scale(1.25)}}
+.hdrR{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.hdrR button{min-height:40px;padding:6px 12px;font-size:14px;border-radius:10px}
+#hFuel.gain{animation:fuelGain .7s}@keyframes fuelGain{0%,100%{color:inherit}30%{color:#1f9d55;transform:scale(1.3)}}
+.streak{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:999px;background:#ff8c00;color:#fff;font-size:13px;font-weight:800;vertical-align:2px}
+.revCard{max-height:88vh;overflow:auto;text-align:left!important}
+.revSum{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}
+.revSum span{padding:4px 10px;border-radius:999px;font-weight:800;font-size:14px;background:rgba(127,127,127,.15)}
+.revList{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:10px}
+.revList li{padding:12px 14px;border-radius:12px;background:rgba(127,127,127,.1);border-left:6px solid var(--mute)}
+.revList li.right{border-color:#1f9d55}.revList li.wrong{border-color:#e63946}.revList li.pass,.revList li.time{border-color:#f08c00}
+.revList .rq{font-weight:700;margin:4px 0 6px;white-space:pre-line}
+.revList .rm{font-size:13px;color:var(--mute);font-weight:700}
+.revList .ra{font-size:15px}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.seg button{min-height:40px;padding:6px 8px;font-size:14px;background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--panel)}
+.botBox{display:grid;gap:8px;padding:12px;border-radius:14px;background:var(--soft)}
+</style>
+</head>
+<body>
+<header>
+  <h1><span class="flag"></span>UPSC (CSAT) Racing</h1>
+  <div class="hdrR"><div id="hdrInfo" class="muted"></div><button id="sfxBtn" class="alt" aria-pressed="true">🔊 Sound on</button><button id="musicBtn" class="alt" aria-pressed="true">🎵 Music on</button></div>
+</header>
+<main>
+
+<!-- HOME -->
+<section id="home" class="home">
+  <div class="card stack">
+    <h2>Race your friends through UPSC CSAT</h2>
+    <div>
+      <label for="nameIn">Your name (it goes on your car)</label>
+      <input id="nameIn" maxlength="12" placeholder="e.g. Dev" autocomplete="nickname">
+    </div>
+    <button id="createBtn" class="go">Create a race room</button>
+    <div class="row">
+      <div><label for="codeIn">Got a room code from a friend?</label><input id="codeIn" maxlength="4" placeholder="ABCD" style="text-transform:uppercase" autocomplete="off"></div>
+      <button id="joinBtn">Join room</button>
+    </div>
+    <div class="botBox">
+      <label id="botLbl">Computer cars level</label>
+      <div class="seg" role="group" aria-labelledby="botLbl"><button data-lv="easy">Easy</button><button data-lv="normal">Normal</button><button data-lv="hard">Hard</button></div>
+      <div class="muted" id="botHint"></div>
+      <button id="botBtn" class="alt">Practice against computer cars</button>
+    </div>
+    <div id="homeErr" class="err" role="alert"></div>
+    <div id="netNote" class="muted"></div>
+    <div class="muted" id="installTip">Tip: on your phone, use "Add to Home Screen" in the browser menu to play it like an app.</div>
+  </div>
+  <div class="card stack">
+    <h2>How to play</h2>
+    <ul class="steps">
+      <li><b class="n">1</b><span>One player creates a room and shares the 4 letter code or invite link. Friends join from their own phone or laptop, no sign-up needed.</span></li>
+      <li><b class="n">2</b><span>Everyone gets the same questions in the same order: 7 easy, then 15 medium, then hard ones till the end. Questions come from every section of UPSC Prelims Paper 2 (CSAT) in the same weightage as the real paper: comprehension, basic numeracy, data interpretation, logical reasoning, mental ability and decision making.</span></li>
+      <li><b class="n">3</b><span>A right answer drives your car forward. A wrong answer keeps it where it is <b>and costs 5 fuel</b>. Running out of time just keeps it where it is. Not sure? Press <b>Pass</b>, it costs nothing. Get <b>3 right in a row</b> and you win back <b>2 fuel</b>.</span></li>
+      <li><b class="n">4</b><span>Your fuel starts at 100 and drops by 1 every 10 seconds, plus 5 for every wrong answer. At 0 your car stops for good.</span></li>
+      <li><b class="n">5</b><span>First to 100 m wins. If everyone runs dry, the car that got furthest wins. You only see the other cars move, never their answers.</span></li>
+    </ul>
+    <div class="lv">
+      <div class="e"><b>+2 m</b>Easy · 20 s</div>
+      <div class="m"><b>+3 m</b>Medium · 35 s</div>
+      <div class="h"><b>+5 m</b>Hard · 50 s</div>
+    </div>
+  </div>
+</section>
+
+<!-- LOBBY -->
+<section id="lobby" class="home hide">
+  <div class="card stack">
+    <div class="muted">Room code. Friends type this on their device to join.</div>
+    <div id="lobbyCode" class="code"></div>
+    <div class="share"><a id="shareLink" href="#"></a><button id="copyBtn" class="alt">Share invite link</button></div>
+    <div id="hostCtl" class="stack">
+      <button id="startBtn" class="go">Start the race</button>
+      <div class="muted" id="startNote"></div>
+    </div>
+    <div id="guestNote" class="muted">You're on the grid. Waiting for the host to start the race…</div>
+    <button id="leaveBtn" class="alt">Leave room</button>
+  </div>
+  <div class="card stack">
+    <h2>Drivers</h2>
+    <ul id="plist" class="players"></ul>
+  </div>
+</section>
+
+<!-- RACE -->
+<section id="race" class="race hide">
+  <div class="track" aria-label="Race track, 100 metres">
+    <div class="road">
+      <div class="scale" id="scale"></div>
+      <div class="marks" id="marks"></div>
+      <div id="lanes"></div>
+    </div>
+  </div>
+  <div class="hud" id="hud">
+    <div class="card"><small>Your distance</small><b id="hDist">0 m</b></div>
+    <div class="card"><small>Fuel</small><b id="hFuel">100</b><div class="gauge"><i id="fuelBar"></i></div></div>
+    <div class="card"><small>Question</small><b id="hQ">1</b></div>
+  </div>
+  <div class="card" id="qcard">
+    <div class="qhead"><span><span class="pill easy" id="qLvl">Easy · +2 m</span> <span class="topic" id="qTopic"></span></span></div>
+    <div class="q" id="qText" aria-live="polite"></div>
+    <div class="opts" id="opts"></div>
+    <div class="qfoot"><div class="timer"><i id="timerBar"></i></div><span id="tsec">20s</span><button id="passBtn" class="alt">Pass ›</button></div>
+    <div class="fb" id="fb" aria-live="polite"></div>
+  </div>
+  <div class="card hide" id="stopCard"><h2 id="stopTitle">Out of fuel</h2><p class="muted" id="stopText">Your car has stopped. Watch the others finish.</p><button class="alt revBtn">Review my answers</button></div>
+  <div class="card hide" id="specCard"><h2>Race in progress</h2><p class="muted">You joined mid-race, so you're watching this one. You'll be on the grid for the next race.</p></div>
+</section>
+</main>
+
+<div id="countOv" class="overlay hide"><div class="big" id="countNum">3</div></div>
+<div id="resOv" class="overlay hide"><div class="card">
+  <h2 id="resTitle">Winner!</h2>
+  <ol class="podium" id="podium"></ol>
+  <div class="row"><button id="againBtn" class="go">Race again</button><button class="alt revBtn">Review answers</button><button id="homeBtn" class="alt">Leave</button></div>
+  <div class="muted" id="resNote"></div>
+</div></div>
+
+<div id="revOv" class="overlay hide"><div class="card revCard">
+  <h2>Your answers</h2>
+  <div class="revSum" id="revSum"></div>
+  <ol class="revList" id="revList"></ol>
+  <button id="revClose" class="go" style="width:100%">Close</button>
+</div></div>
+
+<script src="mqtt.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const COLORS=['#e63946','#1d6fe0','#1f9d55','#f08c00','#8a3ffc','#00a3a3','#d6336c','#5c5f66'];
+const GOAL=100,FUEL=100,FUEL_MS=10000,WRONG_FUEL=5,STREAK_N=3,STREAK_FUEL=2;
+const LEVEL={easy:{m:2,t:20000,name:'Easy'},med:{m:3,t:35000,name:'Medium'},hard:{m:5,t:50000,name:'Hard'}};
+const N_EASY=7,N_MED=15;
+
+/* ---------- random ---------- */
+function mulberry(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+let R=Math.random;
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* ---------- question bank ----------
+   UPSC Civil Services Prelims, General Studies Paper 2 (CSAT). All sections of the paper:
+   comprehension, numeracy (basic numeracy, class 10 level), data interpretation and data sufficiency,
+   logical reasoning and analytical ability, general mental ability, and decision making.
+   Each row: [topic, question, correct answer, wrong 1, wrong 2, wrong 3]. The topic starts with the section.
+   Every player in a race gets the same questions in the same order (picked from the race seed),
+   mixed so that each stage follows the CSAT weightage set in SECTIONS below. */
+const EASY=[
+ /* Comprehension */
+ ["Comprehension · Main idea", "\"Groundwater supplies most of India's irrigation, yet it is pumped out faster than rain can refill it. Without recharge, many wells will run dry.\"\nWhat is the main concern of the passage?", "Groundwater is being used faster than it is replaced", "Rainfall in India is decreasing every year", "Wells are too expensive to dig", "Irrigation is no longer needed in India"],
+ ["Comprehension · Inference", "\"Many small farmers grow only one crop. When that crop fails, they have no other income to fall back on.\"\nWhich of the following is implied?", "Growing more than one crop can reduce a farmer's risk", "Small farmers earn more than big farmers", "Crops fail every single year", "Farmers should leave farming"],
+ ["Comprehension · Assumption", "\"To cut road accidents, the city will install speed cameras on all its highways.\"\nWhich assumption underlies this plan?", "Speeding causes many road accidents", "All drivers break traffic rules", "Speed cameras are cheap", "Highways have no accidents"],
+ ["Comprehension · Main idea", "\"A child who is read to every day learns new words, hears how sentences are built, and grows up seeing books as a source of pleasure.\"\nThe passage best supports which statement?", "Reading aloud helps children's language and love of books", "Children should not watch television", "Only schools can teach language", "Books are too expensive for most families"],
+ ["Comprehension · Author's view", "\"Plastic bans announced with fanfare are often quietly ignored a few months later, as shops slip back to old habits.\"\nWhat is the author's view?", "Plastic bans are often poorly enforced", "Plastic bans always succeed", "Shops strongly support plastic bans", "Plastic is harmless to the environment"],
+ ["Comprehension · Word in context", "\"The committee's report was terse, giving only the key findings on a single page.\"\nTerse means:", "Brief and to the point", "Long and detailed", "Angry", "Unclear"],
+ ["Comprehension · Inference", "\"Mangroves slow storm waves before they reach the coast. Villages behind thick mangrove belts suffered less damage in the 1999 Odisha super cyclone.\"\nWhich conclusion is best supported?", "Mangroves can protect coastal villages from storms", "Cyclones hit only Odisha", "Mangroves cause cyclones", "All coastal villages should move inland"],
+ ["Comprehension · Detail", "\"Digital payments have grown fast in India, but many elderly people still prefer cash because they fear fraud.\"\nAccording to the passage, what keeps some elderly people from digital payments?", "Fear of fraud", "High bank fees", "Too few shops", "Government rules"],
+ ["Comprehension · Critical reasoning", "Ramesh says: \"I have not fallen ill since I started drinking green tea, so green tea prevents illness.\"\nWhat is the main weakness of his claim?", "One person's experience does not prove a general rule", "Green tea is expensive", "Ramesh dislikes coffee", "Illness is rare"],
+ ["Comprehension · Purpose of analogy", "\"Learning a language is like building a muscle: it grows with regular use and weakens when neglected.\"\nThe comparison is used to show that:", "Regular practice is needed", "Languages are physically tiring", "Only athletes learn languages", "Language skills never fade"],
+ ["Comprehension · Purpose", "\"Before a new medicine is sold, it is tested on volunteers in stages to check that it is safe and that it works.\"\nThe testing stages are meant to:", "Check safety and effectiveness", "Raise the price of the medicine", "Delay sales on purpose", "Train new doctors"],
+ ["Comprehension · Assumption", "\"Free midday meals in schools will raise attendance.\"\nWhich assumption is implicit in this statement?", "Some children miss school partly because of hunger or poverty", "All children dislike school", "Teachers will cook the meals", "Attendance is already 100%"],
+ ["Comprehension · Word in context", "\"Unlike her gregarious brother, Meera preferred quiet evenings alone.\"\nGregarious means:", "Sociable", "Shy", "Lazy", "Clever"],
+ ["Comprehension · Detail", "\"Solar panels produce power only in daylight, so batteries are needed to supply electricity at night.\"\nWhat problem do the batteries solve?", "No solar power at night", "Solar panels are too costly", "Panels break in the rain", "Daylight is too strong"],
+ ["Comprehension · Inference", "\"Indian Railways carries over 2 crore passengers a day, more than the population of many countries.\"\nWhat does the passage emphasise?", "The very large number of people the railways serve daily", "That railway fares are too high", "That many countries have no railways", "That trains are always crowded at night"],
+ /* Numeracy */
+ ["Numeracy · Percentages", "What is 15% of 240?", "36", "32", "40", "34"],
+ ["Numeracy · Ratio", "₹1,200 is shared between A and B in the ratio 5 : 3. How much does B get?", "₹450", "₹750", "₹400", "₹480"],
+ ["Numeracy · Averages", "The average age of 4 friends is 20 years. A fifth friend aged 25 joins them. What is the new average age?", "21 years", "22 years", "22.5 years", "20.5 years"],
+ ["Numeracy · LCM & HCF", "What is the smallest number divisible by 6, 8 and 12?", "24", "48", "36", "72"],
+ ["Numeracy · Speed & distance", "A cyclist rides at 12 km/h. How far does she go in 2 hours 30 minutes?", "30 km", "24 km", "28 km", "32 km"],
+ ["Numeracy · Profit & loss", "A trader buys a fan for ₹1,500 and sells it for ₹1,800. What is the profit percent?", "20%", "30%", "15%", "25%"],
+ ["Numeracy · Time & work", "A can finish a job in 10 days and B in 15 days. Working together, how many days will they take?", "6 days", "5 days", "12.5 days", "8 days"],
+ ["Numeracy · Simple interest", "What is the simple interest on ₹5,000 at 8% a year for 2 years?", "₹800", "₹400", "₹840", "₹1,000"],
+ ["Numeracy · Number system", "How many numbers from 1 to 50 are divisible by 7?", "7", "6", "8", "5"],
+ ["Numeracy · Fractions", "Which is the largest: 3/5, 5/8, 2/3, 7/12?", "2/3", "5/8", "3/5", "7/12"],
+ ["Numeracy · Ages", "A father is 3 times as old as his son. In 10 years he will be twice as old as his son. How old is the son now?", "10 years", "15 years", "12 years", "20 years"],
+ ["Numeracy · Percentages", "A number increased by 20% gives 180. What is the number?", "150", "144", "160", "216"],
+ ["Numeracy · Mensuration", "A square has a perimeter of 36 cm. What is its area?", "81 cm²", "36 cm²", "72 cm²", "64 cm²"],
+ ["Numeracy · Number system", "What is the units digit of 7⁴?", "1", "7", "9", "3"],
+ /* Data interpretation */
+ ["Data interpretation · Table", "Rice output (lakh tonnes):\n2021: 40 · 2022: 44 · 2023: 50\nBy what percent did output rise from 2021 to 2023?", "25%", "10%", "20%", "50%"],
+ ["Data interpretation · Table", "A student's marks: Maths 72, Science 68, English 80, Hindi 76.\nWhat is the average mark?", "74", "72", "76", "75"],
+ ["Data interpretation · Pie chart", "In a family budget pie chart, food takes a 90° slice. The monthly income is ₹40,000. How much is spent on food?", "₹10,000", "₹9,000", "₹12,000", "₹4,500"],
+ ["Data interpretation · Table", "Visitors to a park: Mon 120, Tue 80, Wed 100, Thu 150, Fri 50.\nOn how many days were there more visitors than the five-day average?", "2", "3", "1", "4"],
+ /* Reasoning */
+ ["Reasoning · Number series", "Find the next number: 2, 5, 10, 17, 26, ?", "37", "35", "36", "38"],
+ ["Reasoning · Coding-decoding", "If CAT is coded as DBU, how is DOG coded?", "EPH", "EOH", "DPH", "FQI"],
+ ["Reasoning · Directions", "Ravi walks 5 km north, then 3 km east, then 5 km south. How far is he from his starting point?", "3 km", "5 km", "13 km", "8 km"],
+ ["Reasoning · Blood relations", "A is the father of B. B is the sister of C. How is C related to A?", "C is A's child", "C is A's father", "C is A's brother", "C is A's nephew"],
+ ["Reasoning · Syllogism", "Statements: All pens are pencils. All pencils are erasers.\nConclusion: All pens are erasers.\nDoes the conclusion follow?", "Yes, it follows", "No, it does not follow", "It follows only if some erasers are pens", "It cannot be decided"],
+ ["Reasoning · Ranking", "In a queue, Anu is 10th from the front and 6th from the back. How many people are in the queue?", "15", "16", "14", "17"],
+ ["Reasoning · Calendar", "If today is Wednesday, what day will it be 30 days from today?", "Friday", "Thursday", "Saturday", "Wednesday"],
+ ["Reasoning · Odd one out", "Which is the odd one out: 3, 5, 11, 15, 17?", "15", "5", "11", "17"],
+ ["Reasoning · Analogy", "Book : Author :: Painting : ?", "Painter", "Canvas", "Gallery", "Brush"],
+ /* Mental ability */
+ ["Mental ability · Clocks", "What is the angle between the hands of a clock at 3:00?", "90°", "180°", "60°", "120°"],
+ ["Mental ability · Counting", "6 people each shake hands once with every other person. How many handshakes take place?", "15", "30", "12", "36"],
+ ["Mental ability · Cubes", "A cube painted on all faces is cut into 27 equal small cubes. How many small cubes have no painted face?", "1", "0", "3", "8"],
+ ["Mental ability · Counting", "A book's pages are numbered 1 to 50. How many times is the digit 5 printed?", "6", "5", "10", "15"],
+ ["Mental ability · Figures", "How many squares are there in a 2 × 2 grid of small squares (count every size)?", "5", "4", "6", "8"],
+];
+
+const MED=[
+ /* Comprehension */
+ ["Comprehension · Crux", "\"Fertiliser subsidies have led farmers to overuse urea, which damages soil health and lowers yields over time. Correcting prices alone will not work unless farmers are also shown, through soil testing, what their fields actually need.\"\nWhat is the crux of the passage?", "Fixing fertiliser overuse needs both price reform and farmer awareness", "Fertiliser subsidies should be raised", "Urea is the best fertiliser", "Soil testing is too costly for India"],
+ ["Comprehension · Logical inference", "\"In many cities, building more flyovers has only shifted traffic jams to the next junction. Public transport, which moves more people in less road space, offers a more lasting solution.\"\nWhich is the most logical inference?", "Adding road space alone may not cure congestion", "Flyovers should be demolished", "People dislike public transport", "Traffic jams cannot be reduced"],
+ ["Comprehension · Assumption", "\"The state plans to give tablets to all Class 12 students so that they can attend online classes.\"\nWhich assumption underlies the plan?", "Online classes will be available and reachable over the network", "All students already own tablets", "Students prefer games to classes", "Teachers will stop teaching in class"],
+ ["Comprehension · Main idea", "\"Biodiversity is often valued only for what it gives humans: food, medicine, timber. But species in an ecosystem depend on one another in ways we barely understand, so losing even an obscure species can have unforeseen effects.\"\nThe author's main point is that:", "Losing species can harm ecosystems in unpredictable ways", "Only useful species should be protected", "Humans fully understand ecosystems", "Timber is the main value of forests"],
+ ["Comprehension · Implication", "\"India's demographic dividend, its large working-age population, will turn into a burden if the young are not given skills and jobs.\"\nWhat does the passage imply?", "A young population is an advantage only if it is productively employed", "India's population is too old", "Jobs will be created automatically", "Skills matter less than numbers"],
+ ["Comprehension · Inference", "\"Rising temperatures let mosquitoes survive at higher altitudes, so hill towns that never saw malaria are now reporting cases.\"\nWhich inference is best supported?", "Climate change can spread diseases to new areas", "Malaria is caused by cold weather", "Hill towns have more mosquitoes than the plains", "Malaria has been wiped out in the plains"],
+ ["Comprehension · Weaken the argument", "\"A survey found that people who eat breakfast earn more. So eating breakfast raises income.\"\nWhich, if true, most weakens this claim?", "People with secure jobs keep more regular routines, including breakfast", "Breakfast is cheap", "Many rich people skip lunch", "The survey was done only in cities"],
+ ["Comprehension · Author's stance", "\"It is fashionable to blame social media for every ill of the young. Yet the same platforms helped students organise flood relief and find scholarships. The tool is neither good nor bad; its use decides.\"\nThe author's stance is:", "Balanced: the effect depends on how it is used", "Strongly against social media", "Uncritically in favour of social media", "Indifferent to young people"],
+ ["Comprehension · Inference", "\"Microfinance gave poor women small loans without collateral. But where several lenders chased the same borrowers, many took new loans to repay old ones and fell into debt traps.\"\nThe passage suggests that microfinance:", "Can harm borrowers when lending is unregulated and excessive", "Always removes poverty", "Requires collateral", "Is meant only for men"],
+ ["Comprehension · Assumption", "\"Now that helmets are compulsory for pillion riders, deaths in two-wheeler accidents will fall.\"\nThe statement assumes that:", "Helmets reduce the risk of fatal head injury", "Pillion riders cause accidents", "Everyone already wears a helmet", "Two-wheelers will be banned"],
+ ["Comprehension · Best title", "\"Translation is not just swapping words. Idioms, humour and cultural references often have no direct equivalent, so a good translator must recreate the effect, not merely the meaning, of the original.\"\nWhat is the best title for the passage?", "Translation as recreation", "The death of languages", "Why idioms are useless", "Dictionaries are enough"],
+ ["Comprehension · Crux", "\"Cities generate most of a nation's GDP, but they also generate most of its waste. Unless urban local bodies are given funds and powers, cities cannot manage the problems that come with growth.\"\nThe passage argues for:", "Empowering and funding urban local bodies", "Stopping the growth of cities", "Moving all industry to villages", "Reducing GDP"],
+ ["Comprehension · Valid inference", "\"Universal immunisation has sharply reduced child deaths from measles. Still, pockets of low coverage allow outbreaks to return.\"\nWhich inference is valid?\nI. High coverage everywhere is needed to prevent outbreaks.\nII. Measles vaccines do not work.", "I only", "II only", "Both I and II", "Neither I nor II"],
+ ["Comprehension · Emphasis", "\"Ancient Indian stepwells were not merely water sources; they were cool public spaces where people met, rested and worshipped.\"\nWhat does the passage emphasise about stepwells?", "They also had social and religious roles", "They were built only for kings", "They were always dry", "They were used only for irrigation"],
+ ["Comprehension · Assumptions", "Advertisement: \"Switch to our LED bulbs and cut your electricity bill.\"\nWhich assumptions are implicit?\nI. LED bulbs use less power than the bulbs people now use.\nII. People want lower electricity bills.", "Both I and II", "I only", "II only", "Neither I nor II"],
+ ["Comprehension · Inference", "\"Monoculture plantations may look green from a satellite, but they support far fewer species than the natural forests they often replace.\"\nThe passage cautions that:", "Green cover alone is a poor measure of forest health", "Satellites are inaccurate", "All plantations are harmful", "Natural forests have few species"],
+ ["Comprehension · Inference", "\"The minister's statement was deliberately ambiguous, letting both supporters and critics read it their own way.\"\nThe statement was most likely made to:", "Avoid committing to a clear position", "Announce a firm decision", "Criticise the supporters", "Confuse only the critics"],
+ ["Comprehension · Corollary", "\"Over-reliance on exam scores rewards rote learning. Students learn to reproduce answers rather than ask questions, and this harms innovation in the long run.\"\nWhich is the most logical corollary?", "Assessment should also reward understanding and questioning", "Exams should be abolished entirely", "Rote learning drives innovation", "Students ask too many questions"],
+ ["Comprehension · Implication", "\"Cheap antibiotics sold without prescription let bacteria meet the drugs often and in low doses, the perfect conditions for resistance to develop.\"\nWhat does the passage imply?", "Unregulated antibiotic sales can speed up drug resistance", "Antibiotics should be priced higher for everyone", "Bacteria cannot become resistant", "Prescriptions cause resistance"],
+ ["Comprehension · Policy inference", "\"Women's participation in India's paid workforce remains low, partly because of unpaid care work at home and worries about safety while travelling to work.\"\nWhich policy would the passage most directly support?", "Affordable childcare and safe public transport", "Lower school enrolment for girls", "Higher income tax for women", "Longer working hours"],
+ ["Comprehension · Inference", "\"A river is not just water in a channel; it carries sediment that builds deltas and fertile plains. Dams that trap this sediment can make deltas downstream shrink.\"\nWhich follows from the passage?", "Dams can have effects far downstream", "Rivers carry no sediment", "Dams make deltas grow faster", "Dams increase sediment flow"],
+ ["Comprehension · Critical reasoning", "\"The town library had fewer visitors this year, so people have lost interest in reading.\"\nThe conclusion ignores the possibility that:", "People may now read e-books or buy books online", "Libraries have books", "Reading is a hobby", "The library is in the town"],
+ ["Comprehension · Main idea", "\"Trust in institutions builds slowly through consistent fairness, but a single visible act of injustice can erode it quickly.\"\nWhich statement best reflects the passage?", "Trust is hard to build and easy to lose", "Institutions are always unfair", "Lost trust can never be rebuilt", "One unfair act builds trust"],
+ ["Comprehension · Inference", "\"In a federal country, a one-size-fits-all policy often fails, because states differ in resources, language and needs.\"\nThe passage supports:", "Giving states flexibility in carrying out policies", "Abolishing states", "One language for all states", "Central control of every policy detail"],
+ ["Comprehension · Inference", "\"Wetlands act like sponges: they soak up flood water during heavy rain and release it slowly in the dry months.\"\nDraining wetlands for construction is likely to:", "Worsen both floods and dry-season shortages", "Reduce floods", "Increase water in the dry season", "Have no effect on water"],
+ ["Comprehension · Main concern", "\"Automation will replace many routine jobs, but it will also create new jobs that need skills such as programming, design and maintenance.\"\nThe passage suggests that the main challenge is:", "Retraining workers for new kinds of jobs", "Stopping automation", "Reducing population", "Making routine jobs harder"],
+ /* Numeracy */
+ ["Numeracy · Percentages", "In an election between two candidates, the winner got 58% of the votes and won by 4,800 votes. How many votes were cast?", "30,000", "28,000", "24,000", "32,000"],
+ ["Numeracy · Pipes & cisterns", "One pipe fills a tank in 6 hours; another empties it in 9 hours. With both open, how long does the empty tank take to fill?", "18 hours", "15 hours", "12 hours", "3 hours"],
+ ["Numeracy · Trains", "A 150 m long train passes a pole in 10 seconds. How long will it take to cross a 300 m platform?", "30 s", "20 s", "25 s", "45 s"],
+ ["Numeracy · Average speed", "A car goes from A to B at 40 km/h and returns at 60 km/h. What is its average speed for the round trip?", "48 km/h", "50 km/h", "45 km/h", "52 km/h"],
+ ["Numeracy · Remainders", "What is the remainder when 2¹⁰ is divided by 7?", "2", "1", "4", "3"],
+ ["Numeracy · Profit & loss", "A shopkeeper marks goods 40% above cost and then gives a 20% discount. What is the profit percent?", "12%", "20%", "10%", "16%"],
+ ["Numeracy · Mixtures", "A 40-litre mixture has milk and water in the ratio 3 : 1. How much water must be added to make the ratio 3 : 2?", "10 litres", "5 litres", "15 litres", "20 litres"],
+ ["Numeracy · Compound interest", "What is the compound interest on ₹10,000 at 10% a year for 2 years, compounded yearly?", "₹2,100", "₹2,000", "₹2,200", "₹1,100"],
+ ["Numeracy · Number system", "How many 3-digit numbers are divisible by 5?", "180", "179", "181", "200"],
+ ["Numeracy · Ages", "The ages of A and B add up to 55 years. Five years ago, A was twice as old as B. What is A's age now?", "35 years", "30 years", "40 years", "25 years"],
+ ["Numeracy · Arrangements", "In how many ways can the letters of the word INDIA be arranged?", "60", "120", "24", "30"],
+ ["Numeracy · Probability", "A bag has 4 red and 6 blue balls. Two are drawn at random without replacement. What is the probability that both are red?", "2/15", "4/25", "1/5", "2/9"],
+ ["Numeracy · LCM & HCF", "The HCF of two numbers is 12 and their LCM is 360. One number is 72. What is the other?", "60", "48", "30", "90"],
+ ["Numeracy · Percentages", "A rectangle's length increases by 20% and its breadth decreases by 20%. What happens to its area?", "It falls by 4%", "It stays the same", "It rises by 4%", "It falls by 2%"],
+ ["Numeracy · Time & work", "12 workers can build a wall in 10 days. How many workers are needed to build it in 8 days?", "15", "14", "16", "18"],
+ ["Numeracy · Boats & streams", "A boat goes 24 km downstream in 2 hours and comes back upstream in 3 hours. What is the speed of the stream?", "2 km/h", "4 km/h", "10 km/h", "3 km/h"],
+ ["Numeracy · Counting digits", "How many times does the digit 1 appear when you write all numbers from 1 to 100?", "21", "20", "11", "22"],
+ ["Numeracy · Series sum", "What is the sum of all numbers from 1 to 100 that are divisible by 3?", "1,683", "1,650", "1,700", "1,584"],
+ ["Numeracy · Percentages", "A's salary is 25% more than B's. By what percent is B's salary less than A's?", "20%", "25%", "15%", "22.5%"],
+ ["Numeracy · Partnership", "A invests ₹20,000 for 12 months and B invests ₹30,000 for 6 months. Out of a profit of ₹14,000, what is A's share?", "₹8,000", "₹6,000", "₹7,000", "₹8,400"],
+ ["Numeracy · Linear equations", "Pens cost ₹7 each and pencils ₹3 each. Riya spends exactly ₹23 and buys at least one of each. How many pens did she buy?", "2", "1", "3", "4"],
+ /* Data interpretation */
+ ["Data interpretation · Table", "Students in a school:\n2021: 800 · 2022: 900 · 2023: 1,080\nWhich year had the higher percentage growth over the previous year?", "2023, at 20%", "2022, at 12.5%", "2023, at 18%", "2022, at 20%"],
+ ["Data interpretation · Table", "A firm's sales (₹ lakh): Q1 25, Q2 30, Q3 20, Q4 45.\nWhat share of the year's sales came in Q4?", "37.5%", "45%", "33.3%", "40%"],
+ ["Data interpretation · Pie chart", "A city's daily waste: wet 50%, dry 30%, hazardous 5%, others 15%. The total is 2,400 tonnes a day.\nHow many more tonnes of wet waste than dry waste?", "480", "720", "360", "600"],
+ ["Data interpretation · Data sufficiency", "What is the value of x?\nI. x² = 16\nII. x > 0", "Both statements together are needed", "Statement I alone is enough", "Statement II alone is enough", "Even both together are not enough"],
+ ["Data interpretation · Data sufficiency", "What is the area of a square?\nI. Its diagonal is 10 cm.\nII. Its perimeter is 40 cm.", "Either statement alone is enough", "Only statement I is enough", "Only statement II is enough", "Both statements together are needed"],
+ ["Data interpretation · Table", "A company's costs (₹ crore): salaries 40, raw material 35, rent 10, others 15.\nIf salaries rise by 10% and all else stays the same, total costs rise by:", "4%", "10%", "3.5%", "40%"],
+ ["Data interpretation · Statistics", "Marks of 5 students: 45, 60, 55, 70, 50.\nWhat is the median mark?", "55", "56", "60", "50"],
+ ["Data interpretation · Comparison", "Wheat output (tonnes) over two years: Farm A 200 → 250; Farm B 300 → 330.\nWhich statement is correct?", "Farm A grew faster in percentage terms", "Farm B grew faster in percentage terms", "Both grew at the same rate", "Farm B added more tonnes"],
+ /* Reasoning */
+ ["Reasoning · Seating arrangement", "P, Q, R, S and T sit in a row facing north. R is in the middle. P is at the left end. T is to the immediate right of R. Q is not next to P.\nWho sits second from the left?", "S", "Q", "T", "R"],
+ ["Reasoning · Syllogism", "Statements: Some doctors are writers. All writers are singers.\nConclusions:\nI. Some doctors are singers.\nII. All singers are doctors.", "Only I follows", "Only II follows", "Both follow", "Neither follows"],
+ ["Reasoning · Blood relations", "Pointing to a girl in a photo, Arun says, \"Her mother is the only daughter of my mother.\" How is Arun related to the girl?", "Maternal uncle", "Father", "Brother", "Cousin"],
+ ["Reasoning · Coding-decoding", "In a code, MONEY is written as NPOFZ. How is PAPER written in that code?", "QBQFS", "QBPFS", "OZODQ", "QCQFS"],
+ ["Reasoning · Directions", "Meena walks 10 m south, turns left and walks 6 m, then turns left again and walks 10 m. In which direction is she from her starting point?", "East", "West", "North", "South-east"],
+ ["Reasoning · Number series", "Find the next number: 1, 2, 6, 24, 120, ?", "720", "600", "840", "240"],
+ ["Reasoning · Letter series", "Find the next term: AZ, BY, CX, DW, ?", "EV", "EW", "FV", "EU"],
+ ["Reasoning · Statement & conclusion", "Statement: The government has decided to make yoga part of the school curriculum.\nConclusions:\nI. Yoga is considered good for students' health.\nII. Students will stop playing sports.", "Only I follows", "Only II follows", "Both follow", "Neither follows"],
+ ["Reasoning · Ranking", "In a row of 40 children, Kiran is 12th from the left. What is Kiran's position from the right?", "29th", "28th", "30th", "27th"],
+ ["Reasoning · Course of action", "Statement: Many Class 10 students in a district are failing in mathematics.\nCourses of action:\nI. Find out why students struggle and improve the teaching.\nII. Remove mathematics from the Class 10 syllabus.\nWhich course(s) of action follow?", "Only I", "Only II", "Both I and II", "Neither I nor II"],
+ ["Reasoning · Ordering", "A, B, C, D and E have different heights. B is taller than A but shorter than C. D is taller than C. E is the shortest. Who is the second tallest?", "C", "B", "D", "A"],
+ ["Reasoning · Calendar", "15 August 2025 was a Friday. What day of the week was 15 August 2024?", "Thursday", "Wednesday", "Saturday", "Friday"],
+ ["Reasoning · Odd one out", "Which is the odd one out: 121, 144, 169, 196, 210?", "210", "196", "169", "144"],
+ ["Reasoning · Coding-decoding", "If A = 1, B = 2 … Z = 26, what is the sum of the letters of the word CSAT?", "43", "42", "44", "46"],
+ /* Mental ability */
+ ["Mental ability · Clocks", "What is the angle between the hands of a clock at 4:20?", "10°", "0°", "20°", "5°"],
+ ["Mental ability · Counting figures", "Three lines are drawn from the top corner of a triangle to three different points on its base. How many triangles are in the figure now?", "10", "6", "8", "4"],
+ ["Mental ability · Cubes", "A cube painted on all faces is cut into 64 equal small cubes. How many small cubes have exactly two faces painted?", "24", "8", "16", "32"],
+ ["Mental ability · Coins", "What is the least number of coins of ₹1, ₹2, ₹5 and ₹10 needed to pay exactly ₹38?", "6", "5", "7", "8"],
+ ["Mental ability · Tournaments", "In a knockout tournament, each match knocks out one player. With 20 players, how many matches are needed to find the winner?", "19", "20", "10", "18"],
+ ["Mental ability · Counting digits", "How many digits are used to number the pages of a 120-page book?", "252", "240", "360", "249"],
+ ["Mental ability · Clocks", "How many times do the hour and minute hands of a clock overlap in 12 hours?", "11", "12", "10", "24"],
+ ["Mental ability · Paths", "A city has a 2 × 3 grid of blocks. How many shortest routes go along the streets from one corner of the grid to the opposite corner?", "10", "6", "5", "12"],
+ ["Mental ability · Cutting", "What is the greatest number of pieces a round cake can be cut into with 3 straight cuts from above (no stacking)?", "7", "6", "8", "9"],
+ /* Decision making */
+ ["Decision making · Disaster", "As SDM, you learn at night that a river embankment near a village is leaking and may breach by morning. What should you do first?", "Start evacuating the village and alert the engineering team", "Wait for the morning inspection report", "Inform the media first", "Order an enquiry into who built the embankment"],
+ ["Decision making · Conflict of interest", "You are on an interview panel and find that your cousin is one of the candidates. What is the right step?", "Declare the relationship and step away from that interview", "Stay on the panel but mark fairly", "Give your cousin slightly higher marks quietly", "Ask your cousin to withdraw"],
+ ["Decision making · Public health", "As a health officer, you find villagers refusing vaccination because of rumours. What is the best approach?", "Involve trusted local leaders and health workers to answer their fears", "Make vaccination compulsory with police help", "Skip that village this year", "Report that the target has been met"],
+ ["Decision making · Integrity", "Your senior asks you to backdate an official file to help a well-connected applicant. You should:", "Politely refuse and, if pressed, put the matter on record", "Do it once to keep the senior happy", "Do it but keep a copy for yourself", "Delay until the senior forgets"],
+ ["Decision making · Disaster", "You are a district officer. A heavy-rain alert has been issued for tomorrow. What should you do first?", "Alert low-lying areas and get relief teams and shelters ready", "Wait to see if it actually rains", "Go on leave as planned", "Issue a press note and do nothing else"],
+ ["Decision making · Workplace", "You notice a mistake in a junior colleague's file just before it goes to your senior. What is the best response?", "Point it out to the colleague and help correct it", "Report it to the senior at once to show your alertness", "Ignore it, as it is not your file", "Correct it silently and mention it to others later"],
+ ["Decision making · Integrity", "A contractor offers you an expensive gift while you are handling a tender he has bid for. You should:", "Politely refuse and keep the process transparent", "Accept it but not let it affect your decision", "Accept it and give it to charity", "Accept it only after the tender is decided"],
+];
+
+const HARD=[
+ /* Comprehension */
+ ["Comprehension · Logical inference", "\"GDP counts the sale of timber from a felled forest as income, but does not subtract the loss of the forest itself. A country can thus appear richer while its natural capital is being run down.\"\nWhich is the most logical and rational inference?", "GDP can overstate real progress when natural resources are depleted", "Countries should stop measuring GDP", "Timber sales reduce GDP", "Forests have no economic value"],
+ ["Comprehension · Assumptions", "\"To make sure welfare benefits reach the poor, money should be transferred directly into Aadhaar-linked bank accounts instead of through intermediaries.\"\nAssumptions:\nI. Intermediaries cause leakages in welfare delivery.\nII. The poor have, or can get, linked bank accounts.\nWhich are valid?", "Both I and II", "I only", "II only", "Neither I nor II"],
+ ["Comprehension · Crux", "\"Water is a state subject, but rivers cross state borders. When upstream states dam and divert water without agreement, downstream states suffer, and disputes drag on in tribunals for decades. A basin-level approach, in which all riparian states plan together, could turn conflict into cooperation.\"\nWhat is the crux of the passage?", "Inter-state rivers need joint, basin-wide management", "Water should become a central subject", "No dams should be built on rivers", "Tribunals settle disputes quickly"],
+ ["Comprehension · Inference", "\"In the short run, a farm loan waiver relieves distressed farmers. But if waivers become frequent, borrowers may delay repayment hoping for the next one, and banks may grow wary of lending to farmers at all.\"\nWhich can be inferred?\nI. Frequent loan waivers may hurt the farm credit system.\nII. Loan waivers give farmers no benefit.", "I only", "II only", "Both I and II", "Neither I nor II"],
+ ["Comprehension · Author's view", "\"The best way to preserve a language is not to put it in a museum but to give people reasons to use it: in schools, courts, markets and on the internet. A language that offers no opportunity will be abandoned by its own speakers, however much it is praised.\"\nThe author believes that:", "Languages survive when they are useful in daily and economic life", "Languages should be preserved in museums", "Praise is enough to keep a language alive", "Only official languages deserve support"],
+ ["Comprehension · Weaken the argument", "\"The city's odd-even car rule cut air pollution, because PM2.5 levels fell during the weeks it was in force.\"\nWhich, if true, most seriously weakens the argument?", "Strong winds and rain in those weeks dispersed pollutants across the whole region", "Many people supported the rule", "Cars are a source of pollution", "Traffic police enforced the rule"],
+ ["Comprehension · Most valid assumption", "\"The nation's science output cannot rise unless ordinary universities, not only elite institutes, do research. Most graduates pass through state universities that are short of funds and lab equipment.\"\nWhat is the most valid assumption?", "Good research needs funds and equipment", "Elite institutes do no research", "Graduates do not want to do research", "Science output is already very high"],
+ ["Comprehension · Corollary", "\"When the price of one staple crop is guaranteed but others are not, farmers shift to it even where the soil and water do not suit it. Over time, this distorts cropping patterns and depletes groundwater in some regions.\"\nWhich is the most rational corollary?", "Price support should encourage crops suited to each region", "Price support should be scrapped for every crop", "Farmers should be barred from choosing crops", "Groundwater use has nothing to do with crop choice"],
+ ["Comprehension · Inference", "\"Most of India's informal workers have no written contract, no paid leave and no pension. They are counted as employed, yet a single illness can push their families into poverty.\"\nWhich inference is best supported?", "Employment figures alone can hide economic insecurity", "Informal workers are not really employed", "Pensions cause poverty", "Written contracts are illegal"],
+ ["Comprehension · Implication", "\"Science advances not by proving theories true but by trying hard to prove them false. A theory that survives many honest attempts at refutation earns our provisional trust; it never earns certainty.\"\nThe passage implies that:", "Scientific knowledge is always open to revision", "Scientific theories are proven beyond doubt", "Scientists avoid testing their theories", "A refuted theory should still be accepted"],
+ ["Comprehension · Hidden assumption", "\"Making education a fundamental right will by itself ensure that every child learns to read and write.\"\nWhich assumption is implicit in this statement?", "A legal right by itself leads to good learning outcomes", "Children do not want to learn", "Education is not a right", "Teachers are unnecessary"],
+ ["Comprehension · Logical inference", "\"Coral reefs cover less than 1% of the ocean floor but support about a quarter of all marine species. Warmer, more acidic seas are bleaching reefs faster than they can recover.\"\nWhich is the most logical inference?", "Reef loss could cause an outsized loss of marine biodiversity", "Most marine species live on the open sea floor", "Reefs recover faster in warm water", "Ocean acidity is falling"],
+ ["Comprehension · Strengthen the argument", "\"Villages with an all-weather road have higher school enrolment. So building roads raises enrolment.\"\nWhich, if true, best supports the conclusion?", "Enrolment rose after new roads were built, compared with similar villages that got no road", "Villages with roads were richer to begin with", "Some roads are poorly maintained", "Every village has a school"],
+ ["Comprehension · Purpose", "\"Cash transfers are often criticised on the ground that the poor will waste the money. Yet studies across countries find that most households spend extra cash on food, schooling and small businesses, and spending on alcohol and tobacco does not rise.\"\nThe passage mainly seeks to:", "Challenge a common objection to cash transfers", "Argue for banning alcohol", "Show that the poor waste money", "Compare schooling across countries"],
+ ["Comprehension · Inference", "\"Herd immunity protects those who cannot be vaccinated, such as newborns and people with weak immunity, but only if enough of everyone else is vaccinated.\"\nWhich follows?\nI. Getting vaccinated is partly a social responsibility.\nII. Newborns do not need protection from disease.", "I only", "II only", "Both I and II", "Neither I nor II"],
+ ["Comprehension · Crux", "\"Urban floods are often blamed on 'unprecedented' rain. But in many cities, lakes have been built over, drains are choked with plastic and natural slopes levelled. The rain may be heavy, but the damage is largely man-made.\"\nThe crux of the passage is that:", "Poor urban planning turns heavy rain into disaster", "City rainfall is truly unprecedented", "Plastic is the only cause of floods", "Cities should never be built near lakes"],
+ ["Comprehension · Tone", "\"After 400 pages and three years of deliberation, the report concludes that 'further study is required'.\"\nThe tone of this sentence is:", "Ironic", "Appreciative", "Celebratory", "Apologetic"],
+ ["Comprehension · Assumptions", "\"India should promote electric vehicles to reduce air pollution in its cities.\"\nAssumptions:\nI. Electric vehicles cause less pollution in cities than petrol and diesel vehicles.\nII. All of India's electricity comes from renewable sources.\nWhich are implicit?", "I only", "II only", "Both I and II", "Neither I nor II"],
+ ["Comprehension · Application", "\"A 'tragedy of the commons' occurs when each user of a shared resource gains by taking a little more, while the cost of overuse is spread across all. Without rules or community norms, the resource collapses.\"\nWhich is the best example of this idea?", "Every boat raises its catch until the fish stock crashes", "A farmer waters his own private field", "A city builds a new park", "A company patents an invention"],
+ ["Comprehension · Logical inference", "\"Indian classical music was traditionally passed down orally from guru to disciple. Recordings have made performances widely available, but some argue that they cannot convey the improvisation and personal guidance of the guru-shishya bond.\"\nWhich is the most logical inference?", "Technology widens access but may not replace personal teaching", "Recordings have destroyed classical music", "Classical music was never taught orally", "Improvisation is no part of classical music"],
+ ["Comprehension · Implication", "\"Ageing populations in some countries mean fewer workers supporting more retirees. Migration from younger nations can fill labour gaps, but receiving countries must also manage social integration.\"\nWhat is implied?", "Migration is a partial answer that brings its own challenges", "Migration solves ageing with no difficulty", "All retirees should go back to work", "Younger nations face labour shortages"],
+ ["Comprehension · Main idea", "\"A policy that is right in principle can fail in practice if the officials who carry it out lack the training, resources or incentive to do so.\"\nThe passage best supports which view?", "Capacity to implement matters as much as policy design", "Good policies always succeed", "Officials oppose every policy", "Policies should not be based on principles"],
+ ["Comprehension · Flaw in reasoning", "\"India's per capita income has doubled in fifteen years, so every Indian's standard of living has improved.\"\nThe flaw is that the argument assumes:", "A rise in the average means everyone gained", "Per capita income cannot rise", "Living standards are unrelated to income", "Fifteen years is too short a period"],
+ ["Comprehension · Inference", "\"Himalayan glaciers feed rivers that hundreds of millions depend on. As the glaciers retreat, the rivers may first carry more water from the melting, then less, once the ice is gone.\"\nWhich inference is correct?", "Higher river flow now may be followed by shortages later", "Glacier retreat will permanently raise river flow", "These rivers do not depend on glaciers", "Glacier melting has stopped"],
+ ["Comprehension · Inference", "\"Because of court delays, undertrial prisoners, who are presumed innocent, often spend longer in jail than the maximum sentence for the crime they are accused of.\"\nWhich can be validly inferred?\nI. Court delays can violate personal liberty.\nII. Faster trials would help protect the rights of the accused.", "Both I and II", "I only", "II only", "Neither I nor II"],
+ ["Comprehension · Main idea", "\"A strong institution is one that works even when good people are not in charge. Rules, transparency and accountability matter precisely because we cannot rely on individual character alone.\"\nThe passage stresses that:", "Systems should not depend only on the virtue of individuals", "Good people are rare", "Rules are unnecessary when leaders are honest", "Transparency weakens institutions"],
+ ["Comprehension · Strengthen the argument", "\"Planting trees along highways will reduce roadside air pollution.\"\nWhich, if true, most strengthens this claim?", "Studies show dense roadside plants trap a large share of vehicle dust and soot", "Trees are pleasant to look at", "Some highways already have trees", "Vehicles give off pollutants"],
+ ["Comprehension · Inference", "\"Food inflation hurts the poor more than the rich, because food is a much larger share of a poor family's spending.\"\nWhich follows from the passage?", "Rising food prices hit lower-income families hardest in relative terms", "The rich spend a bigger share of income on food", "Food inflation does not affect the rich at all", "Poor families spend little on food"],
+ ["Comprehension · Assumption", "\"Many towns now hold vehicle-free days in their markets to make shopping easier for pedestrians.\"\nWhich assumption is implicit?", "Vehicles make markets harder to use for people on foot", "Everyone walks to the market", "Shopkeepers own no vehicles", "Markets open only one day a week"],
+ ["Comprehension · Best title", "\"In the Green Revolution, high-yield seeds, fertiliser and irrigation raised India's grain output dramatically and ended famine. Decades later, the same package has left falling water tables, tired soils and a narrow food basket dominated by rice and wheat.\"\nWhat is the best title for the passage?", "The mixed legacy of the Green Revolution", "How India ended famine forever", "Why rice is better than wheat", "The failure of irrigation"],
+ /* Numeracy */
+ ["Numeracy · Remainders", "What is the remainder when 3¹⁰⁰ is divided by 5?", "1", "3", "4", "2"],
+ ["Numeracy · Factors", "How many factors does 360 have?", "24", "20", "18", "36"],
+ ["Numeracy · Units digit", "What is the units digit of 13⁴³ × 17²¹?", "9", "1", "3", "7"],
+ ["Numeracy · Time & work", "A and B together finish a job in 12 days, B and C in 15 days, and A and C in 20 days. How long would A, B and C take working together?", "10 days", "8 days", "12 days", "15 days"],
+ ["Numeracy · Trains", "Trains 120 m and 180 m long run on parallel tracks in opposite directions at 54 km/h and 36 km/h. How long do they take to cross each other?", "12 s", "10 s", "15 s", "30 s"],
+ ["Numeracy · Sets", "In a town, 60% of people read newspaper A, 50% read B and 20% read neither. What percentage read both?", "30%", "10%", "20%", "40%"],
+ ["Numeracy · Averages", "The average weight of 8 people rises by 2.5 kg when one of them, weighing 65 kg, is replaced by a new person. What does the new person weigh?", "85 kg", "80 kg", "90 kg", "75 kg"],
+ ["Numeracy · Ratio", "The incomes of A and B are in the ratio 3 : 2 and their spending is in the ratio 5 : 3. Each saves ₹2,000. What is A's income?", "₹12,000", "₹10,000", "₹9,000", "₹15,000"],
+ ["Numeracy · Probability", "Two dice are thrown. What is the probability that the product of the two numbers is even?", "3/4", "1/2", "1/4", "2/3"],
+ ["Numeracy · Permutations", "How many 4-digit numbers can be made from the digits 0, 1, 2, 3, 4 with no digit repeated?", "96", "120", "100", "72"],
+ ["Numeracy · Combinations", "A committee of 3 is chosen from 5 men and 4 women. In how many ways can it include at least one woman?", "74", "80", "64", "84"],
+ ["Numeracy · Profit & loss", "A dishonest seller uses a 900 g weight in place of 1 kg and sells at cost price. What is his profit percent?", "11.11%", "10%", "9.09%", "12.5%"],
+ ["Numeracy · Simple interest", "A sum doubles in 5 years at simple interest. In how many years will it become 4 times?", "15 years", "20 years", "10 years", "12 years"],
+ ["Numeracy · Compound interest", "A sum grows to ₹8,820 in 2 years at 5% a year, compounded yearly. What was the sum?", "₹8,000", "₹8,100", "₹7,800", "₹8,400"],
+ ["Numeracy · Algebra", "If x + 1/x = 4, what is x² + 1/x²?", "14", "16", "18", "12"],
+ ["Numeracy · Number system", "The product of two consecutive odd numbers is 323. What is their sum?", "36", "34", "38", "32"],
+ ["Numeracy · Boats & streams", "A man rows to a place 48 km away and back in 14 hours. He rows 4 km downstream in the same time as 3 km upstream. What is the speed of the stream?", "1 km/h", "2 km/h", "1.5 km/h", "0.5 km/h"],
+ ["Numeracy · Mixtures", "How many litres of a 20% acid solution must be added to 30 litres of a 50% acid solution to get a 30% solution?", "60 litres", "45 litres", "30 litres", "50 litres"],
+ ["Numeracy · Maxima & minima", "Five different positive whole numbers add up to 25. What is the largest possible value of the biggest one?", "15", "11", "20", "14"],
+ ["Numeracy · Remainders", "What is the smallest number that leaves remainder 2 when divided by 4, 6 or 9, and is also divisible by 7?", "182", "146", "110", "254"],
+ ["Numeracy · Work & wages", "A can do a job in 6 days and B in 9 days. They do it together and are paid ₹1,500. What is B's share?", "₹600", "₹900", "₹750", "₹500"],
+ ["Numeracy · Ages", "Ten years ago, A was half as old as B. Their present ages are in the ratio 3 : 4. What is the total of their present ages?", "35 years", "42 years", "28 years", "45 years"],
+ ["Numeracy · Counting", "How many numbers from 1 to 300 are divisible by 3 or 5?", "140", "160", "120", "150"],
+ ["Numeracy · Averages", "A student's marks were entered as 83 instead of 63, which raised the class average by half a mark. How many students are in the class?", "40", "20", "30", "25"],
+ ["Numeracy · Geometry", "A rectangle's diagonal is 13 cm and one side is 5 cm. What is its area?", "60 cm²", "65 cm²", "30 cm²", "78 cm²"],
+ ["Numeracy · Linear equations", "Chairs cost ₹500 and tables ₹2,000. A school spends exactly ₹15,000, buys at least one table, and buys more chairs than tables. How many different combinations are possible?", "5", "6", "7", "4"],
+ /* Data interpretation */
+ ["Data interpretation · Table", "A firm's exports (₹ crore):\n2020: 400 · 2021: 500 · 2022: 450 · 2023: 600\nIn which year was the percentage change over the previous year the largest, up or down?", "2023", "2021", "2022", "All years equal"],
+ ["Data interpretation · Survey", "Of 200 people surveyed, 120 use UPI, 90 use cards and 40 use both. How many use neither?", "30", "10", "50", "0"],
+ ["Data interpretation · Data sufficiency", "Is x greater than y? (x and y are real numbers)\nI. x² > y²\nII. x − y > 0", "Statement II alone is enough", "Statement I alone is enough", "Both statements together are needed", "Even both together are not enough"],
+ ["Data interpretation · Data sufficiency", "What is the speed of the train?\nI. It crosses a 200 m platform in 20 seconds.\nII. It crosses a pole in 10 seconds.", "Both statements together are needed", "Statement I alone is enough", "Statement II alone is enough", "Even both together are not enough"],
+ ["Data interpretation · Table", "Output (thousand units):\nPlant X: Jan 40, Feb 50, Mar 60\nPlant Y: Jan 60, Feb 55, Mar 50\nIn March, by what percent did X's output exceed Y's?", "20%", "10%", "16.7%", "25%"],
+ ["Data interpretation · Pie chart", "A ₹2,40,000 yearly household budget: rent 25%, food 30%, education 15%, savings 20%, others 10%.\nIf rent rises by 20% and the whole increase comes out of savings, what are the new savings?", "₹36,000", "₹38,400", "₹48,000", "₹42,000"],
+ ["Data interpretation · Growth", "A town's population grows 10% a year. It is 1,21,000 now. What was it 2 years ago?", "1,00,000", "1,01,000", "99,000", "1,10,000"],
+ ["Data interpretation · Line graph", "A company's profit (₹ crore): 2019: 20, 2020: 15, 2021: 18, 2022: 27.\nWhat is the average yearly profit, and in how many years was profit above it?", "₹20 crore; 1 year", "₹20 crore; 2 years", "₹18 crore; 2 years", "₹21 crore; 1 year"],
+ /* Reasoning */
+ ["Reasoning · Circular arrangement", "Six people A to F sit around a round table facing the centre. A sits opposite D. B sits to the immediate right of A. E sits opposite B. C is not next to A.\nWho sits to the immediate left of A?", "F", "C", "E", "B"],
+ ["Reasoning · Puzzle", "P, Q, R and S each like a different game: cricket, hockey, tennis or chess. P likes neither cricket nor chess. Q likes hockey. R likes neither tennis nor cricket.\nWho likes cricket?", "S", "P", "R", "Q"],
+ ["Reasoning · Syllogism", "Statements: No pen is a book. Some books are copies.\nConclusions:\nI. Some copies are not pens.\nII. No copy is a pen.", "Only I follows", "Only II follows", "Both follow", "Neither follows"],
+ ["Reasoning · Coded relations", "A + B means A is the mother of B. A − B means A is the brother of B. A × B means A is the father of B.\nWhat does P × Q − R + S tell you about P?", "P is S's grandfather", "P is S's father", "P is S's uncle", "P is S's great-grandfather"],
+ ["Reasoning · Coding-decoding", "In a code language, 'sky is blue' is 'ta na pa', 'blue is deep' is 'na ka ta', and 'deep sea' is 'ka ma'.\nWhat is the code for 'sky'?", "pa", "ta", "na", "ka"],
+ ["Reasoning · Directions", "From his house, Raju goes 4 km east, then 3 km north, then 8 km west, then 3 km south. Where is he now from his house?", "4 km west", "4 km east", "5 km north-west", "8 km west"],
+ ["Reasoning · Statement & assumption", "A railway notice says: \"Book your tickets early to avoid the last-minute rush.\"\nAssumptions:\nI. There is usually a rush for tickets close to the travel date.\nII. Some people will act on the advice.\nWhich are implicit?", "Both I and II", "Only I", "Only II", "Neither I nor II"],
+ ["Reasoning · Ranking", "Ria is 7th from the top of her class. Sam is 5 ranks below Ria and 18th from the bottom. How many students are in the class?", "29", "30", "28", "31"],
+ ["Reasoning · Number series", "Find the next number: 2, 3, 5, 9, 17, 33, ?", "65", "64", "49", "57"],
+ ["Reasoning · Number series", "Find the next number: 4, 9, 25, 49, 121, ?", "169", "144", "196", "125"],
+ ["Reasoning · Letter series", "Find the next letter: B, E, J, Q, ?", "Z", "Y", "X", "W"],
+ ["Reasoning · Calendar", "26 January 2026 is a Monday. On which day will 26 January 2027 fall?", "Tuesday", "Wednesday", "Monday", "Sunday"],
+ ["Reasoning · Conditional logic", "If Ravi is selected, Sunil will not be selected. If Sunil is not selected, Arun will be selected. Arun was not selected.\nWhich must be true?", "Sunil was selected and Ravi was not", "Ravi was selected", "Neither Ravi nor Sunil was selected", "Both Ravi and Sunil were selected"],
+ ["Reasoning · Stacking puzzle", "Boxes P, Q, R, S and T are stacked one on top of another. R is just above P. T is at the bottom. Q is above S but below P.\nWhich box is at the top?", "R", "P", "Q", "S"],
+ ["Reasoning · Truth & lies", "Of A, B and C, exactly one always lies and the other two always tell the truth. A says, \"B is the liar.\" B says, \"I am not the liar.\" C says, \"A is the liar.\"\nWho is the liar?", "A", "B", "C", "It cannot be decided"],
+ ["Reasoning · Coding-decoding", "If FRIEND is coded as HUMJTK, how is CANDLE coded?", "EDRIRL", "EDRIRM", "ECRIRL", "EDQIRL"],
+ ["Reasoning · Logical deduction", "Every student who passed the test got a certificate. Meera did not get a certificate.\nWhich must be true?", "Meera did not pass the test", "Meera passed the test", "Meera did not take the test", "No student got a certificate"],
+ ["Reasoning · Scheduling", "Six lectures L1 to L6 are held Monday to Saturday, one a day. L3 is on Wednesday and L6 on Saturday. L5 is the day right after L2. L1 is not on Monday. L4 comes some day after L1.\nWhich lecture is on Tuesday?", "L5", "L2", "L1", "L4"],
+ ["Reasoning · Statement & conclusion", "Statement: Most accidents on this road happen at night.\nConclusions:\nI. The road should be closed at night.\nII. Better lighting or night patrols on the road may help.", "Only II follows", "Only I follows", "Both follow", "Neither follows"],
+ /* Mental ability */
+ ["Mental ability · Clocks", "At what time between 2 and 3 o'clock are the hands of a clock exactly together?", "10 10/11 minutes past 2", "10 minutes past 2", "11 minutes past 2", "12 2/11 minutes past 2"],
+ ["Mental ability · Clocks", "A clock gains 5 minutes every hour. It is set right at 6 a.m. What will it show at 6 p.m. the same day (correct time)?", "7:00 p.m.", "6:55 p.m.", "6:30 p.m.", "7:05 p.m."],
+ ["Mental ability · Cubes", "A 4 cm cube painted on all faces is cut into 1 cm cubes. How many small cubes have at least one painted face?", "56", "48", "60", "24"],
+ ["Mental ability · Counting figures", "How many rectangles, squares included, are there in a 3 × 3 grid of small squares?", "36", "14", "9", "30"],
+ ["Mental ability · Digits", "How many 3-digit numbers have digits that add up to 5?", "15", "10", "21", "12"],
+ ["Mental ability · Calendar", "What is the largest number of Sundays a leap year can have?", "53", "52", "54", "51"],
+ ["Mental ability · Puzzle", "A frog at the bottom of a 10 m well climbs 3 m each day and slips back 2 m each night. On which day does it get out?", "8th day", "10th day", "7th day", "9th day"],
+ ["Mental ability · Handshakes", "At a party, everyone shook hands once with everyone else. There were 45 handshakes. How many people were at the party?", "10", "9", "15", "45"],
+ ["Mental ability · Weights", "On a two-pan balance where weights may go on either pan, what is the fewest weights needed to weigh every whole number of kilograms from 1 to 40?", "4", "6", "5", "3"],
+ ["Mental ability · Doubling", "Water lilies on a pond double their area every day. The pond is fully covered on day 30. On which day was it half covered?", "Day 29", "Day 15", "Day 28", "Day 20"],
+ ["Mental ability · Weighing puzzle", "You have 8 identical-looking coins; one is slightly heavier. What is the fewest weighings on a two-pan balance that always finds it?", "2", "3", "1", "4"],
+ /* Decision making */
+ ["Decision making · Public health", "As District Collector during a cholera outbreak, you trace it to a public tank that a powerful local leader wants kept open for a festival. What do you do?", "Close the tank, arrange safe water for the festival and explain the health risk publicly", "Keep it open to avoid upsetting the leader", "Close the tank without telling anyone why", "Decide after the festival is over"],
+ ["Decision making · Ethics", "You find that a subordinate, an otherwise excellent officer, has been inflating beneficiary numbers to meet targets set by your own office. What is the best course?", "Stop the practice, correct the records and review the unrealistic targets", "Ignore it, since the officer is excellent", "Suspend the officer and say nothing about the targets", "Raise the targets further"],
+ ["Decision making · Crisis", "Protesting farmers have blocked a highway, and an ambulance with a critical patient is stuck. As the officer on the spot, what do you do first?", "Talk to the protest leaders to open a lane for the ambulance at once", "Order the police to clear the road by force", "Wait for orders from headquarters", "Ask the ambulance to turn back and find another road"],
+ ["Decision making · Priorities", "In a drought-prone block, you have funds for only one project: a stadium the town wants or check dams the villages want. What should guide your choice?", "Which project meets the most pressing need of the most people", "Which group protests louder", "Which project is more visible", "Splitting the money so both stay half-built"],
+];
+
+/* CSAT weightage, out of 80 questions, following the 2023 to 2025 papers: comprehension 26, basic numeracy 22,
+   data interpretation and sufficiency 6, logical reasoning and analytical ability 16, general mental ability 8,
+   decision making 2 */
+const SECTIONS=[["Comprehension", 26], ["Numeracy", 22], ["Data interpretation", 6], ["Reasoning", 16], ["Mental ability", 8], ["Decision making", 2]];
+const SEC_TOTAL=SECTIONS.reduce((s,x)=>s+x[1],0);
+const mk=lvl=>r=>({lvl,topic:r[0],q:r[1],a:r[2],opts:shuffle(r.slice(2))});
+/* Pick n questions (or all, if n is not given) from a bank, keeping each section close to its CSAT share at every point of the stage */
+function weighted(bank,lvl,n){
+  const pools=SECTIONS.map(([s])=>shuffle(bank.filter(r=>r[0].startsWith(s+' ')).slice()));
+  const got=SECTIONS.map(()=>0),out=[];
+  if(n==null)n=pools.reduce((s,p)=>s+p.length,0);
+  while(out.length<n){
+    const k=out.length+1;
+    const open=SECTIONS.map((x,i)=>i).filter(i=>pools[i].length);
+    if(!open.length)break;
+    const gap=i=>SECTIONS[i][1]/SEC_TOTAL*k-got[i];
+    const best=Math.max(...open.map(gap));
+    const cands=open.filter(i=>gap(i)>best-.3); /* tight band: with six sections, small ones like decision making stay near their share */
+    const i=cands[Math.floor(R()*cands.length)];
+    out.push(mk(lvl)(pools[i].pop()));got[i]++;
+  }
+  return out;
+}
+/* The race's question list is the same for every player, in the same order: it comes from the race's shared seed */
+function buildSet(seed){
+  R=mulberry(seed);
+  const out=[...weighted(EASY,'easy',N_EASY),...weighted(MED,'med',N_MED),...weighted(HARD,'hard')];
+  R=Math.random;return out;
+}
+
+/* ---------- state ---------- */
+let mode='home',me={n:'',d:0},curRace=null,startAt=0,set=[],qi=0,curQ=null,locked=false,ended=false,stopped=false;
+let myPen=0,streak=0,review=[],qTimer=null,fuelTimer=null,qStart=0,bots=[],timers=[];
+try{$('nameIn').value=localStorage.getItem('csat-name')||''}catch(e){}
+const urlRoom=(new URLSearchParams(location.search).get('room')||'').toUpperCase().replace(/[^A-Z]/g,'').slice(0,4);
+if(urlRoom)$('codeIn').value=urlRoom;
+
+function show(id){for(const s of['home','lobby','race'])$(s).classList.toggle('hide',s!==id)}
+const myName=()=>$('nameIn').value.trim().slice(0,12);
+const err=m=>$('homeErr').textContent=m;
+const colorOf=i=>COLORS[i%COLORS.length];
+
+/* ---------- network: rooms over a public MQTT relay (no sign-in, no server of our own) ---------- */
+const BROKERS=(new URLSearchParams(location.search).get('broker')||'wss://broker.hivemq.com:8884/mqtt|wss://broker.emqx.io:8084/mqtt').split('|');
+const PID=Math.random().toString(36).slice(2,10);
+let client=null,base='',peerMap=new Map(),gState=null,firstG=true,lateId=null,pending=false;
+const PKEYS=['n','j','d','fin','out','t','rid'];
+function tryBroker(url){
+  return new Promise((res,rej)=>{
+    const c=mqtt.connect(url,{clientId:'cr_'+PID+'_'+Math.random().toString(36).slice(2,6),keepalive:20,reconnectPeriod:2000,connectTimeout:8000,clean:true,
+      will:{topic:base+'/p/'+PID,payload:'',retain:true,qos:1}});
+    const t=setTimeout(()=>{c.end(true);rej(new Error('timeout'))},9000);
+    c.once('connect',()=>{clearTimeout(t);res(c)});
+    c.once('error',e=>{clearTimeout(t);c.end(true);rej(e)});
+  });
+}
+async function connectNet(){
+  for(const u of BROKERS){try{return await tryBroker(u)}catch(e){}}
+  throw new Error('offline');
+}
+function onMsg(topic,buf){
+  if(!topic.startsWith(base+'/'))return;
+  const rest=topic.slice(base.length+1);let v=null;
+  try{v=buf&&buf.length?JSON.parse(buf.toString()):null}catch(e){v=null}
+  if(rest==='g'){
+    if(v&&typeof v==='object'){if(firstG&&v.st==='race')lateId=v.id;firstG=false;gState=v}
+  }else if(rest.startsWith('p/')){
+    const id=rest.slice(2);
+    if(id===PID)return;
+    if(v&&typeof v.n==='string')peerMap.set(id,v);else peerMap.delete(id);
+  }else return;
+  if(!pending){pending=true;requestAnimationFrame(()=>{pending=false;onPeers()})}
+}
+function pubMe(){if(!client)return;const o={};PKEYS.forEach(k=>o[k]=me[k]??null);client.publish(base+'/p/'+PID,JSON.stringify(o),{retain:true,qos:1})}
+function setG(g){gState=g;firstG=false;if(client)client.publish(base+'/g',JSON.stringify(g),{retain:true,qos:1})}
+
+function players(){
+  if(mode==='bots')return[{key:'me',n:me.n,d:me.d,fin:me.fin??null,out:!!me.out,t:me.t||0,me:true,j:0},...bots.map((b,i)=>({key:'b'+i,n:b.n,d:b.d,fin:b.fin,out:b.out,t:b.t,j:i+1}))];
+  if(!client)return[];
+  const list=[...peerMap].map(([id,p])=>({key:id,n:String(p.n).slice(0,12),d:+p.d||0,fin:p.fin??null,out:!!p.out,t:+p.t||0,rid:p.rid,j:+p.j||0}));
+  list.push({key:PID,n:me.n,d:me.d||0,fin:me.fin??null,out:!!me.out,t:me.t||0,rid:me.rid,j:me.j,me:true});
+  return list.sort((a,b)=>a.j-b.j||(a.key<b.key?-1:1));
+}
+const host=()=>players()[0];
+const amHost=()=>mode==='bots'||!!(host()&&host().me);
+function setP(patch){Object.assign(me,patch);if(mode==='room')pubMe()}
+
+const note=t=>$('netNote').textContent=t;
+note(typeof mqtt==='undefined'?'The live race code did not load. Check your internet connection and reload.':'Live races work over the internet. No sign-up needed, just share the room code or link.');
+
+const CH='ABCDEFGHJKLMNPQRSTUVWXYZ';
+async function enter(code,creating){
+  const n=myName();if(!n){err('Type your name first, it goes on your car.');$('nameIn').focus();return}
+  if(typeof mqtt==='undefined'){err('The live race code did not load. Reload the page.');return}
+  try{localStorage.setItem('csat-name',n)}catch(e){}
+  err('');$('createBtn').disabled=$('joinBtn').disabled=true;note('Connecting to the race server…');
+  base='csatracing/v1/'+code;peerMap=new Map();gState=null;firstG=true;lateId=null;
+  try{client=await connectNet()}
+  catch(e){client=null;err('Could not reach the race server. Check your internet and try again.');$('createBtn').disabled=$('joinBtn').disabled=false;note('');return}
+  client.on('message',onMsg);
+  client.on('offline',()=>note('Connection lost, reconnecting…'));
+  client.on('connect',()=>{note('Connected.');pubMe()});
+  await new Promise(r=>client.subscribe(base+'/#',{qos:1},()=>r()));
+  mode='room';me={n,d:0,j:Date.now(),fin:null,out:false,t:0,rid:null};
+  if(creating)setG({id:Math.random().toString(36).slice(2,9),st:'lobby'});
+  else{
+    await new Promise(r=>setTimeout(r,1800));
+    if(!gState&&!peerMap.size){err('No room found with code '+code+'. Check the code with your friend.');await leave(true);return}
+  }
+  pubMe();
+  $('createBtn').disabled=$('joinBtn').disabled=false;note('Connected.');
+  $('lobbyCode').textContent=code;$('hdrInfo').textContent='Room '+code;
+  const link=location.origin+location.pathname+'?room='+code;
+  $('shareLink').textContent=link;$('shareLink').href=link;
+  show('lobby');renderLobby();onPeers();
+}
+$('createBtn').onclick=()=>{let c='';for(let i=0;i<4;i++)c+=CH[Math.floor(Math.random()*CH.length)];enter(c,true)};
+$('joinBtn').onclick=()=>{const c=$('codeIn').value.trim().toUpperCase();if(!/^[A-Z]{4}$/.test(c)){err('Room codes are 4 letters.');return}enter(c,false)};
+$('codeIn').addEventListener('keydown',e=>{if(e.key==='Enter')$('joinBtn').click()});
+$('leaveBtn').onclick=()=>leave();$('homeBtn').onclick=()=>leave();
+$('copyBtn').onclick=async()=>{const l=$('shareLink').href;try{if(navigator.share){await navigator.share({title:'UPSC (CSAT) Racing',text:'Join my UPSC (CSAT) Racing room '+$('lobbyCode').textContent,url:l});return}await navigator.clipboard.writeText(l);$('copyBtn').textContent='Copied!';setTimeout(()=>$('copyBtn').textContent='Share invite link',1500)}catch(e){}};
+async function leave(keepErr){
+  stopAll();$('resOv').classList.add('hide');
+  if(client){const c=client;client=null;try{c.publish(base+'/p/'+PID,'',{retain:true,qos:1});await new Promise(r=>setTimeout(r,200));c.end()}catch(e){}}
+  mode='home';curRace=null;ended=false;$('hdrInfo').textContent='';show('home');
+  $('createBtn').disabled=$('joinBtn').disabled=false;
+  if(!keepErr)err('');
+}
+addEventListener('pagehide',()=>{if(client)try{client.publish(base+'/p/'+PID,'',{retain:true,qos:1})}catch(e){}});
+
+function onPeers(){
+  if(mode!=='room')return;
+  const g=gState;
+  if(g&&g.st==='race'&&g.id!==curRace){beginRace(g,g.id!==lateId)}
+  else if(g&&g.st==='lobby'&&curRace){toLobby()}
+  if(!$('lobby').classList.contains('hide'))renderLobby();
+  if(curRace){renderTrack();checkEnd()}
+}
+function toLobby(){stopAll();curRace=null;ended=false;$('resOv').classList.add('hide');show('lobby');setP({d:0,fin:null,out:false,t:0,rid:null});renderLobby()}
+
+function renderLobby(){
+  const ps=players();
+  $('plist').innerHTML=ps.map((p,i)=>`<li><span class="dot" style="background:${colorOf(i)}"></span>${esc(p.n)}<span class="tag">${[i===0?'host':'',p.me?'you':''].filter(Boolean).join(' · ')}</span></li>`).join('');
+  const h=amHost();
+  $('hostCtl').classList.toggle('hide',!h);$('guestNote').classList.toggle('hide',h);
+  $('startBtn').disabled=ps.length<2;
+  $('startNote').textContent=ps.length<2?'Waiting for at least one more driver to join.':ps.length+' drivers on the grid.';
+}
+$('startBtn').onclick=()=>{setG({id:Math.random().toString(36).slice(2,9),seed:Math.floor(Math.random()*1e9),st:'race',at:Date.now()});onPeers()};
+
+/* ---------- practice bots ---------- */
+const BOT_LEVELS={
+  easy:{name:'Easy',hint:'Reads passages slowly and guesses on tricky sums. Good for learning the game.',acc:{easy:.65,med:.48,hard:.32},time:{easy:[.40,.85],med:[.45,.90],hard:[.50,.95]}},
+  normal:{name:'Normal',hint:'Like a typical aspirant aiming for the 33% CSAT cut-off: sure of the basics, shaky on long passages and puzzles. Usually finishes in 9 to 11 minutes.',acc:{easy:.88,med:.76,hard:.64},time:{easy:[.22,.50],med:[.25,.55],hard:[.28,.58]}},
+  hard:{name:'Hard',hint:'A CSAT topper: reads fast and solves sums in its head. Usually finishes in 7 to 9 minutes.',acc:{easy:.95,med:.88,hard:.78},time:{easy:[.15,.40],med:[.20,.45],hard:[.25,.55]}}
+};
+let botLvl='normal';try{const v=localStorage.getItem('csat-botlvl');if(BOT_LEVELS[v])botLvl=v}catch(e){}
+function paintBotLvl(){document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lv===botLvl)));$('botHint').textContent=BOT_LEVELS[botLvl].hint;$('botBtn').textContent='Practice against '+BOT_LEVELS[botLvl].name.toLowerCase()+' computer cars'}
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{botLvl=b.dataset.lv;try{localStorage.setItem('csat-botlvl',botLvl)}catch(e){}paintBotLvl()});
+paintBotLvl();
+$('botBtn').onclick=()=>{
+  const n=myName()||'You';try{localStorage.setItem('csat-name',n)}catch(e){}
+  mode='bots';me={n,d:0};
+  bots=['Robo','Turbo','Pixel'].map((x,i)=>({n:x,d:0,fin:null,out:false,t:0,qi:0,pen:0,streak:0,ao:[.05,0,-.07][i],ts:[.9,1,1.1][i]}));
+  $('hdrInfo').textContent='Practice race · '+BOT_LEVELS[botLvl].name+' computers';
+  beginRace({id:'bot'+Date.now(),seed:Math.floor(Math.random()*1e9)},true);
+};
+function runBots(){
+  bots.forEach(b=>{
+    const step=()=>{
+      if(ended||b.out||b.fin!=null)return;
+      const q=set[b.qi];if(!q){b.out=true;renderTrack();checkEnd();return}
+      const L=LEVEL[q.lvl],P=BOT_LEVELS[botLvl],tr=P.time[q.lvl];
+      timers.push(setTimeout(()=>{
+        if(ended)return;
+        if(fuelLeft(b.pen)<=0){b.out=true;renderTrack();checkEnd();return}
+        if(Math.random()<Math.min(.99,P.acc[q.lvl]+b.ao)){b.d=Math.min(GOAL,b.d+L.m);b.t=Date.now()-startAt;if(b.d>=GOAL)b.fin=b.t;if(++b.streak%STREAK_N===0)b.pen=Math.max(b.pen-STREAK_FUEL,-burned())}
+        else if((b.streak=0,Math.random()<.7)){b.pen+=WRONG_FUEL;if(fuelLeft(b.pen)<=0){b.out=true;renderTrack();checkEnd();return}}
+        b.qi++;renderTrack();checkEnd();step();
+      },L.t*(tr[0]+Math.random()*(tr[1]-tr[0]))*b.ts));
+    };step();
+  });
+}
+
+/* ---------- race ---------- */
+const burned=()=>startAt?Math.floor((Date.now()-startAt)/FUEL_MS):0;
+const fuelLeft=(pen=myPen)=>Math.max(0,FUEL-pen-(startAt?Math.floor((Date.now()-startAt)/FUEL_MS):0));
+function beginRace(g,play){
+  stopAll();curRace=g.id;ended=false;stopped=false;startAt=0;qi=0;myPen=0;streak=0;review=[];$('revOv').classList.add('hide');
+  set=buildSet(g.seed);
+  setP({d:0,fin:null,out:false,t:0,rid:play?g.id:null});
+  show('race');$('resOv').classList.add('hide');
+  $('qcard').classList.toggle('hide',!play);$('hud').classList.toggle('hide',!play);
+  $('specCard').classList.toggle('hide',play);$('stopCard').classList.add('hide');
+  paintFuel(FUEL);$('hDist').textContent='0 m';$('hQ').textContent='1';$('opts').innerHTML='';$('qText').textContent='';$('fb').textContent='';
+  buildScale();$('lanes').innerHTML='';renderTrack();
+  if(!play)return;
+  let c=3;$('countNum').textContent=c;$('countOv').classList.remove('hide');SND.sfx('tick');
+  const iv=setInterval(()=>{c--;if(c>0){$('countNum').textContent=c;SND.sfx('tick')}else if(c===0){$('countNum').textContent='GO!';SND.sfx('go')}else{clearInterval(iv);$('countOv').classList.add('hide');go()}},800);
+  timers.push({iv});
+}
+function flashFuel(c){const e=$('hFuel');e.classList.remove('hit','gain');void e.offsetWidth;e.classList.add(c)}
+function paintFuel(f){$('hFuel').textContent=f;const b=$('fuelBar');b.style.width=f+'%';b.style.background=f>50?'#1f9d55':f>20?'#f08c00':'#e63946'}
+function go(){
+  startAt=Date.now();
+  fuelTimer=setInterval(()=>{const f=fuelLeft();paintFuel(f);if(f<=0)stopMe('Out of fuel','Your car has stopped at '+me.d+' m. That is your final position.')},500);
+  if(mode==='bots')runBots();
+  nextQ();
+}
+function stopAll(){clearInterval(qTimer);clearInterval(fuelTimer);timers.forEach(t=>t&&t.iv?clearInterval(t.iv):clearTimeout(t));timers=[];$('countOv').classList.add('hide')}
+function stopMe(title,text){
+  if(stopped)return;stopped=true;clearInterval(qTimer);clearInterval(fuelTimer);
+  setP({out:true});if(title==='Out of fuel')SND.sfx('out');
+  $('qcard').classList.add('hide');$('stopCard').classList.remove('hide');$('stopTitle').textContent=title;$('stopText').textContent=text;
+  renderTrack();checkEnd();
+}
+
+function buildScale(){
+  $('scale').innerHTML=[0,20,40,60,80,100].map(m=>`<span style="left:${m}%">${m} m</span>`).join('');
+  $('marks').innerHTML=[10,20,30,40,50,60,70,80,90].map(m=>`<i style="left:calc(10px + (100% - 10px - var(--cw) * .45) * ${m/100})"></i>`).join('');
+}
+function racers(){const ps=players();return mode==='bots'?ps:ps.filter(p=>p.rid===curRace)}
+const carSVG=col=>`<svg viewBox="0 0 104 48" aria-hidden="true"><ellipse cx="53" cy="45" rx="48" ry="3.5" fill="rgba(0,0,0,.35)"/><path d="M4 34 C4 26 9 23 18 22 L32 21 L44 11 C47 8 50 8 54 8 L72 8 C77 8 80 10 83 14 L90 21 C98 22 102 26 102 32 L102 37 L4 37 Z" fill="${col}"/><path d="M4 31 L102 31 L102 34 L4 34 Z" fill="rgba(255,255,255,.25)"/><path d="M46 12 L54 12 L54 21 L37 21 Z M58 12 L71 12 C74 12 76 13 78 16 L82 21 L58 21 Z" fill="#cfe8ff" opacity=".9"/><circle cx="24" cy="38" r="8.5" fill="#111"/><circle cx="24" cy="38" r="3.5" fill="#c9c9c9"/><circle cx="82" cy="38" r="8.5" fill="#111"/><circle cx="82" cy="38" r="3.5" fill="#c9c9c9"/><rect x="97" y="24" width="5" height="4" rx="1" fill="#ffe066"/><rect x="3" y="25" width="4" height="4" rx="1" fill="#ff4d4d"/></svg>`;
+function renderTrack(){
+  const ps=racers(),L=$('lanes'),all=players();
+  const keys=new Set(ps.map(p=>p.key));
+  [...L.children].forEach(el=>{if(!keys.has(el.dataset.k))el.remove()});
+  ps.forEach((p,i)=>{
+    let lane=[...L.children].find(e=>e.dataset.k===p.key);
+    if(!lane){
+      lane=document.createElement('div');lane.className='lane';lane.dataset.k=p.key;lane.dataset.d='0';
+      lane.innerHTML=`<div class="startl"></div><div class="finish"></div><div class="car${p.me?' me':''}"><span class="speed"></span>${carSVG(colorOf(Math.max(0,all.findIndex(x=>x.key===p.key))))}<span class="nm"></span><span class="m"></span>${p.me?'<span class="tagme">you</span>':''}<span class="st hide">stopped</span></div>`;
+      L.appendChild(lane);
+    }
+    lane.style.order=i;
+    const car=lane.querySelector('.car');
+    car.querySelector('.nm').textContent=p.n;
+    const d=Math.max(0,Math.min(GOAL,p.d));
+    car.querySelector('.m').textContent=d+' m';
+    const st=p.out&&p.fin==null;
+    car.classList.toggle('out',st);car.querySelector('.st').classList.toggle('hide',!st);
+    if(+lane.dataset.d!==d){lane.dataset.d=d;car.classList.remove('zoom');void car.offsetWidth;car.classList.add('zoom')}
+    car.style.transform=`translateX(calc((${lane.clientWidth||600}px - 10px - var(--cw) * 1.45 + 14px) * ${d/GOAL}))`;
+  });
+}
+addEventListener('resize',()=>curRace&&renderTrack());
+
+function nextQ(){
+  if(ended||stopped)return;
+  curQ=set[qi];
+  if(!curQ){stopMe('No questions left','You have been through every question. Your car stays at '+me.d+' m.');return}
+  locked=false;const L=LEVEL[curQ.lvl];
+  $('qLvl').className='pill '+curQ.lvl;$('qLvl').textContent=L.name+' · +'+L.m+' m';
+  $('qTopic').textContent=curQ.topic;$('hQ').textContent=qi+1;
+  $('qText').textContent=curQ.q;$('qText').classList.toggle('long',curQ.q.length>110);$('fb').textContent='';$('passBtn').disabled=false;
+  $('opts').innerHTML='';
+  curQ.opts.forEach(o=>{const b=document.createElement('button');b.textContent=o;b.onclick=()=>answer(o,b);$('opts').appendChild(b)});
+  qStart=Date.now();clearInterval(qTimer);
+  const tick=()=>{const left=L.t-(Date.now()-qStart);$('timerBar').style.width=Math.max(0,left/L.t*100)+'%';$('tsec').textContent=Math.max(0,Math.ceil(left/1000))+'s';if(left<=0){clearInterval(qTimer);answer(null,null)}};
+  tick();qTimer=setInterval(tick,100);
+}
+function answer(o,btn){
+  if(locked||ended||stopped)return;locked=true;clearInterval(qTimer);$('passBtn').disabled=true;
+  const L=LEVEL[curQ.lvl];
+  [...$('opts').children].forEach(b=>{b.disabled=true});
+  let wait=600;
+  const rec={n:qi+1,q:curQ.q,lvl:L.name,topic:curQ.topic,pick:o,a:curQ.a};review.push(rec);
+  if(o!=='pass'&&o!==curQ.a)streak=0;
+  if(o==='pass'){streak=0;rec.res='pass';$('fb').textContent='Passed. Next question!';wait=250;SND.sfx('pass')}
+  else{
+    [...$('opts').children].forEach(b=>{if(b.textContent===curQ.a)b.classList.add('right')});
+    if(o===null){rec.res='time';$('fb').textContent="Time's up! The answer was "+curQ.a+'. Your car stays put.';wait=1400;SND.sfx('time')}
+    else if(o===curQ.a){
+      const d=Math.min(GOAL,me.d+L.m),t=Date.now()-startAt,patch={d,t};if(d>=GOAL)patch.fin=t;
+      setP(patch);rec.res='right';streak++;$('hDist').textContent=d+' m';
+      if(streak%STREAK_N===0){myPen=Math.max(myPen-STREAK_FUEL,-burned());paintFuel(fuelLeft());flashFuel('gain');SND.sfx('bonus');
+        $('fb').innerHTML='Correct! +'+L.m+' m <span class="streak">🔥 '+streak+' in a row: +'+STREAK_FUEL+' fuel</span>'}
+      else{SND.sfx('right');$('fb').innerHTML='Correct! +'+L.m+' m'+(streak>1?' <span class="streak">🔥 '+streak+' in a row</span>':'')}
+    }else{btn.classList.add('wrong');rec.res='wrong';myPen+=WRONG_FUEL;const f=fuelLeft();paintFuel(f);flashFuel('hit');SND.sfx('wrong');
+      $('fb').textContent='Not quite, the answer was '+curQ.a+'. Your car stays put and loses '+WRONG_FUEL+' fuel.';wait=1400;
+      if(f<=0){timers.push(setTimeout(()=>stopMe('Out of fuel','Your car has stopped at '+me.d+' m. That is your final position.'),wait));renderTrack();return}}
+  }
+  renderTrack();checkEnd();qi++;
+  if(!ended)timers.push(setTimeout(nextQ,wait));
+}
+$('passBtn').onclick=()=>answer('pass',null);
+
+function checkEnd(){
+  if(ended||!curRace)return;
+  const ps=racers();if(!ps.length)return;
+  const winner=ps.some(p=>p.fin!=null),allOut=ps.every(p=>p.out||p.fin!=null);
+  if(!winner&&!allOut)return;
+  ended=true;stopAll();
+  const order=[...ps].sort((a,b)=>(a.fin??1e12)-(b.fin??1e12)||b.d-a.d||(a.t||1e12)-(b.t||1e12));
+  const w=order[0];
+  $('resTitle').textContent=w.me?'You win!':w.n+' wins!';
+  if(me.rid===curRace||mode==='bots')setTimeout(()=>SND.sfx(w.me?'win':'finish'),900);
+  $('podium').innerHTML=order.map((p,i)=>`<li><b>${i+1}</b>${esc(p.n)}${p.me?' (you)':''}<span class="tag">${p.fin!=null?'100 m in '+fmt(p.fin):Math.max(0,p.d)+' m'}</span></li>`).join('');
+  const h=amHost();
+  $('againBtn').classList.toggle('hide',!h);
+  $('resNote').textContent=mode==='bots'?'':h?'Race again takes everyone back to the room.':'Waiting for the host to start the next race.';
+  $('qcard').classList.add('hide');
+  setTimeout(()=>$('resOv').classList.remove('hide'),1000);
+}
+function showReview(){
+  const c={right:0,wrong:0,pass:0,time:0};review.forEach(r=>c[r.res]++);
+  $('revSum').innerHTML=`<span>✅ ${c.right} right</span><span>❌ ${c.wrong} wrong</span><span>⏭ ${c.pass} passed</span><span>⏱ ${c.time} timed out</span>`;
+  const lab={right:'✅ Right',wrong:'❌ Wrong',pass:'⏭ Passed',time:'⏱ Time ran out'};
+  $('revList').innerHTML=review.length?review.map(r=>`<li class="${r.res}"><div class="rm">Q${r.n} · ${esc(r.lvl)} · ${esc(r.topic)} · ${lab[r.res]}</div><div class="rq">${esc(r.q)}</div><div class="ra">${r.res==='wrong'?'Your answer: <b>'+esc(r.pick)+'</b><br>':''}Correct answer: <b>${esc(r.a)}</b></div></li>`).join(''):'<li>You did not answer any questions this race.</li>';
+  $('revOv').classList.remove('hide');$('revOv').querySelector('.revCard').scrollTop=0;
+}
+document.querySelectorAll('.revBtn').forEach(b=>b.onclick=showReview);
+$('revClose').onclick=()=>$('revOv').classList.add('hide');
+const fmt=ms=>{const s=Math.round(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+$('againBtn').onclick=()=>{
+  if(mode==='bots'){$('resOv').classList.add('hide');$('botBtn').click();return}
+  setG({id:Math.random().toString(36).slice(2,9),st:'lobby'});
+  toLobby();
+};
+/* ---------- sound, music and vibration ---------- */
+const DEFAULT_TRACK='raga',MUSIC_KEY='csat-music';
+/* Raga Run: a bright, tabla-like groove on an Indian pentatonic scale (Raag Bhupali: Sa Re Ga Pa Dha), unique to this game */
+const TRACKS={
+  raga:{name:'Raga Run',bpm:126,lo:12,leadType:'triangle',leadVol:.13,bassType:'triangle',bassVol:.16,pad:.025,
+    chords:[[62,64,66],[69,71,74],[62,64,69],[66,69,71]],
+    lead:[0,-1,1,2,4,-1,3,2,1,-1,2,4,5,4,2,-1],bass:[1,0,0,1,0,0,1,0,1,0,0,1,0,1,0,0],
+    kick:'x..x..x.x..x..x.',snare:'....x.......x..x',hat:'.x.x.xx..x.x.xx.'}
+};
+const SND=(()=>{
+  const get=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}};
+  const put=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+  let ctx=null,sfxBus=null,musBus=null,noiseBuf=null,seq=null;
+  let sfxOn=get('mrg-sfx','1')==='1',musicOn=get(MUSIC_KEY,'on')!=='off';const track=DEFAULT_TRACK;
+  function init(){
+    if(ctx){if(ctx.state==='suspended')ctx.resume();return true}
+    const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;
+    try{ctx=new AC()}catch(e){return false}
+    const out=ctx.createDynamicsCompressor();out.connect(ctx.destination);
+    sfxBus=ctx.createGain();sfxBus.gain.value=.6;sfxBus.connect(out);
+    musBus=ctx.createGain();musBus.gain.value=.5;musBus.connect(out);
+    noiseBuf=ctx.createBuffer(1,ctx.sampleRate*.5,ctx.sampleRate);
+    const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+    return true;
+  }
+  const hz=m=>440*Math.pow(2,(m-69)/12);
+  function tone(bus,m,t,dur,type,vol,slideTo){
+    const o=ctx.createOscillator(),g=ctx.createGain();
+    o.type=type;o.frequency.setValueAtTime(hz(m),t);
+    if(slideTo!=null)o.frequency.exponentialRampToValueAtTime(hz(slideTo),t+dur);
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    o.connect(g);g.connect(bus);o.start(t);o.stop(t+dur+.05);
+  }
+  function noise(bus,t,dur,vol,freq){
+    const s=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();
+    s.buffer=noiseBuf;f.type='highpass';f.frequency.value=freq;
+    g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    s.connect(f);f.connect(g);g.connect(bus);s.start(t);s.stop(t+dur+.02);
+  }
+  function kick(t,vol){
+    const o=ctx.createOscillator(),g=ctx.createGain();
+    o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(45,t+.15);
+    g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+.2);
+    o.connect(g);g.connect(musBus);o.start(t);o.stop(t+.25);
+  }
+  function playStep(T,step,t,sp){
+    const s=step%16,ch=T.chords[Math.floor(step/16)%T.chords.length],soft=T.soft?.45:1;
+    const li=T.lead[s];
+    if(li>=0)tone(musBus,ch[li%3]+12*Math.floor(li/3)+T.lo,t,sp*(T.soft?3.5:1.6),T.leadType,T.leadVol);
+    if(T.bass[s])tone(musBus,ch[0]-12,t,sp*1.8,T.bassType,T.bassVol);
+    if(T.pad&&s===0)ch.forEach(n=>tone(musBus,n,t,sp*16,'triangle',T.pad));
+    if(T.kick[s]==='x')kick(t,.55*soft);
+    if(T.snare[s]==='x')noise(musBus,t,.14,.18*soft,1500);
+    if(T.hat[s]==='x')noise(musBus,t,.04,.06*soft,7000);
+  }
+  function stopMusic(){clearInterval(seq);seq=null}
+  function startMusic(){
+    stopMusic();
+    if(!ctx||!musicOn||document.hidden)return;
+    const T=TRACKS[track];if(!T)return;
+    const sp=60/T.bpm/4;let step=0,next=ctx.currentTime+.08;
+    seq=setInterval(()=>{if(next<ctx.currentTime)next=ctx.currentTime+.02;while(next<ctx.currentTime+.15){playStep(T,step,next,sp);step++;next+=sp}},30);
+  }
+  const SFX={
+    right:t=>{tone(sfxBus,76,t,.12,'square',.18);tone(sfxBus,83,t+.09,.2,'square',.18)},
+    wrong:t=>{tone(sfxBus,52,t,.35,'sawtooth',.22,44);tone(sfxBus,51,t,.35,'square',.12,43)},
+    bonus:t=>{[79,83,86,91].forEach((m,i)=>tone(sfxBus,m,t+i*.07,.16,'triangle',.3))},
+    pass:t=>tone(sfxBus,67,t,.09,'triangle',.18),
+    time:t=>{tone(sfxBus,60,t,.15,'square',.12);tone(sfxBus,55,t+.15,.25,'square',.12)},
+    tick:t=>tone(sfxBus,69,t,.14,'square',.2),
+    go:t=>tone(sfxBus,81,t,.4,'square',.22),
+    win:t=>{[72,76,79,84].forEach((m,i)=>tone(sfxBus,m,t+i*.13,.18,'square',.2));tone(sfxBus,84,t+.55,.6,'square',.2);tone(sfxBus,88,t+.55,.6,'triangle',.2)},
+    finish:t=>{[72,67,64,60].forEach((m,i)=>tone(sfxBus,m,t+i*.15,.2,'triangle',.25))},
+    out:t=>tone(sfxBus,62,t,.8,'sawtooth',.2,36)
+  };
+  const VIB={right:30,wrong:[80,60,80],bonus:[30,40,30,40,60],go:80,win:[100,60,100,60,250],finish:120,out:[300],time:[50,50,50]};
+  function sfx(name){
+    if(!sfxOn)return;
+    if(VIB[name]&&navigator.vibrate)try{navigator.vibrate(VIB[name])}catch(e){}
+    if(!init())return;
+    SFX[name]&&SFX[name](ctx.currentTime+.01);
+  }
+  function paint(){
+    const b=document.getElementById('sfxBtn'),m=document.getElementById('musicBtn');
+    if(b){b.textContent=sfxOn?'🔊 Sound on':'🔇 Sound off';b.setAttribute('aria-pressed',String(sfxOn))}
+    if(m){m.textContent=musicOn?'🎵 Music on':'🎵 Music off';m.setAttribute('aria-pressed',String(musicOn))}
+  }
+  function setup(){
+    document.getElementById('musicBtn').onclick=()=>{musicOn=!musicOn;put(MUSIC_KEY,musicOn?'on':'off');paint();if(init())startMusic()};
+    document.getElementById('sfxBtn').onclick=()=>{sfxOn=!sfxOn;put('mrg-sfx',sfxOn?'1':'0');paint();if(sfxOn)sfx('right')};
+    const unlock=()=>{if(init()&&!seq)startMusic()};
+    addEventListener('pointerdown',unlock);addEventListener('keydown',unlock);
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)stopMusic();else if(ctx)startMusic()});
+    paint();
+  }
+  return {sfx,setup};
+})();
+SND.setup();
+}
+</script>
+</body>
+</html>
