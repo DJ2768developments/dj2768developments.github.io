@@ -129,6 +129,10 @@ label{font-weight:600;display:block;margin:0 0 6px}
 .revList .rq{font-weight:700;margin:4px 0 6px;white-space:pre-line}
 .revList .rm{font-size:13px;color:var(--mute);font-weight:700}
 .revList .ra{font-size:15px}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.seg button{min-height:40px;padding:6px 8px;font-size:14px;background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--panel)}
+.botBox{display:grid;gap:8px;padding:12px;border-radius:14px;background:var(--soft)}
 </style>
 </head>
 <body>
@@ -151,7 +155,12 @@ label{font-weight:600;display:block;margin:0 0 6px}
       <div><label for="codeIn">Got a room code from a friend?</label><input id="codeIn" maxlength="4" placeholder="ABCD" style="text-transform:uppercase" autocomplete="off"></div>
       <button id="joinBtn">Join room</button>
     </div>
-    <button id="botBtn" class="alt">Practice against computer cars</button>
+    <div class="botBox">
+      <label id="botLbl">Computer cars level</label>
+      <div class="seg" role="group" aria-labelledby="botLbl"><button data-lv="easy">Easy</button><button data-lv="normal">Normal</button><button data-lv="hard">Hard</button></div>
+      <div class="muted" id="botHint"></div>
+      <button id="botBtn" class="alt">Practice against computer cars</button>
+    </div>
     <div id="homeErr" class="err" role="alert"></div>
     <div id="netNote" class="muted"></div>
     <div class="muted" id="installTip">Tip: on your phone, use "Add to Home Screen" in the browser menu to play it like an app.</div>
@@ -460,11 +469,20 @@ function renderLobby(){
 $('startBtn').onclick=()=>{setG({id:Math.random().toString(36).slice(2,9),seed:Math.floor(Math.random()*1e9),st:'race',at:Date.now()});onPeers()};
 
 /* ---------- practice bots ---------- */
+const BOT_LEVELS={
+  easy:{name:'Easy',hint:'Slow on sums and often wrong. Good for learning the game.',acc:{easy:.70,med:.50,hard:.30},time:{easy:[.40,.85],med:[.50,.90],hard:[.55,.95]}},
+  normal:{name:'Normal',hint:'Solid at easy and medium sums, still slips on hard ones. Usually finishes in 10 to 13 minutes.',acc:{easy:.88,med:.76,hard:.60},time:{easy:[.25,.55],med:[.30,.62],hard:[.35,.70]}},
+  hard:{name:'Hard',hint:'Quick, accurate mental maths. Usually finishes in 7 to 9 minutes.',acc:{easy:.95,med:.88,hard:.75},time:{easy:[.15,.40],med:[.20,.45],hard:[.25,.55]}}
+};
+let botLvl='normal';try{const v=localStorage.getItem('mr-botlvl');if(BOT_LEVELS[v])botLvl=v}catch(e){}
+function paintBotLvl(){document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lv===botLvl)));$('botHint').textContent=BOT_LEVELS[botLvl].hint;$('botBtn').textContent='Practice against '+BOT_LEVELS[botLvl].name.toLowerCase()+' computer cars'}
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{botLvl=b.dataset.lv;try{localStorage.setItem('mr-botlvl',botLvl)}catch(e){}paintBotLvl()});
+paintBotLvl();
 $('botBtn').onclick=()=>{
   const n=myName()||'You';try{localStorage.setItem('mr-name',n)}catch(e){}
   mode='bots';me={n,d:0};
-  bots=['Robo','Turbo','Pixel'].map((x,i)=>({n:x,d:0,fin:null,out:false,t:0,qi:0,pen:0,streak:0,skill:[.8,.65,.5][i]}));
-  $('hdrInfo').textContent='Practice race';
+  bots=['Robo','Turbo','Pixel'].map((x,i)=>({n:x,d:0,fin:null,out:false,t:0,qi:0,pen:0,streak:0,ao:[.05,0,-.07][i],ts:[.9,1,1.1][i]}));
+  $('hdrInfo').textContent='Practice race · '+BOT_LEVELS[botLvl].name+' computers';
   beginRace({id:'bot'+Date.now(),seed:Math.floor(Math.random()*1e9)},true);
 };
 function runBots(){
@@ -472,14 +490,14 @@ function runBots(){
     const step=()=>{
       if(ended||b.out||b.fin!=null)return;
       const q=set[b.qi];if(!q){b.out=true;renderTrack();checkEnd();return}
-      const L=LEVEL[q.lvl];
+      const L=LEVEL[q.lvl],P=BOT_LEVELS[botLvl],tr=P.time[q.lvl];
       timers.push(setTimeout(()=>{
         if(ended)return;
         if(fuelLeft(b.pen)<=0){b.out=true;renderTrack();checkEnd();return}
-        if(Math.random()<b.skill){b.d=Math.min(GOAL,b.d+L.m);b.t=Date.now()-startAt;if(b.d>=GOAL)b.fin=b.t;if(++b.streak%STREAK_N===0)b.pen=Math.max(b.pen-STREAK_FUEL,-burned())}
+        if(Math.random()<Math.min(.99,P.acc[q.lvl]+b.ao)){b.d=Math.min(GOAL,b.d+L.m);b.t=Date.now()-startAt;if(b.d>=GOAL)b.fin=b.t;if(++b.streak%STREAK_N===0)b.pen=Math.max(b.pen-STREAK_FUEL,-burned())}
         else if((b.streak=0,Math.random()<.7)){b.pen+=WRONG_FUEL;if(fuelLeft(b.pen)<=0){b.out=true;renderTrack();checkEnd();return}}
         b.qi++;renderTrack();checkEnd();step();
-      },L.t*(.2+Math.random()*.5)));
+      },L.t*(tr[0]+Math.random()*(tr[1]-tr[0]))*b.ts));
     };step();
   });
 }
