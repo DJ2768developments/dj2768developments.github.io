@@ -39,6 +39,7 @@
     <ul>
       <li>You can play every game without signing in.</li>
       <li>If you sign in, we save your player name, scores and progress. Other players never see your email address.</li>
+      <li>Your name and scores appear on the leaderboard only if you choose to join it.</li>
       <li>We count visits with Google Analytics.</li>
       <li>We don't sell your information.</li>
       <li>You can delete your account yourself at any time.</li>
@@ -50,7 +51,17 @@
 
   <h2>When you sign in with Google</h2>
   <p>Google gives us your name, email address and profile photo so that we know it's you. We also save your player name, scores and progress, so you can see them on any device. All of this is kept in Firebase, a Google service.</p>
-  <p>Only you and the person who runs this site can see your progress. Other players can find out that a player name is taken, but not who has it.</p>
+  <p>Only you and the person who runs this site can see your full progress. Other players can find out that a player name is taken, but not who has it.</p>
+
+  <h2>If you join the leaderboard</h2>
+  <p>You appear on the <a href="../leaderboard/">leaderboard</a> only if you sign in and press “Join the leaderboard”. Then anyone can see, even without signing in:</p>
+  <ul>
+    <li>your player name</li>
+    <li>your Daily Race result for today: right answers and time</li>
+    <li>your best race this week in each game: distance, accuracy and time</li>
+  </ul>
+  <p>Each entry also carries a random account number, which doesn't show who you are. Your email address, Google name, photo and full progress stay private.</p>
+  <p>You can leave at any time on the leaderboard or My progress page, and your entries are deleted at once. If you stay, old results drop off the board when a new day or week starts, but your last one stays stored until a new one replaces it.</p>
 
   <h2>When you race friends in a room</h2>
   <p>Your player name and your car's position go to everyone in the room. They travel through a free public relay service, run by HiveMQ or EMQX, and rooms are not locked. Use a nickname, not your full name.</p>
@@ -72,7 +83,7 @@
 
   <h2>How to delete your information</h2>
   <ul>
-    <li><b>If you signed in:</b> open <a href="../progress/">My progress</a> and choose “Delete my account”. This removes your sign-in, player name and progress for good.</li>
+    <li><b>If you signed in:</b> open <a href="../progress/">My progress</a> and choose “Delete my account”. This removes your sign-in, player name, progress and leaderboard entries for good.</li>
     <li><b>If you never signed in:</b> clear this site's data in your browser settings.</li>
   </ul>
   <p>Visit counts in Google Analytics are not linked to your account, so deleting your account doesn't remove them.</p>
