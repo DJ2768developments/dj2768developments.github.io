@@ -43,3 +43,9 @@ Questions are in `daily/q/`, one file per week. There are 12 weeks, and then the
 - `progress/` is the My progress page and the only place where players sign in, pick a unique name, sign out or delete their account.
 - Login uses the Firebase project `mind-racing-games-41f17` (Google sign-in and Firestore), set as `FIREBASE` in `player.js`. Publish `firestore.rules` in the Firebase console whenever that file changes. Setting `FIREBASE` to `null` hides login.
 - A new game needs three calls: `Player.answers(review)` in `stopAll` and on `pagehide`, and `Player.race({win,d,fin})` in `checkEnd`. Add its name to `GAMES` in `progress/index.html`.
+
+## Being found and shared
+
+- `sitemap.xml` lists every public page for Google, and `robots.txt` points to it. Add a line for each new page.
+- Each game page has its own title, description, preview tags (`og:`) and a short "about" card at the end of its home section. Copy these from another game when you add one.
+- `share.jpg` in each game's folder is its WhatsApp preview picture. `node tools/share-cards.mjs <game>` draws it.
