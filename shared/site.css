@@ -1,0 +1,35 @@
+/* The look of the site outside the games: fonts, colours, the menu and the page header.
+   Used by the home, daily, leaderboard, progress and privacy pages. */
+@font-face{font-family:"Russo One";src:url(fonts/russo-one.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Rubik;font-weight:400 900;src:url(fonts/rubik.woff2) format("woff2");font-display:swap}
+:root{color-scheme:dark;--bg:#0f1420;--ink:#fff;--muted:#b4bdce;--line:#ffffff24;--card:#1a2232;--bar:#ffd23f;--on:#1b1206;--head:"Russo One",Rubik,system-ui,sans-serif;--text:Rubik,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{background:var(--bg);color:var(--ink);font-family:var(--text)}
+h1,h2,h3{font-family:var(--head);font-weight:400;letter-spacing:0}
+:focus-visible{outline:3px solid var(--bar);outline-offset:2px}
+
+/* menu: along the top on a computer, along the bottom on a phone */
+.nav{position:relative;z-index:5;display:flex;align-items:center;gap:6px;width:min(1120px,100% - 32px);margin:0 auto;padding:10px 0}
+.nav .brand{margin-right:auto;font:400 1.3rem/1 var(--head);color:#fff;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;white-space:nowrap}
+.nav .l{display:flex;gap:4px}
+.nav .l a{display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:99px;color:#fff;font-weight:700;font-size:.98rem;text-decoration:none}
+.nav .l a:hover{background:#ffffff24}
+.nav .l [aria-current]{background:#fff;color:#0f1420}
+.nav .l svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.chip{display:flex;align-items:center;gap:10px;min-height:44px;max-width:210px;padding:4px 14px 4px 4px;border-radius:99px;background:#0f1420d9;color:#fff;font-weight:700;font-size:.92rem;line-height:1.15;text-decoration:none}
+.chip i{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;background:var(--bar);color:var(--on);font:400 1.1rem/1 var(--head)}
+.chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip small{display:block;font-size:.82rem;font-weight:500}
+@media(min-width:701px) and (max-width:1000px){.nav .l{gap:0}.nav .l a{padding:8px 11px}.nav .chip span{display:none}.nav .chip{padding:4px;background:none}}
+@media(max-width:700px){
+  body{padding-bottom:calc(66px + env(safe-area-inset-bottom))!important}
+  .nav{padding:8px 0}
+  .nav .brand{font-size:1.2rem}
+  .nav .l{position:fixed;z-index:20;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding:6px 4px calc(6px + env(safe-area-inset-bottom));background:#0f1420;border-top:1px solid var(--line)}
+  .nav .l a{flex-direction:column;gap:3px;min-height:54px;padding:6px 2px;border-radius:12px;font-size:.8rem;color:var(--muted);justify-content:center}
+  .nav .l [aria-current]{background:none;color:var(--bar)}
+}
+
+/* the header of the inside pages: a road scene that fades into the page. Set --scene on it. */
+.top{background:linear-gradient(#0f142099,#0f142059 45%,#0f1420),var(--scene) 50% 34%/cover}
+.top h1{width:min(var(--w,760px) - 36px,100% - 36px);margin:0 auto;padding:56px 0 18px;font-size:clamp(2rem,8vw,3rem);line-height:1.05;text-shadow:0 2px 12px #000a;overflow-wrap:anywhere}
+@media(min-width:701px){.top{background-position:50% 12%}}

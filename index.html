@@ -13,56 +13,96 @@
 <meta property="og:image" content="https://dj2768developments.github.io/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Mind-Racing Games: three cars racing to the finish line">
+<meta property="og:image:alt" content="How fast is your brain? A car on a neon city road with a speed dial">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f1420">
 <link rel="icon" href="maths-racing/icon.svg">
+<link rel="preload" href="shared/fonts/russo-one.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="shared/fonts/rubik.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="shared/site.css">
 <style>
-  *{box-sizing:border-box}
-  :root{--bg:#14122a;--ink:#fff;--muted:rgba(255,255,255,.7);--line:rgba(255,255,255,.1);--red:#e63946}
-  body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:radial-gradient(1200px 600px at 50% -200px,#3a2f7a 0%,transparent 70%),radial-gradient(800px 500px at 100% 100%,#40163a 0%,transparent 60%),var(--bg);background-attachment:fixed;display:flex;flex-direction:column;align-items:center;padding:0 18px 28px}
-  .flag{width:100%;height:10px;background:repeating-conic-gradient(#fff 0 25%,#14122a 0 50%) 0 0/20px 20px;opacity:.85}
-  header{text-align:center;padding:42px 0 8px;max-width:760px}
-  .pill{display:inline-block;padding:6px 14px;border-radius:99px;background:rgba(255,255,255,.08);border:1px solid var(--line);font-size:.85rem;font-weight:600;letter-spacing:.02em;margin-bottom:16px}
-  h1{font-size:clamp(2.3rem,8vw,3.8rem);line-height:1.05;margin:0 0 12px;font-weight:900;letter-spacing:-.02em}
-  h1 em{font-style:normal;background:linear-gradient(90deg,#ffd23f,#ff8fab 55%,#b197fc);-webkit-background-clip:text;background-clip:text;color:transparent}
-  p.sub{color:var(--muted);margin:0 auto;font-size:1.1rem;max-width:30ch;line-height:1.45}
-  .prog{display:inline-flex;align-items:center;min-height:44px;margin:18px 3px 0;padding:8px 18px;border-radius:99px;background:#fff;color:#14122a;font-weight:800;text-decoration:none}
-  main{width:100%;max-width:760px}
-  .group{margin-top:34px}
-  .group h2{display:flex;align-items:center;gap:10px;font-size:.8rem;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);margin:0 0 12px;font-weight:800}
-  .group h2::after{content:"";flex:1;height:1px;background:var(--line)}
-  .games{display:grid;grid-template-columns:1fr;gap:12px}
-  @media (min-width:620px){.games{grid-template-columns:1fr 1fr;gap:14px}}
-  a.card{--c:#ffd23f;position:relative;display:flex;align-items:center;gap:14px;padding:16px;border-radius:18px;text-decoration:none;color:var(--ink);background:rgba(255,255,255,.06);border:1px solid var(--line);background:linear-gradient(135deg,color-mix(in srgb,var(--c) 22%,transparent),rgba(255,255,255,.04));border:1px solid color-mix(in srgb,var(--c) 45%,transparent);transition:transform .15s,box-shadow .15s,border-color .15s}
-  a.card:hover,a.card:focus-visible{transform:translateY(-3px);border-color:var(--c);box-shadow:0 10px 30px -10px var(--c);outline:none}
-  a.card img{width:64px;height:64px;border-radius:16px;flex:none;box-shadow:0 4px 14px rgba(0,0,0,.35)}
-  a.card b{display:block;font-size:1.15rem;margin-bottom:3px}
-  a.card small{display:block;color:var(--muted);font-size:.88rem;line-height:1.35}
-  a.card::after{content:"›";margin-left:auto;font-size:1.8rem;line-height:1;color:var(--c);font-weight:700}
-  .maths{--c:#ffd23f}.law{--c:#f6b93b}.upsc{--c:#52b788}.cat{--c:#6ec1ff}.jee{--c:#b197fc}.csat{--c:#4fd1c5}.neet{--c:#ff8fab}.iq{--c:#a8e05f}.geo{--c:#4ba3c7}.hstry{--c:#e07a5f}
-  a.daily{display:flex;align-items:center;gap:14px;margin-top:26px;padding:18px;border-radius:20px;text-decoration:none;color:#1d1a33;background:linear-gradient(100deg,#ffd23f,#ff9ec4 65%,#b9a2ff);transition:transform .15s}
-  a.daily:hover,a.daily:focus-visible{transform:translateY(-3px);outline:3px solid #fff;outline-offset:2px}
-  a.daily i{font-style:normal;font-size:2.7rem;line-height:1;flex:none}
-  a.daily b{display:block;font-size:1.3rem;line-height:1.2}
-  a.daily small{display:block;font-size:.95rem;line-height:1.35;margin-top:3px}
-  a.daily em{margin-left:auto;flex:none;font-style:normal;font-weight:800;padding:10px 16px;border-radius:12px;background:#1d1a33;color:#fff}
-  .panel{margin-top:34px;padding:22px;border-radius:20px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
-  .panel h2{font-size:1.35rem;margin:0 0 16px}
-  ol.how{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
-  ol.how li{padding:14px;border-radius:14px;background:rgba(0,0,0,.2);line-height:1.4}
-  ol.how li i{float:left;margin-right:10px;font-style:normal;font-size:1.6rem;margin-bottom:6px}
-  ol.how li b{display:block;margin-bottom:4px;line-height:1.9rem}
-  ol.how li span{clear:both;display:block}
-  ol.how li span{color:var(--muted);font-size:.92rem}
-  .share{display:flex;gap:12px;flex-wrap:wrap}
-  .share a,.share button{flex:1 1 200px;display:flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:10px 18px;border-radius:14px;border:0;font:inherit;font-weight:800;font-size:1rem;text-decoration:none;cursor:pointer}
-  .wa{background:#25d366;color:#0b2e17}
-  .cp{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #fff}
-  .wa svg{width:24px;height:24px}
-  footer{margin-top:36px;color:var(--muted);font-size:.85rem}
-  footer a{display:inline-block;padding:12px 4px;color:inherit}
-  @media (max-width:480px){header{padding-top:30px}a.card img{width:56px;height:56px}}
-  @media (prefers-reduced-motion:reduce){a.card{transition:none}}
+  *{box-sizing:border-box;min-width:0}
+  body{margin:0;font-size:1rem;line-height:1.45;-webkit-text-size-adjust:100%}
+  a{color:inherit}button{font:inherit;cursor:pointer}
+  .w{width:min(1120px,100% - 32px);margin:0 auto}
+  h2{font-size:clamp(1.6rem,3.4vw,2.3rem);line-height:1.1;margin:0 0 16px}
+
+  /* ---------- first screen: the race ---------- */
+  .race{position:relative;overflow:hidden;display:flex;flex-direction:column;height:clamp(600px,calc(100svh - 40px),860px)}
+  .sc{position:absolute;inset:0;container-type:size;overflow:hidden;background:#24304a}
+  .sc::after{content:"";position:absolute;inset:0 0 auto;height:170px;background:linear-gradient(#0009,#0000)}
+  .rd{position:absolute;left:0;bottom:0;aspect-ratio:16/9;width:max(116cqw,calc(100cqh*16/9))}
+  .pl{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .cr{position:absolute;left:50%;top:89.8%;width:24.6%;height:auto;translate:-50% -87.4%}
+  .fast{position:absolute;inset:0;pointer-events:none;opacity:0;background:repeating-conic-gradient(from 0deg at 50% 45%,#fff0 0 5deg,#ffffffb0 5deg 5.7deg,#fff0 5.7deg 9deg);-webkit-mask:radial-gradient(circle at 50% 45%,#0000 26%,#000 70%);mask:radial-gradient(circle at 50% 45%,#0000 26%,#000 70%)}
+  h1{position:relative;z-index:3;width:min(1120px,100% - 32px);margin:2vh auto 0;font-size:clamp(2.4rem,4.4vw,3.8rem);line-height:1;text-shadow:0 2px 10px #000a}
+  h1 span{display:block}
+  .q{position:relative;z-index:3;display:grid;gap:10px;width:min(440px,36vw);margin:auto 0 5vh max(16px,calc(50vw - 560px));padding:24px;border-radius:26px;background:#0f1420;text-align:center}
+  .ask{font:700 1.45rem/1.2 var(--text);margin:0;text-wrap:balance}
+  .ans{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .ans button{min-height:60px;padding:6px 4px;border:0;border-radius:16px;background:var(--bar);color:var(--on);box-shadow:0 5px 0 #b98700;font:400 1.4rem/1.1 var(--head);transition:transform .1s}
+  .ans.long button{font-size:1.12rem}
+  .ans button:active{transform:translateY(4px)}
+  .ans button:disabled{cursor:default}
+  .ans .ok{background:#2be07c;color:#04240f;box-shadow:0 5px 0 #128a48}
+  .ans .no{background:#ff5a5a;color:#2a0000;box-shadow:0 5px 0 #a52a2a}
+  .ans button:disabled:not(.ok):not(.no){opacity:.42}
+  .say{min-height:44px;display:grid;place-items:center;line-height:1.3;font-weight:500}
+  .big{display:grid;place-items:center;min-height:60px;padding:8px 20px;border-radius:16px;background:var(--bar);color:var(--on);box-shadow:0 5px 0 #b98700;font:400 1.4rem/1.1 var(--head);text-decoration:none}
+  .alt{display:flex;justify-content:center;gap:6px 24px;flex-wrap:wrap}
+  .alt :is(a,button){min-height:44px;display:inline-flex;align-items:center;padding:0;border:0;background:none;color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+  .dial{position:absolute;z-index:3;right:max(16px,calc(50vw - 560px));bottom:5vh;height:min(190px,24vh);aspect-ratio:400/206}
+  .dial svg{width:100%;height:100%;display:block}
+  .nd{transition:transform 1s cubic-bezier(.3,1.5,.5,1)}
+  .pop{position:absolute;z-index:6;left:50%;top:42%;width:10px;height:14px;border-radius:2px;pointer-events:none}
+  @media (min-width:701px) and (max-width:1000px){.rd{left:50%;translate:-50% 0}.q{width:min(300px,38vw);padding:18px 14px}.dial{height:130px}.ans{gap:6px}.ans button{font-size:1.15rem}}
+  @media (max-width:700px){
+    /* the road sits a little to the left, so the speed dial never covers the car */
+    .race{height:calc(100svh - 70px);min-height:560px;max-height:860px}
+    .sc{inset:0 0 var(--qh,214px)}
+    .rd{--w:max(120cqw,calc(100cqh*.8114));aspect-ratio:860/1060;width:var(--w);left:calc(41cqw - var(--w)/2)}
+    .cr{width:48.6%;top:91%}
+    h1{font-size:clamp(1.35rem,6.5vw,2rem);text-align:center;margin-top:2px}
+    h1 span{display:inline}
+    .q{width:auto;margin:auto 0 0;padding:14px 16px 8px;border-radius:0}
+    .ask{font-size:1.28rem}
+    .dial{right:8px;bottom:calc(var(--qh,214px) + 8px);height:auto;width:min(41vw,190px)}
+  }
+  @media (max-width:700px) and (max-height:700px){.ans button,.big{min-height:54px}.say{min-height:40px;font-size:.95rem}.ask{font-size:1.18rem}.q{padding-top:12px;gap:8px}}
+  @media (prefers-reduced-motion:no-preference){
+    .go .fast{animation:fast 1.3s}@keyframes fast{0%{transform:scale(.8)}20%,65%{opacity:1}100%{opacity:0;transform:scale(1.7)}}
+    .go .cr{animation:zoom 1.3s}@keyframes zoom{25%{transform:translateY(-26%) scale(.86)}70%{transform:translateY(-20%) scale(.88)}}
+    .pl.new{animation:come 1s both}@keyframes come{0%{opacity:0;transform:scale(1.12)}35%{opacity:0}}
+    .no{animation:shake .3s}@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+    .pop{animation:pop 1s cubic-bezier(.2,.7,.5,1) forwards}@keyframes pop{to{transform:translate(var(--x),var(--y)) rotate(var(--a));opacity:0}}
+    .games a{transition:transform .15s}.games a:hover{transform:translateY(-4px)}
+  }
+  @media (prefers-reduced-motion:reduce){.nd{transition:none}.pop{display:none}}
+
+  /* ---------- the rest of the page ---------- */
+  .part{padding:34px 0 0}
+  .daily{display:flex;align-items:center;gap:16px;padding:18px 20px;border-radius:22px;background:var(--bar);color:var(--on);text-decoration:none}
+  .daily>i{font-style:normal;font-size:2.6rem;line-height:1;flex:none}
+  .daily b{display:block;font:400 1.45rem/1.15 var(--head)}
+  .daily small{display:block;font-size:1rem;line-height:1.35;margin-top:4px}
+  .daily em{margin-left:auto;flex:none;font:400 1.1rem/1 var(--head);padding:16px 20px;border-radius:14px;background:#0f1420;color:#fff}
+  .lead{margin:-6px 0 18px;max-width:62ch;color:var(--muted);font-size:1.05rem}
+  .games{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+  .games a{display:flex;flex-direction:column;overflow:hidden;padding:14px 14px 4px;border-radius:20px;background:var(--c);color:#14121f;text-decoration:none}
+  .games b{font:400 1.35rem/1.05 var(--head)}
+  .games small{margin-top:4px;font-size:.94rem;font-weight:500;line-height:1.25}
+  .games img:not([src]){visibility:hidden}
+  .games img{display:block;width:112%;height:auto;aspect-ratio:400/267;margin:auto -6% 0}
+  .how{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .how li{padding:18px;border-radius:20px;background:var(--card);line-height:1.4}
+  .how b{display:block;font:400 1.2rem/1.1 var(--head);color:var(--bar);margin-bottom:6px}
+  .share{display:flex;gap:12px;flex-wrap:wrap;max-width:620px}
+  .share :is(a,button){flex:1 1 200px;display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:10px 18px;border-radius:16px;border:0;font-weight:800;font-size:1.05rem;text-decoration:none}
+  .wa{background:#25d366;color:#0b2e17}.wa svg{width:24px;height:24px}.cp{background:#fff;color:#0f1420}
+  footer{padding:36px 0 28px;text-align:center;color:var(--muted);font-size:.92rem}
+  footer a{display:inline-block;padding:12px 4px}
+  @media (max-width:1000px){.games{grid-template-columns:repeat(3,1fr)}.how{grid-template-columns:1fr 1fr}}
+  @media (max-width:560px){.games{grid-template-columns:1fr 1fr;gap:10px}.how{gap:10px}.how li{padding:14px}.daily{gap:12px;padding:16px}.daily em{padding:14px 16px}}
 </style>
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-QYGLG8908R"></script>
@@ -70,98 +110,176 @@
 function gaTrack(n,p){try{gtag('event',n,Object.assign({game_name:'home'},p||{}))}catch(e){}}</script>
 </head>
 <body>
-  <div class="flag" aria-hidden="true"></div>
-  <header>
-    <div class="pill">🏁 Free · No sign-up · Play on any phone</div>
-    <h1>Mind-Racing <em>Games</em></h1>
-    <p class="sub">Answer questions to make your car go. Race friends or the computer.</p>
-    <a class="prog" href="progress/" id="progLink">📈 My progress</a>
-    <a class="prog" href="leaderboard/">🏆 Leaderboard</a>
-  </header>
-  <main>
-  <a class="daily" id="daily" href="daily/"><i id="dIcon" aria-hidden="true">🎁</i><span><b id="dName">Daily Race</b><small id="dText">Today's race: 10 questions, the same for everyone.</small></span><em id="dGo">Play</em></a>
-  <section class="group">
-    <h2>Start here</h2>
-    <div class="games">
-      <a class="card iq" href="iq-racing/"><img src="iq-racing/icon-192.png" alt="" width="64" height="64"><span><b>IQ Racing</b><small>Puzzles and brain teasers. Get a fun IQ score.</small></span></a>
-      <a class="card maths" href="maths-racing/"><img src="maths-racing/icon-192.png" alt="" width="64" height="64"><span><b>Maths Racing</b><small>School maths, class 6 to 12.</small></span></a>
-    </div>
-  </section>
-  <section class="group">
-    <h2>Entrance exams</h2>
-    <div class="games">
-      <a class="card jee" href="jee-racing/"><img src="jee-racing/icon-192.png" alt="" width="64" height="64"><span><b>JEE Racing</b><small>Maths, Physics and Chemistry.</small></span></a>
-      <a class="card neet" href="neet-racing/"><img src="neet-racing/icon-192.png" alt="" width="64" height="64"><span><b>NEET Racing</b><small>Physics, Chemistry and Biology.</small></span></a>
-      <a class="card cat" href="cat-racing/"><img src="cat-racing/icon-192.png" alt="" width="64" height="64"><span><b>CAT Racing</b><small>English, logic and quant.</small></span></a>
-      <a class="card law" href="law-racing/"><img src="law-racing/icon-192.png" alt="" width="64" height="64"><span><b>Law Racing</b><small>Law, polity and CLAT-style questions.</small></span></a>
-    </div>
-  </section>
-  <section class="group">
-    <h2>UPSC</h2>
-    <div class="games">
-      <a class="card upsc" href="upsc-racing/"><img src="upsc-racing/icon-192.png" alt="" width="64" height="64"><span><b>UPSC (GS) Racing</b><small>General Studies for Prelims.</small></span></a>
-      <a class="card csat" href="csat-racing/"><img src="csat-racing/icon-192.png" alt="" width="64" height="64"><span><b>UPSC (CSAT) Racing</b><small>Reading, maths and reasoning.</small></span></a>
-    </div>
-  </section>
-  <section class="group">
-    <h2>General studies</h2>
-    <div class="games">
-      <a class="card geo" href="geo-racing/"><img src="geo-racing/icon-192.png" alt="" width="64" height="64"><span><b>GEO Racing</b><small>India and world geography, exam level.</small></span></a>
-      <a class="card hstry" href="hstry-racing/"><img src="hstry-racing/icon-192.png" alt="" width="64" height="64"><span><b>HSTRY Racing</b><small>NCERT class 6 to 12 and Indian history.</small></span></a>
-    </div>
+  <section class="race" id="race">
+    <div class="sc"><div class="rd" id="rd"><img class="cr" id="car" src="home/car-day.webp" alt="Your car" width="360" height="280"></div><div class="fast"></div></div>
+    <nav class="nav" aria-label="Main"><a class="brand" href="./">Mind-Racing</a><div class="l"><a href="./" aria-current=page><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="11" rx="5.5"/><path d="M7 10.5v4M5 12.5h4M16 11.5h.01M18.5 14h.01"/></svg>Games</a><a href="daily/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 2.5v5M16 2.5v5"/></svg>Daily</a><a href="leaderboard/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v6a5 5 0 0 1-10 0zM7 5.5H3.5V7a3.5 3.5 0 0 0 3.7 3.5M17 5.5h3.5V7a3.5 3.5 0 0 1-3.7 3.5M12 15v5M8 20.5h8"/></svg>Leaderboard</a><a href="progress/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11M10 20V6M16 20v-7M22 20H2M20 20V4"/></svg>Progress</a></div><a class="chip" id="chip" href="progress/"><i id="chipI" aria-hidden="true">★</i><span id="chipT">Sign in</span></a></nav>
+    <h1><span>How fast</span> <span>is your brain?</span></h1>
+    <div class="dial"><svg viewBox="-200 -196 400 206" role="img" aria-label="Speed dial"><path d="M-196 10V0A196 196 0 0 1 196 0V10Z" fill="#0f1420"/><path d="M-169.9 -5.9A170 170 0 0 1 -90.1 -144.2" fill="none" stroke="#ff4f6d" stroke-width="24"/><path d="M-79.8 -150.1A170 170 0 0 1 79.8 -150.1" fill="none" stroke="#ffb52e" stroke-width="24"/><path d="M90.1 -144.2A170 170 0 0 1 169.9 -5.9" fill="none" stroke="#2be07c" stroke-width="24"/><g fill="#fff" font-family="Russo One" font-size="40" text-anchor="middle"><text x="-115.0" y="-13.5">0</text><text x="-59.0" y="-89.2">100</text><text x="59.0" y="-89.2">200</text><text x="114.5" y="-15.5">300</text></g><g class="nd" id="nd" style="transform:rotate(8deg)"><path d="M-142 0L0 -10V10Z" fill="#ffd23f"/></g><circle r="20" fill="#ffd23f"/></svg></div>
+    <div class="q" id="q"><p class="ask">Answer questions to make your car go.</p><a class="big" href="daily/">Play today's race</a></div>
   </section>
 
-  <section class="panel">
+  <main>
+  <section class="part"><div class="w">
+    <a class="daily" id="daily" href="daily/"><i id="dIcon" aria-hidden="true">🎁</i><span><b id="dName">Daily Race</b><small id="dText">Today's race: 10 questions, the same for everyone.</small></span><em id="dGo">Play</em></a>
+  </div></section>
+
+  <section class="part" id="games"><div class="w">
+    <h2>Choose your race</h2>
+    <p class="lead">Free quiz racing games for JEE, NEET, UPSC, CAT, CLAT and school. Race friends online or the computer. No sign-up needed.</p>
+    <div class="games">
+      <a style="--c:#8edb3c" data-g="iq" href="iq-racing/"><b>IQ</b><small>Puzzles and brain teasers</small><img data-src="home/game-iq.webp" alt="" width="400" height="267"></a>
+      <a style="--c:#ffb300" data-g="maths" href="maths-racing/"><b>Maths</b><small>School maths, class 6 to 12</small><img data-src="home/game-maths.webp" alt="" width="400" height="267"></a>
+      <a style="--c:#a07bff" data-g="jee" href="jee-racing/"><b>JEE</b><small>Maths, Physics and Chemistry</small><img data-src="home/game-jee.webp" alt="" width="400" height="267"></a>
+      <a style="--c:#ff6f9f" data-g="neet" href="neet-racing/"><b>NEET</b><small>Physics, Chemistry and Biology</small><img data-src="home/game-neet.webp" alt="" width="400" height="267"></a>
+      <a style="--c:#3da3ff" data-g="cat" href="cat-racing/"><b>CAT</b><small>English, logic and quant</small><img data-src="home/game-cat.webp" alt="" width="400" height="267"></a>
+      <a style="--c:#f0a92b" data-g="law" href="law-racing/"><b>Law</b><small>Law, polity and CLAT</small><img data-src="home/game-law.webp" alt="" width="400" height="267"></a>
+      <a style="--c:#35b877" data-g="upsc" href="upsc-racing/"><b>UPSC GS</b><small>General Studies for Prelims</small><img data-src="home/game-upsc.webp" alt="" width="400" height="267"></a>
+      <a style="--c:#1fc4b4" data-g="csat" href="csat-racing/"><b>CSAT</b><small>Reading, maths and reasoning</small><img data-src="home/game-csat.webp" alt="" width="400" height="267"></a>
+      <a style="--c:#3ba0dc" data-g="geo" href="geo-racing/"><b>GEO</b><small>India and world geography</small><img data-src="home/game-geo.webp" alt="" width="400" height="267"></a>
+      <a style="--c:#f07a45" data-g="hstry" href="hstry-racing/"><b>HSTRY</b><small>NCERT and Indian history</small><img data-src="home/game-hstry.webp" alt="" width="400" height="267"></a>
+    </div>
+  </div></section>
+
+  <section class="part"><div class="w">
     <h2>How to play</h2>
     <ol class="how">
-      <li><i>🚦</i><b>Start</b><span>Pick a game and type your name. Make a room and share the code, or race the computer.</span></li>
-      <li><i>✅</i><b>Answer</b><span>Right answers move your car. Harder ones move it further.</span></li>
-      <li><i>⛽</i><b>Fuel</b><span>Fuel runs down. A wrong answer costs 5. Three right in a row gives 2 back. Pass is free.</span></li>
-      <li><i>🏆</i><b>Win</b><span>First to 100 m wins. Then check the answers you missed.</span></li>
+      <li><b>Start</b>Pick a game and type your name. Share the room code, or race the computer.</li>
+      <li><b>Answer</b>Right answers move your car. Harder ones move it further.</li>
+      <li><b>Fuel</b>A wrong answer costs 5. Three right in a row gives 2 back. Pass is free.</li>
+      <li><b>Win</b>First to 100 m wins. Then check the answers you missed.</li>
     </ol>
-  </section>
+  </div></section>
 
-  <section class="panel">
+  <section class="part"><div class="w">
     <h2>Challenge your friends</h2>
     <div class="share">
-      <a class="wa" id="waBtn" target="_blank" rel="noopener" href="https://wa.me/?text=Race%20me%20in%20Mind-Racing%20Games!%20Free%20maths%20and%20law%20quiz%20races%3A%20https%3A%2F%2Fdj2768developments.github.io%2F"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.3Z"/></svg>Share on WhatsApp</a>
-      <button class="cp" id="cpBtn" type="button">🔗 Copy link</button>
+      <a class="wa" id="waBtn" target="_blank" rel="noopener" href="https://wa.me/?text=How%20fast%20is%20your%20brain%3F%20Race%20me%20in%20Mind-Racing%20Games%3A%20https%3A%2F%2Fdj2768developments.github.io%2F"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.3Z"/></svg>Share on WhatsApp</a>
+      <button class="cp" id="cpBtn" type="button">Copy link</button>
     </div>
-  </section>
+  </div></section>
   </main>
 
   <footer>Made by DJ · <a href="privacy/">Privacy</a></footer>
-<script src="player.js"></script>
+<script src="player.js?v=2"></script>
 <script>
-  const url='https://dj2768developments.github.io/';
-  document.getElementById('cpBtn').onclick=async e=>{
-    const b=e.currentTarget;
-    try{
-      if(navigator.share&&matchMedia('(pointer:coarse)').matches){await navigator.share({title:'Mind-Racing Games',text:'Race me in Mind-Racing Games!',url});return}
-      await navigator.clipboard.writeText(url);b.textContent='✅ Link copied';
-    }catch(err){if(err.name==='AbortError')return;b.textContent=url}
-    setTimeout(()=>b.textContent='🔗 Copy link',2000);
+/* ---------- the quick race on the first screen ----------
+   Three questions, no sign-in. A right answer adds 100 km/h and drives to the next place on today's route.
+   A place's picture is only downloaded when the player reaches it, to save mobile data. */
+{
+const $=id=>document.getElementById(id);
+const DAY=Math.floor((Date.now()+198e5)/864e5); /* the day changes at midnight in India */
+const PLACES={cday:'day',beach:'day',desert:'dusk',snow:'night',cdusk:'dusk',cnight:'night'}; /* place: light on the car */
+const ROUTES=[['beach','cday','desert','cnight'],['desert','cdusk','snow','cnight'],['snow','beach','cdusk','cnight'],['cday','beach','desert','cnight']];
+const route=ROUTES[DAY%ROUTES.length];
+/* [question, three answers, which one is right (from 0), why]. Keep answers short: they sit on three buttons. */
+const SETS=[
+[['Some lily pads double every day. They fill a lake on day 48. When was it half full?',['Day 24','Day 47','Day 36'],1,'It doubles daily, so it was half full one day before.'],['What is 15% of 200?',['30','15','35'],0,'10% is 20 and 5% is 10.'],['How many months have 28 days?',['1','6','12'],2,'Every month has at least 28 days.']],
+[['A bat and a ball cost ₹110. The bat costs ₹100 more than the ball. What does the ball cost?',['₹10','₹5','₹15'],1,'₹5 + ₹105 = ₹110.'],['What comes next? 2, 6, 12, 20, …',['28','32','30'],2,'Add 4, 6, 8, then 10.'],['5 machines make 5 toys in 5 minutes. How long do 100 machines take for 100 toys?',['5 min','100 min','20 min'],0,'Each machine makes one toy in 5 minutes.']],
+[['You pass the person in second place. What place are you in now?',['1st','2nd','3rd'],1,'You took their place.'],['What comes next? 1, 1, 2, 3, 5, 8, …',['11','12','13'],2,'Add the last two: 5 + 8.'],['Which planet is closest to the Sun?',['Mercury','Venus','Mars'],0,'Mercury is the first planet.']],
+[['What was yesterday, if tomorrow is Sunday?',['Thursday','Friday','Saturday'],1,'Today is Saturday, so yesterday was Friday.'],['It is 3 o’clock. What is the angle between the hands?',['90°','60°','120°'],0,'Three of twelve hours is a quarter turn.'],['Which gas do plants take in to make food?',['Oxygen','Nitrogen','CO2'],2,'Plants use CO2, water and sunlight.']],
+[['3 cats catch 3 mice in 3 minutes. How long do 9 cats need for 9 mice?',['9 min','3 min','27 min'],1,'Each cat catches one mouse in 3 minutes.'],['What comes next? 1, 4, 9, 16, …',['20','24','25'],2,'They are squares: 5 × 5 = 25.'],['What is the capital of Australia?',['Canberra','Sydney','Perth'],0,'It is Canberra, not Sydney.']],
+[['There are 12 eggs. All but 5 break. How many are whole?',['7','5','12'],1,'All but 5 means 5 are left.'],['What is 25 × 16?',['350','450','400'],2,'100 × 4 = 400.'],['Which of these is the hardest?',['Diamond','Iron','Gold'],0,'Diamond is the hardest natural material.']],
+[['Two fathers and two sons eat one apple each. What is the fewest apples they need?',['4','3','2'],1,'A grandfather, a father and a son.'],['What comes next? 3, 6, 12, 24, …',['48','36','30'],0,'Each number doubles.'],['Which is the largest ocean?',['Atlantic','Indian','Pacific'],2,'The Pacific covers about a third of Earth.']],
+[['Which is heavier: 1 kg of iron or 1 kg of cotton?',['Iron','Cotton','Same'],2,'Both weigh 1 kg.'],['A 100 m train passes a pole in 10 seconds. How fast is it?',['5 m/s','10 m/s','20 m/s'],1,'100 m ÷ 10 s = 10 m/s.'],['Which planet has the shortest day?',['Jupiter','Earth','Mars'],0,'Jupiter spins once in about 10 hours.']],
+[['A shirt costs ₹800 after 20% off. What was the old price?',['₹960','₹1000','₹1040'],1,'80% of ₹1000 is ₹800.'],['What comes next? 2, 3, 5, 7, 11, …',['12','15','13'],2,'They are prime numbers.'],['Which metal is liquid at room temperature?',['Mercury','Iron','Zinc'],0,'Mercury melts at about −39°C.']],
+[['A snail climbs 3 m each day and slips 2 m each night. When does it top a 5 m wall?',['Day 5','Day 4','Day 3'],2,'It starts day 3 at 2 m and climbs to 5 m.'],['How many minutes are in 2.5 hours?',['150','125','250'],0,'120 + 30 = 150.'],['How many bones does an adult have?',['106','206','306'],1,'Most adults have 206.']],
+[['All bloops are razzies. All razzies are lazzies. Are all bloops lazzies?',['Yes','No','Can’t say'],0,'Every bloop is a razzie, so it is a lazzie too.'],['What is 10% of 10% of 1000?',['20','100','10'],2,'10% is 100, and 10% of that is 10.'],['Who wrote the words of Jana Gana Mana?',['Bankim','Tagore','Iqbal'],1,'Rabindranath Tagore wrote it.']],
+[['How many times does the digit 9 appear from 1 to 50?',['4','5','6'],1,'9, 19, 29, 39 and 49.'],['What comes next? Z, X, V, T, …',['S','Q','R'],2,'Skip one letter each time.'],['Which blood cells carry oxygen?',['Red','White','Both'],0,'Red cells hold haemoglobin, which carries oxygen.']],
+[['A clock takes 2 seconds to strike 3. How long does it take to strike 5?',['4 s','5 s','3 s'],0,'3 strikes have 2 gaps. 5 strikes have 4.'],['What is the square root of 144?',['14','12','11'],1,'12 × 12 = 144.'],['How fast does light travel in one second?',['3000 km','30,000 km','3 lakh km'],2,'It is about 3 lakh km every second.']],
+[['Cut a cake with 3 straight cuts from the top. What is the most pieces you can get?',['6','7','8'],1,'Each new cut can cross all the earlier ones: 2, 4, 7.'],['What is 999 + 99 + 9?',['1107','1098','1117'],0,'1000 + 100 + 10 − 3 = 1107.'],['Which is the longest river in India?',['Yamuna','Godavari','Ganga'],2,'The Ganga flows for about 2,500 km.']]
+];
+const phone=matchMedia('(max-width:700px)'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const race=$('race'),rd=$('rd'),box=$('q'),car=$('car');
+let setNo=DAY,n=0,right=0,place='',started=false;
+
+/* ---------- places ---------- */
+const file=p=>`home/${p}${phone.matches?'-phone':''}.webp`;
+function drive(p){
+  place=p;
+  const im=new Image();im.alt='';im.className=rd.querySelector('.pl')?'pl new':'pl';im.decoding='async';
+  im.onload=()=>{
+    if(place!==p||im.isConnected)return;
+    car.before(im);
+    setTimeout(()=>{if(place!==p)return;rd.querySelectorAll('.pl').forEach(x=>x!==im&&x.remove());car.src=`home/car-${PLACES[p]}.webp`},calm||!im.classList.contains('new')?0:900);
   };
-</script>
-<script>
-/* Daily race banner: today's theme (India time) and the player's streak */
-(()=>{
+  im.src=file(p);
+}
+phone.addEventListener('change',()=>drive(place));
+
+/* ---------- questions ---------- */
+const fit=()=>race.style.setProperty('--qh',box.offsetHeight-1+'px');
+const speed=()=>{$('nd').style.transform=`rotate(${[8,60,120,172][right]}deg)`};
+const set=()=>SETS[setNo%SETS.length];
+function ask(){
+  const [q,a]=set()[n];
+  box.innerHTML=`<h2 class="ask">${q}</h2><div class="ans${a.some(x=>x.length>6)?' long':''}">${a.map((x,i)=>`<button type="button" data-a="${i}">${x}</button>`).join('')}</div><div class="say" id="say" aria-live="polite">${n?`Question ${n+1} of 3`:'Right answer = your car goes faster'}</div>`;
+  fit();
+}
+function cheer(){
+  if(calm)return;
+  for(let i=0;i<22;i++){const p=document.createElement('i');p.className='pop';p.style.cssText=`background:${['#ffd23f','#ff3d8a','#28d0ff','#5be07a','#fff'][i%5]};--x:${(Math.random()-.5)*420}px;--y:${(Math.random()-.6)*380}px;--a:${Math.random()*720}deg`;race.append(p);setTimeout(()=>p.remove(),1000)}
+}
+function answer(b){
+  const [,,r,why]=set()[n],ok=+b.dataset.a===r;
+  if(!started){started=true;gaTrack('home_race_start')}
+  for(const x of b.parentNode.children){x.disabled=true;if(+x.dataset.a===r)x.classList.add('ok')}
+  if(ok){right++;speed();cheer();race.classList.remove('go');void race.offsetWidth;race.classList.add('go');drive(route[right])}else b.classList.add('no');
+  $('say').innerHTML=`<span><b>${ok?'Yes!':'Not this time.'}</b> ${why}</span>`;fit();
+  setTimeout(()=>{n++;n<3?ask():done()},ok?1900:3000);
+}
+function done(){
+  const ran=DAILY.done,t=`${right*100} km/h`;
+  gaTrack('home_race_finish',{right});
+  if(right===3)cheer();
+  box.innerHTML=`<h2 class="ask" style="font:400 1.9rem/1.1 var(--head)">${right===3?t+'! Top speed!':right?t+'!':'Warm up done'}</h2><a class="big" href="${ran?'#games':'daily/'}" data-next="${ran?'games':'daily'}">${ran?'Choose your race':right===3?"Play today's race":'Go faster: today’s race'}</a><div class="alt"><button type="button" id="again">Play again</button>${ran?'':'<a href="#games">See all games</a>'}</div>`;
+  fit();
+}
+function start(){n=right=0;race.classList.remove('go');speed();if(place!==route[0])drive(route[0]);ask()}
+box.addEventListener('click',e=>{
+  const b=e.target.closest('[data-a]'),next=e.target.closest('[data-next]');
+  if(b&&!b.disabled)answer(b);
+  if(e.target.closest('#again')){setNo++;gaTrack('home_race_again');start()}
+  if(next&&next.dataset.next==='daily')gaTrack('select_game',{selected_game:'daily',from:'home_race'});
+});
+addEventListener('resize',fit);
+
+/* ---------- today's race and the player's streak ---------- */
+const DAILY=(()=>{
   const T=[['Maths Monday','🧮'],['World Tour Tuesday','🌏'],['Word Play Wednesday','📚'],['Throwback Thursday','🏰'],['Brainy Friday','🧩'],['Science Saturday','🔬'],['Sunday Grand Prix','🏆']];
-  const $=id=>document.getElementById(id),D=864e5,day=Math.floor((Date.now()+198e5)/D),key=n=>new Date(n*D).toISOString().slice(0,10);
-  const t=T[(day+3)%7];$('dName').textContent=t[0];$('dIcon').textContent=t[1];
+  const t=T[(DAY+3)%7];$('dName').textContent=t[0];$('dIcon').textContent=t[1];
   let ds={};try{ds=JSON.parse(localStorage.getItem('mrg-daily')).days||{}}catch(e){}
-  const done=n=>ds[key(n)]&&ds[key(n)].done;
-  let n=done(day)?day:day-1,s=0;while(done(n)){s++;n--}
-  if(done(day)){$('dText').textContent=`Today's race is done! 🔥 ${s} day streak.`;$('dGo').textContent='View'}
+  const ran=k=>!!(ds[new Date(k*864e5).toISOString().slice(0,10)]||{}).done;
+  let k=ran(DAY)?DAY:DAY-1,s=0;while(ran(k)){s++;k--}
+  if(ran(DAY)){$('dText').textContent=`Today's race is done! 🔥 ${s} day streak.`;$('dGo').textContent='View'}
   else if(s)$('dText').textContent=`🔥 ${s} day streak. Race today to keep it going!`;
-  $('daily').addEventListener('click',()=>gaTrack('select_game',{selected_game:'daily'}));
+  return{done:ran(DAY),streak:s};
 })();
-</script>
-<script>
-  if(window.Player&&Player.account())document.getElementById('progLink').textContent='📈 '+Player.account().name+"'s progress";
-  document.getElementById('waBtn').addEventListener('click',()=>gaTrack('share',{method:'whatsapp',content_type:'site'}));
-  document.getElementById('cpBtn').addEventListener('click',()=>gaTrack('share',{method:'copy_link',content_type:'site'}));
-  document.querySelectorAll('a.card').forEach(a=>a.addEventListener('click',()=>gaTrack('select_game',{selected_game:a.getAttribute('href').replace('-racing/','')})));
+{
+  const a=window.Player&&Player.account(),s=DAILY.streak,t=$('chipT');
+  t.textContent=a?a.name:s?'My progress':'Sign in';
+  if(s){const x=document.createElement('small');x.textContent=`🔥 ${s} day streak`;t.append(x)}
+  if(a)$('chipI').textContent=a.name[0].toUpperCase();
+}
+start();
+
+/* ---------- sharing and visitor counts ---------- */
+/* The cars on the cards are only downloaded when the player scrolls near them */
+const near=new IntersectionObserver(l=>l.forEach(x=>{if(x.isIntersecting){x.target.src=x.target.dataset.src;near.unobserve(x.target)}}),{rootMargin:'250px'});
+document.querySelectorAll('.games img').forEach(x=>near.observe(x));
+
+const url='https://dj2768developments.github.io/';
+$('cpBtn').onclick=async e=>{
+  const b=e.currentTarget;gaTrack('share',{method:'copy_link',content_type:'site'});
+  try{
+    if(navigator.share&&matchMedia('(pointer:coarse)').matches){await navigator.share({title:'Mind-Racing Games',text:'How fast is your brain? Race me in Mind-Racing Games!',url});return}
+    await navigator.clipboard.writeText(url);b.textContent='Link copied';
+  }catch(err){if(err.name==='AbortError')return;b.textContent=url}
+  setTimeout(()=>b.textContent='Copy link',2000);
+};
+$('waBtn').onclick=()=>gaTrack('share',{method:'whatsapp',content_type:'site'});
+$('daily').onclick=()=>gaTrack('select_game',{selected_game:'daily'});
+document.querySelectorAll('.games a').forEach(a=>a.onclick=()=>gaTrack('select_game',{selected_game:a.dataset.g}));
+}
 </script>
 </body>
 </html>

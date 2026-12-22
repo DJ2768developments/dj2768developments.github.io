@@ -37,6 +37,13 @@ Questions are in `daily/q/`, one file per week. There are 12 weeks, and then the
 
 `privacy/` tells players what the site saves and who can see it. Update it, and its date, whenever the site starts saving, sharing or showing something new.
 
+## Home page and site look
+
+- The first screen of `index.html` is a three-question race. Each right answer adds 100 km/h and drives to the next place on the day's route. Its questions are in `SETS` and its routes in `ROUTES`, both in `index.html`. The set and the route change every day.
+- To add a place, put `home/<place>.webp` (1920 x 1080) and `home/<place>-phone.webp` (860 x 1060) in `home/`, then add it to `PLACES` and `ROUTES`. All places share one road, camera and car position. A picture is only downloaded when the player reaches that place.
+- `shared/site.css` holds the fonts, colours and menu for the home, daily, leaderboard, progress and privacy pages. The games have their own styles.
+- Google Analytics gets `home_race_start`, `home_race_finish` (with `right`, 0 to 3) and `home_race_again`.
+
 ## Player progress and login
 
 - `player.js` is shared by every page. It saves races, answers and topics on the device, and syncs them once a player signs in.
