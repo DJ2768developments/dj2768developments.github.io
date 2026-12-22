@@ -24,7 +24,7 @@
 <link rel="preload" href="../shared/fonts/russo-one.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../shared/fonts/rubik.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../shared/site.css">
-<link rel="stylesheet" href="../shared/race3d.css?v=1">
+<link rel="stylesheet" href="../shared/race3d.css?v=2">
 <style>:root{--game:#b197fc;--strong:#5b2fc9}</style>
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-QYGLG8908R"></script>
@@ -144,8 +144,9 @@ function gaTrack(n,p){try{gtag('event',n,Object.assign({game_name:'jee'},p||{}))
 
 <script src="mqtt.min.js"></script>
 <script src="../player.js?v=3"></script>
-<script src="../shared/road3d.js?v=1"></script>
-<script src="../shared/race3d.js?v=1"></script>
+<script>window.LOOK={scene:'jee'}</script>
+<script src="../shared/road3d.js?v=2"></script>
+<script src="../shared/race3d.js?v=2"></script>
 <script src="../shared/challenge.js"></script>
 <script src="explain.js" defer></script>
 <script src="../shared/review.js" defer></script>
@@ -1030,7 +1031,8 @@ const SND=(()=>{
   const SFX={
     right:t=>{tone(sfxBus,76,t,.12,'square',.18);tone(sfxBus,83,t+.09,.2,'square',.18)},
     wrong:t=>{tone(sfxBus,52,t,.35,'sawtooth',.22,44);tone(sfxBus,51,t,.35,'square',.12,43)},
-    bonus:t=>{[79,83,86,91].forEach((m,i)=>tone(sfxBus,m,t+i*.07,.16,'triangle',.3))},
+    /* turbo, for every third right answer in a row: an engine that revs up, a burst of air and a bright chord */
+    bonus:t=>{tone(sfxBus,33,t,.75,'sawtooth',.2,64);tone(sfxBus,45,t+.05,.7,'square',.07,76);noise(sfxBus,t,.45,.2,700);noise(sfxBus,t+.3,.45,.16,2200);[79,83,86,91].forEach((m,i)=>tone(sfxBus,m,t+.12+i*.07,.2,'triangle',.28))},
     pass:t=>tone(sfxBus,67,t,.09,'triangle',.18),
     time:t=>{tone(sfxBus,60,t,.15,'square',.12);tone(sfxBus,55,t+.15,.25,'square',.12)},
     tick:t=>tone(sfxBus,69,t,.14,'square',.2),

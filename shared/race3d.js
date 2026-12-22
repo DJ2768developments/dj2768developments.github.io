@@ -1,7 +1,7 @@
 /* The 3D race look (see README). The page sets LOOK = {home:true} before this file on the home page.
    Games call Look.screen, start, track, speed, options and cheer. The road itself is in road3d.js. */
 window.Look=(()=>{
-const {home}=window.LOOK||{},ROOT=home?'':'../',$=id=>document.getElementById(id),B=document.body,GOAL=100,N_CARS=8;
+const {home,scene}=window.LOOK||{},ROOT=home?'':'../',$=id=>document.getElementById(id),B=document.body,GOAL=100,N_CARS=8;
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,wide=matchMedia('(min-width:901px)');
 const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h)e.innerHTML=h;return e};
 const nth=n=>n+(n%100>10&&n%100<14?'th':['th','st','nd','rd'][n%10]||'th');
@@ -23,6 +23,8 @@ else{
 const ranked=()=>[...last].sort((a,b)=>b.d-a.d||(a.fin??1e12)-(b.fin??1e12)||(a.t||0)-(b.t||0)||a.c-b.c);
 /* cars level with each other share a place, as at the start */
 const placeOf=p=>1+last.filter(q=>q.d>p.d).length;
+/* every third right answer in a row is a turbo */
+const turbo=()=>!home&&streak>0&&streak%3===0;
 let shoutT=0;
 function shout(t,good){
   shoutBox.textContent=t;shoutBox.className='shout on'+(good?' good':'');clearTimeout(shoutT);shoutT=setTimeout(()=>shoutBox.className='shout',1700);
@@ -33,8 +35,9 @@ function news(){
   if(!was.has(me.key))return;
   const m0=was.get(me.key),passed=last.filter(p=>!p.me&&was.has(p.key)&&was.get(p.key)>=m0&&p.d<me.d&&m0>0),by=last.filter(p=>!p.me&&was.has(p.key)&&was.get(p.key)<=m0&&p.d>me.d&&was.get(p.key)>0);
   if(me.d>m0){
-    if(passed.length)shout(`You passed ${passed[0].n}!`+(placeOf(me)===1?' You lead!':''),true);
-    else shout(`+${me.d-m0} m`+(streak>1?`  🔥 ${streak} in a row`:''),true);
+    const go=turbo()?'🔥 TURBO! ':'';
+    if(passed.length)shout(go+`You passed ${passed[0].n}!`+(placeOf(me)===1?' You lead!':''),true);
+    else shout(go+`+${me.d-m0} m`+(streak>1&&!go?`  🔥 ${streak} in a row`:''),true);
   }else if(by.length)shout(`${by[0].n} passed you`,false);
 }
 
@@ -74,29 +77,31 @@ const R={
   r:null,
   init(){
     view.innerHTML='<canvas></canvas><div class="names"></div>';
-    try{this.r=Road3D(view.firstChild,view.lastChild,{calm,home})}catch(e){this.r=null}
+    try{this.r=Road3D(view.firstChild,view.lastChild,{calm,home,scene})}catch(e){this.r=null}
     if(!this.r){B.classList.remove('kb');B.classList.add('ka');draw=A;A.init();return} /* no 3D on this device: the side track */
     new IntersectionObserver(l=>this.r.on(l[0].isIntersecting)).observe(stage);
   },
   draw(){this.r.cars(last.map(p=>({...p,place:placeOf(p),n:p.me&&!home?'You':p.n})))},
-  speed(n){this.r.speed(n)},burst(){this.r.burst()},
+  speed(n){this.r.speed(n);this.r.hot(!home&&n>=3)},burst(){if(turbo())this.r.turbo();else this.r.burst()},
   show(id){this.r.mode(id)}
 };
 
 /* ---------- the question is as big as the screen allows ---------- */
 const card=$('qcard'),race=$('race');
 if(card){
-  const m=el('button','more','More answers ↓');m.type='button';m.onclick=()=>card.scrollTo({top:card.scrollHeight,behavior:calm?'auto':'smooth'});card.querySelector('.base').append(m);
+  const m=el('button','more','Answers ↓');m.type='button';m.onclick=()=>card.scrollTo({top:card.scrollHeight,behavior:calm?'auto':'smooth'});card.querySelector('.base').append(m);
   card.addEventListener('scroll',hint,{passive:true});
 }
 function hint(){race.classList.toggle('below',race.classList.contains('over')&&card.scrollTop+card.clientHeight<card.scrollHeight-24)}
 const wideText=b=>{const r=document.createRange(),s=getComputedStyle(b);r.selectNodeContents(b);return r.getBoundingClientRect().width>b.clientWidth-parseFloat(s.paddingLeft)-parseFloat(s.paddingRight)+1};
 function fit(){
-  const box=$('opts');if(home||!box||card.classList.contains('hide')||!box.children.length)return;
+  const box=$('opts');if(home||!box||card.classList.contains('hide'))return;
   const btns=[...box.children],short=box.dataset.short==='1',put=(k,v)=>card.style.setProperty(k,v+'px');
+  /* a drawing or a passage needs room, so the road is lower for that question */
+  const fig=card.querySelector('.fig'),chars=$('qText').textContent.length;B.classList.toggle('low',!!fig&&!fig.classList.contains('hide')||chars>110);B.classList.toggle('passage',chars>140);
   B.classList.remove('tight');race.classList.remove('over');for(const k of['--qs','--as','--bh'])card.style.removeProperty(k);
   /* text never gets small: a long question scrolls instead */
-  const big=wide.matches,top=big?32:30,min=24,sizes=[];for(let s=top;s>=min;s-=2)sizes.push([s,false]);for(const s of[26,24])sizes.push([s,true]);
+  const big=wide.matches,top=big?32:30,min=24,sizes=[];for(let s=top;s>=min;s-=2)sizes.push([s,false]);for(const s of[26,24])sizes.push([s,true]);if(chars>140)for(const s of[22,21])sizes.push([s,true]);
   const ok=()=>wide.matches?card.offsetHeight<=card.parentElement.clientHeight-(card.offsetTop-card.parentElement.offsetTop>0?0:0)&&card.getBoundingClientRect().bottom<=innerHeight-8&&card.getBoundingClientRect().top>=0:card.scrollHeight<=card.clientHeight+1;
   let good=false;
   for(const [s,tight] of sizes){
@@ -107,7 +112,7 @@ function fit(){
   }
   if(!good)B.classList.remove('tight');race.classList.toggle('over',!good);if(draw===A)A.draw();
   hint();
-  if(good&&!wide.matches){
+  if(good&&btns.length&&!wide.matches){
     const base=card.querySelector('.base'),rows=box.classList.contains('short')?2:btns.length,h=btns[0].offsetHeight;
     const free=card.clientHeight-[...card.children].reduce((n,c)=>{const m=getComputedStyle(c);return n+c.offsetHeight+(c===base?0:parseFloat(m.marginBottom)||0)+(c===base?0:parseFloat(m.marginTop)||0)},0)-26;
     put('--bh',Math.floor(Math.max(h,Math.min(rows===2?98:80,h+Math.max(0,free)/rows))));
@@ -131,8 +136,8 @@ const api={
     news();
     if(list.some(p=>p.d>=GOAL))ended=true;
   },
-  speed(s){streak=s;draw.speed(s);B.classList.toggle('hot',s>=3)},
-  options(box){box.dataset.short=[...box.children].some(b=>b.textContent.length>13)?'':'1';fit();card.scrollTop=0;hint()},
+  speed(s){streak=s;draw.speed(s);B.classList.toggle('hot',s>=3);B.classList.toggle('turbo',turbo())},
+  options(box){box.dataset.short=box.classList.contains('figs')||!box.children.length?'':[...box.children].some(b=>b.textContent.length>13)?'':'1';fit();card.scrollTop=0;hint()},
   shout,
   cheer(){
     if(calm)return;
