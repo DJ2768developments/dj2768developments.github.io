@@ -272,7 +272,7 @@ window.EXPLAIN={
 "18f7o3g":"It looks yellow when wet.",
 "1ffkrjw":"They have a white salt layer and little grows on them.",
 "yf0uue":"They need added manure to grow well.",
-"4j5g8g":"It can grow up to three rice crops a year.",
+"xc4wiz":"It grew about 21 million tonnes. Telangana came second and West Bengal third.",
 "v4w9q1":"Punjab and Madhya Pradesh come next.",
 "osacgp":"Maharashtra is next.",
 "vk17as":"It makes about half of India’s tea.",
