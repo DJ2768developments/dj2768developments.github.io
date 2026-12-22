@@ -13,7 +13,7 @@ window.Look=(()=>{
 const $=id=>document.getElementById(id),body=document.body;
 const PLACES={cday:'day',beach:'day',desert:'night',snow:'night',cdusk:'night',cnight:'night'}; /* place: light on the cars */
 const ROUTES=[['beach','cday','desert','cnight'],['desert','cdusk','snow','cnight'],['snow','beach','cdusk','cnight'],['cday','beach','desert','cnight']]; /* same as the home page */
-const today=ROUTES[Math.floor((Date.now()+198e5)/864e5)%ROUTES.length];
+const today=window.LOOK_ROUTE||ROUTES[Math.floor((Date.now()+198e5)/864e5)%ROUTES.length];
 const phone=matchMedia('(max-width:700px)'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const N_CARS=8,GOAL=100;
 let route=today,races=0,place='',playing=false,racing=false,last=[],leg=0;

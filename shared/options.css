@@ -1,0 +1,135 @@
+/* Three layouts to choose from, on top of race.css. Trial pages only (look-1.html to look-3.html in a game's folder). */
+body{background:var(--bg)}
+.l1,.l3{--bg:var(--deep);--card:color-mix(in srgb,var(--game) 14%,var(--deep));--panel:var(--card);--soft:color-mix(in srgb,var(--game) 24%,var(--deep));--bar:var(--game);--on:#14101f;--shade:color-mix(in srgb,var(--game) 62%,#000);--muted:#cfcadb;--mute:#cfcadb}
+.l2{--bg:var(--game);--card:#fff;--panel:#fff;--ink:#191522;--soft:color-mix(in srgb,var(--game) 20%,#fff);--bar:var(--strong);--on:#fff;--shade:color-mix(in srgb,var(--strong) 65%,#000);--muted:#524c60;--mute:#524c60;color-scheme:light;color:var(--ink)}
+button.go{box-shadow:0 5px 0 var(--shade)}
+
+/* ---------- which option: a small switch on the start screen ---------- */
+.pick{display:grid;gap:8px;padding:12px;border-radius:18px;background:var(--card);font-weight:700;font-size:.94rem;text-align:center}
+.pick div{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.pick div+div{grid-template-columns:1fr 1fr}
+.pick a{display:grid;place-items:center;min-height:44px;border-radius:12px;background:var(--soft);color:inherit;text-decoration:none}
+.pick a[aria-current]{background:var(--bar);color:var(--on)}
+
+/* ---------- start screen: play first, friends second ---------- */
+.first h3{font-size:1.15rem;margin:8px 0 -4px}
+.lvl{display:grid;gap:8px}.lvl>label{margin:0}
+.l1 .seg,.l3 .seg{background:var(--card)}
+.l1 input,.l3 input{background:var(--card)}
+.l1 .first>.card,.l3 .first>.card,.l1 #home>#chCard,.l3 #home>#chCard{background:var(--deep)}
+.l1 .nav .l,.l3 .nav .l{--deepbar:var(--deep)}
+@media(max-width:700px){.l1 .nav .l,.l3 .nav .l{background:var(--deep)}}
+
+/* ---------- race: shared by all three ---------- */
+#hud .card:nth-child(3),#qTopic{display:none}
+.hud .card{flex-direction:row;align-items:center;gap:8px}
+.hud .card:nth-child(1) small{display:none}
+.hud b{font-size:1.25rem}
+.hud .card:nth-child(2){width:auto}
+.hud .card:nth-child(2) small{font-size:.88rem}
+.gauge{position:static;width:44px;height:10px;margin:0}
+.qhead{margin:0}.pill{font-size:.95rem;padding:5px 13px}
+#qcard{--qs:1.5rem;--as:1.2rem}
+#qcard .q,#qcard .q.long{font-size:var(--qs);line-height:1.3;font-weight:700;margin:10px 0 14px;text-wrap:pretty}
+#qcard .opts button{font-size:var(--as)}
+#qcard .opts.short button{font-size:calc(var(--as)*1.12)}
+@media (max-width:900px){
+  [data-screen=race] .race{height:calc(100svh - 60px)}
+  [data-screen=race] .race.over{height:auto;min-height:calc(100svh - 60px)}
+  [data-screen=race].tight{--sh:158px}
+  [data-screen=race].tight .dial{width:84px}
+  #qcard{flex:1;min-height:0;display:flex;flex-direction:column}
+  #qcard>*{flex:none}
+  #qcard .opts{grid-auto-rows:1fr;gap:12px}
+  #qcard .opts button{min-height:var(--bh,52px)}
+  #qcard .opts.short button{overflow-wrap:normal;padding-inline:8px}
+  #qcard .base{position:static;margin-top:auto;padding-top:12px}
+  .over #qcard .base{position:sticky}
+}
+
+/* ---------- 1. road on top, big question ---------- */
+.l1 .map{background:var(--deep)}
+.l1 .opts button{box-shadow:0 4px 0 var(--shade)}
+@media (max-width:900px){.l1[data-screen=race]{--sh:clamp(170px,33svh,400px)}.l1.tight[data-screen=race]{--sh:158px}}
+
+/* ---------- 2. bright and simple ---------- */
+.l2 .nav .brand,.l2 h1{color:#fff}
+.l2 button:not(.go):not(.alt):not(.rep button){background:var(--ink);color:#fff}
+.l2 button.alt{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.l2 input{background:#fff;color:var(--ink);border-color:var(--ink)}.l2 input::placeholder{color:#777}
+.l2 .err{color:#b3122a}
+.l2 .seg{background:var(--soft)}.l2 .seg button{background:none!important;color:var(--ink)!important}.l2 .seg button[aria-pressed=true]{background:var(--ink)!important;color:#fff!important}
+.l2 .code,.l2 #chCard h2{color:var(--strong)}
+.l2 .lv .e b{color:#14703a}.l2 .lv .m b{color:#965500}.l2 .lv .h b{color:#b3202c}
+.l2 .dial{display:none!important}
+.l2 #sfxBtn,.l2 #musicBtn{background:#0f1420d9!important}
+.l2 .hud .card,.l2 .cr b,.l2 #hdrInfo{color:#fff}
+.l2 .scene::before{height:90px}
+.l2 #qcard .opts button{background:var(--soft);color:var(--ink);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--game) 60%,#777)}
+.l2 #qcard .opts button.right{background:#1f9d55;color:#fff;box-shadow:none}.l2 #qcard .opts button.wrong{background:#d62839;color:#fff;box-shadow:none}
+.l2 .timer,.l2 .map .ln{background:#00000022}
+.l2 .base,.l2 .fb{background:#fff}
+.l2 .map{background:none}.l2 .map .pins>span{box-shadow:0 0 0 2px #fff}.l2 .map .me{box-shadow:0 0 0 3px var(--ink)!important}.l2 .map .ln i{background:var(--strong)}
+.l2 .overlay{background:#0f0a1cb0}.l2 #countOv{background:none}.l2 .big{color:#fff}
+.l2 .podium li:first-child{background:#ffd23f;color:#191522}
+@media(max-width:900px){
+  .l2 .scene{inset:0 0 auto;border-radius:0 0 26px 26px}
+  .l2 .first{margin:0}.l2 .first>.card,.l2 #home>#chCard{border-radius:22px;background:#fff;padding:18px 16px}
+  .l2 #home>#chCard{margin:0}
+  .l2 .home{padding-top:calc(var(--sh) - 95px);padding-inline:12px}
+  .l2 #lobby{padding-top:calc(var(--sh) - 34px)}
+  .l2[data-screen=race]{--sh:clamp(150px,27svh,360px)}
+  .l2 .race>.card{border-radius:22px;margin:0 10px 10px;padding:14px 16px 6px;background:#fff}
+  .l2 #qcard .base{margin-inline:0;padding-inline:0;border-radius:0 0 22px 22px}
+}
+@media(max-width:700px){.l2 .nav .l{background:#fff;border-color:#0002}.l2 .nav .l a{color:#524c60}.l2 .nav .l [aria-current]{color:var(--strong)}}
+
+/* ---------- 3. question first, then the road ---------- */
+.l3 .opts button{background:#fff;color:#14101f;box-shadow:0 4px 0 #a9a3bb}
+.l3 .map{background:none}
+.l3 #rew{display:none}
+.l3[data-screen=race]{--sh:64svh}
+.l3[data-screen=race] #rew{position:fixed;z-index:1;left:0;right:0;bottom:0;height:36svh;display:grid;place-content:center;justify-items:center;gap:6px;background:var(--deep);text-align:center}
+#rew b{font:400 clamp(3rem,17vw,5rem)/1 var(--head);color:var(--game)}#rew span{font-weight:700;font-size:1.2rem}
+.l3[data-screen=race] .scene,.l3[data-screen=race] #rew{opacity:0;transition:opacity .2s}
+.l3[data-screen=race].drive .scene,.l3[data-screen=race].drive #rew{opacity:1}
+.l3 #qcard{transition:transform .28s cubic-bezier(.3,.8,.4,1),opacity .2s;background:none}
+.l3.drive #qcard{transform:translateY(40px);opacity:0;pointer-events:none}
+.l3 .map{transition:opacity .2s}
+.l3 #stopCard,.l3 #specCard{margin-top:auto;z-index:2;min-height:34svh}
+@media(max-width:900px){
+  .l3 .race{padding-top:0!important}
+  .l3 #qcard .q{margin-block:auto;padding-block:10px;text-align:center}
+  .l3 #qcard .qhead{justify-content:center;padding-top:6px}
+  .l3 #qcard .opts button{text-align:center}
+  .l3[data-screen=race] .dial{width:min(46cqw,240px)}
+}
+
+@media (max-width:900px){
+  .tight #qcard .opts{gap:8px}.tight #qcard .opts button{min-height:var(--bh,46px);padding-block:5px}.tight .map{height:40px}.tight .map .pins{top:8px}.tight .map .ln{top:17px}
+  .tight #qcard .q{margin:6px 0 9px!important}.tight #qcard .base{padding-top:6px}
+}
+@media (max-width:900px) and (max-height:700px){.l1.tight[data-screen=race],.l2.tight[data-screen=race]{--sh:128px}}
+.l2 .map small{color:var(--ink)}
+
+/* ---------- computers ---------- */
+@media (min-width:901px){
+  .l1 .race>.card{width:min(520px,44vw);background:var(--deep)}
+  .l1 .map{background:color-mix(in srgb,var(--deep) 88%,#0000)}
+  #qcard{--qs:1.7rem;--as:1.2rem}#qcard .opts button{min-height:64px}
+  .l2 #lobby>.card,.l2 .first>.card,.l2 #home>#chCard,.l2 .race>.card{background:#fff}
+  .l2 .race>.card{width:min(520px,44vw)}
+  .l2 .map{background:#ffffffeb;color:var(--ink)}
+  .l1 .rd,.l2 .rd{--mid-x:68%;width:max(136cqw,calc(100cqh*16/9))}
+  .l2 .home,.l2 .race{color:var(--ink)}
+  .l1 #lobby>.card{background:var(--deep)}
+  .l3 #lobby>.card{background:var(--deep)}
+  .l3[data-screen=race]{--sh:100svh}
+  .l3[data-screen=race] .rd{--mid-x:50%}
+  .l3 .race{justify-content:center;padding-top:96px}
+  .l3 .race>.card{width:min(860px,100%);margin:0 auto}
+  .l3 #qcard{--qs:2.3rem;--as:1.35rem}.l3 #qcard .opts{grid-template-columns:1fr 1fr;gap:16px}.l3 #qcard .opts button{min-height:84px;text-align:center}
+  .l3 #qcard .q{text-align:center;margin:22px 0 28px}.l3 #qcard .qhead{justify-content:center}.l3 #qcard .base{background:none;margin-top:26px}.l3 #qcard .fb{background:var(--deep)}
+  .l3[data-screen=race] #rew{height:auto;bottom:5vh;left:max(16px,calc(50vw - 560px));right:auto;padding:26px 34px;border-radius:26px}
+  .l3 #stopCard,.l3 #specCard{margin:auto 0 0;width:460px;min-height:0}
+}
+@media (prefers-reduced-motion:reduce){.l3 #qcard{transition:none}}
