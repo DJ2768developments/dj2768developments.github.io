@@ -1,0 +1,86 @@
+[
+[
+{"g":"maths","l":0,"c":"Simple interest · Class 7","q":"Simple interest on ₹5000 at 8% per year for 5 years (₹)?","o":["2001","1700","1000","2000"],"a":3},
+{"g":"maths","l":0,"c":"Speed and time · Class 7","q":"A train covers 150 km at 30 km/h. Time taken (hours)?","o":["15","7","5","4"],"a":2},
+{"g":"maths","l":0,"c":"Cube roots · Class 8","q":"∛64 = ?","o":["4","5","3","8"],"a":0},
+{"g":"maths","l":0,"c":"Decimals · Class 7","q":"3.2 × 8 = ?","o":["26.4","256","25.6","2.56"],"a":2},
+{"g":"maths","l":0,"c":"Fractions · Class 7","q":"1/2 × 2/6 = ?","o":["3/2","3/8","1/6","1/4"],"a":2},
+{"g":"maths","l":0,"c":"Percentage · Class 8","q":"What is 15% of 520?","o":["156","66","78","102"],"a":2},
+{"g":"maths","l":0,"c":"Polygons · Class 8","q":"Sum of the interior angles of a 15-sided polygon?","o":["2340","2700","1170","2520"],"a":0},
+{"g":"maths","l":1,"c":"Compound interest · Class 8","q":"₹3000 at 10% per year, compounded yearly. Amount after 2 years (₹)?","o":["3630","3993","3300","3600"],"a":0},
+{"g":"maths","l":1,"c":"Coordinate geometry · Class 10","q":"Distance between (0, 4) and (−8, 19)?","o":["24","17","23","18"],"a":1},
+{"g":"maths","l":1,"c":"Polynomials · Class 9","q":"(x + 6) is a factor of x² + px + 18. Find p.","o":["18","10","9","−9"],"a":2}
+],
+[
+{"g":"geo","l":0,"c":"Indian resources","q":"Bombay High is an offshore field for…","o":["Manganese","Oil and natural gas","Iron ore","Coal"],"a":1},
+{"g":"geo","l":0,"c":"Indian physical","q":"Which line of latitude passes through the middle of India?","o":["Tropic of Cancer","Tropic of Capricorn","Equator","Arctic Circle"],"a":0},
+{"g":"geo","l":0,"c":"World physical","q":"Which is the largest planet in the Solar System?","o":["Neptune","Saturn","Earth","Jupiter"],"a":3},
+{"g":"geo","l":0,"c":"World countries","q":"What is the capital of Afghanistan?","o":["Kabul","Islamabad","Kandahar","Herat"],"a":0},
+{"g":"geo","l":0,"c":"Indian rivers","q":"Srinagar lies on the banks of which river?","o":["Indus","Ravi","Chenab","Jhelum"],"a":3},
+{"g":"geo","l":0,"c":"Human geography","q":"The Toda tribe lives in the…","o":["Aravalli Hills","Nilgiri Hills","Garo Hills","Khasi Hills"],"a":1},
+{"g":"geo","l":0,"c":"Indian climate","q":"Which state gets most of its rain from the north-east (winter) monsoon?","o":["Kerala","Punjab","Tamil Nadu","Gujarat"],"a":2},
+{"g":"upsc","l":1,"c":"Indian geography","q":"The Siachen Glacier lies in the…","o":["Shiwalik Range","Karakoram Range","Zanskar Range","Pir Panjal Range"],"a":1},
+{"g":"upsc","l":1,"c":"World geography","q":"Which is the deepest known point in the oceans?","o":["Challenger Deep (Mariana Trench)","Puerto Rico Trench","Tonga Trench","Java Trench"],"a":0},
+{"g":"geo","l":2,"c":"Maps & location","q":"Arrange these from west to east: Ahmedabad, Bhopal, Ranchi, Kolkata","o":["Ahmedabad, Bhopal, Ranchi, Kolkata","Kolkata, Ranchi, Bhopal, Ahmedabad","Bhopal, Ahmedabad, Kolkata, Ranchi","Ahmedabad, Ranchi, Bhopal, Kolkata"],"a":0}
+],
+[
+{"g":"iq","l":0,"c":"Analogy","q":"Glove is to hand as sock is to:","o":["Leg","Wool","Foot","Shoe"],"a":2},
+{"g":"iq","l":0,"c":"Odd one out","q":"Which word does not belong?\nEagle · Sparrow · Bat · Parrot","o":["Eagle","Parrot","Bat","Sparrow"],"a":2},
+{"g":"iq","l":0,"c":"Anagram","q":"Rearrange the letters ESROH to make an animal.","o":["Hose","Shore","Horse","Heron"],"a":2},
+{"g":"cat","l":0,"c":"VARC · Reading comprehension","q":"\"Cities that plant more trees see lower summer temperatures, because leaves shade streets and release moisture.\"\nWhat does the passage say trees do?","o":["Reduce traffic","Cool cities in summer","Increase house prices","Raise rainfall in winter"],"a":1},
+{"g":"cat","l":0,"c":"VARC · Vocabulary in context","q":"\"The CEO's speech was so laconic that it lasted barely a minute.\"\nLaconic most nearly means:","o":["Angry","Brief","Boring","Emotional"],"a":1},
+{"g":"iq","l":1,"c":"Opposite","q":"Which word is the opposite of TRANSPARENT?","o":["Clear","Shiny","Opaque","Bright"],"a":2},
+{"g":"cat","l":1,"c":"VARC · Para jumble","q":"Arrange logically:\nA. Hence it is called the \"Red Planet\".\nB. Mars is the fourth planet from the Sun.\nC. Its surface is rich in iron oxide.\nD. Iron oxide, or rust, gives it a reddish look.","o":["CBDA","BCAD","BCDA","BDCA"],"a":2},
+{"g":"cat","l":1,"c":"VARC · Critical reasoning","q":"\"Our town's new bike lanes opened in May, and road accidents fell 30% by August. So the lanes made roads safer.\"\nWhich, if true, most weakens this argument?","o":["Cyclists like the new lanes","Schools were closed from May to August, cutting traffic sharply","The lanes cost less than planned","More bike shops opened in town"],"a":1},
+{"g":"iq","l":1,"c":"Sentence completion","q":"Despite his usually ___ nature, he lost his temper at the meeting.","o":["Loud","Fierce","Angry","Calm"],"a":3},
+{"g":"iq","l":2,"c":"Synonym","q":"Which word is closest in meaning to OBFUSCATE?","o":["Destroy","Clarify","Delay","Confuse"],"a":3}
+],
+[
+{"g":"hstry","l":0,"c":"Modern India","q":"Who founded the Ramakrishna Mission?","o":["Dayanand Saraswati","Ramakrishna Paramahamsa","Keshab Chandra Sen","Swami Vivekananda"],"a":3},
+{"g":"hstry","l":0,"c":"World history","q":"Mesopotamia lay between which two rivers?","o":["Volga and Danube","Nile and Congo","Indus and Ganga","Tigris and Euphrates"],"a":3},
+{"g":"hstry","l":0,"c":"Medieval India","q":"Mirabai was a devotee of…","o":["Krishna","Durga","Rama","Shiva"],"a":0},
+{"g":"hstry","l":0,"c":"Ancient India","q":"The Mahabharata is traditionally said to have been composed by…","o":["Valmiki","Kalidasa","Kautilya","Ved Vyasa"],"a":3},
+{"g":"hstry","l":0,"c":"Freedom struggle","q":"Who gave the slogan 'Do or Die' during Quit India?","o":["Mahatma Gandhi","Sardar Patel","Jawaharlal Nehru","Subhas Chandra Bose"],"a":0},
+{"g":"hstry","l":0,"c":"Art & culture","q":"The Buland Darwaza is at…","o":["Lahore","Delhi","Agra Fort","Fatehpur Sikri"],"a":3},
+{"g":"hstry","l":0,"c":"Modern India","q":"The radical trio 'Lal-Bal-Pal' was Lajpat Rai, Bal Gangadhar Tilak and…","o":["Aurobindo Ghosh","Gopal Krishna Gokhale","Surendranath Banerjee","Bipin Chandra Pal"],"a":3},
+{"g":"hstry","l":1,"c":"Medieval India","q":"Razia Sultan was the daughter of…","o":["Balban","Nasir-ud-din Mahmud","Aibak","Iltutmish"],"a":3},
+{"g":"hstry","l":1,"c":"Medieval India","q":"Who wrote the Kashmiri chronicle 'Rajatarangini'?","o":["Jonaraja","Bilhana","Kalhana","Banabhatta"],"a":2},
+{"g":"hstry","l":2,"c":"Medieval India","q":"Land whose revenue went directly to the Mughal treasury was called…","o":["Jagir","Inam","Khalisa","Madad-i-maash"],"a":2}
+],
+[
+{"g":"iq","l":0,"c":"Arithmetic","q":"What is 144 ÷ 12?","o":["13","11","12","14"],"a":2},
+{"g":"csat","l":0,"c":"Reasoning · Calendar","q":"If today is Wednesday, what day will it be 30 days from today?","o":["Saturday","Wednesday","Thursday","Friday"],"a":3},
+{"g":"iq","l":0,"c":"Number series","q":"What comes next?\n64, 32, 16, 8, ?","o":["4","6","2","0"],"a":0},
+{"g":"csat","l":0,"c":"Reasoning · Syllogism","q":"Statements: All pens are pencils. All pencils are erasers.\nConclusion: All pens are erasers.\nDoes the conclusion follow?","o":["Yes, it follows","It follows only if some erasers are pens","No, it does not follow","It cannot be decided"],"a":0},
+{"g":"iq","l":0,"c":"Days","q":"If today is Friday, what day was it 2 days ago?","o":["Tuesday","Thursday","Wednesday","Sunday"],"a":2},
+{"g":"iq","l":1,"c":"Deduction","q":"All doctors are graduates. Some graduates are singers. Which must be true?","o":["Some doctors are singers","None of these has to be true","All doctors are singers","No doctor is a singer"],"a":1},
+{"g":"csat","l":1,"c":"Mental ability · Clocks","q":"What is the angle between the hands of a clock at 2:30?","o":["75°","105°","120°","90°"],"a":1},
+{"g":"csat","l":1,"c":"Mental ability · Cubes","q":"A cube painted on all faces is cut into 27 equal small cubes. How many small cubes have exactly two painted faces?","o":["8","12","1","6"],"a":1},
+{"g":"csat","l":1,"c":"Reasoning · Letter series","q":"Find the next letter: Z, X, U, Q, ?","o":["N","K","L","M"],"a":2},
+{"g":"csat","l":2,"c":"Mental ability · Doubling","q":"Water lilies on a pond double their area every day. The pond is fully covered on day 30. On which day was it half covered?","o":["Day 29","Day 28","Day 20","Day 15"],"a":0}
+],
+[
+{"g":"neet","l":0,"c":"Botany · Cell","q":"Who first saw cells, in a slice of cork, in 1665?","o":["Robert Brown","Anton van Leeuwenhoek","Robert Hooke","Matthias Schleiden"],"a":2,"e":"He saw dead cells with only their walls left."},
+{"g":"neet","l":0,"c":"Chemistry · Organic basics","q":"The IUPAC name of HCHO is…","o":["Methanal","Methanoic acid","Methanol","Ethanal"],"a":0,"e":"One carbon (methan-) with −CHO (-al). Its common name is formaldehyde."},
+{"g":"upsc","l":0,"c":"Environment","q":"Which gas do green plants take in from the air for photosynthesis?","o":["Methane","Nitrogen","Carbon dioxide","Oxygen"],"a":2},
+{"g":"neet","l":0,"c":"Chemistry · Periodic table","q":"Elements with outer configuration ns² np⁶ (noble gases) are in group…","o":["17","8","16","18"],"a":3,"e":"Their outer shell is full."},
+{"g":"jee","l":0,"c":"Chemistry · Mole concept","q":"How many moles are there in 36 g of water?","o":["1","0.5","2","3"],"a":2,"e":"36 g ÷ 18 g/mol = 2 mol."},
+{"g":"neet","l":0,"c":"Botany · Plant growth","q":"Which hormone causes cell elongation and bending towards light?","o":["Ethylene","Abscisic acid","Cytokinin","Auxin"],"a":3,"e":"Auxin gathers on the shaded side, which grows faster."},
+{"g":"neet","l":0,"c":"Physics · Nuclei","q":"An alpha particle is the nucleus of a…","o":["Lithium atom","Carbon atom","Hydrogen atom","Helium atom"],"a":3,"e":"It has 2 protons and 2 neutrons."},
+{"g":"neet","l":1,"c":"Zoology · Reproductive health","q":"Copper-releasing IUDs prevent pregnancy mainly by…","o":["Killing the egg in the ovary","Reducing sperm motility and fertilising ability","Blocking the vas deferens","Stopping ovulation"],"a":1,"e":"Cu²⁺ ions affect the sperm."},
+{"g":"upsc","l":1,"c":"Science & tech","q":"PSLV, used by ISRO, is a…","o":["Space station","Launch vehicle (rocket)","Telescope","Satellite"],"a":1},
+{"g":"neet","l":1,"c":"Zoology · Chemical coordination","q":"Which hormone is called the 'fight or flight' hormone?","o":["Oxytocin","Adrenaline","Thyroxine","Insulin"],"a":1,"e":"It comes from the adrenal medulla."}
+],
+[
+{"g":"maths","l":0,"c":"Integers · Class 7","q":"(−43) + 16 = ?","o":["−19","27","−27","−28"],"a":2},
+{"g":"geo","l":0,"c":"World physical","q":"Which layer of the atmosphere do we live in?","o":["Mesosphere","Thermosphere","Troposphere","Stratosphere"],"a":2},
+{"g":"iq","l":0,"c":"Average","q":"What is the average of 4, 8 and 12?","o":["6","24","8","10"],"a":2},
+{"g":"hstry","l":0,"c":"Freedom struggle","q":"The Salt March of 1930 started from Sabarmati Ashram and ended at…","o":["Dandi","Surat","Porbandar","Ahmedabad"],"a":0},
+{"g":"neet","l":0,"c":"Physics · Magnetism","q":"The SI unit of magnetic field (B) is the…","o":["tesla","gauss","henry","weber"],"a":0,"e":"Tesla measures B. Weber measures magnetic flux."},
+{"g":"law","l":1,"c":"Writs","q":"Which writ orders that a detained person be brought before the court?","o":["Mandamus","Certiorari","Quo Warranto","Habeas Corpus"],"a":3},
+{"g":"cat","l":1,"c":"QA · Time & work","q":"One pipe fills a tank in 6 hours; another empties it in 9 hours. With both open, how long does the empty tank take to fill?","o":["18 hours","3.6 hours","12 hours","15 hours"],"a":0},
+{"g":"upsc","l":1,"c":"Economy","q":"Fiscal deficit equals total expenditure minus…","o":["Total receipts excluding borrowings","Interest payments","Tax receipts only","Revenue receipts only"],"a":0},
+{"g":"jee","l":1,"c":"Chemistry · Ionic equilibrium","q":"The pH of 0.001 M NaOH is:","o":["10","11","3","12"],"a":1,"e":"pOH = 3, so pH = 14 − 3 = 11."},
+{"g":"law","l":1,"c":"Parliament","q":"Who summons and prorogues the Houses of Parliament?","o":["The Chairman of the Rajya Sabha","The Speaker","The Prime Minister","The President"],"a":3}
+]
+]

@@ -1,0 +1,86 @@
+[
+[
+{"g":"maths","l":0,"c":"Simple interest · Class 7","q":"Simple interest on ₹500 at 6% per year for 5 years (₹)?","o":["300","150","75","140"],"a":1},
+{"g":"maths","l":0,"c":"Algebraic expressions · Class 7","q":"If x = −2, find 4x² − 3x + 7.","o":["35","29","25","17"],"a":1},
+{"g":"maths","l":0,"c":"Identities · Class 8","q":"52² = ?","o":["2704","2504","2604","2714"],"a":0},
+{"g":"maths","l":0,"c":"Comparing quantities · Class 8","q":"Marked price ₹500, discount 40%. Selling price (₹)?","o":["700","300","460","200"],"a":1},
+{"g":"maths","l":0,"c":"Unitary method · Class 7","q":"8 notebooks cost ₹224. What do 4 notebooks cost (₹)?","o":["129","112","113","111"],"a":1},
+{"g":"maths","l":0,"c":"Exponents · Class 7","q":"3³ = ?","o":["31","37","27","17"],"a":2},
+{"g":"maths","l":0,"c":"Mensuration · Class 6","q":"Perimeter of a rectangle 7 cm long and 3 cm wide (in cm)?","o":["17","20","10","13"],"a":1},
+{"g":"maths","l":1,"c":"Probability · Class 10","q":"Probability of a doublet when two dice are rolled?","o":["1/7","3/13","1/6","4/13"],"a":2},
+{"g":"maths","l":1,"c":"Circles · Class 10","q":"A point is 15 cm from the centre of a circle of radius 9 cm. Length of the tangent from it (cm)?","o":["12","6","9","24"],"a":0},
+{"g":"maths","l":1,"c":"Real numbers · Class 10","q":"Which fraction has a terminating decimal expansion?","o":["5/4","3/11","2/9","2/3"],"a":0}
+],
+[
+{"g":"geo","l":0,"c":"Indian physical","q":"Which is the oldest fold mountain range in India?","o":["Aravalli","Western Ghats","Himalaya","Satpura"],"a":0},
+{"g":"geo","l":0,"c":"Indian resources","q":"Kudankulam nuclear power plant is in…","o":["Kerala","Tamil Nadu","Andhra Pradesh","Karnataka"],"a":1},
+{"g":"geo","l":0,"c":"World physical","q":"Victoria Falls is on which river?","o":["Congo","Nile","Limpopo","Zambezi"],"a":3},
+{"g":"geo","l":0,"c":"Indian rivers","q":"Majuli, one of the largest river islands in the world, lies in which river?","o":["Godavari","Mahanadi","Brahmaputra","Ganga"],"a":2},
+{"g":"geo","l":0,"c":"World countries","q":"Which country is shaped like a boot?","o":["Portugal","Greece","Spain","Italy"],"a":3},
+{"g":"upsc","l":0,"c":"World geography","q":"Which is the largest ocean?","o":["Arctic Ocean","Atlantic Ocean","Pacific Ocean","Indian Ocean"],"a":2},
+{"g":"geo","l":0,"c":"Indian climate","q":"Kalbaisakhi (Nor'westers) are thunderstorms of which state?","o":["West Bengal","Kerala","Punjab","Rajasthan"],"a":0},
+{"g":"geo","l":1,"c":"Human geography","q":"Which tribe is known for its 'Gotul' youth dormitories?","o":["Nagas","Bhils","Gonds (Muria)","Todas"],"a":2},
+{"g":"upsc","l":1,"c":"Indian geography","q":"The Tropic of Cancer does NOT pass through which state?","o":["Mizoram","Odisha","Jharkhand","Tripura"],"a":1},
+{"g":"geo","l":2,"c":"Maps & location","q":"Which river flows through the Kullu valley?","o":["Ravi","Chenab","Sutlej","Beas"],"a":3}
+],
+[
+{"g":"iq","l":0,"c":"Analogy","q":"Puppy is to dog as kitten is to:","o":["Mouse","Cub","Cat","Rabbit"],"a":2},
+{"g":"cat","l":0,"c":"VARC · Vocabulary in context","q":"\"Her argument was cogent; even her critics conceded the point.\"\nCogent means:","o":["Confusing","Lengthy","Convincing","Rude"],"a":2},
+{"g":"cat","l":0,"c":"VARC · Odd sentence out","q":"Which sentence does NOT fit the theme?\n1. Rainforests hold half of Earth's species.\n2. Clearing them destroys habitats.\n3. Cricket is popular in South Asia.\n4. Protecting them preserves biodiversity.","o":["3","2","1","4"],"a":0},
+{"g":"iq","l":0,"c":"Opposite","q":"Which word means the opposite of GENEROUS?","o":["Kind","Selfish","Rich","Polite"],"a":1},
+{"g":"iq","l":0,"c":"Synonym","q":"Which word means the same as BEGIN?","o":["Pause","Start","Finish","Wait"],"a":1},
+{"g":"iq","l":1,"c":"Odd one out","q":"Which word does not belong?\nMercury · Venus · Moon · Mars","o":["Venus","Mars","Moon","Mercury"],"a":2},
+{"g":"cat","l":1,"c":"VARC · Reading comprehension","q":"\"Tourism brings money to remote villages, but when visitor numbers outgrow water and waste systems, the very scenery tourists come for begins to degrade.\"\nThe author's attitude toward tourism is:","o":["Enthusiastic","Cautious","Indifferent","Hostile"],"a":1},
+{"g":"iq","l":1,"c":"Analogy","q":"Tadpole is to frog as caterpillar is to:","o":["Leaf","Worm","Cocoon","Butterfly"],"a":3},
+{"g":"iq","l":1,"c":"Odd one out","q":"Which word does not belong?\nWhisper · Shout · Murmur · Listen","o":["Whisper","Listen","Shout","Murmur"],"a":1},
+{"g":"cat","l":2,"c":"VARC · Critical reasoning","q":"\"The bookshop will have to move online because its rent has tripled.\"\nWhich assumption does the argument need?","o":["Books are cheaper online","The landlord wants the shop to close","Running an online shop will cost less than paying the new rent","Customers prefer shopping online"],"a":2}
+],
+[
+{"g":"hstry","l":0,"c":"Medieval India","q":"The Qutub Minar is in…","o":["Lahore","Agra","Delhi","Ajmer"],"a":2},
+{"g":"hstry","l":0,"c":"Ancient India","q":"The Bhimbetka rock shelters, famous for prehistoric paintings, are in…","o":["Madhya Pradesh","Rajasthan","Bihar","Karnataka"],"a":0},
+{"g":"hstry","l":0,"c":"Modern India","q":"The Indian National Congress was founded in the year…","o":["1905","1906","1857","1885"],"a":3},
+{"g":"hstry","l":0,"c":"World history","q":"Which ancient civilisation built the pyramids at Giza?","o":["Mesopotamian","Egyptian","Chinese","Roman"],"a":1},
+{"g":"hstry","l":0,"c":"Freedom struggle","q":"Where did the Congress pass the Purna Swaraj (complete independence) resolution in 1929?","o":["Karachi","Lahore","Calcutta","Lucknow"],"a":1},
+{"g":"hstry","l":0,"c":"Art & culture","q":"The Gol Gumbaz is in…","o":["Hyderabad","Gulbarga","Vijayapura (Bijapur)","Bidar"],"a":2},
+{"g":"hstry","l":0,"c":"Medieval India","q":"Who built the Red Fort in Delhi?","o":["Aurangzeb","Humayun","Shah Jahan","Akbar"],"a":2},
+{"g":"hstry","l":1,"c":"World history","q":"Cuneiform writing was developed in…","o":["Mesopotamia","China","Indus Valley","Egypt"],"a":0},
+{"g":"hstry","l":1,"c":"Medieval India","q":"The Kohinoor diamond is said to have come from the mines of…","o":["Golconda","Panna","Kolar","Bijapur"],"a":0},
+{"g":"hstry","l":2,"c":"Freedom struggle","q":"Consider:\n1. The Rowlatt Satyagraha was Gandhi's first all-India movement.\n2. The Rowlatt Act was passed in 1919.\nWhich is/are correct?","o":["Both 1 and 2","Neither 1 nor 2","2 only","1 only"],"a":0}
+],
+[
+{"g":"csat","l":0,"c":"Reasoning · Analogy","q":"Doctor : Hospital :: Teacher : ?","o":["Chalk","Book","School","Student"],"a":2},
+{"g":"csat","l":0,"c":"Reasoning · Blood relations","q":"Rita's father is the only son of Mohan. How is Mohan related to Rita?","o":["Father","Brother","Grandfather","Uncle"],"a":2},
+{"g":"csat","l":0,"c":"Reasoning · Coding-decoding","q":"If CAT is coded as DBU, how is DOG coded?","o":["EPH","DPH","EOH","FQI"],"a":0},
+{"g":"iq","l":0,"c":"Unit price","q":"5 pens cost ₹20. How much do 8 pens cost?","o":["₹36","₹28","₹32","₹40"],"a":2},
+{"g":"iq","l":0,"c":"Letter series","q":"What comes next?\nB, D, F, H, ?","o":["I","K","J","L"],"a":2},
+{"g":"iq","l":1,"c":"Primes","q":"What is the next prime number after 89?","o":["97","99","91","93"],"a":0},
+{"g":"csat","l":1,"c":"Reasoning · Statement & conclusion","q":"Statement: The government has decided to make yoga part of the school curriculum.\nConclusions:\nI. Yoga is considered good for students' health.\nII. Students will stop playing sports.","o":["Only II follows","Neither follows","Only I follows","Both follow"],"a":2},
+{"g":"csat","l":1,"c":"Mental ability · Handshakes","q":"8 people each shake hands once with every other person. How many handshakes take place?","o":["28","56","36","16"],"a":0},
+{"g":"csat","l":1,"c":"Reasoning · Ranking","q":"In a row of 40 children, Kiran is 12th from the left. What is Kiran's position from the right?","o":["28th","30th","27th","29th"],"a":3},
+{"g":"csat","l":2,"c":"Reasoning · Syllogism","q":"Statements: All engineers are graduates. Some graduates are artists.\nConclusions:\nI. Some engineers are artists.\nII. Some artists are graduates.","o":["Neither follows","Only I follows","Both follow","Only II follows"],"a":3}
+],
+[
+{"g":"upsc","l":0,"c":"Science & tech","q":"India's human spaceflight programme is called…","o":["Chandrayaan","Aditya","Gaganyaan","Mangalyaan"],"a":2},
+{"g":"neet","l":0,"c":"Botany · Genetics","q":"The unit of heredity is the…","o":["Ribosome","Gene","Nucleolus","Centromere"],"a":1,"e":"A gene is a stretch of DNA that codes for a product."},
+{"g":"neet","l":0,"c":"Physics · Work and energy","q":"Work done by a force acting perpendicular to the displacement is…","o":["Equal to force × displacement","Always negative","Zero","Maximum"],"a":2,"e":"W = Fd cos 90° = 0."},
+{"g":"neet","l":0,"c":"Chemistry · Organic basics","q":"The functional group of an aldehyde is…","o":["–OH","–COOH","–COO–","–CHO"],"a":3,"e":"It is a carbonyl carbon bonded to at least one H."},
+{"g":"neet","l":0,"c":"Botany · Plant kingdom","q":"Which plants bear naked seeds (not enclosed in a fruit)?","o":["Bryophytes","Gymnosperms","Angiosperms","Pteridophytes"],"a":1,"e":"Gymnosperm means \"naked seed\". Pine and Cycas are examples."},
+{"g":"neet","l":0,"c":"Botany · Cell cycle","q":"One mitotic division of a cell gives…","o":["Two haploid cells","Two identical daughter cells","Four haploid cells","Four identical cells"],"a":1,"e":"Meiosis gives four cells with half the chromosomes."},
+{"g":"neet","l":0,"c":"Physics · Units","q":"The SI unit of electric charge is the…","o":["farad","ampere","coulomb","volt"],"a":2,"e":"Coulomb is charge. Ampere is current, which is charge per second."},
+{"g":"neet","l":1,"c":"Chemistry · Mole concept","q":"What is the mass of 0.5 mol of CO₂?","o":["88 g","11 g","22 g","44 g"],"a":2,"e":"0.5 × 44 = 22 g."},
+{"g":"neet","l":1,"c":"Botany · Classification","q":"Diatoms and dinoflagellates belong to the kingdom…","o":["Protista","Fungi","Monera","Plantae"],"a":0,"e":"They are single-celled eukaryotes."},
+{"g":"neet","l":1,"c":"Chemistry · Electrochemistry","q":"How many faradays are needed to deposit 1 mol of Al from Al³⁺?","o":["2 F","6 F","1 F","3 F"],"a":3,"e":"Each Al³⁺ needs 3 electrons."}
+],
+[
+{"g":"maths","l":0,"c":"Comparing quantities · Class 8","q":"Marked price ₹600, discount 40%. Selling price (₹)?","o":["840","240","120","360"],"a":3},
+{"g":"geo","l":0,"c":"World physical","q":"Which is the longest river in the world?","o":["Nile","Yangtze","Mississippi","Amazon"],"a":0},
+{"g":"iq","l":1,"c":"Clock","q":"A clock shows 3:15. What time will it show 50 minutes later?","o":["3:65","3:55","4:15","4:05"],"a":3},
+{"g":"hstry","l":0,"c":"Freedom struggle","q":"Gandhi was born in 1869 at…","o":["Rajkot","Ahmedabad","Wardha","Porbandar"],"a":3},
+{"g":"neet","l":0,"c":"Chemistry · Redox","q":"The oxidation number of Mn in KMnO₄ is…","o":["+4","+7","+2","+6"],"a":1,"e":"K is +1 and four O are −8, so Mn is +7."},
+{"g":"law","l":1,"c":"Articles","q":"Which Article makes it the Union's duty to protect States against external aggression and internal disturbance?","o":["Article 356","Article 355","Article 352","Article 365"],"a":1},
+{"g":"cat","l":1,"c":"DILR · Games & tournaments","q":"10 teams play a round-robin, each team playing every other team once. How many matches are played?","o":["100","90","45","50"],"a":2},
+{"g":"upsc","l":1,"c":"Ancient history","q":"Mahavira, the 24th Tirthankara, attained nirvana at…","o":["Kushinagar","Shravanabelagola","Pavapuri","Vaishali"],"a":2},
+{"g":"jee","l":1,"c":"Physics · Kinematics","q":"A car speeds up uniformly from 10 m/s to 30 m/s in 5 s. The distance it covers is:","o":["100 m","200 m","150 m","80 m"],"a":0,"e":"Average speed 20 m/s × 5 s = 100 m."},
+{"g":"law","l":1,"c":"Legal maxims","q":"'Ultra vires' means…","o":["From the start","Beyond one's legal powers","Within one's powers","Against good conscience"],"a":1}
+]
+]

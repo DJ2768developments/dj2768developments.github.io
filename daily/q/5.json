@@ -1,0 +1,86 @@
+[
+[
+{"g":"maths","l":0,"c":"Angles · Class 7","q":"The supplement of 15° is?","o":["150","75","345","165"],"a":3},
+{"g":"maths","l":0,"c":"Percentage · Class 8","q":"What is 12.5% of 360?","o":["45","35","44","55"],"a":0},
+{"g":"maths","l":0,"c":"Integers · Class 7","q":"58 − (−21) = ?","o":["67","79","40","89"],"a":1},
+{"g":"maths","l":0,"c":"Rational numbers · Class 8","q":"3/2 ÷ 7/9 = ?","o":["27/14","7/6","14/27","4/3"],"a":0},
+{"g":"maths","l":0,"c":"Exponents · Class 8","q":"(4³)³ = 4^?","o":["10","27","6","9"],"a":3},
+{"g":"maths","l":0,"c":"HCF · Class 6","q":"HCF of 30 and 15?","o":["17","19","15","8"],"a":2},
+{"g":"maths","l":0,"c":"Speed and time · Class 7","q":"A train covers 200 km at 100 km/h. Time taken (hours)?","o":["3","2","0","1"],"a":1},
+{"g":"maths","l":1,"c":"Polynomials · Class 9","q":"Remainder when x³ − 2x² − 2x − 8 is divided by (x + 2)?","o":["−12","−22","−8","−20"],"a":3},
+{"g":"maths","l":1,"c":"Pythagoras theorem · Class 10","q":"A 26 m ladder reaches a window 24 m high. How far is its foot from the wall (m)?","o":["2","10","12","24"],"a":1},
+{"g":"maths","l":1,"c":"Statistics · Class 10","q":"Mean is 10 and median is 13. Using the empirical relation, mode = ?","o":["4","16","19","23"],"a":2}
+],
+[
+{"g":"geo","l":0,"c":"Indian resources","q":"Rice needs which kind of climate?","o":["Hot and wet","Cold and wet","Hot and dry","Cold and dry"],"a":0},
+{"g":"geo","l":0,"c":"Indian physical","q":"Dal Lake is in…","o":["Shimla","Srinagar","Gangtok","Nainital"],"a":1},
+{"g":"geo","l":0,"c":"World physical","q":"Land formed at a river's mouth by deposits of silt is a…","o":["Delta","Meander","Gorge","Estuary"],"a":0},
+{"g":"geo","l":0,"c":"Human geography","q":"The Bhil tribe lives mainly in…","o":["Ladakh","Western-central India","North-east India","Andaman Islands"],"a":1},
+{"g":"geo","l":0,"c":"World countries","q":"What is the capital of Canada?","o":["Ottawa","Montreal","Vancouver","Toronto"],"a":0},
+{"g":"geo","l":0,"c":"Indian rivers","q":"The Yamuna rises from which glacier?","o":["Gangotri","Yamunotri","Zemu","Siachen"],"a":1},
+{"g":"upsc","l":0,"c":"Indian geography","q":"The Palk Strait separates India from…","o":["Sri Lanka","Bangladesh","Myanmar","Maldives"],"a":0},
+{"g":"geo","l":1,"c":"Indian climate","q":"The monsoon 'burst' refers to…","o":["Sudden onset of heavy rain","Snowfall in the Himalaya","End of the monsoon","A cyclone landfall"],"a":0},
+{"g":"upsc","l":1,"c":"World geography","q":"The Suez Canal joins the Mediterranean Sea with the…","o":["Red Sea","Persian Gulf","Black Sea","Arabian Sea"],"a":0},
+{"g":"geo","l":2,"c":"Oceanography","q":"The Brazil Current is a…","o":["Cold current","Warm current","Deep cold current","Tidal current"],"a":1}
+],
+[
+{"g":"iq","l":0,"c":"Analogy","q":"Hot is to cold as day is to:","o":["Light","Sun","Week","Night"],"a":3},
+{"g":"cat","l":0,"c":"VARC · Vocabulary in context","q":"\"He was too diffident to ask questions in class, though he knew the answers.\"\nDiffident most nearly means:","o":["Lazy","Rude","Confident","Shy and unsure"],"a":3},
+{"g":"iq","l":0,"c":"Odd one out","q":"Which word does not belong?\nMonday · Friday · March · Sunday","o":["March","Sunday","Monday","Friday"],"a":0},
+{"g":"iq","l":0,"c":"Synonym","q":"Which word is closest in meaning to HUGE?","o":["Enormous","Heavy","Tiny","Round"],"a":0},
+{"g":"cat","l":0,"c":"VARC · Para summary","q":"\"Walking for 30 minutes a day lowers the risk of heart disease, lifts mood and improves sleep. It needs no equipment and costs nothing.\"\nThe best summary is:","o":["Heart disease cannot be prevented","Good health needs costly equipment","Walking is better than all other exercise","Daily walking is a free, simple way to improve health"],"a":3},
+{"g":"cat","l":1,"c":"VARC · Reading comprehension","q":"\"An expert is not someone who never errs, but someone who has made many errors in a narrow field and learned from each.\"\nThe author implies that expertise comes from:","o":["Natural talent alone","Avoiding all mistakes","Learning from repeated mistakes","Studying many fields"],"a":2},
+{"g":"iq","l":1,"c":"Anagram","q":"Rearrange the letters NAGEOR to make a fruit.","o":["Grape","Mango","Lemon","Orange"],"a":3},
+{"g":"iq","l":1,"c":"Word order","q":"Put these in a sensible order:\n1 Adult · 2 Infant · 3 Teenager · 4 Child · 5 Old age","o":["4, 2, 3, 1, 5","2, 3, 4, 1, 5","2, 4, 3, 1, 5","2, 4, 1, 3, 5"],"a":2},
+{"g":"cat","l":1,"c":"VARC · Para jumble","q":"Arrange logically:\nA. The experiment was repeated in three labs.\nB. A team claimed to have found a new superconductor.\nC. None could reproduce the result.\nD. The claim was therefore widely doubted.","o":["ABCD","BACD","BADC","BCAD"],"a":1},
+{"g":"iq","l":2,"c":"Opposite","q":"Which word is the opposite of MAGNANIMOUS?","o":["Huge","Generous","Brave","Petty"],"a":3}
+],
+[
+{"g":"hstry","l":0,"c":"Medieval India","q":"The Mughal dynasty belonged originally to which region?","o":["Central Asia","Persia","Arabia","Anatolia (Turkey)"],"a":0},
+{"g":"hstry","l":0,"c":"World history","q":"The United Nations was set up in…","o":["1919","1950","1939","1945"],"a":3},
+{"g":"hstry","l":0,"c":"Modern India","q":"The last Viceroy of British India was…","o":["Lord Mountbatten","Lord Wavell","Lord Irwin","Lord Linlithgow"],"a":0},
+{"g":"hstry","l":0,"c":"Ancient India","q":"Gautama Buddha attained enlightenment at…","o":["Bodh Gaya","Lumbini","Kushinagar","Sarnath"],"a":0},
+{"g":"hstry","l":0,"c":"Freedom struggle","q":"Which leader was known as 'Deshbandhu'?","o":["Rajendra Prasad","Bipin Chandra Pal","Lajpat Rai","C.R. Das"],"a":3},
+{"g":"hstry","l":0,"c":"Art & culture","q":"Humayun's Tomb is in…","o":["Delhi","Fatehpur Sikri","Agra","Lahore"],"a":0},
+{"g":"hstry","l":0,"c":"Medieval India","q":"Ahilyabai Holkar ruled from…","o":["Maheshwar (Indore state)","Pune","Nagpur","Gwalior"],"a":0},
+{"g":"hstry","l":1,"c":"Ancient India","q":"Which dynasty ruled from Vengi in Andhra?","o":["Eastern Chalukyas","Kadambas","Pallavas","Gangas"],"a":0},
+{"g":"hstry","l":1,"c":"Freedom struggle","q":"Which British official did Bhagat Singh and Rajguru shoot in 1928, mistaking him for Scott?","o":["J.P. Saunders","Michael O'Dwyer","Curzon Wyllie","Reginald Dyer"],"a":0},
+{"g":"hstry","l":2,"c":"Modern India","q":"Under the 1919 Act, 'reserved' and 'transferred' subjects were part of…","o":["Dyarchy in the provinces","Separate electorates","Federal list","Provincial autonomy"],"a":0}
+],
+[
+{"g":"iq","l":0,"c":"Number series","q":"What comes next?\n5, 10, 15, 20, ?","o":["25","24","30","21"],"a":0},
+{"g":"iq","l":0,"c":"Letter series","q":"What comes next?\nA, C, E, G, ?","o":["I","H","K","J"],"a":0},
+{"g":"iq","l":0,"c":"Time","q":"How many minutes are there in 2½ hours?","o":["150","250","120","130"],"a":0},
+{"g":"iq","l":0,"c":"Fractions","q":"What is half of 3/4?","o":["1/4","3/8","2/3","3/2"],"a":1},
+{"g":"iq","l":0,"c":"Direction","q":"You face north and turn right. Which way are you facing now?","o":["South","North","West","East"],"a":3},
+{"g":"iq","l":1,"c":"Days","q":"If 3 days after tomorrow is Saturday, what day is today?","o":["Thursday","Tuesday","Monday","Wednesday"],"a":1},
+{"g":"iq","l":1,"c":"Squares","q":"What is 15²?","o":["215","225","250","205"],"a":1},
+{"g":"iq","l":1,"c":"Coding","q":"If CAT = 24 (C = 3, A = 1, T = 20), what is DOG?","o":["25","26","24","27"],"a":1},
+{"g":"csat","l":1,"c":"Mental ability · Clocks","q":"What is the angle between the hands of a clock at 4:20?","o":["10°","5°","20°","0°"],"a":0},
+{"g":"iq","l":2,"c":"Work","q":"A can do a job in 10 days and B in 15 days. Working together, how many days do they need?","o":["25","6","12.5","5"],"a":1}
+],
+[
+{"g":"neet","l":0,"c":"Chemistry · Redox","q":"In terms of electrons, oxidation means…","o":["Loss of neutrons","Gain of protons","Gain of electrons","Loss of electrons"],"a":3,"e":"OIL RIG: Oxidation Is Loss, Reduction Is Gain."},
+{"g":"jee","l":0,"c":"Chemistry · Nomenclature","q":"The IUPAC name of CH₃COOH is:","o":["Ethanoic acid","Methanoic acid","Ethanol","Propanoic acid"],"a":0,"e":"Two carbons (ethan-) with a −COOH group (-oic acid)."},
+{"g":"neet","l":0,"c":"Physics · Oscillations","q":"For small swings, the time period of a simple pendulum depends on its…","o":["Mass of the bob","Amplitude","Material of the bob","Length"],"a":3,"e":"T = 2π√(L/g). Mass and small amplitude do not matter."},
+{"g":"upsc","l":0,"c":"Science & tech","q":"What is the SI unit of force?","o":["Watt","Joule","Newton","Pascal"],"a":2},
+{"g":"jee","l":0,"c":"Chemistry · Chemical kinetics","q":"The unit of the rate constant of a first order reaction is:","o":["s⁻¹","mol L⁻¹","L mol⁻¹ s⁻¹","mol L⁻¹ s⁻¹"],"a":0,"e":"Rate = k[A], so k = (mol/L/s) ÷ (mol/L) = s⁻¹."},
+{"g":"neet","l":0,"c":"Chemistry · Mole concept","q":"Avogadro's number is about…","o":["3.011 × 10²³","6.022 × 10²²","6.022 × 10²³","1.602 × 10⁻¹⁹"],"a":2,"e":"It is the number of particles in one mole."},
+{"g":"neet","l":0,"c":"Zoology · Biotechnology","q":"Restriction enzymes are called 'molecular scissors' because they…","o":["Copy DNA","Cut DNA at specific sequences","Unwind DNA","Join DNA fragments"],"a":1,"e":"EcoRI, for example, cuts at GAATTC."},
+{"g":"neet","l":1,"c":"Chemistry · Solutions","q":"4 g of NaOH is dissolved to make 500 mL of solution. Its molarity is…","o":["0.1 M","0.2 M","0.4 M","2 M"],"a":1,"e":"4/40 = 0.1 mol in 0.5 L."},
+{"g":"neet","l":1,"c":"Zoology · Animal kingdom","q":"The water vascular system is characteristic of…","o":["Echinodermata","Arthropoda","Mollusca","Annelida"],"a":0,"e":"Starfish use it for movement and feeding."},
+{"g":"neet","l":1,"c":"Physics · Laws of motion","q":"A 60 kg man stands on a weighing scale in a lift accelerating upward at 2 m/s² (g = 10 m/s²). The scale reads…","o":["720 N","600 N","660 N","480 N"],"a":0,"e":"N = m(g + a) = 60 × 12 = 720 N."}
+],
+[
+{"g":"maths","l":0,"c":"Mensuration · Class 6","q":"A square has perimeter 76 cm. Its area (in cm²)?","o":["380","76","722","361"],"a":3},
+{"g":"geo","l":0,"c":"Indian rivers","q":"The Sabarmati riverfront is in which city?","o":["Vadodara","Surat","Ahmedabad","Jaipur"],"a":2},
+{"g":"iq","l":1,"c":"Average","q":"A student scored 70, 80 and 90 in three tests. What must she score in a fourth test to average 85?","o":["95","85","100","90"],"a":2},
+{"g":"hstry","l":0,"c":"Freedom struggle","q":"The Jallianwala Bagh massacre took place in…","o":["Jalandhar","Delhi","Amritsar","Lahore"],"a":2},
+{"g":"neet","l":0,"c":"Physics · Magnetism","q":"A freely suspended bar magnet comes to rest pointing…","o":["Vertically","North–south","In any direction","East–west"],"a":1,"e":"It lines up with the Earth’s magnetic field."},
+{"g":"law","l":1,"c":"Articles","q":"Which Article lets the Supreme Court pass any order needed to do 'complete justice'?","o":["Article 136","Article 142","Article 226","Article 32"],"a":1},
+{"g":"cat","l":1,"c":"DILR · Routes & networks","q":"There are 3 roads from A to B, 2 roads from B to C and 2 direct roads from A to C. In how many ways can one go from A to C?","o":["8","12","6","7"],"a":0},
+{"g":"upsc","l":1,"c":"Economy","q":"Which of these is a direct tax?","o":["GST","Income tax","Customs duty","Excise duty"],"a":1},
+{"g":"jee","l":1,"c":"Chemistry · Mole concept","q":"4 g of NaOH is dissolved to make 250 mL of solution. The molarity is:","o":["0.4 M","0.25 M","0.1 M","1 M"],"a":0,"e":"0.1 mol ÷ 0.25 L = 0.4 M."},
+{"g":"law","l":1,"c":"Indian polity","q":"Who is the Chairperson of NITI Aayog?","o":["The President","The Finance Minister","The Prime Minister","The RBI Governor"],"a":2}
+]
+]

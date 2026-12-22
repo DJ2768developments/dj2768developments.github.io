@@ -32,6 +32,12 @@
   a.card small{display:block;color:var(--muted);font-size:.88rem;line-height:1.35}
   a.card::after{content:"›";margin-left:auto;font-size:1.8rem;line-height:1;color:var(--c);font-weight:700}
   .maths{--c:#ffd23f}.law{--c:#f6b93b}.upsc{--c:#52b788}.cat{--c:#6ec1ff}.jee{--c:#b197fc}.csat{--c:#4fd1c5}.neet{--c:#ff8fab}.iq{--c:#a8e05f}.geo{--c:#4ba3c7}.hstry{--c:#e07a5f}
+  a.daily{display:flex;align-items:center;gap:14px;margin-top:26px;padding:18px;border-radius:20px;text-decoration:none;color:#1d1a33;background:linear-gradient(100deg,#ffd23f,#ff9ec4 65%,#b9a2ff);transition:transform .15s}
+  a.daily:hover,a.daily:focus-visible{transform:translateY(-3px);outline:3px solid #fff;outline-offset:2px}
+  a.daily i{font-style:normal;font-size:2.7rem;line-height:1;flex:none}
+  a.daily b{display:block;font-size:1.3rem;line-height:1.2}
+  a.daily small{display:block;font-size:.95rem;line-height:1.35;margin-top:3px}
+  a.daily em{margin-left:auto;flex:none;font-style:normal;font-weight:800;padding:10px 16px;border-radius:12px;background:#1d1a33;color:#fff}
   .panel{margin-top:34px;padding:22px;border-radius:20px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
   .panel h2{font-size:1.35rem;margin:0 0 16px}
   ol.how{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
@@ -62,6 +68,7 @@ function gaTrack(n,p){try{gtag('event',n,Object.assign({game_name:'home'},p||{})
     <p class="sub">Answer questions to make your car go. Race friends or the computer.</p>
   </header>
   <main>
+  <a class="daily" id="daily" href="daily/"><i id="dIcon" aria-hidden="true">🎁</i><span><b id="dName">Daily Race</b><small id="dText">Today's race: 10 questions, the same for everyone.</small></span><em id="dGo">Play</em></a>
   <section class="group">
     <h2>Start here</h2>
     <div class="games">
@@ -123,6 +130,20 @@ function gaTrack(n,p){try{gtag('event',n,Object.assign({game_name:'home'},p||{})
     }catch(err){if(err.name==='AbortError')return;b.textContent=url}
     setTimeout(()=>b.textContent='🔗 Copy link',2000);
   };
+</script>
+<script>
+/* Daily race banner: today's theme (India time) and the player's streak */
+(()=>{
+  const T=[['Maths Monday','🧮'],['World Tour Tuesday','🌏'],['Word Play Wednesday','📚'],['Throwback Thursday','🏰'],['Brainy Friday','🧩'],['Science Saturday','🔬'],['Sunday Grand Prix','🏆']];
+  const $=id=>document.getElementById(id),D=864e5,day=Math.floor((Date.now()+198e5)/D),key=n=>new Date(n*D).toISOString().slice(0,10);
+  const t=T[(day+3)%7];$('dName').textContent=t[0];$('dIcon').textContent=t[1];
+  let ds={};try{ds=JSON.parse(localStorage.getItem('mrg-daily')).days||{}}catch(e){}
+  const done=n=>ds[key(n)]&&ds[key(n)].done;
+  let n=done(day)?day:day-1,s=0;while(done(n)){s++;n--}
+  if(done(day)){$('dText').textContent=`Today's race is done! 🔥 ${s} day streak.`;$('dGo').textContent='View'}
+  else if(s)$('dText').textContent=`🔥 ${s} day streak. Race today to keep it going!`;
+  $('daily').addEventListener('click',()=>gaTrack('select_game',{selected_game:'daily'}));
+})();
 </script>
 <script>
   document.getElementById('waBtn').addEventListener('click',()=>gaTrack('share',{method:'whatsapp',content_type:'site'}));

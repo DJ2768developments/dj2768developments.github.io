@@ -1,0 +1,86 @@
+[
+[
+{"g":"maths","l":0,"c":"Polygons · Class 8","q":"Sum of the interior angles of a 5-sided polygon?","o":["900","270","720","540"],"a":3},
+{"g":"maths","l":0,"c":"Exponents · Class 8","q":"(1/3)⁻³ = ?","o":["1/27","27","−27","3"],"a":1},
+{"g":"maths","l":0,"c":"Speed and time · Class 7","q":"A train covers 360 km at 120 km/h. Time taken (hours)?","o":["3","4","2","5"],"a":0},
+{"g":"maths","l":0,"c":"Rational numbers · Class 8","q":"5/3 ÷ 5/7 = ?","o":["25/21","3/7","12/5","7/3"],"a":3},
+{"g":"maths","l":0,"c":"Identities · Class 8","q":"51 × 49 = ?","o":["2499","2501","2509","2498"],"a":0},
+{"g":"maths","l":0,"c":"Factors and multiples · Class 6","q":"How many factors does 72 have?","o":["11","12","14","13"],"a":1},
+{"g":"maths","l":0,"c":"Ratio · Class 6","q":"Share ₹1040 in the ratio 8:5. The first share (₹)?","o":["400","640","650","520"],"a":1},
+{"g":"maths","l":1,"c":"Trigonometry · Class 10","q":"If tan θ = 3/4 and θ is acute, sin θ = ?","o":["5/3","3/5","4/5","4/3"],"a":1},
+{"g":"maths","l":1,"c":"Linear equations · Class 10","q":"A father is 4 times as old as his son. 2 years ago their ages added up to 71. The son's age now?","o":["60","15","13","17"],"a":1},
+{"g":"maths","l":1,"c":"Heron's formula · Class 9","q":"Area of a triangle with sides 12 cm, 50 cm and 58 cm (in cm²)?","o":["264","480","120","240"],"a":3}
+],
+[
+{"g":"geo","l":0,"c":"Indian physical","q":"Which is the largest brackish water lagoon in India?","o":["Dal","Sambhar","Chilika","Pulicat"],"a":2},
+{"g":"geo","l":0,"c":"World physical","q":"The instrument used to measure wind speed is the…","o":["Seismograph","Barometer","Anemometer","Hygrometer"],"a":2},
+{"g":"geo","l":0,"c":"Indian resources","q":"The White Revolution is linked with…","o":["Cotton","Fish","Eggs","Milk"],"a":3},
+{"g":"geo","l":0,"c":"Indian rivers","q":"Which river flows through Delhi?","o":["Chambal","Sutlej","Yamuna","Ganga"],"a":2},
+{"g":"geo","l":0,"c":"World countries","q":"What is the capital of Nepal?","o":["Pokhara","Lhasa","Thimphu","Kathmandu"],"a":3},
+{"g":"upsc","l":0,"c":"World geography","q":"The Equator is the line of…","o":["0° latitude","23.5° N latitude","0° longitude","180° longitude"],"a":0},
+{"g":"upsc","l":0,"c":"Indian geography","q":"Which Indian state has the longest coastline?","o":["Gujarat","Tamil Nadu","Maharashtra","Andhra Pradesh"],"a":0},
+{"g":"geo","l":1,"c":"Human geography","q":"Amaravati is being built as the capital of…","o":["Andhra Pradesh","Maharashtra","Odisha","Telangana"],"a":0},
+{"g":"geo","l":1,"c":"Indian climate","q":"Which branch of the monsoon gives heavy rain to Meghalaya?","o":["Arabian Sea branch","Western disturbance","North-east monsoon","Bay of Bengal branch"],"a":3},
+{"g":"geo","l":2,"c":"Climatology","q":"Urban heat islands form because cities…","o":["Absorb and release more heat","Have more rain","Are at higher altitude","Have more snow"],"a":0}
+],
+[
+{"g":"cat","l":2,"c":"VARC · Reading comprehension","q":"\"In a well-known experiment, people asked to count passes in a basketball video often failed to notice a person in a gorilla suit walking right through the scene.\"\nThe experiment mainly shows that:","o":["Focused attention can make us blind to unexpected things","Gorilla suits are hard to see","Basketball videos are confusing","People cannot count accurately"],"a":0},
+{"g":"cat","l":2,"c":"VARC · Vocabulary in context","q":"\"The company's inveterate habit of missing deadlines cost it several clients.\"\nInveterate most nearly means:","o":["Long-established and unlikely to change","Accidental","Occasional","Recent"],"a":0},
+{"g":"iq","l":2,"c":"Word pairs","q":"Which pair has the same relationship as WATER : THIRST?","o":["Rain : Cloud","Food : Hunger","Fire : Smoke","Sleep : Bed"],"a":1},
+{"g":"iq","l":2,"c":"Opposite","q":"Which word is the opposite of EPHEMERAL?","o":["Lasting","Fragile","Ethereal","Brief"],"a":0},
+{"g":"iq","l":2,"c":"Odd one out","q":"Which word does not belong?\nIntrepid · Valiant · Timorous · Dauntless","o":["Valiant","Timorous","Dauntless","Intrepid"],"a":1},
+{"g":"iq","l":2,"c":"Analogy","q":"Odometer is to distance as hygrometer is to:","o":["Pressure","Humidity","Heat","Height"],"a":1},
+{"g":"iq","l":2,"c":"Anagram","q":"Rearrange the letters CIFAIPC. The word names a(n):","o":["River","Ocean","Mountain","Country"],"a":1},
+{"g":"cat","l":2,"c":"VARC · Reading comprehension","q":"\"When a measure becomes a target, it stops being a good measure: once a hospital is judged by waiting times, it may simply delay registering patients.\"\nThe example shows how:","o":["Targets can be gamed, distorting what they measure","Waiting times do not matter","Hospitals are inefficient","Registration is unimportant"],"a":0},
+{"g":"cat","l":2,"c":"VARC · Reading comprehension","q":"\"The Stoics did not ask us to suppress emotion but to examine the judgements beneath it: we are disturbed not by events but by our opinions about them.\"\nThe Stoics believed distress comes from:","o":["Suppressed emotions","Our judgements about events","Other people's opinions","Events themselves"],"a":1},
+{"g":"cat","l":2,"c":"VARC · Vocabulary in context","q":"\"Critics praised the novel's pellucid prose, which made complex ideas easy to grasp.\"\nPellucid most nearly means:","o":["Old-fashioned","Ornate","Gloomy","Clear"],"a":3}
+],
+[
+{"g":"hstry","l":0,"c":"Ancient India","q":"The Great Stupa at Sanchi is in which state?","o":["Maharashtra","Uttar Pradesh","Bihar","Madhya Pradesh"],"a":3},
+{"g":"hstry","l":0,"c":"Modern India","q":"Who wrote 'Vande Mataram'?","o":["Sri Aurobindo","Muhammad Iqbal","Bankim Chandra Chattopadhyay","Rabindranath Tagore"],"a":2},
+{"g":"hstry","l":0,"c":"Medieval India","q":"Who was the Mughal emperor when Shivaji was crowned in 1674?","o":["Bahadur Shah I","Jahangir","Shah Jahan","Aurangzeb"],"a":3},
+{"g":"hstry","l":0,"c":"Freedom struggle","q":"Which leader is called 'Netaji'?","o":["Jawaharlal Nehru","Sardar Patel","Subhas Chandra Bose","Bhagat Singh"],"a":2},
+{"g":"hstry","l":0,"c":"World history","q":"Who made the printing press with movable metal type in Europe around 1450?","o":["William Caxton","Galileo Galilei","James Watt","Johannes Gutenberg"],"a":3},
+{"g":"hstry","l":0,"c":"Art & culture","q":"The Konark Sun Temple is in which state?","o":["West Bengal","Tamil Nadu","Odisha","Gujarat"],"a":2},
+{"g":"hstry","l":0,"c":"Ancient India","q":"Which Harappan city in Gujarat is known for its dockyard?","o":["Mohenjo-daro","Rakhigarhi","Lothal","Kalibangan"],"a":2},
+{"g":"hstry","l":1,"c":"Medieval India","q":"Who succeeded Shivaji as Maratha king?","o":["Rajaram","Shahu","Shivaji II","Sambhaji"],"a":3},
+{"g":"hstry","l":1,"c":"World history","q":"Who invented the 'Flying Shuttle' (1733)?","o":["John Kay","Samuel Crompton","Abraham Darby","James Watt"],"a":0},
+{"g":"hstry","l":2,"c":"Medieval India","q":"The 'Lotus Mahal' at Hampi was so named by…","o":["Krishnadeva Raya","British travellers in the 19th century","Abdur Razzaq","Domingo Paes"],"a":1}
+],
+[
+{"g":"csat","l":0,"c":"Mental ability · Clocks","q":"What is the angle between the hands of a clock at 3:00?","o":["60°","180°","120°","90°"],"a":3},
+{"g":"iq","l":0,"c":"Ordering","q":"Tom is taller than Sam. Sam is taller than Ali. Who is the shortest?","o":["Ali","Sam","Cannot tell","Tom"],"a":0},
+{"g":"iq","l":0,"c":"Months","q":"Which month comes two months after November?","o":["December","February","October","January"],"a":3},
+{"g":"iq","l":0,"c":"Arithmetic","q":"What is 8 × 12?","o":["96","108","94","86"],"a":0},
+{"g":"iq","l":0,"c":"Letter series","q":"What comes next?\nZ, Y, X, W, ?","o":["U","T","A","V"],"a":3},
+{"g":"iq","l":1,"c":"Percent","q":"What is 3/8 as a percentage?","o":["30%","35%","37.5%","38%"],"a":2},
+{"g":"iq","l":1,"c":"Number series","q":"What comes next?\n100, 81, 64, 49, ?","o":["42","36","25","40"],"a":1},
+{"g":"csat","l":1,"c":"Reasoning · Letter series","q":"Find the next term: AZ, BY, CX, DW, ?","o":["EV","EU","FV","EW"],"a":0},
+{"g":"iq","l":1,"c":"Discount","q":"After a 25% discount a shirt costs ₹600. What was the original price?","o":["₹750","₹800","₹780","₹825"],"a":1},
+{"g":"csat","l":2,"c":"Reasoning · Number series","q":"Find the next number: 2, 3, 5, 9, 17, 33, ?","o":["64","49","65","57"],"a":2}
+],
+[
+{"g":"neet","l":0,"c":"Physics · Thermal properties","q":"Heat travels through a vacuum by…","o":["Conduction","Convection","Radiation","Evaporation"],"a":2,"e":"Conduction and convection both need matter."},
+{"g":"neet","l":0,"c":"Botany · Transport in plants","q":"The loss of water vapour from the leaves of a plant is called…","o":["Osmosis","Guttation","Transpiration","Respiration"],"a":2,"e":"It happens mostly through stomata."},
+{"g":"jee","l":0,"c":"Chemistry · Atomic structure","q":"The atomic number of an element equals the number of its:","o":["Neutrons","Nucleons","Protons","Electron shells"],"a":2,"e":"Atomic number Z is defined as the number of protons."},
+{"g":"neet","l":0,"c":"Botany · Classification","q":"Binomial nomenclature gives every organism…","o":["A genus name and a species name","A common name","A family and an order name","Only a kingdom name"],"a":0,"e":"For example, Homo sapiens."},
+{"g":"jee","l":0,"c":"Physics · Kinematics","q":"A car moves at 72 km/h. Its speed in m/s is:","o":["20 m/s","72 m/s","7.2 m/s","36 m/s"],"a":0,"e":"Multiply by 5/18: 72 × 5/18 = 20 m/s."},
+{"g":"neet","l":0,"c":"Botany · Anatomy","q":"Phloem carries…","o":["Gases","Minerals only","Food (sugars)","Water only"],"a":2,"e":"Sugar moves mostly as sucrose, up or down the plant."},
+{"g":"neet","l":0,"c":"Physics · Fluids","q":"Bernoulli's principle is based on the conservation of…","o":["Charge","Mass","Momentum","Energy"],"a":3,"e":"Pressure, kinetic and potential energy per unit volume add to a constant."},
+{"g":"neet","l":1,"c":"Chemistry · Thermodynamics","q":"A process at constant temperature and pressure is spontaneous when…","o":["ΔS < 0","ΔH > 0","ΔG < 0","ΔG > 0"],"a":2,"e":"Gibbs energy falls in a spontaneous change."},
+{"g":"neet","l":1,"c":"Zoology · Biotechnology","q":"PCR stands for…","o":["Plasmid cloning reaction","Primer copy reaction","Protein chain reaction","Polymerase chain reaction"],"a":3,"e":"It makes millions of copies of a DNA segment."},
+{"g":"neet","l":1,"c":"Physics · Capacitance","q":"Two 6 μF capacitors are connected in series. Their equivalent capacitance is…","o":["36 μF","6 μF","3 μF","12 μF"],"a":2,"e":"For two equal capacitors in series, C/2 = 3 μF."}
+],
+[
+{"g":"maths","l":0,"c":"Speed and time · Class 7","q":"A train covers 210 km at 70 km/h. Time taken (hours)?","o":["2","7","6","3"],"a":3},
+{"g":"geo","l":0,"c":"Indian physical","q":"Mount Abu is in which hill range?","o":["Aravalli","Nilgiri","Satpura","Vindhya"],"a":0},
+{"g":"iq","l":1,"c":"Letter series","q":"What comes next?\nB, E, H, K, ?","o":["L","O","M","N"],"a":3},
+{"g":"hstry","l":0,"c":"Ancient India","q":"Who founded the Maurya Empire?","o":["Chandragupta Maurya","Ashoka","Bindusara","Bimbisara"],"a":0},
+{"g":"neet","l":0,"c":"Physics · Electrostatics","q":"The electric field inside a charged hollow conducting sphere is…","o":["Infinite","Zero","Equal to that on the surface","Maximum at the centre"],"a":1,"e":"All the charge sits on the outer surface."},
+{"g":"law","l":1,"c":"Judiciary","q":"The 'collegium system' for appointing judges came from…","o":["A Constitutional Amendment","A Presidential order","An Act of Parliament","The Judges Cases decided by the Supreme Court"],"a":3},
+{"g":"cat","l":1,"c":"QA · Permutations & combinations","q":"How many 3-digit numbers can be formed from the digits 1 to 5 if no digit repeats?","o":["120","60","125","10"],"a":1},
+{"g":"upsc","l":1,"c":"Polity","q":"The Directive Principles of State Policy were borrowed from the Constitution of…","o":["Ireland","Canada","UK","USA"],"a":0},
+{"g":"jee","l":1,"c":"Chemistry · Atomic structure","q":"How many orbitals are there in the n = 3 shell?","o":["3","6","9","18"],"a":2,"e":"A shell has n² orbitals: 3² = 9."},
+{"g":"law","l":1,"c":"Legal maxims","q":"'Nemo judex in causa sua' means…","o":["No one should be a judge in their own case","Hear the other side","Let the buyer beware","The thing speaks for itself"],"a":0}
+]
+]

@@ -1,0 +1,86 @@
+[
+[
+{"g":"maths","l":0,"c":"Profit and loss · Class 8","q":"Cost price ₹1900, selling price ₹2185. Profit percent?","o":["2.85","20","7.5","15"],"a":3},
+{"g":"maths","l":0,"c":"Mensuration · Class 7","q":"Area of a triangle with base 6 cm and height 10 cm (in cm²)?","o":["36","30","60","16"],"a":1},
+{"g":"maths","l":0,"c":"Data handling · Class 7","q":"Median of 24, 35, 19, 4, 49?","o":["24","26","19","35"],"a":0},
+{"g":"maths","l":0,"c":"Simple interest · Class 7","q":"Simple interest on ₹2000 at 8% per year for 2 years (₹)?","o":["320","321","310","272"],"a":0},
+{"g":"maths","l":0,"c":"Identities · Class 8","q":"54 × 46 = ?","o":["2494","2492","2484","2516"],"a":2},
+{"g":"maths","l":0,"c":"Unitary method · Class 7","q":"4 notebooks cost ₹96. What do 10 notebooks cost (₹)?","o":["241","276","480","240"],"a":3},
+{"g":"maths","l":0,"c":"Exponents · Class 8","q":"(4/3)⁻³ = ?","o":["−27/64","27/64","64/27","3/4"],"a":1},
+{"g":"maths","l":1,"c":"Polynomials · Class 10","q":"Sum of the zeroes of 2x³ − 4x² − 18x + 36?","o":["−2","−9","2","−18"],"a":2},
+{"g":"maths","l":1,"c":"Trigonometry · Class 10","q":"cos 60° = ?","o":["√2","√3","1/2","1/√3"],"a":2},
+{"g":"maths","l":1,"c":"Triangles · Class 10","q":"Corresponding sides of two similar triangles are in the ratio 5:9. Ratio of their areas?","o":["5:9","25:81","10:19","125:729"],"a":1}
+],
+[
+{"g":"geo","l":0,"c":"Indian physical","q":"Which is the highest peak in South India?","o":["Mahendragiri","Anamudi","Doddabetta","Mullayanagiri"],"a":1},
+{"g":"geo","l":0,"c":"Indian resources","q":"Jharia is famous for its…","o":["Mica","Iron ore","Coal","Copper"],"a":2},
+{"g":"geo","l":0,"c":"World physical","q":"Which planet is closest to the Sun?","o":["Mars","Earth","Mercury","Venus"],"a":2},
+{"g":"geo","l":0,"c":"Indian rivers","q":"Which is the longest river of India?","o":["Yamuna","Narmada","Godavari","Ganga"],"a":3},
+{"g":"upsc","l":0,"c":"World geography","q":"Which is generally taken as the longest river in the world?","o":["Mississippi","Ganga","Nile","Yangtze"],"a":2},
+{"g":"geo","l":0,"c":"Human geography","q":"Which language has the most speakers in India?","o":["Telugu","Hindi","Bengali","Marathi"],"a":1},
+{"g":"geo","l":0,"c":"World countries","q":"What is the capital of Sri Lanka (seat of Parliament)?","o":["Kandy","Galle","Sri Jayawardenepura Kotte","Jaffna"],"a":2},
+{"g":"upsc","l":1,"c":"Indian geography","q":"Which channel separates Minicoy from the Maldives?","o":["Eight Degree Channel","Nine Degree Channel","Ten Degree Channel","Palk Strait"],"a":0},
+{"g":"geo","l":1,"c":"Maps & location","q":"Which state is landlocked?","o":["Goa","Karnataka","Madhya Pradesh","Odisha"],"a":2},
+{"g":"geo","l":2,"c":"Indian climate","q":"Isobars are lines joining places of equal…","o":["Temperature","Salinity","Rainfall","Air pressure"],"a":3}
+],
+[
+{"g":"iq","l":0,"c":"Analogy","q":"Knife is to cut as pen is to:","o":["Write","Desk","Ink","Paper"],"a":0},
+{"g":"iq","l":0,"c":"Odd one out","q":"Which word does not belong?\nApple · Banana · Carrot · Mango","o":["Apple","Banana","Carrot","Mango"],"a":2},
+{"g":"iq","l":0,"c":"Synonym","q":"Which word means the same as HAPPY?","o":["Quiet","Joyful","Tired","Angry"],"a":1},
+{"g":"cat","l":0,"c":"VARC · Vocabulary in context","q":"\"The new manager was known for her candour; she always told the team exactly what she thought.\"\nCandour most nearly means:","o":["Shyness","Kindness","Strictness","Frankness"],"a":3},
+{"g":"cat","l":0,"c":"VARC · Reading comprehension","q":"\"The museum's new wing, though praised by architects, has confused visitors, who struggle to find the exits.\"\nWhat is the main criticism of the new wing?","o":["It is too expensive","It has too few exhibits","Architects dislike it","It is hard to find your way around"],"a":3},
+{"g":"iq","l":1,"c":"Opposite","q":"Which word is the opposite of SCARCE?","o":["Rare","Small","Costly","Abundant"],"a":3},
+{"g":"cat","l":1,"c":"VARC · Critical reasoning","q":"\"Every successful startup founder I met wakes before 6 a.m. So waking early leads to startup success.\"\nThe flaw in this reasoning is that it:","o":["Uses too few numbers","Talks only about mornings","Ignores early risers whose startups failed","Assumes founders sleep less"],"a":2},
+{"g":"cat","l":1,"c":"VARC · Para summary","q":"\"Wetlands soak up floodwater like sponges, filter pollutants and shelter birds and fish. Yet they are often drained for farms and housing, because their services carry no price tag.\"\nThe best summary is:","o":["Wetlands cause floods","Wetlands are lost because their valuable services go unpriced","Birds need protection from housing","Farms are more useful than wetlands"],"a":1},
+{"g":"iq","l":1,"c":"Analogy","q":"Ocean is to water as desert is to:","o":["Cactus","Camel","Heat","Sand"],"a":3},
+{"g":"iq","l":2,"c":"Code language","q":"If FRIEND is coded as HUMJTK, how is CANDLE coded?","o":["EDRIRL","EDRJRL","ECQIRL","FDRIRL"],"a":0}
+],
+[
+{"g":"hstry","l":0,"c":"Medieval India","q":"Which Sultan was known as 'Lakh Baksh' for his generosity?","o":["Iltutmish","Qutb-ud-din Aibak","Firoz Shah Tughlaq","Balban"],"a":1},
+{"g":"hstry","l":0,"c":"Ancient India","q":"Pataliputra, the capital of Magadha, is today's…","o":["Patna","Prayagraj","Gaya","Varanasi"],"a":0},
+{"g":"hstry","l":0,"c":"Modern India","q":"Which city became the capital of British India after Calcutta?","o":["Lucknow","Bombay","Delhi","Shimla"],"a":2},
+{"g":"hstry","l":0,"c":"World history","q":"The slogan of the French Revolution was…","o":["Peace, Land, Bread","No taxation without representation","Liberty, Equality, Fraternity","Blood and Iron"],"a":2},
+{"g":"hstry","l":0,"c":"Freedom struggle","q":"The Khilafat Movement was linked with the treatment of the…","o":["Caliph of Turkey","Shah of Iran","Nizam of Hyderabad","King of Afghanistan"],"a":0},
+{"g":"hstry","l":0,"c":"Art & culture","q":"Bharatanatyam is the classical dance of…","o":["Kerala","Odisha","Tamil Nadu","Manipur"],"a":2},
+{"g":"hstry","l":0,"c":"Medieval India","q":"Akbar's famous minister known for wit and stories was…","o":["Birbal","Bairam Khan","Man Singh","Todar Mal"],"a":0},
+{"g":"hstry","l":1,"c":"World history","q":"The democratic republic set up in Germany after the First World War was the…","o":["Holy Roman Empire","Weimar Republic","Frankfurt Parliament","Third Reich"],"a":1},
+{"g":"hstry","l":1,"c":"Modern India","q":"Who founded the Servants of India Society?","o":["Annie Besant","Gopal Krishna Gokhale","Bal Gangadhar Tilak","M.G. Ranade"],"a":1},
+{"g":"hstry","l":2,"c":"Ancient India","q":"Shravasti was a capital of which Mahajanapada?","o":["Vatsa","Anga","Magadha","Kosala"],"a":3}
+],
+[
+{"g":"csat","l":0,"c":"Reasoning · Syllogism","q":"Statements: All mangoes are fruits. All fruits are healthy.\nConclusion: All mangoes are healthy.\nDoes the conclusion follow?","o":["Only if the mangoes are ripe","It cannot be decided","Yes, it follows","No, it does not follow"],"a":2},
+{"g":"iq","l":0,"c":"Number series","q":"What comes next?\n3, 6, 9, 12, ?","o":["14","15","18","16"],"a":1},
+{"g":"csat","l":0,"c":"Mental ability · Counting figures","q":"A line is drawn from one corner of a triangle to the middle of the opposite side. How many triangles are there in the figure now?","o":["3","2","4","5"],"a":0},
+{"g":"iq","l":0,"c":"Arithmetic","q":"What is 27 + 48?","o":["65","75","85","74"],"a":1},
+{"g":"iq","l":0,"c":"Number grid","q":"In each row the third number is the sum of the first two.\n4  5  9\n6  2  8\n7  3  ?","o":["10","21","11","4"],"a":0},
+{"g":"csat","l":1,"c":"Reasoning · Coding-decoding","q":"If A = 1, B = 2 … Z = 26, what is the sum of the letters of the word CSAT?","o":["43","46","42","44"],"a":0},
+{"g":"iq","l":1,"c":"Profit","q":"A toy bought for ₹200 is sold for ₹250. What is the profit percentage?","o":["25%","30%","50%","20%"],"a":0},
+{"g":"csat","l":1,"c":"Mental ability · Counting digits","q":"How many digits are used to number the pages of a 120-page book?","o":["252","249","360","240"],"a":0},
+{"g":"csat","l":1,"c":"Reasoning · Seating arrangement","q":"P, Q, R, S and T sit in a row facing north. R is in the middle. P is at the left end. T is to the immediate right of R. Q is not next to P.\nWho sits second from the left?","o":["Q","T","S","R"],"a":2},
+{"g":"csat","l":2,"c":"Reasoning · Letter series","q":"Find the next term: AC, FH, KM, ?","o":["PQ","PR","QS","OQ"],"a":1}
+],
+[
+{"g":"neet","l":0,"c":"Chemistry · Atomic structure","q":"Which quantum number decides the shape of an orbital?","o":["Principal (n)","Azimuthal (l)","Magnetic (m)","Spin (s)"],"a":1,"e":"n gives size, l gives shape and m gives orientation."},
+{"g":"upsc","l":0,"c":"Science & tech","q":"Who is known as the 'Missile Man of India'?","o":["Vikram Sarabhai","Satish Dhawan","Dr. A.P.J. Abdul Kalam","Homi Bhabha"],"a":2},
+{"g":"neet","l":0,"c":"Botany · Genetics","q":"Who is called the 'father of genetics'?","o":["Hugo de Vries","T.H. Morgan","Gregor Mendel","Charles Darwin"],"a":2,"e":"He worked out inheritance using pea plants."},
+{"g":"neet","l":0,"c":"Zoology · Human physiology","q":"The largest gland in the human body is the…","o":["Liver","Pancreas","Thyroid","Pituitary"],"a":0,"e":"It weighs about 1.2 to 1.5 kg."},
+{"g":"neet","l":0,"c":"Zoology · Breathing","q":"Gases are exchanged in the lungs across the walls of the…","o":["Larynx","Trachea","Alveoli","Bronchi"],"a":2,"e":"They are thin-walled and have a huge total surface."},
+{"g":"jee","l":0,"c":"Chemistry · Redox reactions","q":"The oxidation state of Mn in KMnO₄ is:","o":["+5","+7","+4","+6"],"a":1,"e":"K is +1 and four O are −8, so Mn = +7."},
+{"g":"neet","l":0,"c":"Zoology · Chemical coordination","q":"Which gland is called the 'master gland'?","o":["Thyroid","Adrenal","Pituitary","Pancreas"],"a":2,"e":"Its hormones control many other glands."},
+{"g":"neet","l":1,"c":"Chemistry · Aldehydes and ketones","q":"Which reagent tells ethanal apart from propanone?","o":["NaHSO₃","Hydroxylamine","Fehling's solution","2,4-DNP"],"a":2,"e":"Aliphatic aldehydes give a red precipitate; ketones do not."},
+{"g":"neet","l":1,"c":"Botany · Anatomy","q":"Vascular bundles in a monocot stem are…","o":["Radial","Absent","In a ring and open","Scattered and closed"],"a":3,"e":"With no cambium, they are called closed."},
+{"g":"neet","l":1,"c":"Zoology · Animal kingdom","q":"Most members of which group have a three-chambered heart?","o":["Mammals","Amphibians","Fishes","Birds"],"a":1,"e":"Two atria and one ventricle. Fish have two chambers."}
+],
+[
+{"g":"maths","l":0,"c":"Polygons · Class 8","q":"Each exterior angle of a regular 15-sided polygon is?","o":["156","12","34","24"],"a":3},
+{"g":"geo","l":0,"c":"Indian resources","q":"Which crop is grown mainly in the Brahmaputra valley of Assam?","o":["Coffee","Cotton","Tea","Wheat"],"a":2},
+{"g":"iq","l":1,"c":"Money","q":"You buy 3 notebooks at ₹45 each and 2 pens at ₹12 each. What is the total?","o":["₹155","₹159","₹171","₹147"],"a":1},
+{"g":"hstry","l":0,"c":"Modern India","q":"Who said 'Swaraj is my birthright and I shall have it'?","o":["Mahatma Gandhi","Gopal Krishna Gokhale","Lala Lajpat Rai","Bal Gangadhar Tilak"],"a":3},
+{"g":"neet","l":0,"c":"Zoology · Locomotion","q":"How many bones does an adult human skeleton have?","o":["186","212","206","300"],"a":2,"e":"Babies have more, and some fuse as they grow."},
+{"g":"law","l":1,"c":"Articles","q":"Organising village panchayats is a Directive Principle under…","o":["Article 39A","Article 40","Article 48","Article 44"],"a":1},
+{"g":"cat","l":1,"c":"DILR · Calendar","q":"1 January 2023 was a Sunday. What day was 1 January 2024?","o":["Saturday","Sunday","Tuesday","Monday"],"a":3},
+{"g":"upsc","l":1,"c":"Art & culture","q":"The Shore Temple at Mahabalipuram was built by the…","o":["Cheras","Cholas","Pandyas","Pallavas"],"a":3},
+{"g":"jee","l":1,"c":"Chemistry · Chemical bonding","q":"The bond order of the superoxide ion O₂⁻ is:","o":["2","2.5","1","1.5"],"a":3,"e":"(10 bonding − 7 antibonding)/2 = 1.5."},
+{"g":"law","l":1,"c":"Landmark cases","q":"Which case declared instant triple talaq unconstitutional?","o":["Danial Latifi v. Union of India (2001)","Sarla Mudgal v. Union of India (1995)","Mohd. Ahmed Khan v. Shah Bano Begum (1985)","Shayara Bano v. Union of India (2017)"],"a":3}
+]
+]

@@ -1,0 +1,86 @@
+[
+[
+{"g":"maths","l":0,"c":"Angles · Class 7","q":"The supplement of 68° is?","o":["112","292","22","44"],"a":0},
+{"g":"maths","l":0,"c":"Algebraic expressions · Class 7","q":"If x = 4, find 3x² − 7x + 9.","o":["26","85","29","−67"],"a":2},
+{"g":"maths","l":0,"c":"HCF · Class 6","q":"HCF of 6 and 9?","o":["1","3","2","7"],"a":1},
+{"g":"maths","l":0,"c":"Mensuration · Class 6","q":"Perimeter of a rectangle 6 cm long and 9 cm wide (in cm)?","o":["24","54","30","15"],"a":2},
+{"g":"maths","l":0,"c":"Profit and loss · Class 8","q":"Cost price ₹500, selling price ₹350. Loss percent?","o":["30","60","1.5","15"],"a":0},
+{"g":"maths","l":0,"c":"Linear equations · Class 8","q":"Solve: 3(x − 2) = 9. x = ?","o":["5","9","3","15"],"a":0},
+{"g":"maths","l":0,"c":"Unitary method · Class 7","q":"4 notebooks cost ₹32. What do 2 notebooks cost (₹)?","o":["16","6","20","26"],"a":0},
+{"g":"maths","l":1,"c":"Compound interest · Class 8","q":"₹400 at 5% per year, compounded yearly. Amount after 2 years (₹)?","o":["451","441","440","420"],"a":1},
+{"g":"maths","l":1,"c":"Polynomials · Class 9","q":"(x − 6) is a factor of x² + px − 12. Find p.","o":["4","−4","−3","−12"],"a":1},
+{"g":"maths","l":1,"c":"Trigonometry · Class 10","q":"tan 60° = ?","o":["1/√2","√3","0","1"],"a":1}
+],
+[
+{"g":"geo","l":0,"c":"Indian physical","q":"The Thar Desert lies mainly in which state?","o":["Punjab","Gujarat","Rajasthan","Haryana"],"a":2},
+{"g":"geo","l":0,"c":"World physical","q":"Mount Kilimanjaro is in…","o":["Tanzania","Uganda","Ethiopia","Kenya"],"a":0},
+{"g":"geo","l":0,"c":"Indian resources","q":"Black soil is also called…","o":["Terai","Bhangar","Khadar","Regur"],"a":3},
+{"g":"geo","l":0,"c":"Human geography","q":"The Jarawa and Onge tribes live in the…","o":["Andaman and Nicobar Islands","Nilgiris","Bastar","Lakshadweep"],"a":0},
+{"g":"geo","l":0,"c":"Indian rivers","q":"The Bhagirathi and Alaknanda meet to form the Ganga at…","o":["Haridwar","Rudraprayag","Karnaprayag","Devprayag"],"a":3},
+{"g":"geo","l":0,"c":"World countries","q":"Kenya, Ethiopia and Tanzania are in which continent?","o":["Europe","Africa","Asia","South America"],"a":1},
+{"g":"geo","l":0,"c":"Indian climate","q":"Winter rain in Punjab and Haryana is brought by…","o":["North-east monsoon","Loo","Western disturbances","Cyclones from Bay of Bengal"],"a":2},
+{"g":"upsc","l":1,"c":"Indian geography","q":"Which state is the largest producer of tea in India?","o":["Kerala","Tamil Nadu","West Bengal","Assam"],"a":3},
+{"g":"geo","l":1,"c":"Maps & location","q":"Hyderabad stands on which river?","o":["Tungabhadra","Musi","Godavari","Krishna"],"a":1},
+{"g":"geo","l":2,"c":"Climatology","q":"Dew point is the temperature at which air becomes…","o":["Saturated","Heated","Dry","Unstable"],"a":0}
+],
+[
+{"g":"iq","l":0,"c":"Analogy","q":"Bird is to fly as fish is to:","o":["Scale","Swim","Fin","Water"],"a":1},
+{"g":"iq","l":0,"c":"Odd one out","q":"Which word does not belong?\nRed · Blue · Circle · Green","o":["Blue","Green","Circle","Red"],"a":2},
+{"g":"cat","l":0,"c":"VARC · Vocabulary in context","q":"\"The old bridge was so precarious that the town closed it to traffic.\"\nPrecarious most nearly means:","o":["Ancient","Beautiful","Narrow","Unsafe"],"a":3},
+{"g":"iq","l":0,"c":"Anagram","q":"Rearrange the letters RIAPS to make a capital city.","o":["Paris","Oslo","Lima","Rome"],"a":0},
+{"g":"cat","l":0,"c":"VARC · Reading comprehension","q":"\"Most people think of crows as noisy pests. Yet experiments show crows can use tools, recognise human faces and even plan for the future.\"\nThe author's main point is that crows are:","o":["Dangerous to humans","Less noisy than other birds","Pests that should be controlled","More intelligent than commonly believed"],"a":3},
+{"g":"iq","l":1,"c":"Two meanings","q":"Which word means both \"a season\" and \"to jump\"?","o":["Spring","Summer","Leap","Bound"],"a":0},
+{"g":"cat","l":1,"c":"VARC · Grammar & usage","q":"Pick the sentence with correct usage.","o":["If I know, I would have come.","Had I knew, I would have come.","If I would have known, I would come.","Had I known, I would have come."],"a":3},
+{"g":"iq","l":1,"c":"Proverb","q":"\"Don't count your chickens before they hatch\" means:","o":["Farmers should count carefully","Be patient with children","Don't rely on something before it happens","Eggs break easily"],"a":2},
+{"g":"iq","l":1,"c":"Opposite","q":"Which word is the opposite of EXPAND?","o":["Grow","Contract","Stretch","Swell"],"a":1},
+{"g":"iq","l":2,"c":"Synonym","q":"Which word is closest in meaning to UBIQUITOUS?","o":["Ancient","Invisible","Unusual","Omnipresent"],"a":3}
+],
+[
+{"g":"hstry","l":0,"c":"Medieval India","q":"Tansen, the great singer, was a jewel of whose court?","o":["Babur","Aurangzeb","Shah Jahan","Akbar"],"a":3},
+{"g":"hstry","l":0,"c":"World history","q":"Who was the last Tsar of Russia?","o":["Peter the Great","Nicholas II","Ivan IV","Alexander II"],"a":1},
+{"g":"hstry","l":0,"c":"Modern India","q":"Robert Clive won the Battle of Plassey (1757) against…","o":["Shuja-ud-Daulah","Siraj-ud-Daulah","Tipu Sultan","Mir Qasim"],"a":1},
+{"g":"hstry","l":0,"c":"Ancient India","q":"Who was the 24th and last Tirthankara of Jainism?","o":["Neminatha","Rishabhanatha","Vardhamana Mahavira","Parshvanatha"],"a":2},
+{"g":"hstry","l":0,"c":"Freedom struggle","q":"Who led the Muslim League in the 1940s and became Pakistan's first Governor-General?","o":["Liaquat Ali Khan","Sir Syed Ahmad Khan","Muhammad Iqbal","M.A. Jinnah"],"a":3},
+{"g":"hstry","l":0,"c":"Art & culture","q":"Which is the classical dance of Kerala known for elaborate make-up and masks?","o":["Odissi","Kathakali","Bharatanatyam","Kathak"],"a":1},
+{"g":"hstry","l":0,"c":"Medieval India","q":"Who was the Ahom general that defeated the Mughals at Saraighat (1671)?","o":["Rudra Singha","Bir Chilarai","Lachit Borphukan","Sukaphaa"],"a":2},
+{"g":"hstry","l":1,"c":"Medieval India","q":"The 'Hauz Khas' reservoir in Delhi was first built by…","o":["Firoz Shah Tughlaq","Iltutmish","Sher Shah Suri","Alauddin Khalji"],"a":3},
+{"g":"hstry","l":1,"c":"Medieval India","q":"The Jagannath temple at Puri was built by the Eastern Ganga king…","o":["Anantavarman Chodaganga","Kapilendra Deva","Kharavela","Narasimhadeva I"],"a":0},
+{"g":"hstry","l":2,"c":"Ancient India","q":"The group of monuments at Pattadakal was built mainly by the…","o":["Hoysalas","Rashtrakutas only","Chalukyas of Badami","Kakatiyas"],"a":2}
+],
+[
+{"g":"iq","l":0,"c":"Days","q":"If today is Monday, what day will it be in 3 days?","o":["Wednesday","Sunday","Friday","Thursday"],"a":3},
+{"g":"iq","l":0,"c":"Number analogy","q":"3 is to 9 as 5 is to:","o":["25","10","20","15"],"a":0},
+{"g":"iq","l":0,"c":"Percent","q":"What is 25% of 80?","o":["25","20","16","40"],"a":1},
+{"g":"iq","l":0,"c":"Time","q":"How many seconds are there in 3 minutes?","o":["300","360","180","120"],"a":2},
+{"g":"iq","l":0,"c":"Arithmetic","q":"Double 45 and then add 10. What do you get?","o":["90","100","110","95"],"a":1},
+{"g":"csat","l":1,"c":"Mental ability · Cubes","q":"A cube painted on all faces is cut into 64 equal small cubes. How many small cubes have exactly two faces painted?","o":["24","16","8","32"],"a":0},
+{"g":"iq","l":1,"c":"Number series","q":"What comes next?\n2, 3, 5, 8, 13, ?","o":["21","26","18","20"],"a":0},
+{"g":"iq","l":1,"c":"Ratio","q":"₹500 is shared between A and B in the ratio 3 : 2. How much does B get?","o":["₹200","₹250","₹300","₹150"],"a":0},
+{"g":"csat","l":1,"c":"Reasoning · Seating arrangement","q":"A, B, C, D and E sit in a row facing north. B is at the right end. D is to the immediate left of B. A is in the middle. C is not at the left end. Who is at the left end?","o":["D","A","C","E"],"a":3},
+{"g":"csat","l":2,"c":"Mental ability · Counting figures","q":"How many rectangles, squares included, are there in a 3 × 3 grid of small squares?","o":["30","36","9","14"],"a":1}
+],
+[
+{"g":"jee","l":0,"c":"Physics · Atoms & nuclei","q":"Which of these particles carries no charge?","o":["Alpha particle","Proton","Electron","Neutron"],"a":3,"e":"Neutrons are neutral. Alpha particles carry +2e."},
+{"g":"neet","l":0,"c":"Chemistry · States of matter","q":"Which law relates the volume and temperature of a gas at constant pressure?","o":["Boyle's law","Charles's law","Dalton's law","Avogadro's law"],"a":1,"e":"V ∝ T at constant pressure. Boyle’s law is for constant temperature."},
+{"g":"neet","l":0,"c":"Zoology · Locomotion","q":"The smallest bone in the human body is the…","o":["Stapes","Incus","Malleus","Pisiform"],"a":0,"e":"It is the stirrup bone in the middle ear."},
+{"g":"neet","l":0,"c":"Physics · Ray optics","q":"The image formed by a plane mirror is…","o":["Real and diminished","Virtual and magnified","Real and inverted","Virtual and the same size"],"a":3,"e":"It is as far behind the mirror as the object is in front."},
+{"g":"neet","l":0,"c":"Zoology · Chemical coordination","q":"Insulin is secreted by the…","o":["β-cells of the islets of Langerhans","Adrenal cortex","Thyroid gland","α-cells of the islets of Langerhans"],"a":0,"e":"α-cells make glucagon, which does the opposite job."},
+{"g":"neet","l":0,"c":"Botany · Cell","q":"Photosynthesis takes place in the…","o":["Nucleus","Mitochondrion","Chloroplast","Ribosome"],"a":2,"e":"It holds the chlorophyll."},
+{"g":"jee","l":0,"c":"Physics · Thermodynamics","q":"In an isothermal process on an ideal gas, which quantity stays constant?","o":["Pressure","Temperature","Volume","Entropy"],"a":1,"e":"\"Iso-thermal\" means constant temperature."},
+{"g":"upsc","l":1,"c":"Environment","q":"The Ramsar Convention is about conserving…","o":["Wetlands","Coral reefs","Migratory species","The ozone layer"],"a":0},
+{"g":"neet","l":1,"c":"Chemistry · Solutions","q":"The van 't Hoff factor of K₂SO₄, assuming complete dissociation, is…","o":["3","1","4","2"],"a":0,"e":"K₂SO₄ → 2K⁺ + SO₄²⁻, which is 3 ions."},
+{"g":"neet","l":1,"c":"Physics · Moving charges","q":"The magnetic force on a current-carrying wire in a uniform field is greatest when the wire is…","o":["Parallel to the field","Perpendicular to the field","At 45° to the field","Coiled"],"a":1,"e":"F = BIL sin θ is largest at 90°."}
+],
+[
+{"g":"maths","l":0,"c":"LCM · Class 6","q":"LCM of 24 and 36?","o":["72","144","94","82"],"a":0},
+{"g":"geo","l":0,"c":"World countries","q":"What is the capital of Australia?","o":["Perth","Canberra","Sydney","Melbourne"],"a":1},
+{"g":"iq","l":1,"c":"Odd one out","q":"Which number does not belong?\n3 · 5 · 11 · 14 · 17","o":["3","5","17","14"],"a":3},
+{"g":"hstry","l":0,"c":"Modern India","q":"Who was called the 'Nightingale of India'?","o":["Kamala Nehru","Sarojini Naidu","Annie Besant","Aruna Asaf Ali"],"a":1},
+{"g":"neet","l":0,"c":"Chemistry · Organic basics","q":"The IUPAC name of CH₃CH₂OH is…","o":["Ethanol","Ethanoic acid","Ethanal","Methanol"],"a":0,"e":"Two carbons (eth-) with an −OH group (-ol)."},
+{"g":"law","l":1,"c":"Articles","q":"The Union Public Service Commission is provided for in…","o":["Article 148","Article 324","Article 280","Article 315"],"a":3},
+{"g":"cat","l":1,"c":"QA · Number system","q":"What is the remainder when 3⁵⁰ is divided by 4?","o":["1","2","0","3"],"a":0},
+{"g":"upsc","l":1,"c":"Polity","q":"Which writ orders the release of a person who is unlawfully detained?","o":["Quo warranto","Mandamus","Certiorari","Habeas corpus"],"a":3},
+{"g":"jee","l":1,"c":"Chemistry · Hydrocarbons","q":"Adding HBr to propene (no peroxide) gives mainly:","o":["Propane","2-Bromopropane","1,2-Dibromopropane","1-Bromopropane"],"a":1,"e":"Markovnikov: H joins the CH₂ end, Br the middle carbon."},
+{"g":"law","l":1,"c":"Legal maxims","q":"'Volenti non fit injuria' means…","o":["Damage without injury","No injury is done to one who consents","The thing speaks for itself","Let the buyer beware"],"a":1}
+]
+]
