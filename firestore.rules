@@ -1,0 +1,43 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function me() { return request.auth != null ? request.auth.uid : ''; }
+    function user(uid) { return /databases/$(db)/documents/users/$(uid); }
+    function name(key) { return /databases/$(db)/documents/names/$(key); }
+
+    // One document per taken name. It can only be created, never overwritten, so a name has one owner.
+    match /names/{key} {
+      allow get: if request.auth != null;
+      allow create: if request.resource.data.keys().hasOnly(['uid'])
+        && request.resource.data.uid == me()
+        && getAfter(user(me())).data.key == key;
+      allow delete: if resource.data.uid == me()
+        && (!existsAfter(user(me())) || getAfter(user(me())).data.key != key);
+    }
+
+    // The player's chosen name. It must match a name they own, and changing it must free the old one.
+    match /users/{uid} {
+      function valid() {
+        let d = request.resource.data;
+        return d.keys().hasOnly(['name', 'key'])
+          && d.name is string
+          && d.name.matches('^[A-Za-z][A-Za-z0-9_]{2,11}$')
+          && d.key == d.name.lower()
+          && getAfter(name(d.key)).data.uid == uid;
+      }
+      allow get: if me() == uid;
+      allow create: if me() == uid && valid();
+      allow update: if me() == uid && valid()
+        && (resource.data.key == request.resource.data.key || !existsAfter(name(resource.data.key)));
+      allow delete: if me() == uid && !existsAfter(name(resource.data.key));
+    }
+
+    // Scores and progress: only the player can read or write their own.
+    match /progress/{uid} {
+      allow get, delete: if me() == uid;
+      allow create, update: if me() == uid
+        && request.resource.data.keys().hasOnly(['devices'])
+        && request.resource.data.devices is map;
+    }
+  }
+}

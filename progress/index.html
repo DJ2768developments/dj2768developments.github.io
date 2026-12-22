@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My progress · Mind-Racing Games</title>
+<meta name="description" content="Your best scores, accuracy and the topics to practise next, across all Mind-Racing Games.">
+<link rel="icon" href="../maths-racing/icon.svg">
+<style>
+  *{box-sizing:border-box;min-width:0}
+  :root{color-scheme:dark;--bg:#14122a;--ink:#fff;--muted:rgba(255,255,255,.72);--line:rgba(255,255,255,.12);--card:rgba(255,255,255,.06);--bar:#ffd23f}
+  body{margin:0;min-height:100vh;font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:radial-gradient(1200px 600px at 50% -200px,#3a2f7a 0%,transparent 70%),var(--bg)}
+  .flag{height:10px;background:repeating-conic-gradient(#fff 0 25%,#14122a 0 50%) 0 0/20px 20px;opacity:.85}
+  main{max-width:760px;margin:0 auto;padding:20px 18px 40px;display:grid;gap:16px}
+  .hide{display:none!important}
+  a{color:inherit}
+  .back{justify-self:start;font-weight:700;text-decoration:none;color:var(--muted);padding:8px 0}
+  h1{font-size:clamp(2rem,7vw,3rem);line-height:1.05;margin:0;font-weight:900;letter-spacing:-.02em;overflow-wrap:anywhere}
+  h2{font-size:1.2rem;margin:0 0 4px}
+  p{margin:0}
+  .muted{color:var(--muted);font-size:.92rem}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 18px;border-radius:13px;border:0;font:inherit;font-weight:800;cursor:pointer;background:#fff;color:#14122a;text-decoration:none}
+  .btn.line{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.6)}
+  .btn:disabled{opacity:.5;cursor:default}
+  .link{background:none;border:0;color:var(--muted);font:inherit;font-size:.92rem;text-decoration:underline;cursor:pointer;padding:8px 0}
+  :focus-visible{outline:3px solid var(--bar);outline-offset:2px}
+  .rowx{display:flex;gap:10px 18px;flex-wrap:wrap;align-items:center}
+  .acct{display:grid;gap:12px}
+  form{display:flex;gap:10px;flex-wrap:wrap}
+  input{flex:1 1 180px;min-height:46px;border-radius:13px;border:2px solid rgba(255,255,255,.6);background:transparent;color:#fff;font:inherit;padding:8px 14px}
+  .err{color:#ffb3b8;font-weight:700}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+  .tile b{display:block;font-size:1.9rem;line-height:1.15;font-weight:900}
+  .tile{padding:14px 16px}
+  /* questions per day */
+  .days{display:grid;grid-template-columns:repeat(14,1fr);gap:4px;margin-top:14px}
+  .day{position:relative;display:grid;grid-template-rows:96px auto;background:none;border:0;padding:0;color:inherit;font:inherit;cursor:default}
+  .day .col{display:flex;align-items:flex-end;justify-content:center;border-bottom:1px solid rgba(255,255,255,.25)}
+  .day i{display:block;width:min(20px,80%);background:var(--bar);border-radius:4px 4px 0 0}
+  .day small{color:var(--muted);font-size:.72rem;text-align:center;padding-top:4px}
+  .day .tip{display:none;position:absolute;bottom:calc(100% + 4px);left:50%;transform:translateX(-50%);background:#fff;color:#14122a;border-radius:9px;padding:6px 10px;font-size:.82rem;white-space:nowrap;z-index:2;text-align:left}
+  .day:nth-child(-n+4) .tip{left:0;transform:none}.day:nth-last-child(-n+4) .tip{left:auto;right:0;transform:none}
+  .day:hover .tip,.day:focus .tip{display:block}
+  /* accuracy rows */
+  .acc{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:12px}
+  .acc li{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:baseline}
+  .acc span{overflow-wrap:anywhere}
+  .acc em{font-style:normal;color:var(--muted);font-size:.88rem;white-space:nowrap}
+  .acc div{grid-column:1/-1;height:8px;border-radius:4px;background:rgba(255,255,255,.14);overflow:hidden}
+  .acc div i{display:block;height:100%;background:var(--bar);border-radius:0 4px 4px 0}
+  .acc small{color:var(--muted)}
+  details{padding:0!important}
+  summary{display:flex;align-items:center;gap:14px;padding:14px 16px;cursor:pointer;list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary img{width:48px;height:48px;border-radius:12px;flex:none}
+  summary b{display:block;font-size:1.08rem}
+  summary::after{content:"›";margin-left:auto;font-size:1.6rem;line-height:1;color:var(--muted);transition:transform .15s}
+  details[open] summary::after{transform:rotate(90deg)}
+  .in{padding:0 16px 16px;display:grid;gap:16px}
+  .in h3{font-size:.95rem;margin:0}
+  .games{display:grid;gap:12px}
+  .more{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .more a{padding:9px 14px;border-radius:99px;border:1px solid var(--line);text-decoration:none;font-weight:700;font-size:.92rem}
+  footer{text-align:center;color:var(--muted);font-size:.85rem}
+</style>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QYGLG8908R"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-QYGLG8908R',{game_name:'progress'});
+function gaTrack(n,p){try{gtag('event',n,Object.assign({game_name:'progress'},p||{}))}catch(e){}}</script>
+</head>
+<body>
+<div class="flag" aria-hidden="true"></div>
+<main>
+  <a class="back" href="../">‹ All games</a>
+  <div><h1 id="title">My progress</h1></div>
+
+  <section class="card acct hide" id="acct">
+    <div id="guest" class="acct hide">
+      <div><h2>Keep your progress safe</h2><p class="muted">Sign in to get your own player name and see the same progress on every phone or laptop. You can keep playing without it.</p></div>
+      <div class="rowx"><button class="btn" id="inBtn" type="button">Sign in with Google</button></div>
+      <p class="muted">We save only your player name, scores and progress. Google shares your name, email and photo to sign you in, and other players never see them.</p>
+    </div>
+    <div id="namer" class="acct hide">
+      <div><h2>Pick your player name</h2><p class="muted">3 to 12 letters or numbers. Nobody else can have the same one. Use a nickname, not your full name.</p></div>
+      <form id="nameForm"><input id="nameIn2" maxlength="12" aria-label="Player name" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn">Save name</button></form>
+    </div>
+    <div id="signed" class="rowx hide">
+      <span class="muted" id="syncNote"></span>
+      <button class="link" id="renBtn" type="button">Change name</button>
+      <button class="link" id="outBtn" type="button">Sign out</button>
+      <button class="link" id="delBtn" type="button">Delete my account</button>
+    </div>
+    <div id="delAsk" class="acct hide">
+      <p>This deletes your player name and all your progress for good.</p>
+      <div class="rowx"><button class="btn" id="delYes" type="button">Delete everything</button><button class="btn line" id="delNo" type="button">Keep my account</button></div>
+    </div>
+    <p class="err hide" id="acctErr" role="alert"></p>
+  </section>
+
+  <div id="body" style="display:grid;gap:16px"></div>
+</main>
+<footer>Made by DJ</footer>
+<script src="../player.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const GAMES={iq:'IQ Racing',maths:'Maths Racing',jee:'JEE Racing',neet:'NEET Racing',cat:'CAT Racing',law:'Law Racing',upsc:'UPSC (GS) Racing',csat:'UPSC (CSAT) Racing',geo:'GEO Racing',hstry:'HSTRY Racing'};
+const MIN=3;               /* answers needed before a topic is judged */
+const pct=(r,w)=>r+w?Math.round(r/(r+w)*100):0;
+const plural=(n,w)=>n+' '+w+(n===1?'':'s');
+const clock=ms=>{const s=Math.round(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const addDays=(d,n)=>new Date(Date.parse(d+'T00:00:00Z')+n*864e5).toISOString().slice(0,10);
+const nice=d=>new Date(d+'T00:00:00Z').toLocaleDateString('en-IN',{day:'numeric',month:'short',timeZone:'UTC'});
+
+const row=(label,sub,[r,w,s])=>`<li><span>${esc(label)}${sub?` <small>${esc(sub)}</small>`:''}</span><em>${r+w?`${pct(r,w)}% · ${r} of ${r+w} right`:plural(s,'skip')+', none answered'}</em><div><i style="width:${pct(r,w)}%"></i></div></li>`;
+const weakest=(a,b)=>pct(a.n[0],a.n[1])-pct(b.n[0],b.n[1])||b.n[1]-a.n[1];
+
+function streak(daily){
+  let d=Player.today(),n=0;
+  if(!(daily[d]&&daily[d].done))d=addDays(d,-1);
+  while(daily[d]&&daily[d].done){n++;d=addDays(d,-1)}
+  return n;
+}
+function best(k,g){
+  if(k==='iq'&&g.iq)return 'Best fun IQ '+g.iq;
+  if(!g.races)return 'No finished race yet';
+  return g.time?'Fastest 100 m in '+clock(g.time):'Best '+g.best+' m';
+}
+function gameCard(k,g){
+  const topics=Object.entries(g.topics).map(([t,n])=>({t,n}));
+  const sum=topics.reduce((a,x)=>a.map((v,i)=>v+x.n[i]),[0,0,0]);
+  /* Topics read "Physics · Optics". Maths puts the class second, "Integers · Class 7", so group on that. */
+  const groups={};
+  topics.forEach(x=>{const p=x.t.split(' · ');if(p.length<2)return;const s=k==='maths'?p[1]:p[0];(groups[s]=groups[s]||[0,0,0]).forEach((v,i,a)=>a[i]=v+x.n[i])});
+  const gs=Object.entries(groups).sort((a,b)=>a[0].localeCompare(b[0],undefined,{numeric:true}));
+  const line=[best(k,g),plural(g.races,'race'),plural(g.wins,'win'),sum[0]+sum[1]?pct(sum[0],sum[1])+'% right':''].filter(Boolean).join(' · ');
+  return `<details class="card"><summary><img src="../${k}-racing/icon-192.png" alt="" width="48" height="48"><span><b>${GAMES[k]}</b><span class="muted">${line}</span></span></summary><div class="in">
+    ${gs.length>1?`<div><h3>${k==='maths'?'By class':'By subject'}</h3><ul class="acc">${gs.map(([s,n])=>row(s,'',n)).join('')}</ul></div>`:''}
+    ${topics.length?`<div><h3>By topic, weakest first</h3><ul class="acc">${topics.sort((a,b)=>(a.n[0]+a.n[1]?0:1)-(b.n[0]+b.n[1]?0:1)||weakest(a,b)).map(x=>row(x.t,'',x.n)).join('')}</ul></div>`:''}
+    <div><a class="btn" href="../${k}-racing/">Play ${GAMES[k]}</a></div></div></details>`;
+}
+function render(){
+  const T=Player.total(),keys=Object.keys(GAMES).filter(k=>T.games[k]);
+  let races=0,wins=0,R=0,W=0;const all=[];
+  keys.forEach(k=>{const g=T.games[k];races+=g.races;wins+=g.wins;for(const t in g.topics){const n=g.topics[t];R+=n[0];W+=n[1];all.push({k,t,n})}});
+  const acc=Player.account();$('title').textContent=acc?acc.name:'My progress';
+  const st=streak(T.daily),rest=Object.keys(GAMES).filter(k=>!T.games[k]);
+  const list=(title,ks)=>ks.length?`<section class="card"><h2>${title}</h2><div class="more">${ks.map(k=>`<a href="../${k}-racing/">${GAMES[k]}</a>`).join('')}</div></section>`:'';
+  if(!keys.length&&!Object.keys(T.daily).length){
+    $('body').innerHTML=`<section class="card"><h2>Nothing here yet</h2><p class="muted">Play a race and your best score, accuracy and weak topics will show up here.</p></section>`+list('Pick a game',rest);return;
+  }
+  const tile=(v,l)=>`<div class="card tile"><b>${v}</b><span class="muted">${l}</span></div>`;
+  let h=`<section class="tiles" aria-label="Totals">${tile(races,races===1?'race finished':'races finished')}${tile(wins,wins===1?'win':'wins')}${tile(R+W?pct(R,W)+'%':'–','answers right')}${st?tile('🔥 '+st,'day streak'):tile(R+W,'questions answered')}</section>`;
+
+  const days=[...Array(14)].map((_,i)=>addDays(Player.today(),i-13)),max=Math.max(1,...days.map(d=>(T.days[d]||[0])[0]));
+  if(days.some(d=>T.days[d]))h+=`<section class="card"><h2>Last 14 days</h2><p class="muted">Questions you faced each day. Most in one day: ${max}.</p><div class="days">${days.map((d,i)=>{const[q,r]=T.days[d]||[0,0];return `<button type="button" class="day" aria-label="${nice(d)}: ${plural(q,'question')}, ${r} right"><span class="col"><i style="height:${q?Math.max(4,q/max*100):0}%"></i></span><small>${+d.slice(8)}</small><span class="tip"><b>${nice(d)}</b><br>${plural(q,'question')}, ${r} right</span></button>`}).join('')}</div></section>`;
+
+  const seen=all.filter(x=>x.n[0]+x.n[1]>=MIN),weak=seen.filter(x=>pct(x.n[0],x.n[1])<70).sort(weakest).slice(0,5),strong=seen.filter(x=>pct(x.n[0],x.n[1])>=80).sort((a,b)=>-weakest(a,b)||b.n[0]-a.n[0]).slice(0,5);
+  h+=`<section class="card"><h2>Practise these next</h2>${weak.length?`<p class="muted">Your weakest topics, from those you have answered at least ${MIN} times.</p><ul class="acc">${weak.map(x=>row(x.t,GAMES[x.k],x.n)).join('')}</ul>`:`<p class="muted">${seen.length?'No weak topics right now. Nice driving!':`Answer at least ${MIN} questions from a topic and your weak ones will show up here.`}</p>`}</section>`;
+  if(strong.length)h+=`<section class="card"><h2>Your strongest topics</h2><ul class="acc">${strong.map(x=>row(x.t,GAMES[x.k],x.n)).join('')}</ul></section>`;
+  if(keys.length)h+=`<section class="games"><h2>Your games</h2>${keys.sort((a,b)=>T.games[b].races-T.games[a].races).map(k=>gameCard(k,T.games[k])).join('')}</section>`;
+  const open=new Set([...document.querySelectorAll('details[open] summary b')].map(b=>b.textContent));
+  $('body').innerHTML=h+list('Not tried yet',rest);
+  document.querySelectorAll('details').forEach(d=>{if(open.has(d.querySelector('b').textContent))d.open=true});
+}
+
+/* ---------- account ---------- */
+function panel(id){for(const p of['guest','namer','signed','delAsk'])$(p).classList.toggle('hide',p!==id);fail('')}
+function fail(m){$('acctErr').textContent=m;$('acctErr').classList.toggle('hide',!m)}
+function explain(e){
+  if(e.friendly)return e.message;
+  const c=e.code||'';
+  if(/popup-closed|cancelled-popup|user-cancelled/.test(c))return '';
+  if(/popup-blocked/.test(c))return 'Your browser blocked the Google window. Allow pop-ups for this site, or open it in Chrome or Safari, and try again.';
+  if(/user-mismatch/.test(c))return 'That is a different Google account. Choose the one you signed in with.';
+  return 'That did not work. Check your internet and try again.';
+}
+async function run(btn,f){btn.disabled=true;fail('');try{await f()}catch(e){console.warn(e);fail(explain(e))}btn.disabled=false}
+let last={synced:false};
+const askName=()=>{panel('namer');$('nameIn2').value=(Player.account()||{}).name||'';$('nameIn2').focus()};
+const signedIn=p=>{panel('signed');$('syncNote').textContent=!p?'Updating…':p.synced?'✅ Saved to your account':'Not synced yet. Your progress is safe on this device and will sync next time.';render()};
+$('inBtn').onclick=e=>run(e.currentTarget,async()=>{const p=last=await Player.signIn();gaTrack('login',{method:'google'});p.name?signedIn(p):askName()});
+$('nameForm').onsubmit=e=>{e.preventDefault();run(e.target.querySelector('button'),async()=>{signedIn(last=await Player.setName($('nameIn2').value.trim()))})};
+$('renBtn').onclick=askName;
+$('outBtn').onclick=e=>run(e.currentTarget,async()=>{await Player.signOut();panel('guest');render()});
+$('delBtn').onclick=()=>panel('delAsk');$('delNo').onclick=()=>signedIn(last);
+$('delYes').onclick=e=>run(e.currentTarget,async()=>{await Player.deleteAccount();panel('guest');render()});
+
+render();
+if(Player.enabled){
+  $('acct').classList.remove('hide');
+  if(Player.account())signedIn();else panel('guest');
+  /* Load the login code now, so the Google window opens straight from the tap and is not blocked */
+  $('inBtn').disabled=true;
+  Player.resume().then(p=>{$('inBtn').disabled=false;if(!p)panel('guest');else if(p.name)signedIn(last=p);else askName();render()})
+    .catch(e=>{console.warn(e);$('inBtn').disabled=false;if(Player.account())signedIn(last)});
+}
+</script>
+</body>
+</html>

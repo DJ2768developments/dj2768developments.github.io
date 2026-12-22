@@ -31,3 +31,10 @@ Reports arrive in Google Analytics as the event `report_question`. The event's p
 One race a day, the same 10 questions for everyone, changing at midnight India time. Each weekday has a theme (`THEMES` in `daily/index.html`).
 Questions are in `daily/q/`, one file per week. There are 12 weeks, and then they start again from the first.
 `node daily/build.mjs` picks questions from the games' banks for any week file that is missing, and copies the games' explanations into all of them. Run it again after adding explanations.
+
+## Player progress and login
+
+- `player.js` is shared by every page. It saves races, answers and topics on the device, and syncs them once a player signs in.
+- `progress/` is the My progress page and the only place where players sign in, pick a unique name, sign out or delete their account.
+- Login needs a Firebase project (Google sign-in and Firestore). Set `FIREBASE` in `player.js` to its web config, and publish `firestore.rules` in the Firebase console whenever that file changes. While `FIREBASE` is `null`, login stays hidden.
+- A new game needs three calls: `Player.answers(review)` in `stopAll` and on `pagehide`, and `Player.race({win,d,fin})` in `checkEnd`. Add its name to `GAMES` in `progress/index.html`.
