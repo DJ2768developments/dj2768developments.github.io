@@ -37,5 +37,5 @@ Questions are in `daily/q/`, one file per week. There are 12 weeks, and then the
 
 - `player.js` is shared by every page. It saves races, answers and topics on the device, and syncs them once a player signs in.
 - `progress/` is the My progress page and the only place where players sign in, pick a unique name, sign out or delete their account.
-- Login needs a Firebase project (Google sign-in and Firestore). Set `FIREBASE` in `player.js` to its web config, and publish `firestore.rules` in the Firebase console whenever that file changes. While `FIREBASE` is `null`, login stays hidden.
+- Login uses the Firebase project `mind-racing-games-41f17` (Google sign-in and Firestore), set as `FIREBASE` in `player.js`. Publish `firestore.rules` in the Firebase console whenever that file changes. Setting `FIREBASE` to `null` hides login.
 - A new game needs three calls: `Player.answers(review)` in `stopAll` and on `pagehide`, and `Player.race({win,d,fin})` in `checkEnd`. Add its name to `GAMES` in `progress/index.html`.

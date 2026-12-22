@@ -1,13 +1,13 @@
 /* Player progress and login, shared by every page of the site.
    Progress is always saved on the device first, so guests can play and nothing waits for the network.
-   Once FIREBASE is filled in, players can sign in on /progress/ and the same data syncs to their account.
+   Players can sign in on /progress/ and the same data syncs to their account.
 
    Each device keeps its own totals and only ever writes its own copy to the account. The player's
    progress is the sum of all their devices, so two devices can never overwrite or double count each other. */
 (()=>{
-/* Paste the Firebase web config here to turn login on. These values are public identifiers, not secrets;
+/* The site's Firebase project. Set to null to turn login off. These values are public identifiers, not secrets;
    what protects the data is firestore.rules, which must be published in the Firebase console. */
-const FIREBASE=null;
+const FIREBASE={apiKey:'AIzaSyBHQoEm9CNj8a1j_zOMn-F_JaXyMtVDj_g',authDomain:'mind-racing-games-41f17.firebaseapp.com',projectId:'mind-racing-games-41f17',appId:'1:565557132394:web:39f919b4612e30935b1e13'};
 const SDK='https://www.gstatic.com/firebasejs/13.5.1/firebase-';
 
 const GAME=(location.pathname.match(/\/([a-z]+)-racing\//)||[])[1]||'';
