@@ -18,3 +18,9 @@ Live at https://dj2768developments.github.io
 Every game has one fixed background music track (players can only turn it on or off), and no two games share a track.
 All four tracks are now in use (their settings are in commit 141d002, `TRACKS` in either game).
 Set it with `DEFAULT_TRACK` and give each game its own `MUSIC_KEY` for saving the on/off choice.
+
+## Explanations and reports
+
+Each game has an `explain.js` with one short explanation per question, shown under the answer in "Review answers". `shared/review.js` draws it, along with the small Report button.
+The key for an explanation is `explainKey(question, right answer)`, so if you reword a question or its right answer, give the explanation its new key (run `explainKey` in the browser console on any game page).
+Reports arrive in Google Analytics as the event `report_question`. The event's page title starts with "REPORT" and holds the game, the reason, the question and the answer.

@@ -248,6 +248,8 @@ function gaTrack(n,p){try{gtag('event',n,Object.assign({game_name:'neet'},p||{})
 </div></div>
 
 <script src="mqtt.min.js"></script>
+<script src="explain.js" defer></script>
+<script src="../shared/review.js" defer></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -1234,7 +1236,7 @@ function showReview(){
   const c={right:0,wrong:0,pass:0,time:0};review.forEach(r=>c[r.res]++);
   $('revSum').innerHTML=`<span>✅ ${c.right} right</span><span>❌ ${c.wrong} wrong</span><span>⏭ ${c.pass} passed</span><span>⏱ ${c.time} timed out</span>`;
   const lab={right:'✅ Right',wrong:'❌ Wrong',pass:'⏭ Passed',time:'⏱ Time ran out'};
-  $('revList').innerHTML=review.length?review.map(r=>`<li class="${r.res}"><div class="rm">Q${r.n} · ${esc(r.lvl)} · ${esc(r.topic)} · ${lab[r.res]}</div><div class="rq">${esc(r.q)}</div><div class="ra">${r.res==='wrong'?'Your answer: <b>'+esc(r.pick)+'</b><br>':''}Correct answer: <b>${esc(r.a)}</b></div></li>`).join(''):'<li>You did not answer any questions this race.</li>';
+  $('revList').innerHTML=review.length?review.map((r,i)=>`<li class="${r.res}"><div class="rm">Q${r.n} · ${esc(r.lvl)} · ${esc(r.topic)} · ${lab[r.res]}</div><div class="rq">${esc(r.q)}</div><div class="ra">${r.res==='wrong'?'Your answer: <b>'+esc(r.pick)+'</b><br>':''}Correct answer: <b>${esc(r.a)}</b></div>${window.revExtra?revExtra(r,i):''}</li>`).join(''):'<li>You did not answer any questions this race.</li>';
   $('revOv').classList.remove('hide');$('revOv').querySelector('.revCard').scrollTop=0;
 }
 document.querySelectorAll('.revBtn').forEach(b=>b.onclick=showReview);
