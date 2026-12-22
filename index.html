@@ -26,7 +26,7 @@
   h1{font-size:clamp(2.3rem,8vw,3.8rem);line-height:1.05;margin:0 0 12px;font-weight:900;letter-spacing:-.02em}
   h1 em{font-style:normal;background:linear-gradient(90deg,#ffd23f,#ff8fab 55%,#b197fc);-webkit-background-clip:text;background-clip:text;color:transparent}
   p.sub{color:var(--muted);margin:0 auto;font-size:1.1rem;max-width:30ch;line-height:1.45}
-  .prog{display:inline-flex;align-items:center;min-height:44px;margin-top:18px;padding:8px 18px;border-radius:99px;background:#fff;color:#14122a;font-weight:800;text-decoration:none}
+  .prog{display:inline-flex;align-items:center;min-height:44px;margin:18px 3px 0;padding:8px 18px;border-radius:99px;background:#fff;color:#14122a;font-weight:800;text-decoration:none}
   main{width:100%;max-width:760px}
   .group{margin-top:34px}
   .group h2{display:flex;align-items:center;gap:10px;font-size:.8rem;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);margin:0 0 12px;font-weight:800}
@@ -76,6 +76,7 @@ function gaTrack(n,p){try{gtag('event',n,Object.assign({game_name:'home'},p||{})
     <h1>Mind-Racing <em>Games</em></h1>
     <p class="sub">Answer questions to make your car go. Race friends or the computer.</p>
     <a class="prog" href="progress/" id="progLink">📈 My progress</a>
+    <a class="prog" href="leaderboard/">🏆 Leaderboard</a>
   </header>
   <main>
   <a class="daily" id="daily" href="daily/"><i id="dIcon" aria-hidden="true">🎁</i><span><b id="dName">Daily Race</b><small id="dText">Today's race: 10 questions, the same for everyone.</small></span><em id="dGo">Play</em></a>

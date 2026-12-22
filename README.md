@@ -42,10 +42,18 @@ Questions are in `daily/q/`, one file per week. There are 12 weeks, and then the
 - `player.js` is shared by every page. It saves races, answers and topics on the device, and syncs them once a player signs in.
 - `progress/` is the My progress page and the only place where players sign in, pick a unique name, sign out or delete their account.
 - Login uses the Firebase project `mind-racing-games-41f17` (Google sign-in and Firestore), set as `FIREBASE` in `player.js`. Publish `firestore.rules` in the Firebase console whenever that file changes. Setting `FIREBASE` to `null` hides login.
-- A new game needs three calls: `Player.answers(review)` in `stopAll` and on `pagehide`, and `Player.race({win,d,fin})` in `checkEnd`. Add its name to `GAMES` in `progress/index.html`.
+- A new game needs three calls: `Player.answers(review)` in `stopAll` and on `pagehide`, and `Player.race({win,d,fin,t})` in `checkEnd`. Add its name to `GAMES` in `progress/index.html`.
 
 ## Being found and shared
 
 - `sitemap.xml` lists every public page for Google, and `robots.txt` points to it. Add a line for each new page.
 - Each game page has its own title, description, preview tags (`og:`) and a short "about" card at the end of its home section. Copy these from another game when you add one.
 - `share.jpg` in each game's folder is its WhatsApp preview picture. `node tools/share-cards.mjs <game>` draws it.
+
+## Leaderboards
+
+- `leaderboard/` shows two boards: today's Daily Race (most right answers, then faster) and each game's best single race of the week (metres, then accuracy, then time). Days and weeks follow India time, and weeks start on Monday.
+- Players appear only after pressing "Join the leaderboard". That sets `board: true` on their `users` document, and leaving deletes their entries.
+- Each player has one entry per board, `/boards/{game}/scores/{uid}`, which is replaced each day or week. The scoring is in `player.js` and is checked again in `firestore.rules`, so change both together.
+- Scores are worked out in the player's browser. The rules refuse impossible results, but a skilled cheater can still send a believable fake one. To remove an entry, delete it in the Firebase console under Firestore > `boards` > the game > `scores`. To stop a name being used, add it to the word list in `player.js` and `firestore.rules`.
+- A new game also needs its name in `BOARDS` in `player.js`, `GAMES` in `leaderboard/index.html` and the list in `firestore.rules`.

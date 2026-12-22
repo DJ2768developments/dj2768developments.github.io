@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leaderboard · Mind-Racing Games</title>
+<meta name="description" content="Today's top players in the Daily Race and this week's best races in every Mind-Racing game, from JEE and NEET to maths and IQ.">
+<link rel="canonical" href="https://dj2768developments.github.io/leaderboard/">
+<meta property="og:title" content="Mind-Racing Leaderboard 🏆">
+<meta property="og:description" content="See today's top players and this week's best races. Can you get on it?">
+<meta property="og:image" content="https://dj2768developments.github.io/daily/share.jpg">
+<meta property="og:url" content="https://dj2768developments.github.io/leaderboard/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../maths-racing/icon.svg">
+<style>
+  *{box-sizing:border-box;min-width:0}
+  :root{color-scheme:dark;--bg:#14122a;--ink:#fff;--muted:rgba(255,255,255,.72);--line:rgba(255,255,255,.12);--card:rgba(255,255,255,.06);--bar:#ffd23f}
+  body{margin:0;min-height:100vh;font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:radial-gradient(1200px 600px at 50% -200px,#3a2f7a 0%,transparent 70%),var(--bg)}
+  .flag{height:10px;background:repeating-conic-gradient(#fff 0 25%,#14122a 0 50%) 0 0/20px 20px;opacity:.85}
+  main{max-width:620px;margin:0 auto;padding:20px 18px 40px;display:grid;gap:16px}
+  .hide{display:none!important}
+  a{color:inherit}
+  .back{justify-self:start;font-weight:700;text-decoration:none;color:var(--muted);padding:8px 0}
+  h1{font-size:clamp(2rem,7vw,3rem);line-height:1.05;margin:0;font-weight:900;letter-spacing:-.02em}
+  h2{font-size:1.2rem;margin:0 0 4px}
+  p{margin:0}
+  .muted{color:var(--muted);font-size:.92rem}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 18px;border-radius:13px;border:0;font:inherit;font-weight:800;cursor:pointer;background:#fff;color:#14122a;text-decoration:none}
+  .btn:disabled{opacity:.5;cursor:default}
+  .link{background:none;border:0;color:var(--muted);font:inherit;font-size:.92rem;text-decoration:underline;cursor:pointer;padding:8px 0}
+  :focus-visible{outline:3px solid var(--bar);outline-offset:2px}
+  .err{color:#ffb3b8;font-weight:700}
+  .tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:6px;border-radius:16px;background:rgba(0,0,0,.28)}
+  .tabs button,.chips button{min-height:44px;border:0;border-radius:11px;background:transparent;color:var(--ink);font:inherit;font-weight:800;cursor:pointer}
+  .tabs [aria-pressed=true]{background:var(--bar);color:#14122a}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chips button{padding:8px 14px;border-radius:99px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);font-size:.92rem}
+  .chips [aria-pressed=true]{background:#fff;color:#14122a;box-shadow:none}
+  .board{padding:18px 10px 10px}
+  .board>div:first-child{padding:0 8px 10px}
+  ol{list-style:none;margin:0;padding:0}
+  .r{display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center;min-height:54px;padding:6px 10px;border-radius:12px}
+  .r+.r{border-top:1px solid var(--line)}
+  .r .pos{text-align:center;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums}
+  .r .pos.medal{font-size:1.6rem;line-height:1}
+  .r .nm{font-weight:800;overflow-wrap:anywhere}
+  .r .sc{text-align:right;line-height:1.25;font-variant-numeric:tabular-nums}
+  .r .sc b{display:block}
+  .r .sc span{color:var(--muted);font-size:.85rem}
+  .r.me{background:var(--bar);color:#14122a;border-color:transparent}
+  .r.me .pos,.r.me .sc span{color:#14122a}
+  .r.gap{margin-top:14px}
+  .none{padding:22px 10px 26px;text-align:center;display:grid;gap:4px;justify-items:center}
+  .none i{font-style:normal;font-size:2.6rem;line-height:1.2}
+  .rowx{display:flex;gap:10px 18px;flex-wrap:wrap;align-items:center}
+  .you{display:grid;gap:12px}
+  footer{text-align:center;color:var(--muted);font-size:.85rem;padding-bottom:28px}
+  @media (max-width:360px){.r{grid-template-columns:36px 1fr auto;gap:6px}}
+</style>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QYGLG8908R"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-QYGLG8908R',{game_name:'leaderboard'});
+function gaTrack(n,p){try{gtag('event',n,Object.assign({game_name:'leaderboard'},p||{}))}catch(e){}}</script>
+</head>
+<body>
+<div class="flag" aria-hidden="true"></div>
+<main>
+  <a class="back" href="../">‹ All games</a>
+  <h1>🏆 Leaderboard</h1>
+  <div class="tabs" role="group" aria-label="Choose a leaderboard"><button type="button" id="tDay">Today</button><button type="button" id="tWeek">This week</button></div>
+  <div class="chips hide" id="chips" role="group" aria-label="Choose a game"></div>
+
+  <section class="card board" aria-live="polite">
+    <div><h2 id="bTitle"></h2><p class="muted" id="bRule"></p></div>
+    <div id="list"></div>
+  </section>
+  <a class="btn" id="play"></a>
+
+  <section class="card you" id="you"></section>
+</main>
+<footer>Made by DJ · <a href="../privacy/">Privacy</a></footer>
+<script src="../player.js?v=2"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const GAMES={iq:['IQ','IQ Racing'],maths:['Maths','Maths Racing'],jee:['JEE','JEE Racing'],neet:['NEET','NEET Racing'],cat:['CAT','CAT Racing'],law:['Law','Law Racing'],upsc:['UPSC GS','UPSC (GS) Racing'],csat:['CSAT','UPSC (CSAT) Racing'],geo:['GEO','GEO Racing'],hstry:['HSTRY','HSTRY Racing']};
+const clock=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+
+/* Open on the game from the link, or else the one this player plays most */
+const asked=new URLSearchParams(location.search).get('game');
+const played=Object.entries(Player.total().games).filter(([g])=>GAMES[g]).sort((a,b)=>b[1].races-a[1].races)[0];
+let game=GAMES[asked]?asked:played?played[0]:'iq',now=GAMES[asked]?game:'daily';
+
+$('chips').innerHTML=Object.entries(GAMES).map(([g,n])=>`<button type="button" data-g="${g}">${n[0]}</button>`).join('');
+$('chips').onclick=e=>{const g=e.target.dataset.g;if(g)show(game=g)};
+$('tDay').onclick=()=>show('daily');
+$('tWeek').onclick=()=>show(game);
+
+function row(x,mine,gap){
+  const medal=['🥇','🥈','🥉'][x.rank-1],day=now==='daily';
+  return `<li class="r${mine?' me':''}${gap?' gap':''}"><span class="pos${medal?' medal':''}">${medal?`<span role="img" aria-label="${x.rank}">${medal}</span>`:x.rank}</span><span class="nm">${esc(x.n)}${mine?' (you)':''}</span><span class="sc"><b>${day?x.r+' of 10':x.d+' m'}</b><span>${day?clock(x.t):x.a+'% right · '+clock(x.t)}</span></span></li>`;
+}
+async function show(g){
+  now=g;
+  const day=g==='daily',name=day?'Daily Race':GAMES[g][1];
+  history.replaceState(null,'',day?'./':'?game='+g);
+  $('tDay').setAttribute('aria-pressed',day);$('tWeek').setAttribute('aria-pressed',!day);
+  $('chips').classList.toggle('hide',day);
+  for(const b of $('chips').children)b.setAttribute('aria-pressed',b.dataset.g===g);
+  $('bTitle').textContent=day?"Today's Daily Race":name+' this week';
+  $('bRule').textContent=day?'Most right answers wins. In a tie, the faster player is ahead. Starts fresh at midnight.':'Your best race counts: metres first, then accuracy, then time. Starts fresh every Monday.';
+  $('play').href=day?'../daily/':`../${g}-racing/`;$('play').textContent='Play '+name;
+  $('list').innerHTML='<p class="none muted">Loading…</p>';
+  you(null);
+  let b;
+  try{b=await Player.board(g)}
+  catch(e){
+    console.warn(e);if(now!==g)return;
+    $('list').innerHTML=e.code==='permission-denied'?'<div class="none"><i aria-hidden="true">🚧</i><b>Opening soon</b><p class="muted">The leaderboard is almost ready. Please come back later.</p></div>'
+      :'<div class="none"><p class="muted">The leaderboard did not load. Check your internet and try again.</p><button class="btn" id="again" type="button">Try again</button></div>';
+    if($('again'))$('again').onclick=()=>show(g);
+    if(e.code==='permission-denied')$('you').classList.add('hide');
+    return;
+  }
+  if(now!==g)return;
+  const id=b.me&&b.me.id;
+  $('list').innerHTML=b.top.length?`<ol>${b.top.map(x=>row(x,x.id===id)).join('')}${b.me&&!b.top.some(x=>x.id===id)?row(b.me,true,true):''}</ol>`
+    :`<div class="none"><i aria-hidden="true">🏁</i><b>Nobody is here yet ${day?'today':'this week'}</b><p class="muted">Be the first one on the board.</p></div>`;
+  you(b);
+}
+
+/* The card at the bottom: sign in, join, or leave */
+function you(b){
+  const a=Player.account(),box=$('you');
+  box.classList.toggle('hide',!Player.enabled);
+  const what=`Everyone will see your player name, your best race this week in each game and your Daily Race result. Your email and Google name stay private.`;
+  if(!a)box.innerHTML=`<div><h2>Want your name here?</h2><p class="muted">Sign in with Google and pick a player name, then join. ${what} <a href="../privacy/">Privacy</a></p></div><div class="rowx"><a class="btn" href="../progress/">Sign in to join</a></div>`;
+  else if(!a.board)box.innerHTML=`<div><h2>Want your name here, ${esc(a.name)}?</h2><p class="muted">${what} You can leave any time. <a href="../privacy/">Privacy</a></p></div><div class="rowx"><button class="btn" id="join" type="button">Join the leaderboard</button></div>`;
+  else box.innerHTML=`<p>You are on the leaderboard as <b>${esc(a.name)}</b>.${b&&!b.me?(now==='daily'?" Finish today's Daily Race to get on this board.":' Finish a race this week to get on this board.'):''}</p><div class="rowx"><a class="link" href="../progress/">My progress</a><button class="link" id="leave" type="button">Leave the leaderboard</button></div>`;
+  box.insertAdjacentHTML('beforeend','<p class="err hide" role="alert"></p>');
+  const act=(id,f)=>{const el=$(id);if(el)el.onclick=async()=>{
+    el.disabled=true;
+    try{await f();show(now)}
+    catch(e){console.warn(e);const m=box.querySelector('.err');if(m){m.textContent=e.friendly?e.message:'That did not work. Check your internet and try again.';m.classList.remove('hide')}el.disabled=false}
+  }};
+  act('join',async()=>{await Player.joinBoard();gaTrack('leaderboard_join')});
+  act('leave',()=>Player.leaveBoard());
+}
+show(now);
+}
+</script>
+</body>
+</html>

@@ -91,8 +91,12 @@ function gaTrack(n,p){try{gtag('event',n,Object.assign({game_name:'progress'},p|
       <button class="link" id="outBtn" type="button">Sign out</button>
       <button class="link" id="delBtn" type="button">Delete my account</button>
     </div>
+    <div id="lb" class="acct hide">
+      <div><h2>🏆 Leaderboard</h2><p class="muted" id="lbText"></p></div>
+      <div class="rowx"><button class="btn" id="lbJoin" type="button">Join the leaderboard</button><a class="btn" id="lbSee" href="../leaderboard/">See the leaderboard</a><button class="link" id="lbLeave" type="button">Leave</button></div>
+    </div>
     <div id="delAsk" class="acct hide">
-      <p>This deletes your player name and all your progress for good.</p>
+      <p>This deletes your player name and all your progress for good, and takes you off the leaderboard.</p>
       <div class="rowx"><button class="btn" id="delYes" type="button">Delete everything</button><button class="btn line" id="delNo" type="button">Keep my account</button></div>
     </div>
     <p class="err hide" id="acctErr" role="alert"></p>
@@ -101,7 +105,7 @@ function gaTrack(n,p){try{gtag('event',n,Object.assign({game_name:'progress'},p|
   <div id="body" style="display:grid;gap:16px"></div>
 </main>
 <footer>Made by DJ · <a href="../privacy/">Privacy</a></footer>
-<script src="../player.js"></script>
+<script src="../player.js?v=2"></script>
 <script>
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -166,20 +170,28 @@ function render(){
 }
 
 /* ---------- account ---------- */
-function panel(id){for(const p of['guest','namer','signed','delAsk'])$(p).classList.toggle('hide',p!==id);fail('')}
+function panel(id){for(const p of['guest','namer','signed','delAsk'])$(p).classList.toggle('hide',p!==id);$('lb').classList.toggle('hide',id!=='signed');fail('')}
 function fail(m){$('acctErr').textContent=m;$('acctErr').classList.toggle('hide',!m)}
 function explain(e){
   if(e.friendly)return e.message;
   const c=e.code||'';
   if(/popup-closed|cancelled-popup|user-cancelled/.test(c))return '';
   if(/popup-blocked/.test(c))return 'Your browser blocked the Google window. Allow pop-ups for this site, or open it in Chrome or Safari, and try again.';
+  if(/permission-denied/.test(c))return 'The leaderboard is not open yet. Please try again later.';
   if(/user-mismatch/.test(c))return 'That is a different Google account. Choose the one you signed in with.';
   return 'That did not work. Check your internet and try again.';
 }
 async function run(btn,f){btn.disabled=true;fail('');try{await f()}catch(e){console.warn(e);fail(explain(e))}btn.disabled=false}
 let last={synced:false};
 const askName=()=>{panel('namer');$('nameIn2').value=(Player.account()||{}).name||'';$('nameIn2').focus()};
-const signedIn=p=>{panel('signed');$('syncNote').textContent=!p?'Updating…':p.synced?'✅ Saved to your account':'Not synced yet. Your progress is safe on this device and will sync next time.';render()};
+const signedIn=p=>{panel('signed');$('syncNote').textContent=!p?'Updating…':p.synced?'✅ Saved to your account':'Not synced yet. Your progress is safe on this device and will sync next time.';paintBoard();render()};
+function paintBoard(){
+  const a=Player.account()||{};
+  $('lbText').textContent=a.board?`You are on it as ${a.name}. Everyone can see your best race this week in each game and today's Daily Race result.`:'See how you rank. If you join, everyone can see your player name, your best race this week in each game and your Daily Race result. Your email and Google name stay private, and you can leave any time.';
+  $('lbJoin').classList.toggle('hide',!!a.board);$('lbSee').classList.toggle('hide',!a.board);$('lbLeave').classList.toggle('hide',!a.board);
+}
+$('lbJoin').onclick=e=>run(e.currentTarget,async()=>{await Player.joinBoard();gaTrack('leaderboard_join');paintBoard()});
+$('lbLeave').onclick=e=>run(e.currentTarget,async()=>{await Player.leaveBoard();paintBoard()});
 $('inBtn').onclick=e=>run(e.currentTarget,async()=>{const p=last=await Player.signIn();gaTrack('login',{method:'google'});p.name?signedIn(p):askName()});
 $('nameForm').onsubmit=e=>{e.preventDefault();run(e.target.querySelector('button'),async()=>{signedIn(last=await Player.setName($('nameIn2').value.trim()))})};
 $('renBtn').onclick=askName;

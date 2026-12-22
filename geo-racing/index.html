@@ -1583,7 +1583,7 @@ function checkEnd(){
   ended=true;stopAll();
   const order=[...ps].sort((a,b)=>(a.fin??1e12)-(b.fin??1e12)||b.d-a.d||(a.t||1e12)-(b.t||1e12));
   const w=order[0];
-  if(window.Player&&(me.rid===curRace||mode==='bots'))Player.race({win:!!w.me,d:me.d,fin:me.fin});
+  if(window.Player&&(me.rid===curRace||mode==='bots'))Player.race({win:!!w.me,d:me.d,fin:me.fin,t:me.t});
   if(me.rid===curRace||mode==='bots')gaTrack('race_finish',{race_mode:mode==='bots'?'practice':'multiplayer',difficulty:mode==='bots'?botLvl:'none',result:w.me?'win':'lose',position:order.findIndex(p=>p.me)+1,racers:order.length});
   $('resTitle').textContent=w.me?'You win!':w.n+' wins!';
   if(me.rid===curRace||mode==='bots')setTimeout(()=>SND.sfx(w.me?'win':'finish'),900);

@@ -26,7 +26,9 @@ const write=s=>{s.dirty=true;save('mrg-progress',s)};
 const gameOf=(s,g)=>s.games[g]=s.games[g]||{races:0,wins:0,best:0,topics:{}};
 
 /* Count the answers of a race. Safe to call many times with the same list: each answer counts once. */
+let lastRace=[]; /* the answers of the race being played, for the leaderboard */
 function answers(list){
+  lastRace=list;
   const todo=list.filter(r=>r.res&&!r.saved);if(!GAME||!todo.length)return;
   const s=read(),g=gameOf(s,GAME),d=s.days[today()]=s.days[today()]||[0,0];
   for(const r of todo){
@@ -45,7 +47,7 @@ function race(r){
   g.best=Math.max(g.best,r.d||0);
   if(r.fin!=null)g.time=Math.min(g.time||Infinity,r.fin);
   if(r.iq)g.iq=Math.max(g.iq||0,r.iq);
-  write(s);queueSync();
+  write(s);queueSync();boardRace(r);
 }
 
 /* ---------- the daily challenge keeps its own list of days; carry it along ---------- */
@@ -91,13 +93,13 @@ function putName(n){
 }
 /* Forget everything about the player on this device, so the next person starts clean */
 function clearDevice(){
-  for(const k of['mrg-account','mrg-cloud','mrg-progress','mrg-daily',...NAME_KEYS])try{localStorage.removeItem(k)}catch(e){}
+  for(const k of['mrg-account','mrg-cloud','mrg-progress','mrg-daily','mrg-board','mrg-seen',...NAME_KEYS])try{localStorage.removeItem(k)}catch(e){}
 }
 async function sync(){
   const{F,auth,db}=await firebase(),u=auth.currentUser;
   if(!u){try{localStorage.removeItem('mrg-account')}catch(e){}return}
   let s=read();
-  if(s.owner&&s.owner!==u.uid){s=fresh();try{localStorage.removeItem('mrg-daily')}catch(e){}}
+  if(s.owner&&s.owner!==u.uid){s=fresh();for(const k of['mrg-daily','mrg-board'])try{localStorage.removeItem(k)}catch(e){}}
   s.owner=u.uid;takeDaily(s);save('mrg-progress',s);
   const ref=F.doc(db,'progress',u.uid);
   if(s.dirty){
@@ -127,7 +129,7 @@ async function signIn(){
 async function finishSignIn(F,db,u){
   const d=await F.getDoc(F.doc(db,'users',u.uid)),name=d.exists()?d.data().name:'';
   let synced=false;
-  if(name){save('mrg-account',{uid:u.uid,name});putName(name);synced=await trySync()}
+  if(name){save('mrg-account',{uid:u.uid,name,board:d.data().board===true});putName(name);synced=await trySync();postBoards()}
   return{name,synced};
 }
 /* Someone who signed in but left before choosing a name */
@@ -144,33 +146,179 @@ async function setName(name){
     const t=await F.getDoc(F.doc(db,'names',key));
     if(t.exists())throw Object.assign(new Error('That name is taken. Try another one.'),{friendly:true});
   }
+  if(BLOCKED.test(key))throw Object.assign(new Error('Please choose a different name.'),{friendly:true});
+  /* On the leaderboard, the player's entries take the new name in the same step */
+  const board=old.exists()&&old.data().board===true,rows=board?await myRows(F,db,uid):[];
   const b=F.writeBatch(db);
-  b.set(me,{name,key});
+  b.set(me,{name,key,...(board?{board}:{})});
+  for(const r of rows)b.update(r.ref,{n:name});
   if(key!==oldKey){b.set(F.doc(db,'names',key),{uid});if(oldKey)b.delete(F.doc(db,'names',oldKey))}
   try{await b.commit()}
   catch(e){if(e.code==='permission-denied')throw Object.assign(new Error('That name was just taken. Try another one.'),{friendly:true});throw e}
-  save('mrg-account',{uid,name});putName(name);
+  save('mrg-account',{uid,name,board});putName(name);forgetSeen();
   return{name,synced:await trySync()};
 }
 /* Throws if the latest progress could not be saved to the account first */
 async function signOut(){
   const{U,auth}=await firebase();
-  if(account())await syncNow();
+  if(account()){await postBoards();await syncNow()}
   await U.signOut(auth);clearDevice();
 }
 async function deleteAccount(){
   const{U,F,auth,db}=await firebase();
   /* Google asks for a fresh sign-in before an account can be deleted. Do it first, so nothing is half deleted. */
   await U.reauthenticateWithPopup(auth.currentUser,new U.GoogleAuthProvider());
-  clearTimeout(timer);await running.catch(()=>{});
+  clearTimeout(timer);await running.catch(()=>{});await posting.catch(()=>{});
   const u=auth.currentUser,me=F.doc(db,'users',u.uid),d=await F.getDoc(me),b=F.writeBatch(db);
   b.delete(F.doc(db,'progress',u.uid));
-  if(d.exists()){b.delete(F.doc(db,'names',d.data().key));b.delete(me)}
+  if(d.exists()){
+    if(d.data().board)for(const g of BOARDS)b.delete(rowRef(F,db,g,u.uid));
+    b.delete(F.doc(db,'names',d.data().key));b.delete(me);
+  }
   await b.commit();await U.deleteUser(u);clearDevice();
 }
 
+/* ---------- leaderboards ----------
+   One entry per player on each board: /boards/{game or 'daily'}/scores/{uid}. A new day or week replaces the old entry,
+   so nothing piles up. Only players who press "Join the leaderboard" are listed, and firestore.rules checks that too.
+     n name, p day or week number, k sort key (higher is better), r right, w wrong, d metres, a accuracy %, t seconds
+   k starts with p, so "today" or "this week" is simply everything from p*unit upwards, with no index to set up.
+   The scoring below must match firestore.rules. */
+const BOARDS=['daily','iq','maths','jee','neet','cat','law','upsc','csat','geo','hstry'];
+/* Player names are public on the leaderboard. Keep this list the same as in firestore.rules. */
+const BLOCKED=/fuck|bitch|cunt|whore|slut|nigger|nigga|sexy|chutiy|madarchod|bhenchod|behenchod|bhosdi|gaandu/;
+const DAY=864e5,UNIT={daily:1e6,week:1e9};
+const indiaNow=()=>Date.now()+198e5;
+const dayNo=()=>Math.floor(indiaNow()/DAY);
+const weekNo=()=>Math.floor((indiaNow()/DAY-4)/7); /* weeks start on Monday */
+const period=g=>g==='daily'?dayNo():weekNo();
+const unit=g=>g==='daily'?UNIT.daily:UNIT.week;
+const rowRef=(F,db,g,uid)=>F.doc(db,'boards',g,'scores',uid);
+const myRows=async(F,db,uid)=>(await Promise.all(BOARDS.map(g=>F.getDoc(rowRef(F,db,g,uid))))).filter(x=>x.exists());
+
+function dailyRow(p,rec){
+  const r=[...rec.r].filter(x=>x==='1').length,t=Math.min(999,Math.max(1,Math.round(rec.t)));
+  return{p,r,t,k:p*UNIT.daily+r*1000+999-t};
+}
+function gameRow(p,d,r,w,ms){
+  const t=Math.min(9999,Math.max(1,Math.round(ms/1000))),a=Math.floor(100*r/(r+w));
+  return{p,d,r,w,a,t,k:p*UNIT.week+d*1e6+a*1e4+9999-t};
+}
+/* This device remembers its best result on each board, also for guests, so it counts if they join later.
+   mrg-board = {jee:{p,k,...,sent:1}}. sent means the server has it, or a better one. */
+const best=()=>load('mrg-board',{});
+function keep(g,row){
+  const b=best(),old=b[g];
+  if(!row.r||old&&old.k>=row.k||g==='daily'&&old&&old.p===row.p)return false;
+  b[g]=row;save('mrg-board',b);return true;
+}
+function keepDaily(){
+  const rec=(load('mrg-daily',{}).days||{})[today()];
+  if(rec&&rec.done&&/^[01]{10}$/.test(rec.r))keep('daily',dailyRow(dayNo(),rec));
+}
+async function boardRace(r){
+  const c=n=>lastRace.filter(x=>x.res===n).length;
+  const right=c('right'),fresh=right>0&&keep(GAME,gameRow(weekNo(),r.d||0,right,c('wrong'),r.fin??r.t??0));
+  showOnResult(GAME,fresh);
+}
+/* Send what the server does not have yet. Runs after a race and when a page opens, so a lost connection is no problem. */
+let posting=Promise.resolve();
+const postBoards=()=>posting=posting.catch(()=>{}).then(post).catch(()=>{});
+async function post(){
+  const a=account();if(!FIREBASE||!a||!a.board)return;
+  keepDaily();
+  const todo=Object.entries(best()).filter(([g,x])=>!x.sent&&x.p===period(g));if(!todo.length)return;
+  const{F,auth,db}=await firebase(),u=auth.currentUser;if(!u||u.uid!==a.uid)return;
+  for(const[g,x]of todo){
+    const{sent,...row}=x,ref=rowRef(F,db,g,u.uid);let now=x;
+    try{await F.setDoc(ref,{n:a.name,...row})}
+    catch(e){
+      if(e.code!=='permission-denied')throw e;
+      /* Usually another device already sent a better result. Remember that one instead. */
+      const d=await F.getDoc(ref);if(d.exists()&&d.data().p===x.p){const{n,...o}=d.data();now=o}
+      /* Or they left the leaderboard on another device */
+      else{
+        const me=await F.getDoc(F.doc(db,'users',u.uid));
+        if(!me.exists()||!me.data().board){save('mrg-account',{...a,board:false});return}
+      }
+    }
+    const b=best();if(b[g]&&b[g].k===x.k){b[g]={...now,sent:1};save('mrg-board',b)}
+    forgetSeen(g);
+  }
+}
+/* Lists are kept for two minutes, because every entry shown counts towards the free daily limit of the database */
+function forgetSeen(g){const s=load('mrg-seen',{});for(const k in s)if(!g||k===g)delete s[k];save('mrg-seen',s)}
+async function board(g){
+  const p=period(g),a=account(),who=a&&a.board?a.uid:'',s=load('mrg-seen',{}),c=s[g];
+  if(c&&c.p===p&&c.who===who&&Date.now()-c.at<12e4&&c.at<=Date.now())return c;
+  await postBoards();
+  const{F,db}=await firebase(),col=F.collection(db,'boards',g,'scores');
+  const from=F.where('k','>=',p*unit(g)),desc=F.orderBy('k','desc');
+  const top=(await F.getDocs(F.query(col,from,desc,F.limit(10)))).docs.map(d=>({id:d.id,...d.data()}));
+  let me=top.find(x=>x.id===who)||null;
+  if(!me&&who&&top.length===10){
+    const d=await F.getDoc(rowRef(F,db,g,who));
+    if(d.exists()&&d.data().p===p){
+      me={id:who,...d.data()};
+      const n=(await F.getCount(F.query(col,F.where('k','>',me.k),desc,F.limit(1000)))).data().count;
+      me.rank=n>=1000?'1000+':n+1;
+    }
+  }
+  /* The same result gets the same place */
+  top.forEach((x,i)=>x.rank=i&&top[i-1].k===x.k?top[i-1].rank:i+1);
+  const out={p,who,at:Date.now(),top,me};
+  const all=load('mrg-seen',{});all[g]=out;save('mrg-seen',all);
+  return out;
+}
+async function joinBoard(){
+  const{F,auth,db}=await firebase(),u=auth.currentUser,a=account();
+  if(!u||!a)throw Object.assign(new Error('Please sign in again on the My progress page.'),{friendly:true});
+  if(BLOCKED.test(a.name.toLowerCase()))throw Object.assign(new Error('Please change your player name on the My progress page first.'),{friendly:true});
+  await F.updateDoc(F.doc(db,'users',u.uid),{board:true});
+  save('mrg-account',{...a,board:true});
+  const b=best();for(const g in b)delete b[g].sent;save('mrg-board',b);
+  forgetSeen();await postBoards();
+}
+/* Leaving removes every entry at once */
+async function leaveBoard(){
+  const{F,auth,db}=await firebase(),u=auth.currentUser,a=account();
+  if(!u||!a)throw Object.assign(new Error('Please sign in again on the My progress page.'),{friendly:true});
+  await posting.catch(()=>{});
+  const b=F.writeBatch(db);
+  b.update(F.doc(db,'users',u.uid),{board:false});
+  for(const g of BOARDS)b.delete(rowRef(F,db,g,u.uid));
+  await b.commit();
+  save('mrg-account',{...a,board:false});forgetSeen();
+}
+/* The link under a finished race. It names the player's place when this race was their best of the week. */
+async function showOnResult(g,fresh){
+  if(!FIREBASE)return;
+  let l=document.getElementById('mrgBoard');
+  if(!l){
+    const row=document.querySelector('#resOv .row');if(!row)return;
+    const st=document.createElement('style');
+    st.textContent='.mrgBoard{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:10px;font-weight:800;color:var(--ink)}';
+    document.head.appendChild(st);
+    l=document.createElement('a');l.id='mrgBoard';l.className='mrgBoard';l.href='../leaderboard/?game='+g;
+    row.after(l);
+  }
+  const turn=l.dataset.turn=String(Math.random());
+  l.textContent=g==='daily'?"🏆 See today's top players":"🏆 See this week's top players";
+  const a=account();
+  if(!fresh||!a||!a.board)return;
+  await postBoards();
+  try{
+    const{me}=await board(g);
+    if(me&&l.dataset.turn===turn)l.textContent=g==='daily'?`🏆 You are number ${me.rank} today`:`🏆 Your best this week. You are number ${me.rank}`;
+  }catch(e){}
+}
+
 /* ---------- on every page ---------- */
-addEventListener('mrg-daily-done',()=>{takeDaily(read());queueSync()});
+addEventListener('mrg-daily-done',e=>{
+  takeDaily(read());queueSync();
+  const d=e.detail,n=d&&Date.parse(d.day)/DAY;
+  if(n)showOnResult('daily',keep('daily',dailyRow(n,d)));
+});
 document.addEventListener('DOMContentLoaded',()=>{
   const a=account();
   if(a)putName(a.name);
@@ -183,8 +331,9 @@ document.addEventListener('DOMContentLoaded',()=>{
     const l=document.createElement('a');l.className='mrgMe';l.href='../progress/';l.textContent='📈 '+(a?a.name:'My progress');
     bar.insertBefore(l,bar.querySelector('button'));
   }
+  postBoards();
   const s=read();if(a&&(s.dirty||s.owner!==a.uid))queueSync();
 });
 
-window.Player={enabled:!!FIREBASE,answers,race,total,today,account,firebase,signIn,resume,setName,signOut,deleteAccount,sync:syncNow};
+window.Player={enabled:!!FIREBASE,answers,race,total,today,account,firebase,signIn,resume,setName,signOut,deleteAccount,sync:syncNow,board,joinBoard,leaveBoard};
 })();

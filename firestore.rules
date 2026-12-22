@@ -19,10 +19,12 @@ service cloud.firestore {
     match /users/{uid} {
       function valid() {
         let d = request.resource.data;
-        return d.keys().hasOnly(['name', 'key'])
+        return d.keys().hasOnly(['name', 'key', 'board'])
+          && d.get('board', false) is bool
           && d.name is string
           && d.name.matches('^[A-Za-z][A-Za-z0-9_]{2,11}$')
           && d.key == d.name.lower()
+          && !d.key.matches('.*(fuck|bitch|cunt|whore|slut|nigger|nigga|sexy|chutiy|madarchod|bhenchod|behenchod|bhosdi|gaandu).*')
           && getAfter(name(d.key)).data.uid == uid;
       }
       allow get: if me() == uid;
@@ -38,6 +40,49 @@ service cloud.firestore {
       allow create, update: if me() == uid
         && request.resource.data.keys().hasOnly(['devices'])
         && request.resource.data.devices is map;
+    }
+
+    // Leaderboards. Everyone can see them. A player can only write their own entry, only after choosing to join,
+    // only under their own name, only for the current day or week, and only with a result the game could really give.
+    // The scoring must match player.js.
+    match /boards/{board}/scores/{uid} {
+      function now() { return request.time.toMillis() + 19800000; } // India time
+      // One extra hour, for a race that finishes just after midnight
+      function current(start, length) { return start <= now() && now() < start + length + 3600000; }
+      function whole(x, low, high) { return x is int && x >= low && x <= high; }
+      function player() { return getAfter(user(uid)).data; }
+      function daily(d) {
+        return d.keys().hasOnly(['n', 'p', 'k', 'r', 't']) && d.p is int
+          && current(d.p * 86400000, 86400000)
+          && whole(d.r, 1, 10) && whole(d.t, d.r, 999)
+          && d.k == d.p * 1000000 + d.r * 1000 + 999 - d.t;
+      }
+      function race(d) {
+        return d.keys().hasOnly(['n', 'p', 'k', 'd', 'r', 'w', 'a', 't']) && d.p is int
+          && board in ['iq', 'maths', 'jee', 'neet', 'cat', 'law', 'upsc', 'csat', 'geo', 'hstry']
+          && current((d.p * 7 + 4) * 86400000, 604800000)
+          && whole(d.r, 1, 100) && whole(d.w, 0, 40) && 15 * d.w <= 315 + 2 * d.r   // wrong answers use up fuel
+          && whole(d.d, 2, 100) && d.d <= 5 * d.r && (d.d == 100 || d.d >= 2 * d.r) // 2 to 5 metres per right answer
+          && whole(d.t, 1, 9999) && 2 * d.t >= 3 * d.r                              // nobody answers faster than this
+          && whole(d.a, 0, 100) && d.a * (d.r + d.w) <= 100 * d.r && (d.a + 1) * (d.r + d.w) > 100 * d.r
+          && d.k == d.p * 1000000000 + d.d * 1000000 + d.a * 10000 + 9999 - d.t;
+      }
+      function entry() {
+        let d = request.resource.data;
+        return me() == uid && player().get('board', false) == true && d.n == player().name
+          && (board == 'daily' ? daily(d) : race(d));
+      }
+      function rename() {
+        return me() == uid && request.resource.data.n == player().name
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['n']);
+      }
+      allow get: if true;
+      allow list: if request.query.limit <= 10 || (request.auth != null && request.query.limit <= 1000);
+      allow create: if entry();
+      // The daily race gives one try a day. The other games keep the best race of the week.
+      allow update: if rename()
+        || (entry() && (board == 'daily' ? request.resource.data.p > resource.data.p : request.resource.data.k > resource.data.k));
+      allow delete: if me() == uid;
     }
   }
 }
