@@ -143,21 +143,28 @@ function board(){
 
 /* ---------- the question is as big as the screen allows ---------- */
 const card=$('qcard'),race=$('race');
+if(card){
+  const m=el('button','more','More answers ↓');m.type='button';m.onclick=()=>card.scrollTo({top:card.scrollHeight,behavior:calm?'auto':'smooth'});card.querySelector('.base').append(m);
+  card.addEventListener('scroll',hint,{passive:true});
+}
+function hint(){race.classList.toggle('below',race.classList.contains('over')&&card.scrollTop+card.clientHeight<card.scrollHeight-24)}
 const wideText=b=>{const r=document.createRange(),s=getComputedStyle(b);r.selectNodeContents(b);return r.getBoundingClientRect().width>b.clientWidth-parseFloat(s.paddingLeft)-parseFloat(s.paddingRight)+1};
 function fit(){
   const box=$('opts');if(home||!box||card.classList.contains('hide')||!box.children.length)return;
   const btns=[...box.children],short=box.dataset.short==='1',put=(k,v)=>card.style.setProperty(k,v+'px');
   B.classList.remove('tight');race.classList.remove('over');for(const k of['--qs','--as','--bh'])card.style.removeProperty(k);
-  const top=wide.matches?32:kind==='c'?28:30,sizes=[];for(let s=top;s>=22;s-=2)sizes.push([s,false]);for(const s of[24,22,20,18,17])sizes.push([s,true]);
+  /* text never gets small: a long question scrolls instead */
+  const big=wide.matches,top=big?(kind==='b'?32:34):kind==='c'?28:30,min=big?(kind==='b'?24:26):24,sizes=[];for(let s=top;s>=min;s-=2)sizes.push([s,false]);for(const s of[26,24])sizes.push([s,true]);
   const ok=()=>wide.matches?card.offsetHeight<=card.parentElement.clientHeight-(card.offsetTop-card.parentElement.offsetTop>0?0:0)&&card.getBoundingClientRect().bottom<=innerHeight-8&&card.getBoundingClientRect().top>=0:card.scrollHeight<=card.clientHeight+1;
   let good=false;
   for(const [s,tight] of sizes){
     B.classList.toggle('tight',tight);if(draw===A)A.size();box.classList.toggle('short',short);put('--qs',s);
-    let a=Math.max(16,Math.min(24,Math.round(s*.78)));put('--as',a);
-    while(box.classList.contains('short')&&btns.some(wideText)){if(a<=16){box.classList.remove('short');break}put('--as',--a)}
+    let a=Math.max(19,Math.min(26,Math.round(s*.8)));put('--as',a);
+    while(box.classList.contains('short')&&btns.some(wideText)){if(a<=19){box.classList.remove('short');break}put('--as',--a)}
     if(good=ok())break;
   }
-  race.classList.toggle('over',!good);if(draw===A)A.draw();
+  if(!good)B.classList.remove('tight');race.classList.toggle('over',!good);if(draw===A)A.draw();
+  hint();
   if(good&&!wide.matches){
     const base=card.querySelector('.base'),rows=box.classList.contains('short')?2:btns.length,h=btns[0].offsetHeight;
     const free=card.clientHeight-[...card.children].reduce((n,c)=>{const m=getComputedStyle(c);return n+c.offsetHeight+(c===base?0:parseFloat(m.marginBottom)||0)+(c===base?0:parseFloat(m.marginTop)||0)},0)-26;
@@ -183,7 +190,7 @@ const api={
     if(list.some(p=>p.d>=GOAL))ended=true;
   },
   speed(s){streak=s;draw.speed(s);B.classList.toggle('hot',s>=3)},
-  options(box){box.dataset.short=[...box.children].some(b=>b.textContent.length>13)?'':'1';fit()},
+  options(box){box.dataset.short=[...box.children].some(b=>b.textContent.length>13)?'':'1';fit();card.scrollTop=0;hint()},
   shout,
   cheer(){
     if(calm)return;

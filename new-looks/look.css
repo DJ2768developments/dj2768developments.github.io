@@ -81,6 +81,10 @@ main{position:relative;z-index:3;width:min(1120px,100%);margin:0 auto}
 .shout{position:absolute;z-index:8;left:50%;top:var(--shout,56%);transform:translate(-50%,8px) scale(.8);opacity:0;pointer-events:none;padding:9px 18px;border-radius:99px;background:var(--ink);color:#fff;font:400 clamp(1.05rem,4.8vw,1.5rem)/1.1 var(--head);white-space:nowrap;box-shadow:0 5px 18px #0005;transition:.2s}
 .shout.on{opacity:1;transform:translate(-50%,0)}.shout.good{background:#ffd23f;color:#2b1d00}
 
+/* tells the player that there are more answers below */
+.more{display:none;position:absolute;z-index:2;right:0;top:-34px;min-height:34px;padding:4px 14px;border-radius:99px;background:var(--ink);color:#fff;font-size:.9rem}
+.over.below .more{display:block}
+
 /* ---------- on top of the race ---------- */
 .overlay{position:fixed;inset:0;z-index:25;background:#120c24b0;display:grid;place-items:center;padding:14px}
 .overlay .card{max-width:520px;width:100%;text-align:center;max-height:calc(100svh - 28px);overflow:auto}
@@ -127,7 +131,7 @@ main{position:relative;z-index:3;width:min(1120px,100%);margin:0 auto}
 /* B: 3D */
 .kb canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .kb .names span{position:absolute;left:0;top:0;display:flex;align-items:center;gap:5px;padding:3px 9px 3px 4px;border-radius:10px;background:#141124c9;color:#fff;font-size:.86rem;line-height:1.2;white-space:nowrap;will-change:transform}
-.kb .names .me{background:#fff;color:var(--ink)}.kb .names .stop{opacity:.6}
+.kb .names .me{background:#fff;color:var(--ink)}.kb .names .stop{opacity:.6}.kb .names em{font-weight:600;opacity:.92}.kb .names .gone::after{content:"▼";font-size:.7rem;opacity:.8}
 
 /* C: the circuit */
 .kc .loop{position:absolute;inset:0;width:100%;height:100%}.kc .loop path{fill:none}
@@ -141,10 +145,11 @@ main{position:relative;z-index:3;width:min(1120px,100%);margin:0 auto}
 @media (max-width:900px){
   body[data-screen=race]{background:var(--bg)}
   [data-screen=race] .race{height:100svh;margin-top:-54px}
-  [data-screen=race] .race.over{height:auto;min-height:100svh}
+  /* a long question scrolls inside its card, so the cars stay in view */
+  .over #qcard{overflow-y:auto;overscroll-behavior:contain;padding-bottom:0;-webkit-overflow-scrolling:touch}
   .hud{position:absolute;z-index:6;left:10px;top:5px}[data-screen=race] header{height:54px}
   #qcard{flex:1;min-height:0;display:flex;flex-direction:column;padding:14px 14px 8px;margin:10px;border-radius:24px}#qcard>*{flex:none}
-  #qcard .base{margin-top:auto;padding-top:10px}.over #qcard .base{position:sticky;bottom:0;padding-bottom:8px}
+  #qcard .base{margin-top:auto;padding-top:10px}.over #qcard .base{position:sticky;bottom:0;padding-bottom:8px;box-shadow:0 -10px 12px -4px var(--card)}
   .race>.card:not(#qcard){margin:10px}
   .tight .opts{gap:8px}.tight .opts button{min-height:var(--bh,46px);padding-block:4px}.tight .q{margin:6px 0 9px}.tight #qcard{padding-top:10px;margin-top:6px}
   /* A and B: the stage is above the page's own content */
@@ -152,7 +157,7 @@ main{position:relative;z-index:3;width:min(1120px,100%);margin:0 auto}
   .ka{--top:54px}.ka[data-screen=home]{--top:114px}
   .ka .stage{top:var(--top)}
   .ka main{padding-top:var(--stage)}.ka[data-screen=race] .race{padding-top:calc(var(--stage) + 54px);margin-top:calc(-54px - var(--stage))}
-  .kb{--stage:44svh}.kb[data-screen=home],.kb[data-screen=lobby]{--stage:330px}.kb.tight{--stage:32svh}
+  .kb{--stage:44svh}.kb[data-screen=home],.kb[data-screen=lobby]{--stage:330px}
   .kb header{color:#fff}.kb h1{text-shadow:0 2px 10px #0008}.kb #hdrInfo{text-shadow:0 1px 5px #000}
   .kb main{padding-top:calc(var(--stage) - 54px)}.kb[data-screen=home] main{padding-top:calc(var(--stage) - 114px)}
   .kb[data-screen=race] .race{padding-top:var(--stage);margin-top:calc(-1*var(--stage))}
@@ -170,6 +175,7 @@ main{position:relative;z-index:3;width:min(1120px,100%);margin:0 auto}
   .kc #sfxBtn,.kc #musicBtn{background:#fff9}
   .kc .map{display:flex;flex-wrap:wrap;gap:4px 5px;margin:6px 0 2px;order:-1}
   .kc #qcard{margin:6px 0 0;padding:12px 10px 6px;border-radius:20px}.kc .qhead .topic{display:none}
+  .kc .over #qcard{padding-bottom:0}
   .kc .opts button{padding-left:50px}.kc .opts.short button{padding-left:8px;justify-content:center;text-align:center}.kc .opts.short button::before{display:none}
   .kc #passBtn{min-width:70px;padding:8px}.kc #tsec{min-width:32px}
   .kc .race>.card:not(#qcard){margin:6px 0}
@@ -179,7 +185,7 @@ main{position:relative;z-index:3;width:min(1120px,100%);margin:0 auto}
 .kc .map span{display:inline-flex;align-items:center;gap:4px;padding:2px 8px 2px 3px;border-radius:9px;background:#fff;font-weight:700;font-size:.8rem;line-height:1.3;white-space:nowrap;border-bottom:3px solid var(--c)}.kc .map em{font-style:normal;color:var(--muted);font-weight:600}.kc .map .me{background:var(--ink);color:#fff}.kc .map .me em{color:#ddd}.kc .map .stop{opacity:.6}
 .kc .map i{font-style:normal;display:grid;place-items:center;min-width:18px;height:18px;border-radius:6px;background:#0001;font:400 .76rem/1 var(--head)}
 .p0{--c:#f0222e}.p1{--c:#2476f5}.p2{--c:#1fb35f}.p3{--c:#ff9500}.p4{--c:#8f45ff}.p5{--c:#00b5b0}.p6{--c:#ff4f9a}.p7{--c:#9aa1b4}
-@media (max-width:900px) and (max-height:700px){.kc{--tw:34px}.kc[data-screen=race] .race{padding:48px 48px 47px}.kc[data-screen=race] header{top:46px;width:calc(100% - 100px)}.kc .map{margin:0}.kb{--stage:36svh}.kb.tight{--stage:28svh}}
+@media (max-width:900px) and (max-height:700px){.kc{--tw:34px}.kc[data-screen=race] .race{padding:48px 48px 47px}.kc[data-screen=race] header{top:46px;width:calc(100% - 100px)}.kc .map{margin:0}.kb{--stage:40svh}}
 @media (min-width:600px) and (max-width:900px){.home{padding-inline:24px}.kc[data-screen=race] .race{padding:80px!important}.kc[data-screen=race] header{top:80px;width:calc(100% - 180px)}.opts{gap:14px}}
 
 @media (max-width:389px){.hud .gauge{display:none}}
@@ -202,8 +208,11 @@ main{position:relative;z-index:3;width:min(1120px,100%);margin:0 auto}
   .kb .stage{position:fixed;inset:0;height:auto}.kb header,.kb h1{color:#fff;text-shadow:0 2px 10px #0008}.kb #sfxBtn,.kb #musicBtn{color:var(--ink)}
   .kb[data-screen=home] .stage{position:absolute;height:100svh;inset:0 0 auto}
   .kb .first{margin:0;width:440px;min-height:calc(100svh - 140px);align-content:center}
-  .kb .race{height:calc(100svh - 54px);justify-content:flex-end;padding-bottom:22px}.kb .race>.card{width:min(900px,100%);margin:0 auto}
-  .kb{--shout:11%}
+  /* the question is on the left and the whole road on the right */
+  .kb .race{height:calc(100svh - 54px);justify-content:center;padding:14px 0 22px}.kb .race>.card{width:min(520px,46vw);margin:0}.kb .race .hud{left:auto;right:130px;transform:none}.kb.duel .race .hud{right:310px}
+  .kb .opts:not(.short){grid-template-columns:1fr;gap:11px}.kb .opts:not(.short) button{min-height:var(--bh,58px)}
+  .over #qcard{max-height:100%;overflow-y:auto;padding-bottom:0}.over #qcard .base{position:sticky;bottom:0;padding-bottom:14px}
+  .kb{--shout:11%}.kb .shout{left:70%}
   .kc{--tw:74px}
   .kc .stage{position:absolute;left:max(16px,calc(50vw - 640px));right:max(16px,calc(50vw - 640px));top:64px;height:300px}.kc[data-screen=home] .stage{top:118px}.kc main{padding-top:300px}
   .kc[data-screen=race] .stage{position:fixed;top:60px;bottom:12px;height:auto}
