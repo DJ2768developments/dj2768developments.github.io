@@ -94,7 +94,7 @@ main{position:relative;z-index:3;width:min(1120px,100%);margin:0 auto}
 
 /* ---------- the stage ---------- */
 .stage{position:relative;z-index:1;height:var(--stage)}
-.view{position:absolute;inset:0;overflow:hidden}
+.view{position:absolute;z-index:0;inset:0;overflow:hidden}
 .stage b,.stage em{font-style:normal}
 .stage i[class^=m]{font-style:normal;display:inline-grid;place-items:center;min-width:19px;height:19px;padding:0 4px;border-radius:6px;background:var(--m,#e6e3ef);color:var(--mi,#1b1730);font:400 .78rem/1 var(--head)}
 
