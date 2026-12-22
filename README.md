@@ -33,6 +33,15 @@ One race a day, the same 10 questions for everyone, changing at midnight India t
 Questions are in `daily/q/`, one file per week. There are 12 weeks, and then they start again from the first.
 `node daily/build.mjs` picks questions from the games' banks for any week file that is missing, and copies the games' explanations into all of them. Run it again after adding explanations.
 
+## Challenge a friend
+
+- After any race, the result screen can send a WhatsApp link. The friend who opens it races the same questions, for the same length of time, against a car that repeats the sender's race. Nobody signs in and nothing is stored on a server: the link holds everything.
+- The code is in `shared/challenge.js`, which also explains the link format. Each game has small hooks: `CHAL`, `raceFriend` and `duel`.
+- The questions come from the race's seed, so they change when a game's question bank changes. Old links still work: the friend is told that the questions are different, and races the same score.
+- Challenge races count for My progress but never for the leaderboard, because the same link can be raced again and again. A second race on the same device is practice and can't be sent on.
+- Google Analytics gets `challenge_open`, `race_start` and `race_finish` with `race_mode` set to `challenge`, and `share` with `content_type` set to `challenge`.
+- A new game needs these hooks too. Copy them from another game.
+
 ## Privacy page
 
 `privacy/` tells players what the site saves and who can see it. Update it, and its date, whenever the site starts saving, sharing or showing something new.

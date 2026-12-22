@@ -47,7 +47,9 @@ function race(r){
   g.best=Math.max(g.best,r.d||0);
   if(r.fin!=null)g.time=Math.min(g.time||Infinity,r.fin);
   if(r.iq)g.iq=Math.max(g.iq||0,r.iq);
-  write(s);queueSync();boardRace(r);
+  write(s);queueSync();
+  if(r.duel)showOnResult(GAME,false); /* a challenge can be raced again and again, so it never counts for the leaderboard */
+  else boardRace(r);
 }
 
 /* ---------- the daily challenge keeps its own list of days; carry it along ---------- */
