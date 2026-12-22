@@ -96,7 +96,7 @@ main{position:relative;z-index:3;width:min(1120px,100%);margin:0 auto}
 
 /* ---------- race ---------- */
 [data-screen=race]{--sh:clamp(216px,39svh,420px)}
-[data-screen=race] h1,[data-screen=race] #hdrInfo{display:none}
+[data-screen=race] h1,[data-screen=race]:not(.duel) #hdrInfo{display:none}
 [data-screen=race] header{height:60px}
 .race{display:flex;flex-direction:column}
 .hud{position:absolute;left:16px;top:-52px;display:flex;gap:6px}
@@ -182,8 +182,8 @@ main{position:relative;z-index:3;width:min(1120px,100%);margin:0 auto}
 @media (min-width:901px){
   :root,[data-screen=race]{--sh:max(100svh,680px)}
   body:not([data-screen=home]) .scene{position:fixed}
-  .rd{--mid-x:63%}
-  .fast{background:repeating-conic-gradient(from 0deg at 63% 45%,#fff0 0 5deg,#ffffffb0 5deg 5.7deg,#fff0 5.7deg 9deg);-webkit-mask:radial-gradient(circle at 63% 45%,#0000 26%,#000 70%);mask:radial-gradient(circle at 63% 45%,#0000 26%,#000 70%)}
+  .rd{--mid-x:66%;width:max(132cqw,calc(100cqh*16/9))}
+  .fast{background:repeating-conic-gradient(from 0deg at 66% 45%,#fff0 0 5deg,#ffffffb0 5deg 5.7deg,#fff0 5.7deg 9deg);-webkit-mask:radial-gradient(circle at 66% 45%,#0000 26%,#000 70%);mask:radial-gradient(circle at 66% 45%,#0000 26%,#000 70%)}
   header{height:64px}
   h1{font-size:clamp(2.4rem,4.4vw,3.4rem)}
   main{width:min(1120px,100% - 32px)}
@@ -196,7 +196,7 @@ main{position:relative;z-index:3;width:min(1120px,100%);margin:0 auto}
   #lobby>.card,.race>.card{background:#0f1420}
   [data-screen=race] h1{display:block;font-size:1.7rem}
   .race{min-height:calc(var(--sh) - 60px);padding:112px 0 5vh;justify-content:flex-end}
-  .race>.card{width:min(500px,44vw);border-radius:26px;padding:22px 24px 14px}
+  .race>.card{width:min(460px,42vw);border-radius:26px;padding:22px 24px 14px}
   .hud{left:50%;transform:translateX(-50%);top:-54px;gap:10px}
   .hud .card{height:52px;padding:0 18px}.hud .card:nth-child(2){width:150px}.gauge{width:64px;right:16px;top:auto;bottom:11px;height:10px}
   .hud small{font-size:.82rem}.hud b{font-size:1.3rem}
@@ -213,3 +213,10 @@ main{position:relative;z-index:3;width:min(1120px,100%);margin:0 auto}
 }
 #hdrInfo{white-space:nowrap}
 @media (max-width:480px){[data-screen=lobby] #hdrInfo{display:none}} /* the card below shows the code */
+
+/* a friend's challenge (shared/challenge.js): the card on the start screen, and the score to beat during the race */
+#home>#chCard{background:var(--bg);border-radius:0;margin:0 calc(var(--side)*-1) -14px;padding:18px 16px 12px}
+#chCard h2{color:var(--bar)}
+[data-screen=race].duel #hdrInfo{padding:7px 12px;border-radius:99px;background:#0f1420d9;font-size:.86rem;line-height:1.2;text-shadow:none}
+@media (max-width:900px){[data-screen=race].duel #hdrInfo{position:absolute;left:0;top:58px}}
+@media (min-width:901px){#home>#chCard{width:440px;margin:14px 0 0;border-radius:26px;padding:24px;background:#0f1420}#chCard:not(.hide)+.first{align-content:start}}

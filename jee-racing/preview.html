@@ -138,8 +138,9 @@
 </div></div>
 
 <script src="mqtt.min.js"></script>
-<script src="../player.js"></script>
+<script src="../player.js?v=3"></script>
 <script src="../shared/race.js"></script>
+<script src="../shared/challenge.js"></script>
 <script src="explain.js" defer></script>
 <script src="../shared/review.js" defer></script>
 <script>
@@ -664,6 +665,7 @@ function buildSet(seed){
 /* ---------- state ---------- */
 let mode='home',me={n:'',d:0},curRace=null,startAt=0,set=[],qi=0,curQ=null,locked=false,ended=false,stopped=false;
 let myPen=0,streak=0,review=[],qTimer=null,fuelTimer=null,qStart=0,bots=[],timers=[];
+let raceSeed=0,stopT=0,duel=null; /* duel: the friend whose challenge link is being raced */
 try{$('nameIn').value=localStorage.getItem('cr-name')||''}catch(e){}
 const urlRoom=(new URLSearchParams(location.search).get('room')||'').toUpperCase().replace(/[^A-Z]/g,'').slice(0,4);
 if(urlRoom)$('codeIn').value=urlRoom;
@@ -758,6 +760,7 @@ async function leave(keepErr){
   if(client){const c=client;client=null;try{c.publish(base+'/p/'+PID,'',{retain:true,qos:1});await new Promise(r=>setTimeout(r,200));c.end()}catch(e){}}
   mode='home';curRace=null;ended=false;$('hdrInfo').textContent='';show('home');
   $('createBtn').disabled=$('joinBtn').disabled=false;
+  if(CHAL)CHAL.paint();
   if(!keepErr)err('');
 }
 addEventListener('pagehide',()=>{if(window.Player)Player.answers(review);if(client)try{client.publish(base+'/p/'+PID,'',{retain:true,qos:1})}catch(e){}});
@@ -801,6 +804,11 @@ $('botBtn').onclick=()=>{
   beginRace({id:'bot'+Date.now(),seed:Math.floor(Math.random()*1e9)},true);
 };
 function runBots(){
+  if(duel){
+    CHAL.moves(duel).forEach(([t,d])=>timers.push(setTimeout(()=>{if(ended)return;Object.assign(bots[0],{d,t,fin:d>=GOAL?t:null});renderTrack();checkEnd()},t)));
+    timers.push(setTimeout(()=>stopMe('Time is up','Your car has stopped at '+me.d+' m.'),duel.e));
+    return;
+  }
   bots.forEach(b=>{
     const step=()=>{
       if(ended||b.out||b.fin!=null)return;
@@ -821,7 +829,8 @@ function runBots(){
 const burned=()=>startAt?Math.floor((Date.now()-startAt)/FUEL_MS):0;
 const fuelLeft=(pen=myPen)=>Math.max(0,FUEL-pen-(startAt?Math.floor((Date.now()-startAt)/FUEL_MS):0));
 function beginRace(g,play){
-  if(play)gaTrack('race_start',{race_mode:mode==='bots'?'practice':'multiplayer',difficulty:mode==='bots'?botLvl:'none'});
+  duel=g.duel||null;raceSeed=g.seed;stopT=0;
+  if(play)gaTrack('race_start',{race_mode:duel?'challenge':mode==='bots'?'practice':'multiplayer',difficulty:mode==='bots'&&!duel?botLvl:'none'});
   stopAll();curRace=g.id;ended=false;stopped=false;startAt=0;qi=0;myPen=0;streak=0;review=[];$('revOv').classList.add('hide');
   set=buildSet(g.seed);
   setP({d:0,fin:null,out:false,t:0,rid:play?g.id:null});
@@ -829,7 +838,7 @@ function beginRace(g,play){
   $('qcard').classList.toggle('hide',!play);$('hud').classList.toggle('hide',!play);
   $('specCard').classList.toggle('hide',play);$('stopCard').classList.add('hide');
   paintFuel(FUEL);$('hDist').textContent='0 m';$('hQ').textContent='1';$('opts').innerHTML='';$('qText').textContent='';$('fb').textContent='';
-  Look.start(play);renderTrack();
+  Look.start(play,!!duel);renderTrack();
   if(!play)return;
   let c=3;$('countNum').textContent=c;$('countOv').classList.remove('hide');SND.sfx('tick');
   const iv=setInterval(()=>{c--;if(c>0){$('countNum').textContent=c;SND.sfx('tick')}else if(c===0){$('countNum').textContent='GO!';SND.sfx('go')}else{clearInterval(iv);$('countOv').classList.add('hide');go()}},800);
@@ -839,13 +848,14 @@ function flashFuel(c){const e=$('hFuel');e.classList.remove('hit','gain');void e
 function paintFuel(f){$('hFuel').textContent=f;const b=$('fuelBar');b.style.width=f+'%';b.style.background=f>50?'#2be07c':f>20?'#ffb52e':'#ff5a5a'}
 function go(){
   startAt=Date.now();
-  fuelTimer=setInterval(()=>{const f=fuelLeft();paintFuel(f);if(f<=0)stopMe('Out of fuel','Your car has stopped at '+me.d+' m. That is your final position.')},500);
+  fuelTimer=setInterval(()=>{const f=fuelLeft();paintFuel(f);if(duel)$('hdrInfo').textContent=duel.n+': '+duel.d+' m · '+CHAL.clock(duel.e-(Date.now()-startAt))+' left';if(f<=0)stopMe('Out of fuel','Your car has stopped at '+me.d+' m. That is your final position.')},500);
   if(mode==='bots')runBots();
   nextQ();
 }
 function stopAll(){if(window.Player)Player.answers(review);clearInterval(qTimer);clearInterval(fuelTimer);timers.forEach(t=>t&&t.iv?clearInterval(t.iv):clearTimeout(t));timers=[];$('countOv').classList.add('hide')}
 function stopMe(title,text){
-  if(stopped)return;stopped=true;clearInterval(qTimer);clearInterval(fuelTimer);
+  if(stopped||ended)return;stopped=true;stopT=Date.now()-startAt;clearInterval(qTimer);clearInterval(fuelTimer);
+  if(duel)Object.assign(bots[0],{d:duel.d,t:duel.t,fin:duel.d>=GOAL?duel.t:null,out:duel.d<GOAL}); /* nobody has to wait: we know how the friend did */
   setP({out:true});if(title==='Out of fuel')SND.sfx('out');
   $('qcard').classList.add('hide');$('stopCard').classList.remove('hide');$('stopTitle').textContent=title;$('stopText').textContent=text;
   renderTrack();checkEnd();
@@ -877,7 +887,7 @@ function answer(o,btn){
   const L=LEVEL[curQ.lvl];
   [...$('opts').children].forEach(b=>{b.disabled=true});
   let wait=600;
-  const rec={n:qi+1,q:curQ.q,lvl:L.name,topic:curQ.topic,pick:o,a:curQ.a};review.push(rec);
+  const rec={n:qi+1,q:curQ.q,lvl:L.name,topic:curQ.topic,pick:o,a:curQ.a};rec.at=Date.now()-startAt;review.push(rec);
   if(o!=='pass'&&o!==curQ.a)streak=0;
   if(o==='pass'){streak=0;rec.res='pass';$('fb').textContent='Passed. Next question!';wait=250;SND.sfx('pass')}
   else{
@@ -903,11 +913,11 @@ function checkEnd(){
   const ps=racers();if(!ps.length)return;
   const winner=ps.some(p=>p.fin!=null),allOut=ps.every(p=>p.out||p.fin!=null);
   if(!winner&&!allOut)return;
-  ended=true;stopAll();
+  ended=true;stopAll();if(!stopT)stopT=Date.now()-startAt;
   const order=[...ps].sort((a,b)=>(a.fin??1e12)-(b.fin??1e12)||b.d-a.d||(a.t||1e12)-(b.t||1e12));
   const w=order[0];
-  if(window.Player&&(me.rid===curRace||mode==='bots'))Player.race({win:!!w.me,d:me.d,fin:me.fin,t:me.t});
-  if(me.rid===curRace||mode==='bots')gaTrack('race_finish',{race_mode:mode==='bots'?'practice':'multiplayer',difficulty:mode==='bots'?botLvl:'none',result:w.me?'win':'lose',position:order.findIndex(p=>p.me)+1,racers:order.length});
+  if(window.Player&&(me.rid===curRace||mode==='bots'))Player.race({duel:!!duel,win:!!w.me,d:me.d,fin:me.fin,t:me.t});
+  if(me.rid===curRace||mode==='bots')gaTrack('race_finish',{race_mode:duel?'challenge':mode==='bots'?'practice':'multiplayer',difficulty:mode==='bots'&&!duel?botLvl:'none',result:w.me?'win':'lose',position:order.findIndex(p=>p.me)+1,racers:order.length});
   if(w.me)Look.cheer();
   $('resTitle').textContent=w.me?'You win!':w.n+' wins!';
   if(me.rid===curRace||mode==='bots')setTimeout(()=>SND.sfx(w.me?'win':'finish'),900);
@@ -915,8 +925,17 @@ function checkEnd(){
   const h=amHost();
   $('againBtn').classList.toggle('hide',!h);
   $('resNote').textContent=mode==='bots'?'':h?'Race again takes everyone back to the room.':'Waiting for the host to start the next race.';
+  if(CHAL)CHAL.result(me.rid===curRace||mode==='bots'?{seed:raceSeed,set,review,name:me.n,d:me.d,t:me.t,fin:me.fin,end:stopT,duel,won:!!w.me}:null);
   $('qcard').classList.add('hide');
   setTimeout(()=>$('resOv').classList.remove('hide'),1000);
+}
+/* ---------- challenge a friend: the link, the card and the buttons are in shared/challenge.js ---------- */
+const CHAL=window.Challenge?Challenge.open({title:'JEE Racing',goal:GOAL,levels:LEVEL,buildSet,race:raceFriend}):null;
+function raceFriend(f){
+  const n=myName()||'You';try{localStorage.setItem('cr-name',n)}catch(e){}
+  mode='bots';me={n,d:0};bots=[{n:f.n,d:0,fin:null,out:false,t:0}];
+  $('hdrInfo').textContent='Challenge from '+f.n;
+  beginRace({id:'duel'+Date.now(),seed:f.seed,duel:f},true);
 }
 function showReview(){
   const c={right:0,wrong:0,pass:0,time:0};review.forEach(r=>c[r.res]++);

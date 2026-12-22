@@ -1,7 +1,7 @@
 /* The look of the race games: one road scene behind the whole game, with every player's car on it.
    A game calls these from its own code:
      Look.screen('home' | 'lobby' | 'race')   which screen is open
-     Look.start(playing)                      a new race begins (playing is false when only watching)
+     Look.start(playing, duel)                a new race begins (playing is false when only watching; duel: a friend's challenge)
      Look.track(players)                      where every car is: [{key, n: name, d: metres, c: colour number, me, out}]
      Look.speed(streak)                       right answers in a row: each adds 100 km/h on the dial, up to 300
      Look.options(box)                        put short answers side by side
@@ -121,7 +121,8 @@ const api={
     body.dataset.screen=id;racing=id==='race';scrollTo(0,0);
     if(id==='home'){playing=false;api.track([{key:'show',n:'',d:0,c:0,me:true}]);api.speed(0)}
   },
-  start(play){
+  start(play,duel){
+    body.classList.toggle('duel',!!duel);
     playing=play;body.classList.toggle('watch',!play);leg=0;api.speed(0);rd.querySelectorAll('.cr').forEach(e=>e.remove());last=[];
     /* the first race follows the home page's route of the day; later ones begin at the next place */
     const k=races++%3;route=[...today.slice(k,3),...today.slice(0,k),today[3]];drive(route[0]);
