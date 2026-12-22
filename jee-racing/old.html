@@ -871,7 +871,9 @@ async function enter(code,creating){
   const link=location.origin+location.pathname+'?room='+code;
   $('shareLink').textContent=link;$('shareLink').href=link;
   gaTrack(creating?'room_create':'room_join');
-  show('lobby');renderLobby();onPeers();
+  /* someone who joins during a race is already watching it by now */
+  if(!curRace){show('lobby');renderLobby()}
+  onPeers();
 }
 $('createBtn').onclick=()=>{let c='';for(let i=0;i<4;i++)c+=CH[Math.floor(Math.random()*CH.length)];enter(c,true)};
 $('joinBtn').onclick=()=>{const c=$('codeIn').value.trim().toUpperCase();if(!/^[A-Z]{4}$/.test(c)){err('Room codes are 4 letters.');return}enter(c,false)};

@@ -20,90 +20,8 @@
 <link rel="preload" href="shared/fonts/russo-one.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="shared/fonts/rubik.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="shared/site.css">
-<style>
-  *{box-sizing:border-box;min-width:0}
-  body{margin:0;font-size:1rem;line-height:1.45;-webkit-text-size-adjust:100%}
-  a{color:inherit}button{font:inherit;cursor:pointer}
-  .w{width:min(1120px,100% - 32px);margin:0 auto}
-  h2{font-size:clamp(1.6rem,3.4vw,2.3rem);line-height:1.1;margin:0 0 16px}
-
-  /* ---------- first screen: the race ---------- */
-  .race{position:relative;overflow:hidden;display:flex;flex-direction:column;height:clamp(600px,calc(100svh - 40px),860px)}
-  .sc{position:absolute;inset:0;container-type:size;overflow:hidden;background:#24304a}
-  .sc::after{content:"";position:absolute;inset:0 0 auto;height:170px;background:linear-gradient(#0009,#0000)}
-  .rd{position:absolute;left:0;bottom:0;aspect-ratio:16/9;width:max(116cqw,calc(100cqh*16/9))}
-  .pl{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-  .cr{position:absolute;left:50%;top:89.8%;width:24.6%;height:auto;translate:-50% -87.4%}
-  .fast{position:absolute;inset:0;pointer-events:none;opacity:0;background:repeating-conic-gradient(from 0deg at 50% 45%,#fff0 0 5deg,#ffffffb0 5deg 5.7deg,#fff0 5.7deg 9deg);-webkit-mask:radial-gradient(circle at 50% 45%,#0000 26%,#000 70%);mask:radial-gradient(circle at 50% 45%,#0000 26%,#000 70%)}
-  h1{position:relative;z-index:3;width:min(1120px,100% - 32px);margin:2vh auto 0;font-size:clamp(2.4rem,4.4vw,3.8rem);line-height:1;text-shadow:0 2px 10px #000a}
-  h1 span{display:block}
-  .q{position:relative;z-index:3;display:grid;gap:10px;width:min(440px,36vw);margin:auto 0 5vh max(16px,calc(50vw - 560px));padding:24px;border-radius:26px;background:#0f1420;text-align:center}
-  .ask{font:700 1.45rem/1.2 var(--text);margin:0;text-wrap:balance}
-  .ans{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-  .ans button{min-height:60px;padding:6px 4px;border:0;border-radius:16px;background:var(--bar);color:var(--on);box-shadow:0 5px 0 #b98700;font:400 1.4rem/1.1 var(--head);transition:transform .1s}
-  .ans.long button{font-size:1.12rem}
-  .ans button:active{transform:translateY(4px)}
-  .ans button:disabled{cursor:default}
-  .ans .ok{background:#2be07c;color:#04240f;box-shadow:0 5px 0 #128a48}
-  .ans .no{background:#ff5a5a;color:#2a0000;box-shadow:0 5px 0 #a52a2a}
-  .ans button:disabled:not(.ok):not(.no){opacity:.42}
-  .say{min-height:44px;display:grid;place-items:center;line-height:1.3;font-weight:500}
-  .big{display:grid;place-items:center;min-height:60px;padding:8px 20px;border-radius:16px;background:var(--bar);color:var(--on);box-shadow:0 5px 0 #b98700;font:400 1.4rem/1.1 var(--head);text-decoration:none}
-  .alt{display:flex;justify-content:center;gap:6px 24px;flex-wrap:wrap}
-  .alt :is(a,button){min-height:44px;display:inline-flex;align-items:center;padding:0;border:0;background:none;color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:4px}
-  .dial{position:absolute;z-index:3;right:max(16px,calc(50vw - 560px));bottom:5vh;height:min(190px,24vh);aspect-ratio:400/206}
-  .dial svg{width:100%;height:100%;display:block}
-  .nd{transition:transform 1s cubic-bezier(.3,1.5,.5,1)}
-  .pop{position:absolute;z-index:6;left:50%;top:42%;width:10px;height:14px;border-radius:2px;pointer-events:none}
-  @media (min-width:701px) and (max-width:1000px){.rd{left:50%;translate:-50% 0}.q{width:min(300px,38vw);padding:18px 14px}.dial{height:130px}.ans{gap:6px}.ans button{font-size:1.15rem}}
-  @media (max-width:700px){
-    /* the road sits a little to the left, so the speed dial never covers the car */
-    .race{height:calc(100svh - 70px);min-height:560px;max-height:860px}
-    .sc{inset:0 0 var(--qh,214px)}
-    .rd{--w:max(120cqw,calc(100cqh*.8114));aspect-ratio:860/1060;width:var(--w);left:calc(41cqw - var(--w)/2)}
-    .cr{width:48.6%;top:91%}
-    h1{font-size:clamp(1.35rem,6.5vw,2rem);text-align:center;margin-top:2px}
-    h1 span{display:inline}
-    .q{width:auto;margin:auto 0 0;padding:14px 16px 8px;border-radius:0}
-    .ask{font-size:1.28rem}
-    .dial{right:8px;bottom:calc(var(--qh,214px) + 8px);height:auto;width:min(41vw,190px)}
-  }
-  @media (max-width:700px) and (max-height:700px){.ans button,.big{min-height:54px}.say{min-height:40px;font-size:.95rem}.ask{font-size:1.18rem}.q{padding-top:12px;gap:8px}}
-  @media (prefers-reduced-motion:no-preference){
-    .go .fast{animation:fast 1.3s}@keyframes fast{0%{transform:scale(.8)}20%,65%{opacity:1}100%{opacity:0;transform:scale(1.7)}}
-    .go .cr{animation:zoom 1.3s}@keyframes zoom{25%{transform:translateY(-26%) scale(.86)}70%{transform:translateY(-20%) scale(.88)}}
-    .pl.new{animation:come 1s both}@keyframes come{0%{opacity:0;transform:scale(1.12)}35%{opacity:0}}
-    .no{animation:shake .3s}@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
-    .pop{animation:pop 1s cubic-bezier(.2,.7,.5,1) forwards}@keyframes pop{to{transform:translate(var(--x),var(--y)) rotate(var(--a));opacity:0}}
-    .games a{transition:transform .15s}.games a:hover{transform:translateY(-4px)}
-  }
-  @media (prefers-reduced-motion:reduce){.nd{transition:none}.pop{display:none}}
-
-  /* ---------- the rest of the page ---------- */
-  .part{padding:34px 0 0}
-  .daily{display:flex;align-items:center;gap:16px;padding:18px 20px;border-radius:22px;background:var(--bar);color:var(--on);text-decoration:none}
-  .daily>i{font-style:normal;font-size:2.6rem;line-height:1;flex:none}
-  .daily b{display:block;font:400 1.45rem/1.15 var(--head)}
-  .daily small{display:block;font-size:1rem;line-height:1.35;margin-top:4px}
-  .daily em{margin-left:auto;flex:none;font:400 1.1rem/1 var(--head);padding:16px 20px;border-radius:14px;background:#0f1420;color:#fff}
-  .lead{margin:-6px 0 18px;max-width:62ch;color:var(--muted);font-size:1.05rem}
-  .games{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
-  .games a{display:flex;flex-direction:column;overflow:hidden;padding:14px 14px 4px;border-radius:20px;background:var(--c);color:#14121f;text-decoration:none}
-  .games b{font:400 1.35rem/1.05 var(--head)}
-  .games small{margin-top:4px;font-size:.94rem;font-weight:500;line-height:1.25}
-  .games img:not([src]){visibility:hidden}
-  .games img{display:block;width:112%;height:auto;aspect-ratio:400/267;margin:auto -6% 0}
-  .how{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-  .how li{padding:18px;border-radius:20px;background:var(--card);line-height:1.4}
-  .how b{display:block;font:400 1.2rem/1.1 var(--head);color:var(--bar);margin-bottom:6px}
-  .share{display:flex;gap:12px;flex-wrap:wrap;max-width:620px}
-  .share :is(a,button){flex:1 1 200px;display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:10px 18px;border-radius:16px;border:0;font-weight:800;font-size:1.05rem;text-decoration:none}
-  .wa{background:#25d366;color:#0b2e17}.wa svg{width:24px;height:24px}.cp{background:#fff;color:#0f1420}
-  footer{padding:36px 0 28px;text-align:center;color:var(--muted);font-size:.92rem}
-  footer a{display:inline-block;padding:12px 4px}
-  @media (max-width:1000px){.games{grid-template-columns:repeat(3,1fr)}.how{grid-template-columns:1fr 1fr}}
-  @media (max-width:560px){.games{grid-template-columns:1fr 1fr;gap:10px}.how{gap:10px}.how li{padding:14px}.daily{gap:12px;padding:16px}.daily em{padding:14px 16px}}
-</style>
+<link rel="stylesheet" href="shared/race3d.css?v=1">
+<link rel="stylesheet" href="home/home.css?v=1">
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-QYGLG8908R"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-QYGLG8908R',{game_name:'home'});
@@ -111,10 +29,8 @@ function gaTrack(n,p){try{gtag('event',n,Object.assign({game_name:'home'},p||{})
 </head>
 <body>
   <section class="race" id="race">
-    <div class="sc"><div class="rd" id="rd"><img class="cr" id="car" src="home/car-day.webp" alt="Your car" width="360" height="280"></div><div class="fast"></div></div>
     <nav class="nav" aria-label="Main"><a class="brand" href="./">Mind-Racing</a><div class="l"><a href="./" aria-current=page><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="11" rx="5.5"/><path d="M7 10.5v4M5 12.5h4M16 11.5h.01M18.5 14h.01"/></svg>Games</a><a href="daily/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 2.5v5M16 2.5v5"/></svg>Daily</a><a href="leaderboard/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v6a5 5 0 0 1-10 0zM7 5.5H3.5V7a3.5 3.5 0 0 0 3.7 3.5M17 5.5h3.5V7a3.5 3.5 0 0 1-3.7 3.5M12 15v5M8 20.5h8"/></svg>Leaderboard</a><a href="progress/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11M10 20V6M16 20v-7M22 20H2M20 20V4"/></svg>Progress</a></div><a class="chip" id="chip" href="progress/"><i id="chipI" aria-hidden="true">★</i><span id="chipT">Sign in</span></a></nav>
-    <h1><span>How fast</span> <span>is your brain?</span></h1>
-    <div class="dial"><svg viewBox="-200 -196 400 206" role="img" aria-label="Speed dial"><path d="M-196 10V0A196 196 0 0 1 196 0V10Z" fill="#0f1420"/><path d="M-169.9 -5.9A170 170 0 0 1 -90.1 -144.2" fill="none" stroke="#ff4f6d" stroke-width="24"/><path d="M-79.8 -150.1A170 170 0 0 1 79.8 -150.1" fill="none" stroke="#ffb52e" stroke-width="24"/><path d="M90.1 -144.2A170 170 0 0 1 169.9 -5.9" fill="none" stroke="#2be07c" stroke-width="24"/><g fill="#fff" font-family="Russo One" font-size="40" text-anchor="middle"><text x="-115.0" y="-13.5">0</text><text x="-59.0" y="-89.2">100</text><text x="59.0" y="-89.2">200</text><text x="114.5" y="-15.5">300</text></g><g class="nd" id="nd" style="transform:rotate(8deg)"><path d="M-142 0L0 -10V10Z" fill="#ffd23f"/></g><circle r="20" fill="#ffd23f"/></svg></div>
+    <h1><span>Solve fast.</span> <span>Drive fast.</span></h1>
     <div class="q" id="q"><p class="ask">Answer questions to make your car go.</p><a class="big" href="daily/">Play today's race</a></div>
   </section>
 
@@ -161,6 +77,9 @@ function gaTrack(n,p){try{gtag('event',n,Object.assign({game_name:'home'},p||{})
 
   <footer>Made by DJ · <a href="privacy/">Privacy</a></footer>
 <script src="player.js?v=2"></script>
+<script>window.LOOK={home:true}</script>
+<script src="shared/road3d.js?v=1"></script>
+<script src="shared/race3d.js?v=1"></script>
 <script>
 /* ---------- the quick race on the first screen ----------
    Three questions, no sign-in. A right answer adds 100 km/h and drives to the next place on today's route.
@@ -168,9 +87,6 @@ function gaTrack(n,p){try{gtag('event',n,Object.assign({game_name:'home'},p||{})
 {
 const $=id=>document.getElementById(id);
 const DAY=Math.floor((Date.now()+198e5)/864e5); /* the day changes at midnight in India */
-const PLACES={cday:'day',beach:'day',desert:'dusk',snow:'night',cdusk:'dusk',cnight:'night'}; /* place: light on the car */
-const ROUTES=[['beach','cday','desert','cnight'],['desert','cdusk','snow','cnight'],['snow','beach','cdusk','cnight'],['cday','beach','desert','cnight']];
-const route=ROUTES[DAY%ROUTES.length];
 /* [question, three answers, which one is right (from 0), why]. Keep answers short: they sit on three buttons. */
 const SETS=[
 [['Some lily pads double every day. They fill a lake on day 48. When was it half full?',['Day 24','Day 47','Day 36'],1,'It doubles daily, so it was half full one day before.'],['What is 15% of 200?',['30','15','35'],0,'10% is 20 and 5% is 10.'],['How many months have 28 days?',['1','6','12'],2,'Every month has at least 28 days.']],
@@ -188,53 +104,38 @@ const SETS=[
 [['A clock takes 2 seconds to strike 3. How long does it take to strike 5?',['4 s','5 s','3 s'],0,'3 strikes have 2 gaps. 5 strikes have 4.'],['What is the square root of 144?',['14','12','11'],1,'12 × 12 = 144.'],['How fast does light travel in one second?',['3000 km','30,000 km','3 lakh km'],2,'It is about 3 lakh km every second.']],
 [['Cut a cake with 3 straight cuts from the top. What is the most pieces you can get?',['6','7','8'],1,'Each new cut can cross all the earlier ones: 2, 4, 7.'],['What is 999 + 99 + 9?',['1107','1098','1117'],0,'1000 + 100 + 10 − 3 = 1107.'],['Which is the longest river in India?',['Yamuna','Godavari','Ganga'],2,'The Ganga flows for about 2,500 km.']]
 ];
-const phone=matchMedia('(max-width:700px)'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const race=$('race'),rd=$('rd'),box=$('q'),car=$('car');
-let setNo=DAY,n=0,right=0,place='',started=false;
+const race=$('race'),box=$('q');
+let setNo=DAY,n=0,right=0,started=false;
 
-/* ---------- places ---------- */
-const file=p=>`home/${p}${phone.matches?'-phone':''}.webp`;
-function drive(p){
-  place=p;
-  const im=new Image();im.alt='';im.className=rd.querySelector('.pl')?'pl new':'pl';im.decoding='async';
-  im.onload=()=>{
-    if(place!==p||im.isConnected)return;
-    car.before(im);
-    setTimeout(()=>{if(place!==p)return;rd.querySelectorAll('.pl').forEach(x=>x!==im&&x.remove());car.src=`home/car-${PLACES[p]}.webp`},calm||!im.classList.contains('new')?0:900);
-  };
-  im.src=file(p);
-}
-phone.addEventListener('change',()=>drive(place));
-
+/* ---------- the cars: the player and three computer cars, 34 m for every right answer ---------- */
+const P=[['me','You',0],['r','Robo',1],['t','Turbo',2],['p','Pixel',3]].map(([key,n,c])=>({key,n,c,me:key==='me',d:0}));
+const move=ok=>{if(ok)P[0].d=Math.min(100,P[0].d+34);P.slice(1).forEach((p,i)=>{if((n+i+setNo)%3!==0)p.d=Math.min(96,p.d+[27,23,30][i])});Look.track(P)};
 /* ---------- questions ---------- */
-const fit=()=>race.style.setProperty('--qh',box.offsetHeight-1+'px');
-const speed=()=>{$('nd').style.transform=`rotate(${[8,60,120,172][right]}deg)`};
+const fit=()=>{};
+const speed=()=>Look.speed(right);
 const set=()=>SETS[setNo%SETS.length];
 function ask(){
   const [q,a]=set()[n];
-  box.innerHTML=`<h2 class="ask">${q}</h2><div class="ans${a.some(x=>x.length>6)?' long':''}">${a.map((x,i)=>`<button type="button" data-a="${i}">${x}</button>`).join('')}</div><div class="say" id="say" aria-live="polite">${n?`Question ${n+1} of 3`:'Right answer = your car goes faster'}</div>`;
+  box.innerHTML=`<h2 class="ask">${q}</h2><div class="ans${a.some(x=>x.length>6)?' long':''}">${a.map((x,i)=>`<button type="button" data-a="${i}">${x}</button>`).join('')}</div><div class="say" id="say" aria-live="polite">${n?`Question ${n+1} of 3`:'Right answer = your car moves ahead'}</div>`;
   fit();
 }
-function cheer(){
-  if(calm)return;
-  for(let i=0;i<22;i++){const p=document.createElement('i');p.className='pop';p.style.cssText=`background:${['#ffd23f','#ff3d8a','#28d0ff','#5be07a','#fff'][i%5]};--x:${(Math.random()-.5)*420}px;--y:${(Math.random()-.6)*380}px;--a:${Math.random()*720}deg`;race.append(p);setTimeout(()=>p.remove(),1000)}
-}
+const cheer=()=>Look.cheer();
 function answer(b){
   const [,,r,why]=set()[n],ok=+b.dataset.a===r;
   if(!started){started=true;gaTrack('home_race_start')}
   for(const x of b.parentNode.children){x.disabled=true;if(+x.dataset.a===r)x.classList.add('ok')}
-  if(ok){right++;speed();cheer();race.classList.remove('go');void race.offsetWidth;race.classList.add('go');drive(route[right])}else b.classList.add('no');
+  move(ok);if(ok){right++;speed();cheer();if(right<3)Look.shout('+34 m',true)}else b.classList.add('no');
   $('say').innerHTML=`<span><b>${ok?'Yes!':'Not this time.'}</b> ${why}</span>`;fit();
   setTimeout(()=>{n++;n<3?ask():done()},ok?1900:3000);
 }
 function done(){
-  const ran=DAILY.done,t=`${right*100} km/h`;
+  const ran=DAILY.done,t=`${Math.min(100,right*34)} m`;
   gaTrack('home_race_finish',{right});
   if(right===3)cheer();
-  box.innerHTML=`<h2 class="ask" style="font:400 1.9rem/1.1 var(--head)">${right===3?t+'! Top speed!':right?t+'!':'Warm up done'}</h2><a class="big" href="${ran?'#games':'daily/'}" data-next="${ran?'games':'daily'}">${ran?'Choose your race':right===3?"Play today's race":'Go faster: today’s race'}</a><div class="alt"><button type="button" id="again">Play again</button>${ran?'':'<a href="#games">See all games</a>'}</div>`;
+  box.innerHTML=`<h2 class="ask" style="font:400 1.9rem/1.1 var(--head)">${right===3?t+'! You win!':right?t+'!':'Warm up done'}</h2><a class="big" href="${ran?'#games':'daily/'}" data-next="${ran?'games':'daily'}">${ran?'Choose your race':right===3?"Play today's race":'Go faster: today’s race'}</a><div class="alt"><button type="button" id="again">Play again</button>${ran?'':'<a href="#games">See all games</a>'}</div>`;
   fit();
 }
-function start(){n=right=0;race.classList.remove('go');speed();if(place!==route[0])drive(route[0]);ask()}
+function start(){n=right=0;P.forEach(p=>p.d=0);speed();Look.track(P);ask()}
 box.addEventListener('click',e=>{
   const b=e.target.closest('[data-a]'),next=e.target.closest('[data-next]');
   if(b&&!b.disabled)answer(b);

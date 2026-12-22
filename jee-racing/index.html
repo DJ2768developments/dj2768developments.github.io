@@ -24,7 +24,8 @@
 <link rel="preload" href="../shared/fonts/russo-one.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../shared/fonts/rubik.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../shared/site.css">
-<link rel="stylesheet" href="../shared/race.css?v=1">
+<link rel="stylesheet" href="../shared/race3d.css?v=1">
+<style>:root{--game:#b197fc;--strong:#5b2fc9}</style>
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-QYGLG8908R"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-QYGLG8908R',{game_name:'jee'});
@@ -42,20 +43,21 @@ function gaTrack(n,p){try{gtag('event',n,Object.assign({game_name:'jee'},p||{}))
   <div class="first">
   <div class="card stack">
     <h2>Race your friends through JEE Main</h2>
-    <div>
-      <label for="nameIn">Your name (it goes on your car)</label>
-      <input id="nameIn" maxlength="12" placeholder="e.g. Dev" autocomplete="nickname">
-    </div>
-    <button id="createBtn" class="go">Create a race room</button>
-    <div class="row">
-      <div><label for="codeIn">Got a room code from a friend?</label><input id="codeIn" maxlength="4" placeholder="ABCD" style="text-transform:uppercase" autocomplete="off"></div>
-      <button id="joinBtn">Join room</button>
-    </div>
-    <div class="botBox">
+    <button id="botBtn" class="go">Play now</button>
+    <div class="lvl">
       <label id="botLbl">Computer cars level</label>
       <div class="seg" role="group" aria-labelledby="botLbl"><button data-lv="easy">Easy</button><button data-lv="normal">Normal</button><button data-lv="hard">Hard</button></div>
       <div class="muted" id="botHint"></div>
-      <button id="botBtn" class="alt">Practice against computer cars</button>
+    </div>
+    <div>
+      <label for="nameIn">Your name on the car</label>
+      <input id="nameIn" maxlength="12" placeholder="e.g. Dev" autocomplete="nickname">
+    </div>
+    <h3>Race your friends</h3>
+    <button id="createBtn" class="alt">Create a race room</button>
+    <div class="row">
+      <div><label for="codeIn">Got a room code from a friend?</label><input id="codeIn" maxlength="4" placeholder="ABCD" style="text-transform:uppercase" autocomplete="off"></div>
+      <button id="joinBtn">Join room</button>
     </div>
     <div id="homeErr" class="err" role="alert"></div>
     <div id="netNote" class="muted"></div>
@@ -106,7 +108,6 @@ function gaTrack(n,p){try{gtag('event',n,Object.assign({game_name:'jee'},p||{}))
 
 <!-- RACE -->
 <section id="race" class="race hide">
-  <div class="map" id="map"></div>
   <div class="hud" id="hud">
     <div class="card"><small>Distance</small><b id="hDist">0 m</b></div>
     <div class="card"><small>Fuel</small><b id="hFuel">100</b><div class="gauge"><i id="fuelBar"></i></div></div>
@@ -143,7 +144,8 @@ function gaTrack(n,p){try{gtag('event',n,Object.assign({game_name:'jee'},p||{}))
 
 <script src="mqtt.min.js"></script>
 <script src="../player.js?v=3"></script>
-<script src="../shared/race.js?v=1"></script>
+<script src="../shared/road3d.js?v=1"></script>
+<script src="../shared/race3d.js?v=1"></script>
 <script src="../shared/challenge.js"></script>
 <script src="explain.js" defer></script>
 <script src="../shared/review.js" defer></script>
@@ -672,7 +674,12 @@ let myPen=0,streak=0,review=[],qTimer=null,fuelTimer=null,qStart=0,bots=[],timer
 let raceSeed=0,stopT=0,duel=null; /* duel: the friend whose challenge link is being raced */
 try{$('nameIn').value=localStorage.getItem('cr-name')||''}catch(e){}
 const urlRoom=(new URLSearchParams(location.search).get('room')||'').toUpperCase().replace(/[^A-Z]/g,'').slice(0,4);
-if(urlRoom)$('codeIn').value=urlRoom;
+/* a friend's invite link: joining comes first */
+if(urlRoom){
+  const join=$('joinBtn'),play=$('botBtn');$('codeIn').value=urlRoom;
+  play.parentNode.querySelector('h2').textContent='Your friend is waiting in room '+urlRoom;
+  play.before($('nameIn').parentNode,join.parentNode,$('homeErr'));join.className='go';join.textContent='Join';document.querySelector('label[for=codeIn]').textContent='Room code';play.className='alt';play.textContent='Play against the computer instead';
+}
 
 function show(id){for(const s of['home','lobby','race'])$(s).classList.toggle('hide',s!==id);Look.screen(id)}
 const myName=()=>$('nameIn').value.trim().slice(0,12);
@@ -752,7 +759,9 @@ async function enter(code,creating){
   const link=location.origin+location.pathname+'?room='+code;
   $('shareLink').textContent=link;$('shareLink').href=link;
   gaTrack(creating?'room_create':'room_join');
-  show('lobby');renderLobby();onPeers();
+  /* someone who joins during a race is already watching it by now */
+  if(!curRace){show('lobby');renderLobby()}
+  onPeers();
 }
 $('createBtn').onclick=()=>{let c='';for(let i=0;i<4;i++)c+=CH[Math.floor(Math.random()*CH.length)];enter(c,true)};
 $('joinBtn').onclick=()=>{const c=$('codeIn').value.trim().toUpperCase();if(!/^[A-Z]{4}$/.test(c)){err('Room codes are 4 letters.');return}enter(c,false)};
@@ -797,7 +806,7 @@ const BOT_LEVELS={
   hard:{name:'Hard',hint:'Like a JEE topper at the 99.9 percentile: quick and accurate in Maths, Physics and Chemistry. Usually finishes in 7 to 9 minutes.',acc:{easy:.95,med:.88,hard:.78},time:{easy:[.15,.40],med:[.20,.45],hard:[.25,.55]}}
 };
 let botLvl='normal';try{const v=localStorage.getItem('cr-botlvl');if(BOT_LEVELS[v])botLvl=v}catch(e){}
-function paintBotLvl(){document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lv===botLvl)));$('botHint').textContent=BOT_LEVELS[botLvl].hint;$('botBtn').textContent='Practice against '+BOT_LEVELS[botLvl].name.toLowerCase()+' computer cars'}
+function paintBotLvl(){document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lv===botLvl)));$('botHint').textContent=BOT_LEVELS[botLvl].hint}
 document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{botLvl=b.dataset.lv;try{localStorage.setItem('cr-botlvl',botLvl)}catch(e){}paintBotLvl()});
 paintBotLvl();
 $('botBtn').onclick=()=>{
@@ -842,7 +851,7 @@ function beginRace(g,play){
   $('qcard').classList.toggle('hide',!play);$('hud').classList.toggle('hide',!play);
   $('specCard').classList.toggle('hide',play);$('stopCard').classList.add('hide');
   paintFuel(FUEL);$('hDist').textContent='0 m';$('hQ').textContent='1';$('opts').innerHTML='';$('qText').textContent='';$('fb').textContent='';
-  Look.start(play,!!duel);renderTrack();
+  document.body.classList.toggle('duel',!!duel);Look.start(play);renderTrack();
   if(!play)return;
   let c=3;$('countNum').textContent=c;$('countOv').classList.remove('hide');SND.sfx('tick');
   const iv=setInterval(()=>{c--;if(c>0){$('countNum').textContent=c;SND.sfx('tick')}else if(c===0){$('countNum').textContent='GO!';SND.sfx('go')}else{clearInterval(iv);$('countOv').classList.add('hide');go()}},800);
@@ -866,10 +875,10 @@ function stopMe(title,text){
 }
 
 function racers(){const ps=players();return mode==='bots'?ps:ps.filter(p=>p.rid===curRace)}
-/* the road, the cars and the map are drawn by shared/race.js */
+/* the road, the cars and the map are drawn by shared/race3d.js and shared/road3d.js */
 function renderTrack(){
   const all=players();
-  Look.track(racers().map(p=>({key:p.key,n:p.n,me:p.me,d:Math.max(0,Math.min(GOAL,p.d)),out:p.out&&p.fin==null,c:Math.max(0,all.findIndex(x=>x.key===p.key))})));
+  Look.track(racers().map(p=>({key:p.key,n:p.n,me:p.me,d:Math.max(0,Math.min(GOAL,p.d)),fin:p.fin,t:p.t,out:p.out&&p.fin==null,c:Math.max(0,all.findIndex(x=>x.key===p.key))})));
 }
 
 function nextQ(){

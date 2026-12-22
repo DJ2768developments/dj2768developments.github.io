@@ -48,16 +48,19 @@ Questions are in `daily/q/`, one file per week. There are 12 weeks, and then the
 
 ## Home page and site look
 
-- The first screen of `index.html` is a three-question race. Each right answer adds 100 km/h and drives to the next place on the day's route. Its questions are in `SETS` and its routes in `ROUTES`, both in `index.html`. The set and the route change every day.
-- To add a place, put `home/<place>.webp` (1920 x 1080) and `home/<place>-phone.webp` (860 x 1060) in `home/`, then add it to `PLACES` and `ROUTES`. All places share one road, camera and car position. A picture is only downloaded when the player reaches that place.
+- The first screen of `index.html` is a three-question race on the 3D road. Each right answer moves the car 34 m. Its questions are in `SETS` in `index.html`, and the set changes every day. Its styles are in `home/home.css`, on top of `shared/race3d.css`.
+- The place pictures in `home/` are used by the daily, leaderboard and progress pages.
 - `shared/site.css` holds the fonts, colours and menu for the home, daily, leaderboard, progress and privacy pages. JEE Racing uses it too, see below. The other nine games have their own styles.
 - Google Analytics gets `home_race_start`, `home_race_finish` (with `right`, 0 to 3) and `home_race_again`.
 
-## The new look of the games
+## The 3D race look
 
-- `shared/race.css` and `shared/race.js` draw the road, the cars, the speed dial and the map. Only JEE Racing uses them so far.
-- Each place also needs `home/<place>-race.webp` (880 x 800, the middle of the large picture) for phones. Car pictures are `shared/cars/<colour number>-<day or night>.webp`, in the order of `COLORS` in each game.
-- `jee-racing/old.html` is JEE Racing in its old look, unlisted and kept for comparison. To go back to it, revert the commit "JEE Racing: new look". Questions are inside each page, so change them in both files while both exist.
+- `shared/race3d.css` and `shared/race3d.js` hold the race look: the question card, the place and fuel chips, and the messages. `shared/road3d.js` draws the 3D road. The home page and JEE Racing use them. The other nine games still have their own styles.
+- `shared/road3d.js` is built from `tools/road3d/road3d.js` and three.js 0.180. Change the source, then run `npm i three@0.180 esbuild` in a folder outside the site and `npx esbuild road3d.js --bundle --minify --format=iife --outfile=<site>/shared/road3d.js`, and raise `?v=` where the pages load it.
+- `M` in that file is the road length of one race metre, so it sets how large every gap looks. `NEAR` is how far behind a rival can be, in metres, before the car leaves the screen and only the name tag stays.
+- A device without 3D gets a flat side track, with the car pictures `shared/cars/<colour number>-side.webp`, in the order of `COLORS` in each game.
+- Question text never goes below 24 px. A question that needs more room scrolls inside its card, so the cars stay in view.
+- To undo this look on JEE Racing and the home page, revert the commit "3D race look for JEE Racing and the home page". `jee-racing/old.html` is JEE Racing in its first look, unlisted. Questions are inside each page, so change them in both files while both exist.
 
 ## Player progress and login
 
@@ -79,7 +82,3 @@ Questions are in `daily/q/`, one file per week. There are 12 weeks, and then the
 - Each player has one entry per board, `/boards/{game}/scores/{uid}`, which is replaced each day or week. The scoring is in `player.js` and is checked again in `firestore.rules`, so change both together.
 - Scores are worked out in the player's browser. The rules refuse impossible results, but a skilled cheater can still send a believable fake one. To remove an entry, delete it in the Firebase console under Firestore > `boards` > the game > `scores`. To stop a name being used, add it to the word list in `player.js` and `firestore.rules`.
 - A new game also needs its name in `BOARDS` in `player.js`, `GAMES` in `leaderboard/index.html` and the list in `firestore.rules`.
-
-## Trial looks (not linked from the site)
-
-`new-looks/` holds a comparison page of three looks for JEE Racing and the home page, next to the old one. The games are `jee-racing/new-a.html` (side track), `new-b.html` (3D road, three.js bundled in `road3d.js`) and `new-c.html` (circuit). Delete `new-looks/` and these pages once a look is chosen and applied.
