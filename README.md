@@ -79,3 +79,7 @@ Questions are in `daily/q/`, one file per week. There are 12 weeks, and then the
 - Each player has one entry per board, `/boards/{game}/scores/{uid}`, which is replaced each day or week. The scoring is in `player.js` and is checked again in `firestore.rules`, so change both together.
 - Scores are worked out in the player's browser. The rules refuse impossible results, but a skilled cheater can still send a believable fake one. To remove an entry, delete it in the Firebase console under Firestore > `boards` > the game > `scores`. To stop a name being used, add it to the word list in `player.js` and `firestore.rules`.
 - A new game also needs its name in `BOARDS` in `player.js`, `GAMES` in `leaderboard/index.html` and the list in `firestore.rules`.
+
+## Trial looks (not linked from the site)
+
+`new-looks/` holds a comparison page of three looks for JEE Racing and the home page, next to the old one. The games are `jee-racing/new-a.html` (side track), `new-b.html` (3D road, three.js bundled in `road3d.js`) and `new-c.html` (circuit). Delete `new-looks/` and these pages once a look is chosen and applied.
