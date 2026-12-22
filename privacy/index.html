@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy · Mind-Racing Games</title>
+<meta name="description" content="What Mind-Racing Games saves about you, who can see it and how to delete it, in plain words.">
+<link rel="icon" href="../maths-racing/icon.svg">
+<style>
+  *{box-sizing:border-box;min-width:0}
+  :root{color-scheme:dark;--bg:#14122a;--ink:#fff;--muted:rgba(255,255,255,.75);--line:rgba(255,255,255,.12);--card:rgba(255,255,255,.06);--bar:#ffd23f}
+  body{margin:0;min-height:100vh;font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:radial-gradient(1200px 600px at 50% -200px,#3a2f7a 0%,transparent 70%),var(--bg)}
+  .flag{height:10px;background:repeating-conic-gradient(#fff 0 25%,#14122a 0 50%) 0 0/20px 20px;opacity:.85}
+  main{max-width:680px;margin:0 auto;padding:20px 18px 40px}
+  a{color:var(--bar)}
+  .back{display:inline-block;font-weight:700;text-decoration:none;color:var(--muted);padding:8px 0}
+  h1{font-size:clamp(2rem,7vw,3rem);line-height:1.05;margin:12px 0 6px;font-weight:900;letter-spacing:-.02em}
+  h2{font-size:1.25rem;line-height:1.3;margin:32px 0 6px}
+  p,ul{margin:0 0 10px}
+  ul{padding-left:1.2em}
+  li{margin-bottom:6px}
+  .date{color:var(--muted);font-size:.92rem}
+  .short{margin-top:20px;padding:18px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+  .short h2{margin-top:0}
+  .short ul{margin-bottom:0}
+  :focus-visible{outline:3px solid var(--bar);outline-offset:2px}
+  footer{text-align:center;color:var(--muted);font-size:.85rem;padding-bottom:28px}
+</style>
+</head>
+<body>
+<div class="flag" aria-hidden="true"></div>
+<main>
+  <a class="back" href="../">‹ All games</a>
+  <h1>Privacy</h1>
+  <p class="date">Last updated 22 December 2026</p>
+
+  <section class="short">
+    <h2>The short version</h2>
+    <ul>
+      <li>You can play every game without signing in.</li>
+      <li>If you sign in, we save your player name, scores and progress. Other players never see your email address.</li>
+      <li>We count visits with Google Analytics.</li>
+      <li>We don't sell your information.</li>
+      <li>You can delete your account yourself at any time.</li>
+    </ul>
+  </section>
+
+  <h2>When you play without signing in</h2>
+  <p>Your player name, scores, answers by topic, daily race results and game settings are saved in the browser on your own phone or computer. They stay there until you clear this site's data in your browser.</p>
+
+  <h2>When you sign in with Google</h2>
+  <p>Google gives us your name, email address and profile photo so that we know it's you. We also save your player name, scores and progress, so you can see them on any device. All of this is kept in Firebase, a Google service.</p>
+  <p>Only you and the person who runs this site can see your progress. Other players can find out that a player name is taken, but not who has it.</p>
+
+  <h2>When you race friends in a room</h2>
+  <p>Your player name and your car's position go to everyone in the room. They travel through a free public relay service, run by HiveMQ or EMQX, and rooms are not locked. Use a nickname, not your full name.</p>
+
+  <h2>When you share a daily race result</h2>
+  <p>The link you share has your player name and your result in it. Anyone who gets the link can see them, and Google Analytics may record the link.</p>
+
+  <h2>Counting visits</h2>
+  <p>We use Google Analytics to learn which games people play and what to improve. It uses cookies and tells us things like:</p>
+  <ul>
+    <li>which pages and games were opened, and how races ended</li>
+    <li>the type of phone or computer, and roughly where the visitor is</li>
+    <li>questions you report as wrong or unclear</li>
+  </ul>
+  <p>We don't send it your email address. You can read <a href="https://policies.google.com/technologies/partner-sites">how Google uses this information</a>, or block it with <a href="https://tools.google.com/dlpage/gaoptout">Google's opt-out add-on</a> on a computer.</p>
+
+  <h2>Other companies that help run the site</h2>
+  <p>GitHub hosts the site and Google supplies its fonts. Like any website, they and the services above can see your internet (IP) address when your browser connects to them.</p>
+
+  <h2>How to delete your information</h2>
+  <ul>
+    <li><b>If you signed in:</b> open <a href="../progress/">My progress</a> and choose “Delete my account”. This removes your sign-in, player name and progress for good.</li>
+    <li><b>If you never signed in:</b> clear this site's data in your browser settings.</li>
+  </ul>
+  <p>Visit counts in Google Analytics are not linked to your account, so deleting your account doesn't remove them.</p>
+
+  <h2>If you are under 18</h2>
+  <p>Please show this page to a parent or guardian, and ask them before you sign in. You can play all the games without an account.</p>
+
+  <h2>If this page changes</h2>
+  <p>We'll update this page when the site starts saving or showing something new, and change the date at the top.</p>
+</main>
+<footer>Made by DJ</footer>
+</body>
+</html>

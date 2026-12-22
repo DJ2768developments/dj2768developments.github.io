@@ -33,6 +33,10 @@ One race a day, the same 10 questions for everyone, changing at midnight India t
 Questions are in `daily/q/`, one file per week. There are 12 weeks, and then they start again from the first.
 `node daily/build.mjs` picks questions from the games' banks for any week file that is missing, and copies the games' explanations into all of them. Run it again after adding explanations.
 
+## Privacy page
+
+`privacy/` tells players what the site saves and who can see it. Update it, and its date, whenever the site starts saving, sharing or showing something new.
+
 ## Player progress and login
 
 - `player.js` is shared by every page. It saves races, answers and topics on the device, and syncs them once a player signs in.
