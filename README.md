@@ -50,8 +50,14 @@ Questions are in `daily/q/`, one file per week. There are 12 weeks, and then the
 
 - The first screen of `index.html` is a three-question race. Each right answer adds 100 km/h and drives to the next place on the day's route. Its questions are in `SETS` and its routes in `ROUTES`, both in `index.html`. The set and the route change every day.
 - To add a place, put `home/<place>.webp` (1920 x 1080) and `home/<place>-phone.webp` (860 x 1060) in `home/`, then add it to `PLACES` and `ROUTES`. All places share one road, camera and car position. A picture is only downloaded when the player reaches that place.
-- `shared/site.css` holds the fonts, colours and menu for the home, daily, leaderboard, progress and privacy pages. The games have their own styles.
+- `shared/site.css` holds the fonts, colours and menu for the home, daily, leaderboard, progress and privacy pages. JEE Racing uses it too, see below. The other nine games have their own styles.
 - Google Analytics gets `home_race_start`, `home_race_finish` (with `right`, 0 to 3) and `home_race_again`.
+
+## The new look of the games
+
+- `shared/race.css` and `shared/race.js` draw the road, the cars, the speed dial and the map. Only JEE Racing uses them so far.
+- Each place also needs `home/<place>-race.webp` (880 x 800, the middle of the large picture) for phones. Car pictures are `shared/cars/<colour number>-<day or night>.webp`, in the order of `COLORS` in each game.
+- `jee-racing/old.html` is JEE Racing in its old look, unlisted and kept for comparison. To go back to it, revert the commit "JEE Racing: new look". Questions are inside each page, so change them in both files while both exist.
 
 ## Player progress and login
 
