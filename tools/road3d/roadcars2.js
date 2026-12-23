@@ -40,7 +40,7 @@ export const ROAD2={
     c.strip('side',[[1.6,.62],[-1.6,.62]],[[1.6,.55],[-1.6,.55]],'#d8202c',{n:14,m:1});c.mirror(.64,1.0,BLACK,.13);c.handle(-.25,.8,BLACK);k.box(1.0,.03,.7,CHROME,0,1.53,.3);both(q=>k.box(.04,.08,.04,CHROME,q*.46,1.49,.02));k.box(.6,.2,.5,'#9c5a2c',-.1,1.64,.3);k.box(.62,.03,.06,'#3a2414',-.1,1.68,.3);
     return{h:2.35,jet:[1.72,.34],shine:.5}},
 
-  /* Dabba Deluxe: tall, square and full of room */
+  /* Denza Deluxe: tall, square and full of room */
   dabba(k,g){const p='#39a9e0',c=shell(k,g,lines({p,F:1.8,B:-1.78,ny:.78,hy:.97,by:1.04,ty:1.06,w:.8,r:.31,ws:1.12,t0:.62,t1:-1.4,rw:-1.74,ry:1.68,wf:1.2,wb:-1.18,doors:[.86,-.06,-.9],hood:1.06,sill:.25,flare:.01,bowF:.12,bowB:.05,round:.08,tuck:.03,cab:{side:[.86,-1.56],posts:[[-.02,-.1],[-.86,-.94]],lean:.2,round:.09,bow:.12,postPaint:BLACK},rim:{n:6,c:'#cfd4dd',w:.2,caliper:'#555'},tyre:.19}));
     mouth(c,.36,.42,.66,.78,2,CHROME);eye(c,.44,.7,.7,.86,.03,{n:1});mouth(c,.5,.56,.36,.5,2);fog(c,.64,.44,.035);badge(k,0,.86,-1.8,.045);
     back(c,.5,.7,.72,.94);plate(c,.72);skirt(c,.32,.42);wing(k,p,c,1.44,1.0);
@@ -51,7 +51,7 @@ export const ROAD2={
     mouth(c,.42,.54,.42,.66,3,'#444a57');c.strip('front',[[-.5,.68],[.5,.68]],[[-.5,.655],[.5,.655]],CHROME,{both:false,out:.02,n:10});eye(c,.52,.76,.6,.72,.04);fog(c,.7,.44);badge(k,0,.62,-1.985,.045);
     back(c,.5,.76,.68,.86);plate(c,.62);skirt(c,.28,.42,.7);pipes(k,c,[.44],.33,.045);wing(k,b,c,1.36,1.1);c.mirror(.76,1.03,b);c.handle(-.04,.84);return{h:2.05,jet:[1.95,.36],shine:1}},
 
-  /* Tiffin Van: the yellow van that takes everyone to school */
+  /* Omni Van: the yellow van that takes everyone to school */
   tiffin(k,g){const p='#ffc414',b='#15171f',c=shell(k,g,lines({p,F:1.86,B:-1.84,ny:.84,hy:.98,by:1.02,ty:1.04,w:.82,r:.31,ws:1.72,t0:1.2,t1:-1.6,rw:-1.8,ry:1.78,wf:1.26,wb:-1.22,doors:[1.3,.42,-.62],sill:.3,flare:.005,bowF:.12,bowB:.03,round:.05,tuck:.02,crease:.4,cab:{glass:[1.67,1.26,-1.6,-1.795],side:[1.42,-1.62],posts:[[.46,.38],[-.58,-.66]],lean:.13,inset:.04,round:.1,bow:.14,postPaint:p,trim:b},rim:{steel:true,caliper:STEEL,n:8,c:'#e2e6ee',size:.62},tyre:.19}));
     round(k,g,c,.56,.76,.1,CHROME);c.patch('front',.42,.7,.56,.62,AMBER,{glow:true,out:.012,n:3});c.patch('front',-.34,.34,.7,.78,b,{both:false,n:8});c.patch('front',-.76,.76,.4,.5,b,{both:false,n:12,out:.03});badge(k,0,.9,-1.9,.05);
     c.strip('side',[[1.6,.9],[-1.76,.9]],[[1.6,.82],[-1.76,.82]],b,{n:16,m:1});c.strip('side',[[1.6,.78],[-1.76,.78]],[[1.6,.755],[-1.76,.755]],b,{n:16,m:1});
@@ -85,13 +85,13 @@ export const ROAD2={
     back(c,.52,.8,.68,.88);plate(c,.7);skirt(c,.28,.4,.7);pipes(k,c,[.5],.32,.045);
     rails(k,c,.75,2.2);const e=new SphereGeometry(1,18,10);e.scale(.5,.17,1.0);k.add(e,'#20232c',0,1.64,.65);for(const z of[.1,1.15])k.box(1.0,.03,.06,CHROME,0,1.53,z);c.mirror(.74,1.04,p);c.handle(-.06,.84);c.handle(-.9,.85);return{h:2.3,jet:[2.2,.36],shine:.9}},
 
-  /* Laddoo: a tiny round electric car for tiny parking spaces */
+  /* Motichoor: a tiny round electric car for tiny parking spaces */
   laddoo(k,g){const p='#ff9d2e',b='#fff6e6',c=shell(k,g,lines({p,F:1.42,B:-1.4,ny:.74,hy:.9,by:.98,ty:1.02,w:.78,r:.31,ws:1.22,t0:.5,t1:-.7,rw:-1.34,ry:1.72,wf:.94,wb:-.92,doors:[.62,-.42],sill:.24,flare:.05,bowF:.3,bowB:.26,round:.2,tuck:.1,crease:.2,cab:{side:[.9,-1.0],posts:[[-.38,-.46]],glass:[1.16,.52,-.72,-1.22],lean:.3,round:.24,bow:.3,bowB:.22,roofPaint:b,rear:p,postPaint:b},rim:{n:4,c:b,w:.46,hub:p,caliper:'#555'},tyre:.19}));
     for(const [r1,col] of[[.13,b],[.105,'#1a1e26']])c.oval('front',.46,.78,r1,r1*.95,col,{out:r1>.12?0:.01});c.oval('front',.46,.78,.07,.066,LAMP,{glow:true,out:.02});c.strip('front',[[-.2,.6],[0,.55],[.2,.6]],[[-.17,.575],[0,.52],[.17,.575]],BLACK,{both:false,n:8});badge(k,0,.8,-1.45,.045);
     for(const r1 of[.1])c.oval('rear',.5,.8,r1,r1,DEEP);c.oval('rear',.5,.8,.06,.06,RED,{glow:true,out:.014});plate(c,.6);c.mirror(.96,1.06,b,.13);c.handle(-.26,.86,b);g.box(.02,.05,.14,'#5ef0b0',.8,.84,.98);return{h:2.3,jet:[1.45,.4],shine:.7}},
 
   /* ---------- old friends ---------- */
-  /* Kaali Peeli: the black and yellow taxi */
+  /* Taxi 9211: the black and yellow taxi */
   taxi(k,g){const p='#14151b',y='#ffc81e',c=shell(k,g,lines({p,F:1.98,B:-2.0,ny:.74,hy:.9,by:.96,ty:.94,w:.78,r:.33,ws:.8,t0:.4,t1:-.94,rw:-1.3,ry:1.46,wf:1.2,wb:-1.22,doors:[.62,-.24,-.98],hood:.84,boot:-1.36,sill:.26,flare:.01,bowF:.08,bowB:.06,round:.07,tuck:.05,crease:1.8,cab:{roofPaint:y,rear:y,postPaint:y,side:[.56,-1.1],posts:[[-.18,-.26]],lean:.3,round:.11,bow:.1,trim:CHROME},rim:{steel:true,caliper:STEEL,n:8,c:y,lip:CHROME,hub:CHROME,size:.6},tyre:.19}));
     mouth(c,.6,.62,.56,.78,5,CHROME);round(k,g,c,.55,.67,.1);round(k,g,c,.34,.67,.07);c.patch('front',.5,.64,.44,.49,AMBER,{glow:true,out:.012,n:2});chrome(k,-2.04,1.5,.42,.08);c.patch('rear',.56,.7,.56,.86,DEEP,{n:2,m:4});c.patch('rear',.58,.68,.72,.84,RED,{glow:true,out:.014,n:2});c.patch('rear',.58,.68,.6,.7,AMBER,{glow:true,out:.014,n:2});plate(c,.64);chrome(k,2.05,1.5,.42,.08);
     c.strip('side',[[1.86,.76],[-1.9,.76]],[[1.86,.745],[-1.9,.745]],CHROME,{n:14,m:1});k.box(.5,.17,.2,y,0,1.58,.12);g.box(.44,.1,.21,'#fff2b8',0,1.58,.12);rails(k,c,.4,1.0);k.box(.14,.18,.1,'#c9ced8',.76,1.0,-.86);k.box(.09,.08,.02,RED,.76,1.03,-.915);c.mirror(.6,1.04,CHROME,.12);c.handle(-.08,.84);c.handle(-.82,.84);badge(k,0,.84,-2.0,.035);return{h:2.2,jet:[2.02,.36],shine:.7}},
@@ -108,7 +108,7 @@ export const ROAD2={
     for(const [x,z,y] of[[.3,.1,1.505],[.28,.55,1.47],[0,.32,1.525]])for(const q of x?[-1,1]:[1])k.add(new CylinderGeometry(.09,.09,.02,14),b,q*x,y,z,{rx:z>.4?.16:-.02});chrome(k,-1.98,1.36,.4,.07);chrome(k,1.98,1.36,.4,.07);dot(k,g,c,.5,.6,.055);for(let i=0;i<4;i++)c.patch('rear',-.24,.24,.7+.035*i,.712+.035*i,b,{both:false,n:4,m:1});k.box(.42,.13,.03,'#f4f5f8',0,.52,2.0);
     c.mirror(.56,1.1,CHROME,.11);c.handle(-.26,.88);badge(k,0,.86,-1.72,.045);both(q=>{k.box(.012,.24,.012,b,q*.14,1.6,-.12,{rz:q*-.3});k.add(new SphereGeometry(.035,8,6),b,q*.18,1.72,-.12)});return{h:2.2,jet:[1.94,.32],shine:.8}},
 
-  /* Teacup: a small, cheeky car from the sixties */
+  /* Teacupper: a small, cheeky car from the sixties */
   teacup(k,g){const p='#0d5c46',b='#fff',c=shell(k,g,lines({p,F:1.6,B:-1.58,ny:.62,hy:.8,by:.88,ty:.86,w:.77,r:.28,ws:.82,t0:.42,t1:-1.0,rw:-1.34,ry:1.38,wf:1.08,wb:-1.08,doors:[.58,-.4],hood:.8,sill:.2,flare:.07,bowF:.16,bowB:.12,round:.13,tuck:.08,crease:.2,cab:{roofPaint:b,rear:b,postPaint:b,side:[.56,-1.1],posts:[[-.36,-.43]],lean:.28,round:.1,bow:.14},clad:'#15171f',rim:{n:8,c:'#fff',w:.14,size:.66,caliper:'#555'},tyre:.2}));
     c.strip('front',[[-.34,.68],[.34,.68]],[[-.4,.46],[.4,.46]],CHROME,{both:false,n:10});c.strip('front',[[-.31,.66],[.31,.66]],[[-.365,.48],[.365,.48]],BLACK,{both:false,n:10,out:.012});bars(c,-.31,.31,.49,.65,4,CHROME,{out:.022});round(k,g,c,.52,.64,.105);for(const x of[.14,.32]){const z=-c.find(x,.5,1);both(q=>{k.add(new CylinderGeometry(.06,.06,.07,14),CHROME,q*x,.42,z-.07,{rx:H});g.add(new CylinderGeometry(.05,.05,.01,14),'#fff3b0',q*x,.42,z-.11,{rx:H})})}
     both(q=>c.patch('top',q>0?.14:-.24,q>0?.24:-.14,1.5,.86,b,{both:false,n:1,m:8}));c.patch('rear',.52,.66,.52,.76,DEEP,{n:2,m:3});c.patch('rear',.54,.64,.64,.74,RED,{glow:true,out:.014,n:2});plate(c,.6);chrome(k,1.63,1.3,.34,.05);pipes(k,c,[.08],.27,.035);
@@ -149,7 +149,7 @@ export const ROAD2={
     mouth(c,.52,.54,.86,.99,3,'#8b93a3');eye(c,.58,.92,.85,.99,.02);mouth(c,.6,.72,.46,.56,2);c.strip('front',[[-.88,.6],[.88,.6]],[[-.88,.585],[.88,.585]],'#c9b98a',{both:false,out:.014,n:14});badge(k,0,1.06,-2.18,.04);for(const x of[-.3,-.18,-.06,.06,.18,.3])k.box(.07,.02,.03,'#c9b98a',x,1.13,-2.08);
     c.strip('side',[[.72,.96],[.58,.96]],[[.72,.62],[.58,.62]],'#c9b98a',{n:2,m:4});for(let i=0;i<3;i++)c.strip('side',[[.7,.9-.1*i],[.6,.9-.1*i]],[[.7,.86-.1*i],[.6,.86-.1*i]],b,{n:2,m:1,out:.01});c.patch('rear',-.92,.92,.92,1.06,b,{both:false,n:14});c.patch('rear',.7,.84,.7,.99,DEEP,{n:2,m:4});c.patch('rear',.74,.8,.73,.96,RED,{glow:true,out:.014,n:2,m:4});plate(c,.78);skirt(c,.4,.54,.86,b);both(q=>k.box(.26,.07,.04,CHROME,q*.58,.48,2.18));wing(k,b,c,1.66,1.16);c.mirror(.78,1.3,b,.19);c.handle(-.06,1.02,p);c.handle(-.9,1.03,p);return{h:2.4,jet:[2.18,.5],shine:1}},
 
-  /* Killa: a fortress with square corners */
+  /* Killa Kalia: a fortress with square corners */
   killa(k,g){const p='#3f444e',d='#111318',c=shell(k,g,lines({p,F:2.06,B:-1.96,ny:1.12,hy:1.24,by:1.27,ty:1.28,w:.9,r:.45,ws:1.0,t0:.78,t1:-1.8,rw:-1.94,ry:1.98,wf:1.3,wb:-1.24,doors:[.74,-.14,-1.0],hood:1.0,sill:.44,lift:0,clad:d,flare:.03,bowF:.03,bowB:.01,round:.05,crown:.015,tuck:.01,crease:.6,skirt:d,cab:{glass:[.95,.84,-1.81,-1.935],side:[.8,-1.72],posts:[[-.1,-.18],[-.96,-1.04]],lean:.09,inset:.03,round:.06,bow:.03,bowB:.01,trim:d},rim:{n:5,twin:true,c:'#16181f',w:.16,lip:'#c9ced8',caliper:'#e01e2b'},tyre:.3}));
     mouth(c,.4,.4,.82,1.06,3,CHROME);badge(k,0,.94,-2.1,.08);both(q=>{k.add(new CylinderGeometry(.15,.15,.05,22),d,q*.62,.94,-2.07,{rx:H});k.add(new TorusGeometry(.13,.014,6,22),CHROME,q*.62,.94,-2.1);g.add(new TorusGeometry(.105,.02,6,22),LAMP,q*.62,.94,-2.1);g.add(new CylinderGeometry(.055,.055,.02,14),LAMP,q*.62,.94,-2.1,{rx:H});k.box(.13,.06,.24,d,q*.72,1.3,-1.78);g.box(.1,.045,.03,AMBER,q*.72,1.3,-1.91)});
     c.patch('front',-.88,.88,.5,.74,d,{both:false,n:12,out:.05});c.patch('front',-.36,.36,.5,.62,'#c5cad4',{both:false,n:6,out:.064});both(q=>g.box(.24,.04,.02,LAMP,q*.62,.66,-2.12));spare(k,0,1.04,2.08,.36,p);badge(k,0,1.04,2.175,.09);both(q=>{k.box(.18,.1,.04,DEEP,q*.72,.72,2.0);g.box(.16,.05,.02,RED,q*.72,.735,2.025)});c.patch('rear',-.86,.86,.48,.62,d,{both:false,n:10,out:.04});c.strip('side',[[1.8,.88],[-1.86,.88]],[[1.8,.82],[-1.86,.82]],d,{n:14,m:1,out:.012});both(q=>k.box(.16,.07,1.4,'#c5cad4',q*.98,.44,-.02));
