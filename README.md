@@ -67,6 +67,8 @@ Questions are in `daily/q/`, one file per week. There are 12 weeks, and then the
 - The first screen of `index.html` is a three-question race on the 3D road. Each right answer moves the car 34 m. Its questions are in `SETS` in `index.html`, and the set changes every day. Its styles are in `home/home.css`, on top of `shared/race3d.css`.
 - The place pictures in `home/` are used by the daily, leaderboard and progress pages.
 - `shared/site.css` holds the fonts, colours and menu for the home, daily, leaderboard, progress and privacy pages. The games use it too, see below.
+- Guests see a sign-in card under the first screen, and one reminder per visit when they open a race (`mrg-asked` in session storage). They can always play without signing in. Both lead to `progress/`, where `?next=<game or daily>` adds a button to the race they chose.
+  Google Analytics gets `signin_prompt`, `signin_click` (with `from`) and `signin_skip` for these.
 - Google Analytics gets `home_race_start`, `home_race_finish` (with `right`, 0 to 3) and `home_race_again`.
 
 ## The 3D race look
