@@ -5,6 +5,7 @@
    and it must stay within 4.5 long and 2.9 wide, so that cars never touch on the road. */
 import {BufferGeometry,Float32BufferAttribute,BoxGeometry,CylinderGeometry,ConeGeometry,SphereGeometry,TorusGeometry,LatheGeometry,ExtrudeGeometry,Shape,Group,Color,Vector2,Vector3,Matrix4} from 'three';
 import {ROAD} from './roadcars.js';
+import {ROAD2} from './roadcars2.js';
 
 /* joins many coloured parts into one mesh, so that slow phones draw few things */
 export class Kit{
@@ -266,7 +267,7 @@ const MAKE={
     wheels(k,.9,-1.34,1.34,.46,.34,{back:.5,wide:.4,rim:l,hub:w});
     return{h:2.6,jet:[2.3,.6]}}
 };
-for(const id in ROAD)MAKE['road_'+id]=ROAD[id];
+for(const [id,make] of Object.entries({...ROAD,...ROAD2}))MAKE['road_'+id]=make;
 export const CAR_IDS=Object.keys(MAKE);
 /* id: a name from MAKE, or cup1 to cup12. Anything else is the starter car, so an old page never breaks on a new car */
 export function buildCar(id,col){

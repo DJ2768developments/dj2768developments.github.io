@@ -68,11 +68,11 @@ export function shell(k,g,s){
   const CS=uniq(cs),chalf=f=>{const y0=cb(f),h=Math.max(.004,roof(f)-y0),q=Math.min(rc,h*.5),X=y=>cw(f)-lean*(y-y0)-.05*Math.sin(Math.PI*clamp((y-y0)/h))*0,o=[];
     for(const t of[0,.12,.5,1]){const y=y0+(h-q-.02*Math.min(1,h*4))*t;o.push([X(y),y])}const e=o[3],ex=e[0]-q*.9,ty=y0+h-.02*Math.min(1,h*4);for(let i=1;i<=3;i++){const a=H*i/3;o.push([ex+q*.9*Math.cos(a),ty-q*(1-Math.sin(a))])}
     for(const w of[.66,.33,0])o.push([ex*w,ty+.02*Math.min(1,h*4)*(1-w*w)]);return o};
-  const cr2=CS.map(f=>{const h=chalf(f);return[...h,...h.slice(0,-1).reverse().map(([x,y])=>[-x,y])].map(([x,y])=>[x,y,-cbowed(x,f)])}),cC=cr2[0].length,rp=c.roofPaint||s.paint;
+  if(!c.open){const cr2=CS.map(f=>{const h=chalf(f);return[...h,...h.slice(0,-1).reverse().map(([x,y])=>[-x,y])].map(([x,y])=>[x,y,-cbowed(x,f)])}),cC=cr2[0].length,rp=c.roofPaint||s.paint;
   sheet(k,cr2.map(r=>[...r].reverse()),(i,j)=>{const m=Math.min(j,cC-2-j),f=(CS[i]+CS[i+1])/2;
     if(m<3){if(m===0)return c.trim||BLACK;if(f<c.side[0]&&f>c.side[1])return(c.posts||[]).some(p=>f<p[0]&&f>p[1])?(c.postPaint||BLACK):GLASS;return f>=c.side[0]?rp:c.rear||s.paint}
     if(m<6)return f<g2-.02&&c.rear?c.rear:rp;
-    return f<g0&&f>g1||f<g2&&f>g3?GLASS:c.glassRoof&&f<=g1&&f>=g2?'#0a1016':f>=g0?BLACK:rp});
+    return f<g0&&f>g1||f<g2&&f>g3?GLASS:c.glassRoof&&f<=g1&&f>=g2?'#0a1016':f>=g0?BLACK:rp})}
 
   /* ---- things on the surface ---- */
   const find=(x,y,d)=>{let f=d>0?F:B,n=0;while(!inside(x,y,f)&&n++<60)f-=d*.03;if(n){let a=f+d*.03,b=f;for(let i=0;i<8;i++){const m=(a+b)/2;if(inside(x,y,m))b=m;else a=m}f=b}return bow(x,f)};
@@ -94,7 +94,9 @@ export function shell(k,g,s){
   const mirror=(f,y,col,w=.17)=>{for(const q of[-1,1]){const x=cw(f)+.02;const e=new SphereGeometry(1,12,8);e.scale(w*.62,.075,.075);k.add(e,col,q*(x+.13),y,-f);k.box(.14,.03,.05,BLACK,q*(x+.02),y-.05,-f)}};
   const handle=(f,y,col=CHROME)=>{for(const q of[-1,1])k.box(.02,.028,.17,col,q*(sideX(y,f)+.012),y,-f)};
   wheel4(k,s);
-  return{F,B,strip,patch,oval,mirror,handle,sideX,deck,wide,roof,find,on,ys};
+  /* the round edge of the roof, for rails */
+  const edge=f=>chalf(f)[5];
+  return{F,B,strip,patch,oval,mirror,handle,sideX,deck,wide,roof,edge,find,on,ys};
 }
 /* wheels with a round tyre, a brake and spokes. style: how many spokes and how they look */
 function wheel4(k,s){
@@ -111,10 +113,10 @@ function wheel4(k,s){
   }
 }
 /* our own badge: a gold diamond on a dark disc */
-const badge=(k,x,y,z,r=.055)=>{k.add(new CylinderGeometry(r,r,.012,16),CHROME,x,y,z,{rx:H});k.add(new CylinderGeometry(r*.8,r*.8,.016,16),'#15171f',x,y,z,{rx:H});k.box(r*.8,r*.8,.022,'#f2b632',x,y,z,{rz:H/2})};
-const plate=(c,y)=>{c.patch('rear',-.27,.27,y-.075,y+.075,BLACK,{both:false,n:6,out:.006});c.patch('rear',-.245,.245,y-.055,y+.055,'#f4f4ee',{both:false,n:6,out:.018})};
-const pipes=(k,c,xs,y,r=.05)=>{for(const x of xs)for(const q of[-1,1]){const z=-c.find(x,y,-1)-.02;k.add(new CylinderGeometry(r,r,.16,14),CHROME,q*x,y,z-.02,{rx:H});k.add(new CylinderGeometry(r*.75,r*.75,.165,14),BLACK,q*x,y,z-.018,{rx:H})}};
-const bars=(c,x0,x1,y0,y1,n,col,o)=>{for(let i=0;i<n;i++){const y=y0+(y1-y0)*(i+.5)/n;c.patch('front',x0,x1,y-.007,y+.007,col,{both:false,out:.012,n:10,m:1,...o})}};
+export const badge=(k,x,y,z,r=.055)=>{k.add(new CylinderGeometry(r,r,.012,16),CHROME,x,y,z,{rx:H});k.add(new CylinderGeometry(r*.8,r*.8,.016,16),'#15171f',x,y,z,{rx:H});k.box(r*.8,r*.8,.022,'#f2b632',x,y,z,{rz:H/2})};
+export const plate=(c,y)=>{c.patch('rear',-.27,.27,y-.075,y+.075,BLACK,{both:false,n:6,out:.006});c.patch('rear',-.245,.245,y-.055,y+.055,'#f4f4ee',{both:false,n:6,out:.018})};
+export const pipes=(k,c,xs,y,r=.05)=>{for(const x of xs)for(const q of[-1,1]){const z=-c.find(x,y,-1)-.02;k.add(new CylinderGeometry(r,r,.16,14),CHROME,q*x,y,z-.02,{rx:H});k.add(new CylinderGeometry(r*.75,r*.75,.165,14),BLACK,q*x,y,z-.018,{rx:H})}};
+export const bars=(c,x0,x1,y0,y1,n,col,o)=>{for(let i=0;i<n;i++){const y=y0+(y1-y0)*(i+.5)/n;c.patch('front',x0,x1,y-.007,y+.007,col,{both:false,out:.012,n:10,m:1,...o})}};
 
 export const ROAD={
   /* Streetblade: a sharp sports saloon */

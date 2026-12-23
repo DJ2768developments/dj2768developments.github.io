@@ -4,7 +4,8 @@
 import {createRequire} from 'module';import path from 'path';import {fileURLToPath} from 'url';
 const need=createRequire(process.cwd()+'/'),{chromium}=need('playwright-core'),sharp=need('sharp');
 const site=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..');
-const road=['classic50','city','sedan','fastback','offroad','mpv','electric','luxury','suv','gt','coupe','wedge','hyper'].map(k=>'road_'+k);
+const road=['classic50','city','sedan','fastback','offroad','mpv','electric','luxury','suv','gt','coupe','wedge','hyper',
+  'chhotu','taxi','dabba','nineties','jugnu','banjara','garuda','dhamaka','quark','nawab','agni','maharani','tiffin','ladybird','kisan','colonel','origami','teacup','laddoo','shehzada','breeze','monsoon','killa','weekend'].map(k=>'road_'+k);
 const ids=['classic',...road,'hatch','muscle','monster','formula','buggy','rickshaw','hover','rocket','super','neon','galaxy','gold',...Array.from({length:12},(_,i)=>'cup'+(i+1))];
 const b=await chromium.launch({executablePath:process.argv[2]||undefined,args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
 const p=await b.newPage();await p.setContent('<canvas id="c"></canvas>');await p.addScriptTag({path:site+'/shared/road3d.js'});
@@ -13,7 +14,7 @@ const soft=Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="540" heig
 const png=s=>Buffer.from(s.split(',')[1],'base64');
 await p.evaluate(()=>{window.g=Garage3D(document.getElementById('c'),{photo:true})});
 for(const id of ids){
-  const [a,s]=await p.evaluate(id=>[g.shoot(id,undefined,2.45,1080,720,id==='monster'?26:/road_(suv|offroad|mpv)/.test(id)?20.5:id.startsWith('road_')?18:21.5),g.shoot(id,undefined,-Math.PI/2,1020,680,30)],id);
+  const [a,s]=await p.evaluate(id=>[g.shoot(id,undefined,2.45,1080,720,id==='monster'?26:/road_(suv|offroad|mpv|tiffin|kisan|garuda|nawab|banjara)/.test(id)?20.5:/road_(killa|colonel)/.test(id)?20.5:id.startsWith('road_')?18:21.5),g.shoot(id,undefined,-Math.PI/2,1020,680,30)],id);
   await sharp(png(a)).resize(540,360).composite(id.startsWith('road_')?[{input:soft,blend:'dest-in'}]:[]).webp({quality:84}).toFile(`${site}/shared/cars/${id}.webp`);
   if(id!=='classic')await sharp(png(s)).trim().resize(340,155,{fit:'contain',position:'bottom',background:'#0000'}).webp({quality:84}).toFile(`${site}/shared/cars/${id}-side.webp`);
 }
