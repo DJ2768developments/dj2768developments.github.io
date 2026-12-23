@@ -48,9 +48,15 @@ function race(r){
   if(r.fin!=null)g.time=Math.min(g.time||Infinity,r.fin);
   if(r.iq)g.iq=Math.max(g.iq||0,r.iq);
   write(s);queueSync();
+  /* wins that count for cars in the garage: against Hard computers, and against friends */
+  if(r.win&&(r.vs==='hard'||r.vs==='friend'))mark(m=>{m.wins={...m.wins};m.wins[r.vs]=(m.wins[r.vs]||0)+1});
+  dispatchEvent(new CustomEvent('mrg-race-done'));
   if(r.duel)showOnResult(GAME,false); /* a challenge can be raced again and again, so it never counts for the leaderboard */
   else boardRace(r);
 }
+
+/* Small things to remember with the progress: the garage keeps the won cars and the chosen one here */
+function mark(change){const s=read();change(s.marks);write(s);queueSync()}
 
 /* ---------- the daily challenge keeps its own list of days; carry it along ---------- */
 const better=(a,b)=>!a?b:!b?a:(b.done||0)>(a.done||0)?b:a;
@@ -63,7 +69,7 @@ function takeDaily(s){
 
 /* ---------- totals across all of the player's devices ---------- */
 function total(){
-  const s=takeDaily(read()),out={games:{},days:{},daily:{}};
+  const s=takeDaily(read()),out={games:{},days:{},daily:{},wins:{},cars:{},pick:''};let at=0;
   for(const x of [s,...Object.values(load('mrg-cloud',{}))]){
     for(const k in x.games){
       const a=x.games[k],g=out.games[k]=out.games[k]||{races:0,wins:0,best:0,topics:{}};
@@ -73,7 +79,11 @@ function total(){
       for(const t in a.topics){const o=g.topics[t]=g.topics[t]||[0,0,0];a.topics[t].forEach((n,i)=>o[i]+=n)}
     }
     for(const k in x.days){const o=out.days[k]=out.days[k]||[0,0];x.days[k].forEach((n,i)=>o[i]+=n)}
-    out.daily=mergeDays(out.daily,(x.marks||{}).daily||{});
+    const m=x.marks||{};
+    out.daily=mergeDays(out.daily,m.daily||{});
+    for(const k in m.wins)out.wins[k]=(out.wins[k]||0)+m.wins[k];
+    for(const k in m.cars)if(!out.cars[k]||m.cars[k]<out.cars[k])out.cars[k]=m.cars[k];
+    if(m.pick&&m.pick[1]>at)[out.pick,at]=m.pick; /* the latest choice, on any device */
   }
   return out;
 }
@@ -356,5 +366,5 @@ document.addEventListener('DOMContentLoaded',()=>{
   const s=read();if(a&&(s.dirty||s.owner!==a.uid))queueSync();
 });
 
-window.Player={enabled:!!FIREBASE,answers,race,total,today,account,firebase,signIn,resume,setName,signOut,deleteAccount,sync:syncNow,board,joinBoard,leaveBoard};
+window.Player={enabled:!!FIREBASE,answers,race,mark,total,today,account,firebase,signIn,resume,setName,signOut,deleteAccount,sync:syncNow,board,joinBoard,leaveBoard};
 })();

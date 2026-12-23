@@ -2,7 +2,7 @@
    After a race the player can send a link that holds the race's seed and how they did. The friend who opens it
    races the same questions, for the same length of time, against a car that repeats the sender's race. No sign-in.
 
-   The link: ?n=<name>&vs=1.<seed>.<check>.<moves>.<metres>.<time of last move>.<length of race>
+   The link: ?n=<name>&vs=1.<seed>.<check>.<moves>.<metres>.<time of last move>.<length of race>&car=<car from the garage>
      check   a short hash of the race's questions. If the question bank has changed since, the seed gives different
              questions, the hash no longer matches, and the friend is told so. The score to beat still works.
      moves   one character per question: right or not, and how long after the previous one, in steps of 2 seconds
@@ -31,6 +31,7 @@ function read(){
   if(!m)return{bad:true};
   const n36=s=>parseInt(s,36),f={seed:n36(m[1]),check:m[2],moves:m[3],d:+m[4],t:n36(m[5]),e:n36(m[6])};
   if(f.d<1||f.d>100||f.t<1||f.t>f.e||f.e>3e6)return{bad:true};
+  f.car=window.Garage?Garage.known(U.get('car')):'';
   f.n=(U.get('n')||'').replace(/\s+/g,' ').trim().slice(0,12)||'Your friend';
   return f;
 }
@@ -65,7 +66,7 @@ window.Challenge={open(o){
         (time?'Get further to win.':`Reach ${o.goal} m faster to win.`),
         `Race ${friend.n==='Your friend'?'your friend':friend.n}`);
     }
-    btn.onclick=()=>{const n=$('chName').value.trim();if(n&&!$('nameIn').value.trim())$('nameIn').value=n;o.race(friend)};
+    btn.onclick=()=>{const n=$('chName').value.trim();if(n&&!$('nameIn').value.trim())$('nameIn').value=n;friend.again=seen().includes(keyOf(friend.seed));o.race(friend)};
   }
 
   /* ---------- the friend's car: [milliseconds, metres] for each move ---------- */
@@ -96,7 +97,7 @@ window.Challenge={open(o){
     if(again){$('resNote').textContent='You had seen these questions before, so this one was practice.';return}
     const t=Math.max(1,Math.round(r.fin??r.t)),e=Math.max(t,Math.round(r.fin??r.end)),n=r.name&&r.name!=='You'?r.name:'';
     const link=location.origin+location.pathname.replace(/[^/]*$/,'')+'?'+new URLSearchParams({...(n?{n}:{}),
-      vs:[1,r.seed.toString(36),check(r.set),packMoves(r.review)||'A',r.d,t.toString(36),e.toString(36)].join('.')});
+      vs:[1,r.seed.toString(36),check(r.set),packMoves(r.review)||'A',r.d,t.toString(36),e.toString(36)].join('.'),...(window.Garage&&Garage.car()?{car:Garage.car()}:{})});
     const me={d:r.d,t,e},vs=r.duel?(r.won?`I beat ${r.duel.n==='Your friend'?'my friend':r.duel.n}! `:''):'';
     const text=`🏁 ${o.title}\n${vs}I ${score(me)}. Can you beat me on the same questions?\n${link}`;
     $('chSend').onclick=()=>{gaTrack('share',{method:'whatsapp',content_type:'challenge'});window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank','noopener')};

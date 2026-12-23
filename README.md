@@ -80,6 +80,17 @@ Questions are in `daily/q/`, one file per week. There are 12 weeks, and then the
 - Question text never goes below 24 px, or 21 px for a passage. A question that needs more room scrolls inside its card, so the cars stay in view.
 - To undo this look, revert the commit "3D race look for the other nine games, and turbo" and then "3D race look for JEE Racing and the home page". `jee-racing/old.html` is JEE Racing in its first look, unlisted. Questions are inside each page, so change them in both files while both exist.
 
+## Garage
+
+- `garage/` is the showroom where players see, test drive and choose their car. `shared/garage.js` holds the list of cars, their names and what each one needs (`CARS`), and shows the "New car unlocked" screen.
+- Cars are won by finishing races, by a Daily Race streak (the longest one counts), by beating Hard computers or friends, by playing all ten games, and in the Monthly Cup: 200 right answers in one month, with other colours each month. To make a car easier or harder to win, change its `need`. Players keep cars that they have already won.
+- Everything is worked out from the progress in `player.js`, so older races count and no Firestore rule is needed. Won cars, the chosen car and the wins are saved in `marks` (`cars`, `pick`, `wins`) and follow the account.
+- The 3D models are in `tools/road3d/cars.js`, and the showroom in `tools/road3d/garage3d.js`. Both are part of `shared/road3d.js`, so build that again after a change (see "The 3D race look") and then run `tools/road3d/pictures.mjs` for the pictures in `shared/cars/`.
+- To add a car: a model in `MAKE` in `cars.js`, a line in `CARS` in `garage.js` with the same id, its id in `pictures.mjs`, then build. Never rename an id, because players' progress uses it.
+- Friends see each other's cars in live rooms (`car` in the player message) and in challenge links (`&car=`). In practice races the third computer drives the next car that the player could win.
+- Google Analytics gets `car_unlock`, `car_pick` and `car_test`, each with `car`.
+- A new game needs `car` in `NET`, `players`, `renderTrack` and `raceFriend`, and `vs` in `Player.race`. Copy them from another game.
+
 ## Player progress and login
 
 - `player.js` is shared by every page. It saves races, answers and topics on the device, and syncs them once a player signs in.

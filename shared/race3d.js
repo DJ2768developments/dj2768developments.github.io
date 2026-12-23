@@ -4,6 +4,10 @@ window.Look=(()=>{
 const {home,scene}=window.LOOK||{},ROOT=home?'':'../',$=id=>document.getElementById(id),B=document.body,GOAL=100,N_CARS=8;
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,wide=matchMedia('(min-width:901px)');
 const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h)e.innerHTML=h;return e};
+/* the player's car comes from the garage. In practice races one computer drives the next car that the player could win */
+const G=window.Garage;
+const dress=p=>!G||p.car?p:p.me?{...p,car:G.car()}:/^(b2|s3)$/.test(p.key)?{...p,car:(teaser??=(G.next()||{c:{id:''}}).c.id)}:p;
+let teaser=null;
 const nth=n=>n+(n%100>10&&n%100<14?'th':['th','st','nd','rd'][n%10]||'th');
 B.classList.add('kb');if(home)B.classList.add('site');
 let last=[],streak=0,screen='home',playing=false,places=new Map(),ended=false;
@@ -14,7 +18,7 @@ const view=stage.firstChild,shoutBox=stage.lastChild;
 if(home)$('race').prepend(stage);
 else{
   const i=p=>`<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
-  B.insertAdjacentHTML('afterbegin',`<nav class="nav" aria-label="Main"><a class="brand" href="../">Mind-Racing</a><div class="l"><a href="../" aria-current="true">${i('<rect x="2" y="7" width="20" height="11" rx="5.5"/><path d="M7 10.5v4M5 12.5h4M16 11.5h.01M18.5 14h.01"/>')}Games</a><a href="../daily/">${i('<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 2.5v5M16 2.5v5"/>')}Daily</a><a href="../leaderboard/">${i('<path d="M7 4h10v6a5 5 0 0 1-10 0zM7 5.5H3.5V7a3.5 3.5 0 0 0 3.7 3.5M17 5.5h3.5V7a3.5 3.5 0 0 1-3.7 3.5M12 15v5M8 20.5h8"/>')}Leaderboard</a><a href="../progress/">${i('<path d="M4 20V11M10 20V6M16 20v-7M22 20H2M20 20V4"/>')}Progress</a></div></nav>`);
+  B.insertAdjacentHTML('afterbegin',`<nav class="nav" aria-label="Main"><a class="brand" href="../">Mind-Racing</a><div class="l"><a href="../" aria-current="true">${i('<rect x="2" y="7" width="20" height="11" rx="5.5"/><path d="M7 10.5v4M5 12.5h4M16 11.5h.01M18.5 14h.01"/>')}Games</a><a href="../daily/">${i('<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 2.5v5M16 2.5v5"/>')}Daily</a><a href="../garage/">${i('<path d="M3 21V9l9-5 9 5v12"/><path d="M7 19v-4.5l1.6-3h6.8l1.6 3V19M7 17h10"/>')}Garage</a><a href="../leaderboard/">${i('<path d="M7 4h10v6a5 5 0 0 1-10 0zM7 5.5H3.5V7a3.5 3.5 0 0 0 3.7 3.5M17 5.5h3.5V7a3.5 3.5 0 0 1-3.7 3.5M12 15v5M8 20.5h8"/>')}Leaderboard</a><a href="../progress/">${i('<path d="M4 20V11M10 20V6M16 20v-7M22 20H2M20 20V4"/>')}Progress</a></div></nav>`);
   B.querySelector('.nav').after(stage);
   $('hud').insertAdjacentHTML('afterbegin','<div class="place"><b id="hPlace">1st</b><small id="hOf"></small></div>');
 }
@@ -59,7 +63,7 @@ const A={
       let e=[...rows.children].find(x=>x.dataset.k===p.key);
       if(!e){e=el('div','lane',`<div class="mv"><img alt="" width="340" height="155"><span class="tag"><i></i><b></b><em></em></span></div>`);e.dataset.k=p.key;e.dataset.d=p.d;rows.append(e)}
       e.style.order=i;e.classList.toggle('me',!!p.me);e.classList.toggle('stop',!!p.out);
-      const im=e.querySelector('img'),src=`${ROOT}shared/cars/${p.c%N_CARS}-side.webp`;if(im.getAttribute('src')!==src)im.src=src;
+      const im=e.querySelector('img'),src=`${ROOT}shared/cars/${p.car||p.c%N_CARS}-side.webp`;if(im.getAttribute('src')!==src)im.src=src;
       const pl=placeOf(p);e.querySelector('i').textContent=pl;e.querySelector('i').className='m'+pl;
       e.querySelector('b').textContent=p.me&&!home?'You':p.n;e.querySelector('em').textContent=p.d+' m';
       e.classList.toggle('left',p.d>52);
@@ -127,9 +131,9 @@ const api={
     screen=id;B.dataset.screen=id;scrollTo(0,0);draw.show(id);
     if(id==='home'){playing=false;last=[];api.track(show.map(([key,n,c],i)=>({key,n,d:home?0:[34,46,22,12][i],c,me:!i})));api.speed(0)}
   },
-  start(play){playing=play;ended=false;places=new Map();B.classList.toggle('watch',!play);streak=0;last=[];draw.speed(0);shoutBox.className='shout'},
+  start(play){teaser=null;playing=play;ended=false;places=new Map();B.classList.toggle('watch',!play);streak=0;last=[];draw.speed(0);shoutBox.className='shout'},
   track(list){
-    const was=last.find(p=>p.me);last=list;draw.draw();
+    list=list.map(dress);const was=last.find(p=>p.me);last=list;draw.draw();
     const me=list.find(p=>p.me);
     if(me&&$('hPlace')){const p=placeOf(me);$('hPlace').textContent=nth(p);$('hPlace').className='m'+p;$('hOf').textContent='of '+list.length}
     if(me&&was&&me.d>was.d&&screen==='race')draw.burst();
@@ -145,6 +149,7 @@ const api={
   }
 };
 draw.init();api.screen('home');
+addEventListener('mrg-car',()=>{if(last.length)api.track(last.map(p=>p.me?{...p,car:''}:p))});
 /* pictures of words change size when the fonts arrive */
 document.fonts&&document.fonts.ready.then(()=>{draw.draw();fit()});
 return api;

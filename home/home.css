@@ -55,3 +55,6 @@ body.site main{padding-top:0!important}
 
 }
 
+
+/* the garage line under the Daily Race */
+#gNext{margin-top:12px;padding:12px 18px 12px 12px;border-radius:24px;font-size:1rem}#gNext b{font-size:1.25rem}#gNext img{width:112px}#gNext::after{content:"›";flex:none;font:400 2rem/1 var(--head);opacity:.7}
