@@ -21,7 +21,7 @@
 <link rel="preload" href="shared/fonts/rubik.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="shared/site.css?v=2">
 <link rel="stylesheet" href="shared/race3d.css?v=2">
-<link rel="stylesheet" href="home/home.css?v=6">
+<link rel="stylesheet" href="home/home.css?v=7">
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-QYGLG8908R"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-QYGLG8908R',{game_name:'home'});
@@ -134,6 +134,8 @@ const SETS=[
 [['A clock takes 2 seconds to strike 3. How long does it take to strike 5?',['4 s','5 s','3 s'],0,'3 strikes have 2 gaps. 5 strikes have 4.'],['What is the square root of 144?',['14','12','11'],1,'12 × 12 = 144.'],['How fast does light travel in one second?',['3000 km','30,000 km','3 lakh km'],2,'It is about 3 lakh km every second.']],
 [['Cut a cake with 3 straight cuts from the top. What is the most pieces you can get?',['6','7','8'],1,'Each new cut can cross all the earlier ones: 2, 4, 7.'],['What is 999 + 99 + 9?',['1107','1098','1117'],0,'1000 + 100 + 10 − 3 = 1107.'],['Which is the longest river in India?',['Yamuna','Godavari','Ganga'],2,'The Ganga flows for about 2,500 km.']]
 ];
+/* phones show the disclaimer in the card, under the first question and on the finish card. Computers have the sign under the title */
+const DARE='<span class="dare"><b>Disclaimer</b> This game is not for weak minds ‼️☠️</span>';
 const race=$('race'),box=$('q');
 let setNo=DAY,n=0,right=0,started=false;
 
@@ -146,7 +148,7 @@ const speed=()=>Look.speed(right);
 const set=()=>SETS[setNo%SETS.length];
 function ask(){
   const [q,a]=set()[n];
-  box.innerHTML=`<h2 class="ask">${q}</h2><div class="ans${a.some(x=>x.length>6)?' long':''}">${a.map((x,i)=>`<button type="button" data-a="${i}">${x}</button>`).join('')}</div><div class="say" id="say" aria-live="polite">${n?`Question ${n+1} of 3`:'<span class="hint">Right answer = your car moves ahead</span><span class="dare"><b>Disclaimer</b> This game is not for weak minds ‼️☠️</span>'}</div>`;
+  box.innerHTML=`<h2 class="ask">${q}</h2><div class="ans${a.some(x=>x.length>6)?' long':''}">${a.map((x,i)=>`<button type="button" data-a="${i}">${x}</button>`).join('')}</div><div class="say" id="say" aria-live="polite">${n?`Question ${n+1} of 3`:'<span class="hint">Right answer = your car moves ahead</span>'+DARE}</div>`;
   fit();
 }
 const cheer=()=>Look.cheer();
@@ -163,7 +165,7 @@ function done(){
   const ran=DAILY.done,t=`${Math.min(100,right*34)} m`;
   gaTrack('home_race_finish',{right});
   if(right===3)cheer();
-  box.innerHTML=`<h2 class="ask" style="font:400 1.9rem/1.1 var(--head)">${right===3?t+'! You win!':right?t+'!':'Warm up done'}</h2><a class="big" href="${ran?'#games':'daily/'}" data-next="${ran?'games':'daily'}">${ran?'Choose your race':right===3?"Play today's race":'Go faster: today’s race'}</a><div class="alt"><button type="button" id="again">Play again</button>${ran?'':'<a href="#games">See all games</a>'}</div>`;
+  box.innerHTML=`<h2 class="ask" style="font:400 1.9rem/1.1 var(--head)">${right===3?t+'! You win!':right?t+'!':'Warm up done'}</h2><a class="big" href="${ran?'#games':'daily/'}" data-next="${ran?'games':'daily'}">${ran?'Choose your race':right===3?"Play today's race":'Go faster: today’s race'}</a><div class="alt"><button type="button" id="again">Play again</button>${ran?'':'<a href="#games">See all games</a>'}</div>${DARE}`;
   fit();
 }
 function start(){document.body.classList.add('ready');n=right=0;P.forEach(p=>p.d=0);speed();Look.track(P);ask()}
