@@ -149,6 +149,7 @@ function gaTrack(n,p){try{gtag('event',n,Object.assign({game_name:'geo'},p||{}))
 <script>window.LOOK={scene:'geo'}</script>
 <script src="../shared/road3d.js?v=2"></script>
 <script src="../shared/race3d.js?v=2"></script>
+<script src="../shared/rooms.js"></script>
 <script src="../shared/challenge.js"></script>
 <script src="explain.js" defer></script>
 <script src="../shared/review.js" defer></script>
@@ -1217,118 +1218,90 @@ const myName=()=>$('nameIn').value.trim().slice(0,12);
 const err=m=>$('homeErr').textContent=m;
 const colorOf=i=>COLORS[i%COLORS.length];
 
-/* ---------- network: rooms over a public MQTT relay (no sign-in, no server of our own) ---------- */
-const BROKERS=(new URLSearchParams(location.search).get('broker')||'wss://broker.hivemq.com:8884/mqtt|wss://broker.emqx.io:8084/mqtt').split('|');
-const PID=Math.random().toString(36).slice(2,10);
-let client=null,base='',peerMap=new Map(),gState=null,firstG=true,lateId=null,pending=false;
+/* ---------- live rooms: the connections are in shared/rooms.js ---------- */
+let raceAt=0,board=null;
 const PKEYS=['n','j','d','fin','out','t','rid'];
-function tryBroker(url){
-  return new Promise((res,rej)=>{
-    const c=mqtt.connect(url,{clientId:'geo_'+PID+'_'+Math.random().toString(36).slice(2,6),keepalive:20,reconnectPeriod:2000,connectTimeout:8000,clean:true,
-      will:{topic:base+'/p/'+PID,payload:'',retain:true,qos:1}});
-    const t=setTimeout(()=>{c.end(true);rej(new Error('timeout'))},9000);
-    c.once('connect',()=>{clearTimeout(t);res(c)});
-    c.once('error',e=>{clearTimeout(t);c.end(true);rej(e)});
-  });
-}
-async function connectNet(){
-  for(const u of BROKERS){try{return await tryBroker(u)}catch(e){}}
-  throw new Error('offline');
-}
-function onMsg(topic,buf){
-  if(!topic.startsWith(base+'/'))return;
-  const rest=topic.slice(base.length+1);let v=null;
-  try{v=buf&&buf.length?JSON.parse(buf.toString()):null}catch(e){v=null}
-  if(rest==='g'){
-    if(v&&typeof v==='object'){if(firstG&&v.st==='race')lateId=v.id;firstG=false;gState=v}
-  }else if(rest.startsWith('p/')){
-    const id=rest.slice(2);
-    if(id===PID)return;
-    if(v&&typeof v.n==='string')peerMap.set(id,v);else peerMap.delete(id);
-  }else return;
-  if(!pending){pending=true;requestAnimationFrame(()=>{pending=false;onPeers()})}
-}
-function pubMe(){if(!client)return;const o={};PKEYS.forEach(k=>o[k]=me[k]??null);client.publish(base+'/p/'+PID,JSON.stringify(o),{retain:true,qos:1})}
-function setG(g){gState=g;firstG=false;if(client)client.publish(base+'/g',JSON.stringify(g),{retain:true,qos:1})}
+const NET=window.Rooms&&typeof mqtt!=='undefined'?Rooms.open({game:'geo',me:()=>Object.fromEntries(PKEYS.map(k=>[k,me[k]??null])),change:onPeers}):null;
 
 function players(){
   if(mode==='bots')return[{key:'me',n:me.n,d:me.d,fin:me.fin??null,out:!!me.out,t:me.t||0,me:true,j:0},...bots.map((b,i)=>({key:'b'+i,n:b.n,d:b.d,fin:b.fin,out:b.out,t:b.t,j:i+1}))];
-  if(!client)return[];
-  const list=[...peerMap].map(([id,p])=>({key:id,n:String(p.n).slice(0,12),d:+p.d||0,fin:p.fin??null,out:!!p.out,t:+p.t||0,rid:p.rid,j:+p.j||0}));
-  list.push({key:PID,n:me.n,d:me.d||0,fin:me.fin??null,out:!!me.out,t:me.t||0,rid:me.rid,j:me.j,me:true});
+  if(mode!=='room')return[];
+  const list=NET.peers().filter(p=>!p.gone||p.s.rid===curRace).map(({id,s,away,lost})=>({key:id,n:String(s.n).slice(0,12),d:+s.d||0,fin:s.fin??null,out:!!s.out,t:+s.t||0,rid:s.rid,j:+s.j||0,away,lost}));
+  list.push({key:NET.id,n:me.n,d:me.d||0,fin:me.fin??null,out:!!me.out,t:me.t||0,rid:me.rid,j:me.j,me:true});
   return list.sort((a,b)=>a.j-b.j||(a.key<b.key?-1:1));
 }
-const host=()=>players()[0];
+/* the first driver in the room who is not offline */
+const host=()=>{const ps=players();return ps.find(p=>!p.away)||ps[0]};
 const amHost=()=>mode==='bots'||!!(host()&&host().me);
-function setP(patch){Object.assign(me,patch);if(mode==='room')pubMe()}
+function setP(patch){Object.assign(me,patch);if(mode==='room')NET.put()}
 
 const note=t=>$('netNote').textContent=t;
-note(typeof mqtt==='undefined'?'The live race code did not load. Check your internet connection and reload.':'Live races work over the internet. No sign-up needed, just share the room code or link.');
+note(!NET?'The live race code did not load. Check your internet connection and reload.':'Live races work over the internet. No sign-up needed, just share the room code or link.');
 
 const CH='ABCDEFGHJKLMNPQRSTUVWXYZ';
 async function enter(code,creating){
   const n=myName();if(!n){err('Type your name first, it goes on your car.');$('nameIn').focus();return}
-  if(typeof mqtt==='undefined'){err('The live race code did not load. Reload the page.');return}
+  if(!NET){err('The live race code did not load. Reload the page.');return}
   try{localStorage.setItem('geo-name',n)}catch(e){}
   err('');$('createBtn').disabled=$('joinBtn').disabled=true;note('Connecting to the race server…');
-  base='georacing/v1/'+code;peerMap=new Map();gState=null;firstG=true;lateId=null;
-  try{client=await connectNet()}
-  catch(e){client=null;err('Could not reach the race server. Check your internet and try again.');$('createBtn').disabled=$('joinBtn').disabled=false;note('');return}
-  client.on('message',onMsg);
-  client.on('offline',()=>note('Connection lost, reconnecting…'));
-  client.on('connect',()=>{note('Connected.');pubMe()});
-  await new Promise(r=>client.subscribe(base+'/#',{qos:1},()=>r()));
-  mode='room';me={n,d:0,j:Date.now(),fin:null,out:false,t:0,rid:null};
-  if(creating)setG({id:Math.random().toString(36).slice(2,9),st:'lobby'});
-  else{
-    await new Promise(r=>setTimeout(r,1800));
-    if(!gState&&!peerMap.size){err('No room found with code '+code+'. Check the code with your friend.');await leave(true);return}
-  }
-  pubMe();
-  $('createBtn').disabled=$('joinBtn').disabled=false;note('Connected.');
+  let res=await NET.find(code,creating);
+  for(let i=0;i<3&&res==='taken';i++)res=await NET.find(code=newCode(),true);
+  $('createBtn').disabled=$('joinBtn').disabled=false;note('');
+  if(mode!=='home'){NET.leave();return} /* started another race while this was connecting */
+  if(res!=='ok'){err(res==='none'?'No room found with code '+code+'. Check the code with your friend, and ask them to keep the room open.':'Could not reach the race server. Check your internet and try again.');return}
+  mode='room';me={n,d:0,j:creating?1:Date.now(),fin:null,out:false,t:0,rid:null};
+  if(creating)NET.set({id:Math.random().toString(36).slice(2,9),st:'lobby'});
+  NET.enter();
   $('lobbyCode').textContent=code;$('hdrInfo').textContent='Room '+code;
   const link=location.origin+location.pathname+'?room='+code;
-  $('shareLink').textContent=link;$('shareLink').href=link;
+  $('shareLink').textContent=link;$('shareLink').href=link;roomUrl(code); /* so a reload comes back to this room */
   gaTrack(creating?'room_create':'room_join');
   /* someone who joins during a race is already watching it by now */
   if(!curRace){show('lobby');renderLobby()}
   onPeers();
 }
-$('createBtn').onclick=()=>{let c='';for(let i=0;i<4;i++)c+=CH[Math.floor(Math.random()*CH.length)];enter(c,true)};
+const newCode=()=>Array.from({length:4},()=>CH[Math.floor(Math.random()*CH.length)]).join('');
+function roomUrl(code){try{const u=new URL(location.href);if(code)u.searchParams.set('room',code);else u.searchParams.delete('room');history.replaceState(null,'',u)}catch(e){}}
+$('createBtn').onclick=()=>enter(newCode(),true);
 $('joinBtn').onclick=()=>{const c=$('codeIn').value.trim().toUpperCase();if(!/^[A-Z]{4}$/.test(c)){err('Room codes are 4 letters.');return}enter(c,false)};
 $('codeIn').addEventListener('keydown',e=>{if(e.key==='Enter')$('joinBtn').click()});
 $('leaveBtn').onclick=()=>leave();$('homeBtn').onclick=()=>leave();
 $('copyBtn').onclick=async()=>{gaTrack('share',{method:navigator.share?'native_share':'copy_link',content_type:'room_invite'});const l=$('shareLink').href;try{if(navigator.share){await navigator.share({title:'GEO Racing',text:'Join my GEO Racing room '+$('lobbyCode').textContent,url:l});return}await navigator.clipboard.writeText(l);$('copyBtn').textContent='Copied!';setTimeout(()=>$('copyBtn').textContent='Share invite link',1500)}catch(e){}};
-async function leave(keepErr){
+function leave(){
   stopAll();$('resOv').classList.add('hide');
-  if(client){const c=client;client=null;try{c.publish(base+'/p/'+PID,'',{retain:true,qos:1});await new Promise(r=>setTimeout(r,200));c.end()}catch(e){}}
+  if(mode==='room'){NET.leave();roomUrl('')}
   mode='home';curRace=null;ended=false;$('hdrInfo').textContent='';show('home');
   $('createBtn').disabled=$('joinBtn').disabled=false;
   if(CHAL)CHAL.paint();
-  if(!keepErr)err('');
+  err('');
 }
-addEventListener('pagehide',()=>{if(window.Player)Player.answers(review);if(client)try{client.publish(base+'/p/'+PID,'',{retain:true,qos:1})}catch(e){}});
+addEventListener('pagehide',()=>{if(window.Player)Player.answers(review)});
 
 function onPeers(){
   if(mode!=='room')return;
-  const g=gState;
-  if(g&&g.st==='race'&&g.id!==curRace){beginRace(g,g.id!==lateId)}
+  const g=NET.game();
+  if(g&&g.st==='race'&&g.id!==curRace){raceAt=Date.now();beginRace(g,g.id!==NET.late())}
   else if(g&&g.st==='lobby'&&curRace){toLobby()}
   if(!$('lobby').classList.contains('hide'))renderLobby();
-  if(curRace){renderTrack();checkEnd()}
+  if(curRace){
+    renderTrack();checkEnd();
+    /* watching a race that everyone has left: open the room again */
+    if(!ended&&me.rid!==curRace&&Date.now()-raceAt>5000&&amHost()&&racers().every(p=>p.lost))reopen();
+  }
 }
+function reopen(){NET.set({id:Math.random().toString(36).slice(2,9),st:'lobby'});toLobby()}
 function toLobby(){stopAll();curRace=null;ended=false;$('resOv').classList.add('hide');show('lobby');setP({d:0,fin:null,out:false,t:0,rid:null});renderLobby()}
 
 function renderLobby(){
-  const ps=players();
-  $('plist').innerHTML=ps.map((p,i)=>`<li><span class="dot" style="background:${colorOf(i)}"></span>${esc(p.n)}<span class="tag">${[i===0?'host':'',p.me?'you':''].filter(Boolean).join(' · ')}</span></li>`).join('');
+  const ps=players(),hk=(host()||{}).key,here=ps.filter(p=>!p.away).length,on=NET.online();
+  $('plist').innerHTML=ps.map((p,i)=>`<li><span class="dot" style="background:${colorOf(i)}"></span>${esc(p.n)}<span class="tag">${[p.key===hk?'host':'',p.me?'you':'',p.away?'offline':''].filter(Boolean).join(' · ')}</span></li>`).join('');
   Look.track(ps.map((p,i)=>({...p,d:0,c:i})));
   const h=amHost();
   $('hostCtl').classList.toggle('hide',!h);$('guestNote').classList.toggle('hide',h);
-  $('startBtn').disabled=ps.length<2;
-  $('startNote').textContent=ps.length<2?'Waiting for at least one more driver to join.':ps.length+' drivers on the grid.';
+  $('startBtn').disabled=here<2||!on;
+  $('startNote').textContent=!on?'Reconnecting…':here<2?(ps.length>1?'Waiting for your friend to come back online.':'Waiting for at least one more driver to join.'):here+' drivers on the grid.';
 }
-$('startBtn').onclick=()=>{setG({id:Math.random().toString(36).slice(2,9),seed:Math.floor(Math.random()*1e9),st:'race',at:Date.now()});onPeers()};
+$('startBtn').onclick=()=>{NET.set({id:Math.random().toString(36).slice(2,9),seed:Math.floor(Math.random()*1e9),st:'race'});onPeers()};
 
 /* ---------- practice bots ---------- */
 const BOT_LEVELS={
@@ -1375,7 +1348,7 @@ const fuelLeft=(pen=myPen)=>Math.max(0,FUEL-pen-(startAt?Math.floor((Date.now()-
 function beginRace(g,play){
   duel=g.duel||null;raceSeed=g.seed;stopT=0;
   if(play)gaTrack('race_start',{race_mode:duel?'challenge':mode==='bots'?'practice':'multiplayer',difficulty:mode==='bots'&&!duel?botLvl:'none'});
-  stopAll();curRace=g.id;ended=false;stopped=false;startAt=0;qi=0;myPen=0;streak=0;review=[];$('revOv').classList.add('hide');
+  stopAll();curRace=g.id;ended=false;board=null;stopped=false;startAt=0;qi=0;myPen=0;streak=0;review=[];$('revOv').classList.add('hide');
   set=buildSet(g.seed);
   setP({d:0,fin:null,out:false,t:0,rid:play?g.id:null});
   show('race');$('resOv').classList.add('hide');
@@ -1409,7 +1382,7 @@ function racers(){const ps=players();return mode==='bots'?ps:ps.filter(p=>p.rid=
 /* the road and the cars are drawn by shared/race3d.js and shared/road3d.js */
 function renderTrack(){
   const all=players();
-  Look.track(racers().map(p=>({key:p.key,n:p.n,me:p.me,d:Math.max(0,Math.min(GOAL,p.d)),fin:p.fin,t:p.t,out:p.out&&p.fin==null,c:Math.max(0,all.findIndex(x=>x.key===p.key))})));
+  Look.track(racers().map(p=>({key:p.key,n:p.away?p.n+' (offline)':p.n,me:p.me,d:Math.max(0,Math.min(GOAL,p.d)),fin:p.fin,t:p.t,out:p.out&&p.fin==null,c:Math.max(0,all.findIndex(x=>x.key===p.key))})));
 }
 
 function nextQ(){
@@ -1452,24 +1425,33 @@ function answer(o,btn){
 }
 $('passBtn').onclick=()=>answer('pass',null);
 
+/* The result list. In a room it is drawn again when news arrives late, for example from a friend who was offline.
+   Someone who leaves afterwards keeps their place. */
+function paintEnd(){
+  for(const p of racers())board.set(p.key,p);
+  const order=[...board.values()].sort((a,b)=>(a.fin??1e12)-(b.fin??1e12)||b.d-a.d||(a.t||1e12)-(b.t||1e12)),w=order[0],h=amHost();
+  $('resTitle').textContent=w.me?'You win!':w.n+' wins!';
+  $('podium').innerHTML=order.map((p,i)=>`<li><b>${i+1}</b>${esc(p.n)}${p.me?' (you)':''}<span class="tag">${p.fin!=null?'100 m in '+fmt(p.fin):Math.max(0,p.d)+' m'}</span></li>`).join('');
+  $('againBtn').classList.toggle('hide',!h);
+  if(mode==='room')$('resNote').textContent=h?'Race again takes everyone back to the room.':'Waiting for the host to start the next race.';
+  return order;
+}
 function checkEnd(){
-  if(ended||!curRace)return;
+  if(!curRace)return;
+  if(ended){if(mode==='room'&&board)paintEnd();return}
   const ps=racers();if(!ps.length)return;
-  const winner=ps.some(p=>p.fin!=null),allOut=ps.every(p=>p.out||p.fin!=null);
+  const winner=ps.some(p=>p.fin!=null),allOut=ps.every(p=>p.out||p.fin!=null||p.lost);
   if(!winner&&!allOut)return;
   ended=true;stopAll();if(!stopT)stopT=Date.now()-startAt;
-  const order=[...ps].sort((a,b)=>(a.fin??1e12)-(b.fin??1e12)||b.d-a.d||(a.t||1e12)-(b.t||1e12));
+  board=new Map();const order=paintEnd();
   const w=order[0];
   if(window.Player&&(me.rid===curRace||mode==='bots'))Player.race({duel:!!duel,win:!!w.me,d:me.d,fin:me.fin,t:me.t});
   if(me.rid===curRace||mode==='bots')gaTrack('race_finish',{race_mode:duel?'challenge':mode==='bots'?'practice':'multiplayer',difficulty:mode==='bots'&&!duel?botLvl:'none',result:w.me?'win':'lose',position:order.findIndex(p=>p.me)+1,racers:order.length});
   if(w.me)Look.cheer();
-  $('resTitle').textContent=w.me?'You win!':w.n+' wins!';
   if(me.rid===curRace||mode==='bots')setTimeout(()=>SND.sfx(w.me?'win':'finish'),900);
-  $('podium').innerHTML=order.map((p,i)=>`<li><b>${i+1}</b>${esc(p.n)}${p.me?' (you)':''}<span class="tag">${p.fin!=null?'100 m in '+fmt(p.fin):Math.max(0,p.d)+' m'}</span></li>`).join('');
-  const h=amHost();
-  $('againBtn').classList.toggle('hide',!h);
-  $('resNote').textContent=mode==='bots'?'':h?'Race again takes everyone back to the room.':'Waiting for the host to start the next race.';
+  $('resNote').textContent=mode==='bots'?'':$('resNote').textContent;
   if(CHAL)CHAL.result(me.rid===curRace||mode==='bots'?{seed:raceSeed,set,review,name:me.n,d:me.d,t:me.t,fin:me.fin,end:stopT,duel,won:!!w.me}:null);
+  $('againBtn').classList.toggle('hide',!amHost()); /* the challenge card restyles this button */
   $('qcard').classList.add('hide');
   setTimeout(()=>$('resOv').classList.remove('hide'),1000);
 }
@@ -1493,8 +1475,7 @@ $('revClose').onclick=()=>$('revOv').classList.add('hide');
 const fmt=ms=>{const s=Math.round(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 $('againBtn').onclick=()=>{
   if(mode==='bots'){$('resOv').classList.add('hide');$('botBtn').click();return}
-  setG({id:Math.random().toString(36).slice(2,9),st:'lobby'});
-  toLobby();
+  reopen();
 };
 /* ---------- sound, music and vibration ---------- */
 const DEFAULT_TRACK='globe',MUSIC_KEY='geo-music';

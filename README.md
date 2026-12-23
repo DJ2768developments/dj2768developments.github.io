@@ -49,6 +49,15 @@ Questions are in `daily/q/`, one file per week. There are 12 weeks, and then the
 - Google Analytics gets `challenge_open`, `race_start` and `race_finish` with `race_mode` set to `challenge`, and `share` with `content_type` set to `challenge`.
 - A new game needs these hooks too. Copy them from another game.
 
+## Live rooms
+
+- `shared/rooms.js` holds the connections for all ten games. Each player uses two free public servers (HiveMQ and EMQX) at the same time, so a room survives one of them being slow or down. The message format is explained at the top of that file.
+- A player who drops keeps racing, and their score catches up when they are back. Friends see them as offline after 25 seconds without a sign of life, and the race stops waiting for them after 60 seconds. These times are at the top of `shared/rooms.js`.
+- The host is the first driver in the list who is not offline, so a room is never stuck when the host leaves.
+- The room code is in the page address while a player is in a room, so a reload offers that room again.
+- To test with other servers, add `?broker=ws://localhost:9001|ws://localhost:9002` to a game's address. If the message format changes, raise `v2` in `shared/rooms.js`, so that old and new pages don't mix in one room.
+- A new game needs `NET`, `players`, `host`, `enter`, `onPeers` and `paintEnd`. Copy them from another game.
+
 ## Privacy page
 
 `privacy/` tells players what the site saves and who can see it. Update it, and its date, whenever the site starts saving, sharing or showing something new.
