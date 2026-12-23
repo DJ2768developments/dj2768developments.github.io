@@ -21,7 +21,7 @@
 <link rel="preload" href="shared/fonts/rubik.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="shared/site.css?v=2">
 <link rel="stylesheet" href="shared/race3d.css?v=2">
-<link rel="stylesheet" href="home/home.css?v=7">
+<link rel="stylesheet" href="home/home.css?v=8">
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-QYGLG8908R"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-QYGLG8908R',{game_name:'home'});
@@ -38,10 +38,11 @@ function gaTrack(n,p){try{gtag('event',n,Object.assign({game_name:'home'},p||{})
   <main>
   <section class="part" id="login" hidden><div class="w"><div class="login">
     <div>
-      <h2>Sign in first, then race</h2>
-      <p>Your progress and your car collection are saved to your name, on every phone and laptop you use.</p>
+      <h2>Sign in or play as a guest</h2>
+      <p>Sign in to keep your progress and your car collection on every phone and laptop you use.</p>
       <a class="gBtn" id="loginBtn" href="progress/"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285f4" d="M45 24.5c0-1.600-.1-2.700-.4-4H24v7.300h12c-.2 2-1.500 5-4.500 7l6.900 5.300C42.500 36.400 45 31 45 24.500z"/><path fill="#34a853" d="M24 46c5.900 0 10.900-2 14.500-5.300l-6.900-5.400c-1.800 1.300-4.300 2.200-7.600 2.200-5.800 0-10.700-3.800-12.500-9.100l-7.100 5.500C8 41 15.400 46 24 46z"/><path fill="#fbbc05" d="M11.500 28.400a13.500 13.500 0 0 1 0-8.700l-7.200-5.600a22 22 0 0 0 0 19.800z"/><path fill="#ea4335" d="M24 10.600c4.100 0 6.900 1.800 8.500 3.300l6.200-6C34.900 4.200 29.900 2 24 2 15.400 2 8 6.900 4.300 14.100l7.200 5.600C13.300 14.400 18.200 10.600 24 10.600z"/></svg>Sign in with Google</a>
-      <small>Free, and it takes a few seconds. Guests can play too, but their progress and cars stay on one device only.</small>
+      <a class="gBtn line" id="guestBtn" href="#games">Play as a guest</a>
+      <small>Both are free, with all the same games. A guest's progress and cars stay on one device only.</small>
     </div>
     <ul>
       <li><img src="shared/cars/road_fastback.webp" alt="" width="540" height="360" loading="lazy"><span><b>Keep your cars</b>Every car you win stays in your garage.</span></li>
@@ -98,10 +99,10 @@ function gaTrack(n,p){try{gtag('event',n,Object.assign({game_name:'home'},p||{})
 
   <dialog class="ask1" id="ask1" aria-labelledby="ask1T">
     <img src="shared/cars/road_fastback.webp" alt="" width="540" height="360" loading="lazy">
-    <h2 id="ask1T">Sign in before you race?</h2>
-    <p>Then this race counts towards your saved progress and car collection. As a guest, they stay on this device only.</p>
+    <h2 id="ask1T">How do you want to play?</h2>
+    <p>Sign in to keep your progress and cars on every device. As a guest, they stay on this one only.</p>
     <a class="gBtn" id="ask1In" href="progress/"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285f4" d="M45 24.5c0-1.600-.1-2.700-.4-4H24v7.300h12c-.2 2-1.500 5-4.500 7l6.900 5.300C42.500 36.400 45 31 45 24.500z"/><path fill="#34a853" d="M24 46c5.900 0 10.900-2 14.500-5.300l-6.900-5.400c-1.800 1.300-4.300 2.200-7.600 2.200-5.800 0-10.700-3.800-12.500-9.100l-7.100 5.500C8 41 15.400 46 24 46z"/><path fill="#fbbc05" d="M11.500 28.400a13.500 13.500 0 0 1 0-8.700l-7.200-5.600a22 22 0 0 0 0 19.800z"/><path fill="#ea4335" d="M24 10.600c4.100 0 6.900 1.800 8.500 3.300l6.200-6C34.900 4.200 29.900 2 24 2 15.400 2 8 6.900 4.300 14.100l7.200 5.600C13.300 14.400 18.200 10.600 24 10.600z"/></svg>Sign in with Google</a>
-    <a class="guest" id="ask1Go" href="#games">Play as a guest</a>
+    <a class="gBtn line" id="ask1Go" href="#games">Play as a guest</a>
   </dialog>
 
   <footer>Made by DJ · <a href="privacy/">Privacy</a></footer>
@@ -203,15 +204,17 @@ if(window.Player&&Player.enabled&&!Player.account()){
   $('login').hidden=false;$('chip').classList.add('new');
   $('loginBtn').onclick=()=>gaTrack('signin_click',{from:'home_card'});
   const d=$('ask1');let asked=false;try{asked=!!sessionStorage.getItem('mrg-asked')}catch(e){}
+  const once=()=>{asked=true;try{sessionStorage.setItem('mrg-asked','1')}catch(e){}};
+  $('guestBtn').onclick=()=>{once();gaTrack('signin_skip',{from:'home_card'})}; /* they have chosen, so don't ask again */
   if(d.showModal)document.addEventListener('click',e=>{
     const a=e.target.closest('.games a,#daily,[data-next=daily]');
     if(!a||asked||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
-    e.preventDefault();asked=true;try{sessionStorage.setItem('mrg-asked','1')}catch(e){}
+    e.preventDefault();once();
     $('ask1In').href='progress/?next='+(a.dataset.g||'daily');$('ask1Go').href=a.href;
     d.showModal();gaTrack('signin_prompt');
   });
   $('ask1In').onclick=()=>gaTrack('signin_click',{from:'home_prompt'});
-  $('ask1Go').onclick=()=>gaTrack('signin_skip');
+  $('ask1Go').onclick=()=>gaTrack('signin_skip',{from:'home_prompt'});
   d.onclick=e=>{if(e.target===d)d.close()};
 }
 

@@ -76,7 +76,7 @@ function gaTrack(n,p){try{gtag('event',n,Object.assign({game_name:'progress'},p|
   <section class="card acct hide" id="acct">
     <div id="guest" class="acct hide">
       <div><h2>Keep your progress safe</h2><p class="muted">Sign in to get your own player name and see the same progress on every phone or laptop. You can keep playing without it.</p></div>
-      <div class="rowx"><button class="btn" id="inBtn" type="button">Sign in with Google</button></div>
+      <div class="rowx"><button class="btn" id="inBtn" type="button">Sign in with Google</button><a class="btn line" id="guestGo" href="../#games">Play as a guest</a></div>
       <p class="muted">We save your player name, scores and progress. Google also gives us your name, email and photo to sign you in, and other players never see those. <a href="../privacy/">Read about privacy</a></p>
     </div>
     <div id="namer" class="acct hide">
@@ -172,7 +172,7 @@ function render(){
 function panel(id){for(const p of['guest','namer','signed','delAsk'])$(p).classList.toggle('hide',p!==id);$('lb').classList.toggle('hide',id!=='signed');$('nextGo').classList.toggle('hide',id!=='signed'||!NEXT);fail('')}
 /* The home page sends players here with ?next= and the race they chose, so that they can go on to it after signing in */
 const NEXT=(k=>k==='daily'?['daily','Daily Race']:Object.hasOwn(GAMES,k)?[k+'-racing',GAMES[k]]:null)(new URLSearchParams(location.search).get('next')||'');
-if(NEXT){$('nextGo').href='../'+NEXT[0]+'/';$('nextGo').textContent='Start '+NEXT[1]}
+if(NEXT){$('nextGo').href='../'+NEXT[0]+'/';$('nextGo').textContent='Start '+NEXT[1];$('guestGo').href=$('nextGo').href}
 function fail(m){$('acctErr').textContent=m;$('acctErr').classList.toggle('hide',!m)}
 function explain(e){
   if(e.friendly)return e.message;
