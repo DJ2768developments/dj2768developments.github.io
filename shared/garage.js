@@ -10,8 +10,11 @@ const CARS=[
   {id:'classic',name:'Classic Racer',say:'Everyone starts here. It takes the colour of your place on the grid.',by:'free',need:0},
   /* road cars: our own designs and names. Don't use the names, badges or exact shapes of real makers */
   {id:'road_classic50',name:'Maharaja Classic',say:'Round, proud and older than your grandfather\'s jokes.',by:'answers',need:50},
+  {id:'road_city',name:'Cityline',say:'Knows every shortcut in town.',by:'answers',need:100},
   {id:'road_sedan',name:'Streetblade',say:'A sports saloon that hates standing still.',by:'answers',need:150},
+  {id:'road_fastback',name:'Velora',say:'So sleek that it looks fast at a red light.',by:'answers',need:225},
   {id:'road_offroad',name:'Sahyadri 4x4',say:'Mountains, mud and monsoon. It wants all three.',by:'answers',need:300},
+  {id:'road_mpv',name:'Parivar 7',say:'Room for the whole family, and their snacks.',by:'answers',need:400},
   {id:'road_electric',name:'Lumen',say:'All electric. Silent until it is far ahead of you.',by:'answers',need:500},
   {id:'road_luxury',name:'Regent',say:'The boss sits in the back. Today you are the boss.',by:'answers',need:750},
   {id:'road_suv',name:'Tusker',say:'Big, tall and nobody asks it to move.',by:'answers',need:1000},

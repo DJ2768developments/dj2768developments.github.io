@@ -240,6 +240,46 @@ export const ROAD={
     for(const q of[-1,1]){k.box(.05,.05,2.0,'#2a2e38',q*.56,1.9,.72);k.box(.14,.2,.07,b,q*.92,1.3,-.42)}for(const x of[-.4,-.14,.14,.4]){k.add(new CylinderGeometry(.07,.07,.08,14),b,x,1.92,-.26,{rx:H});g.add(new CylinderGeometry(.055,.055,.01,14),'#fff3b0',x,1.92,-.305,{rx:H})}c.handle(-.26,1.0,b);
     return{h:2.6,jet:[2.1,.56],shine:.5}},
 
+  /* Cityline: a neat everyday saloon */
+  city(k,g){
+    const p='#b5142b',c=shell(k,g,{paint:p,deck:[[2.14,.66],[2.08,.77],[1.75,.87],[1.0,.95],[0,.98],[-1.2,1.02],[-1.9,1.02],[-2.08,.97],[-2.14,.84]],wide:[[2.14,.8],[1.7,.88],[0,.88],[-1.6,.88],[-2.14,.81]],wheels:[1.32,-1.3],r:.33,arch:.375,sill:.22,doors:[.74,-.22,-1.02],hood:.98,boot:-1.74,flare:.02,bowF:.2,bowB:.12,round:.11,
+      cabin:{roof:[[1.04,.93],[.6,1.2],[.18,1.41],[-.3,1.48],[-.85,1.43],[-1.3,1.25],[-1.72,1.0]],glass:[.98,.24,-.88,-1.6],side:[.78,-1.34],posts:[[-.18,-.26],[-1.04,-1.09]],lean:.42,inset:.08,trim:CHROME},rim:{n:8,c:'#cfd4dd',w:.14,caliper:'#555'},tyre:.22});
+    /* one thick chrome bar over the grille, running into the lamps */
+    c.strip('front',[[-.5,.74],[0,.755],[.5,.74]],[[-.46,.66],[0,.67],[.46,.66]],CHROME,{both:false,n:12,out:.01});c.strip('front',[[-.42,.65],[.42,.65]],[[-.34,.52],[.34,.52]],BLACK,{both:false,n:10});bars(c,-.36,.36,.53,.64,3,'#5b616e');
+    c.strip('front',[[.48,.76],[.8,.8]],[[.48,.65],[.8,.69]],'#1a1e26');for(const x of[.55,.63,.71])c.strip('front',[[x-.028,.735],[x+.028,.742]],[[x-.028,.69],[x+.028,.695]],LAMP,{glow:true,out:.014,n:2});c.strip('front',[[.49,.675],[.79,.71]],[[.49,.662],[.79,.697]],LAMP,{glow:true,out:.014});
+    c.strip('front',[[-.5,.42],[.5,.42]],[[-.44,.33],[.44,.33]],BLACK,{both:false,n:10});c.oval('front',.66,.42,.07,.045,BLACK);c.oval('front',.66,.42,.04,.032,LAMP,{glow:true,out:.014});badge(k,0,.715,-2.145,.045);
+    c.strip('rear',[[.42,.92],[.79,.94]],[[.46,.76],[.8,.76]],'#4a0a12',{m:4});c.strip('rear',[[.46,.895],[.78,.912]],[[.47,.87],[.78,.885]],RED,{glow:true,out:.014});c.strip('rear',[[.72,.87],[.78,.87]],[[.73,.78],[.79,.78]],RED,{glow:true,out:.014,n:2});
+    c.patch('rear',-.42,.42,.86,.885,CHROME,{both:false,n:10,out:.012});plate(c,.7);badge(k,0,.935,2.13,.04);c.strip('rear',[[-.6,.42],[.6,.42]],[[-.54,.32],[.54,.32]],BLACK,{both:false,n:10});c.patch('rear',.62,.72,.4,.44,RED,{glow:true,out:.014,n:2});
+    c.mirror(.76,1.06,p);c.handle(-.05,.82);c.handle(-.87,.83);k.box(.03,.05,.14,BLACK,0,c.roof(-.72)+.015,.72,{rx:.12});
+    return{h:2.05,jet:[2.15,.36],shine:.9}},
+
+  /* Velora: a long, sleek saloon whose roof flows into the boot */
+  fastback(k,g){
+    const p='#0e7f88',c=shell(k,g,{paint:p,deck:[[2.22,.6],[2.14,.73],[1.75,.84],[.95,.93],[0,.97],[-1.2,1.01],[-1.95,1.03],[-2.12,.99],[-2.2,.82]],wide:[[2.22,.82],[1.75,.91],[0,.9],[-1.5,.91],[-2.2,.83]],wheels:[1.38,-1.36],r:.345,arch:.39,doors:[.76,-.22,-1.06],hood:.98,flare:.03,bowF:.24,bowB:.16,round:.1,crease:1.8,
+      cabin:{roof:[[1.04,.91],[.58,1.17],[.14,1.37],[-.3,1.43],[-.85,1.38],[-1.4,1.22],[-1.95,1.02]],glass:[.98,.2,-.92,-1.8],side:[.78,-1.56],posts:[[-.18,-.25],[-1.08,-1.13]],lean:.48,inset:.09,trim:CHROME},rim:{n:4,twin:true,c:'#d3d8e1',w:.17,caliper:'#555'},tyre:.24});
+    /* a thin light from side to side at the front and the back */
+    c.strip('front',[[-.8,.7],[.8,.7]],[[-.8,.672],[.8,.672]],'#dff3ff',{both:false,glow:true,out:.014,n:18});
+    c.strip('front',[[-.72,.64],[.72,.64]],[[-.42,.4],[.42,.4]],BLACK,{both:false,n:18,m:10,out:.012});for(let i=0;i<4;i++){const y=.445+.05*i,w=.4+.075*i;for(let j=0;j<6;j++){const x=-w+.05+(2*w-.1)*(j+.5)/6;c.strip('front',[[x-.045,y+.012],[x+.03,y+.03]],[[x-.045,y],[x+.03,y+.018]],'#8b93a3',{both:false,out:.024,n:2,m:1})}}
+    c.strip('front',[[.62,.6],[.8,.62]],[[.56,.46],[.78,.48]],'#1a1e26');for(const y of[.565,.505])c.strip('front',[[.62,y],[.76,y+.01]],[[.61,y-.035],[.75,y-.025]],LAMP,{glow:true,out:.016,n:3});badge(k,0,.76,-2.16,.042);
+    c.strip('front',[[-.6,.36],[.6,.36]],[[-.56,.3],[.56,.3]],'#aeb6c2',{both:false,n:12});
+    c.strip('rear',[[-.82,.9],[.82,.9]],[[-.82,.86],[.82,.86]],'#4a0a12',{both:false,n:16});c.strip('rear',[[-.81,.889],[.81,.889]],[[-.81,.871],[.81,.871]],RED,{both:false,glow:true,out:.014,n:16});c.strip('rear',[[.52,.86],[.82,.86]],[[.68,.7],[.8,.7]],'#4a0a12');c.strip('rear',[[.58,.85],[.64,.85]],[[.71,.72],[.77,.72]],RED,{glow:true,out:.014,n:2});
+    plate(c,.62);c.strip('rear',[[-.7,.42],[.7,.42]],[[-.58,.29],[.58,.29]],BLACK,{both:false,n:12});c.strip('rear',[[.42,.38],[.6,.38]],[[.44,.32],[.58,.32]],CHROME,{out:.012});badge(k,0,.95,2.2,.04);
+    c.mirror(.76,1.04,p);c.handle(-.05,.82);c.handle(-.9,.84);
+    return{h:2,jet:[2.22,.36],shine:1}},
+
+  /* Parivar 7: a people carrier with three rows of seats */
+  mpv(k,g){
+    const p='#a9703c',c=shell(k,g,{paint:p,deck:[[2.12,.78],[2.07,.9],[1.75,1.0],[1.2,1.06],[0,1.08],[-1.6,1.12],[-2.06,1.1],[-2.12,1.02]],wide:[[2.12,.82],[1.7,.89],[0,.89],[-1.7,.89],[-2.12,.84]],wheels:[1.36,-1.3],r:.34,arch:.39,sill:.25,doors:[.86,-.14,-1.02],hood:1.26,flare:.02,bowF:.18,bowB:.06,round:.1,tuck:.04,
+      cabin:{roof:[[1.34,1.03],[.9,1.32],[.5,1.56],[.1,1.66],[-.8,1.68],[-1.65,1.62],[-1.94,1.5],[-2.08,1.1]],glass:[1.28,.52,-1.99,-2.0],side:[1.0,-1.86],posts:[[-.1,-.18],[-1.0,-1.08]],lean:.27,inset:.07,round:.12,bow:.18,bowB:.04},rim:{n:5,twin:true,c:'#cdd2db',w:.14,caliper:'#555'},tyre:.22});
+    c.strip('front',[[-.44,.84],[.44,.84]],[[-.38,.66],[.38,.66]],BLACK,{both:false,n:10});bars(c,-.4,.4,.68,.83,3,CHROME,{out:.016});badge(k,0,.755,-2.15,.055);
+    c.strip('front',[[.46,.86],[.8,.94]],[[.46,.7],[.82,.78]],'#1a1e26',{m:4});c.oval('front',.6,.81,.055,.05,LAMP,{glow:true,out:.016});c.oval('front',.73,.84,.045,.045,LAMP,{glow:true,out:.016});c.strip('front',[[.47,.72],[.81,.796]],[[.47,.706],[.81,.782]],LAMP,{glow:true,out:.016});
+    c.strip('front',[[-.56,.5],[.56,.5]],[[-.48,.34],[.48,.34]],BLACK,{both:false,n:12});c.oval('front',.69,.47,.075,.055,BLACK);c.oval('front',.69,.47,.042,.036,LAMP,{glow:true,out:.014});
+    k.box(1.24,.36,.02,GLASS,0,1.34,2.055,{rx:-.28});c.strip('rear',[[.6,1.02],[.77,1.0]],[[.72,.8],[.82,.8]],'#4a0a12',{m:4});c.strip('rear',[[.72,.985],[.76,.985]],[[.77,.82],[.81,.82]],RED,{glow:true,out:.014,n:2,m:4});c.strip('rear',[[.62,1.0],[.75,.99]],[[.63,.975],[.75,.965]],RED,{glow:true,out:.014,n:3});
+    c.patch('rear',-.56,.56,.955,.985,CHROME,{both:false,n:10,out:.012});plate(c,.82);badge(k,0,1.04,2.125,.042);c.strip('rear',[[-.72,.46],[.72,.46]],[[-.64,.34],[.64,.34]],BLACK,{both:false,n:12});c.patch('rear',.68,.78,.52,.56,RED,{glow:true,out:.014,n:2});
+    k.box(1.2,.035,.18,p,0,1.63,1.9);k.box(.26,.02,.03,RED,0,1.63,1.995);for(const q of[-1,1]){k.box(.035,.035,1.6,'#23262e',q*.57,1.71,.75);for(const z of[.0,1.5])k.box(.035,.06,.06,'#23262e',q*.57,1.68,z)}
+    c.strip('side',[[.92,.42],[-.88,.42]],[[.92,.385],[-.88,.385]],CHROME,{n:12,m:1});c.mirror(.98,1.18,p,.18);c.handle(.02,.92);c.handle(-.86,.93);
+    return{h:2.3,jet:[2.15,.4],shine:.9}},
+
   /* Maharaja Classic: a round family car from another time */
   classic50(k,g){
     const p='#f3e7c4',c=shell(k,g,{paint:p,deck:[[2.02,.74],[1.96,.9],[1.6,1.02],[.95,1.06],[.7,1.06],[0,1.03],[-1.0,1.02],[-1.6,.96],[-1.94,.8],[-2.04,.62]],wide:[[2.02,.66],[1.5,.84],[.6,.83],[-1.2,.85],[-1.8,.78],[-2.04,.64]],wheels:[1.22,-1.26],r:.35,arch:.4,sill:.26,doors:[.66,-.24,-.98],hood:.9,flare:.05,bowF:.2,bowB:.2,round:.2,crown:.05,tuck:.1,crease:.3,
