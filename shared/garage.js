@@ -71,11 +71,12 @@ const STYLE={
 };
 const styleOf=id=>{const x=STYLE[/^cup\d/.test(id||'')?'cup':id||'classic']||STYLE.classic;return{turbo:x[0],move:x[1],horn:x.slice(2)}};
 let ac=null;
-/* a car's horn, unless the player has turned sounds off. wait: seconds from now. asked: the player pressed a horn button */
-function horn(id,wait=0,asked){
+/* a car's horn, unless the player has turned sounds off. wait: seconds from now. asked: the player pressed a horn button.
+   loud: 1 is the full sound */
+function horn(id,wait=0,asked,loud=1){
   try{if(!asked&&localStorage.getItem('mrg-sfx')==='0')return}catch(e){}
   const A=window.AudioContext||window.webkitAudioContext;if(!A)return;
-  try{ac=ac||new A();ac.resume();const [type,vol,...notes]=styleOf(id).horn,f=m=>440*2**((m-69)/12);
+  try{ac=ac||new A();ac.resume();const [type,v0,...notes]=styleOf(id).horn,vol=v0*loud,f=m=>440*2**((m-69)/12);
     for(const [m,at,d,to] of notes){const t=ac.currentTime+.03+wait+at,o=ac.createOscillator(),q=ac.createBiquadFilter(),g=ac.createGain();
       o.type=type;o.frequency.setValueAtTime(f(m),t);if(to)o.frequency.exponentialRampToValueAtTime(f(to),t+d);q.type='lowpass';q.frequency.value=2600;
       g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.015);g.gain.setValueAtTime(vol,t+Math.max(.02,d-.05));g.gain.exponentialRampToValueAtTime(.0001,t+d+.04);

@@ -27,21 +27,30 @@ else{
 const ranked=()=>[...last].sort((a,b)=>b.d-a.d||(a.fin??1e12)-(b.fin??1e12)||(a.t||0)-(b.t||0)||a.c-b.c);
 /* cars level with each other share a place, as at the start */
 const placeOf=p=>1+last.filter(q=>q.d>p.d).length;
-/* every third right answer in a row is a turbo, and every sixth also brings the show-off move of the player's car.
+/* every third right answer in a row is a turbo, and every fifth brings the show-off move of the player's car.
    Both look different for each car (Garage.styleOf), and neither changes anything in the race */
-const turbo=()=>!home&&streak>0&&streak%3===0,stunt=()=>turbo()&&streak%6===0;
+const turbo=()=>!home&&streak>0&&streak%3===0,stunt=()=>!home&&streak>0&&streak%5===0;
 const special=()=>G&&G.styleOf(G.car());
 let shoutT=0;
 function shout(t,good){
   shoutBox.textContent=t;shoutBox.className='shout on'+(good?' good':'');clearTimeout(shoutT);shoutT=setTimeout(()=>shoutBox.className='shout',1700);
 }
+/* a car that overtakes another one sounds its horn: loudest when the player is part of it */
+let horned=0;
+function overtaking(was){
+  if(!G||!playing||screen!=='race'||Date.now()-horned<900)return;
+  let best=null;
+  for(const a of last)for(const b of last){const x=was.get(a.key),y=was.get(b.key);if(a===b||!x||!y||x>y||a.d<=b.d)continue;
+    const loud=a.me?1:b.me?.7:.3;if(!best||loud>best.loud)best={loud,car:a.car}}
+  if(best){horned=Date.now();G.horn(best.car,.35,false,best.loud)}
+}
 function news(){
   const me=last.find(p=>p.me);if(!me||screen!=='race'||!playing||ended)return;
-  const was=places,now=new Map(last.map(p=>[p.key,p.d]));places=now;
+  const was=places,now=new Map(last.map(p=>[p.key,p.d]));places=now;overtaking(was);
   if(!was.has(me.key))return;
   const m0=was.get(me.key),passed=last.filter(p=>!p.me&&was.has(p.key)&&was.get(p.key)>=m0&&p.d<me.d&&m0>0),by=last.filter(p=>!p.me&&was.has(p.key)&&was.get(p.key)<=m0&&p.d>me.d&&was.get(p.key)>0);
   if(me.d>m0){
-    const go=turbo()?'🔥 TURBO! ':'',sp=go&&!passed.length&&special();
+    const go=turbo()?'🔥 TURBO! ':'',sp=(go||stunt())&&!passed.length&&special();
     if(sp)shout(`🔥 ${stunt()?sp.move:sp.turbo}! +${me.d-m0} m`,true);
     else if(passed.length)shout(go+`You passed ${passed[0].n}!`+(placeOf(me)===1?' You lead!':''),true);
     else shout(go+`+${me.d-m0} m`+(streak>1&&!go?`  🔥 ${streak} in a row`:''),true);
@@ -89,7 +98,7 @@ const R={
     new IntersectionObserver(l=>this.r.on(l[0].isIntersecting)).observe(stage);
   },
   draw(){this.r.cars(last.map(p=>({...p,place:placeOf(p),n:p.me&&!home?'You':p.n})))},
-  speed(n){this.r.speed(n);this.r.hot(!home&&n>=3)},burst(){if(turbo())this.r.turbo();else this.r.burst();if(stunt()){this.r.show();if(G&&!calm)G.horn(G.car(),.75)}},
+  speed(n){this.r.speed(n);this.r.hot(!home&&n>=3)},burst(){if(turbo())this.r.turbo();else this.r.burst();if(stunt())this.r.show()},
   show(id){this.r.mode(id)}
 };
 
@@ -147,7 +156,6 @@ const api={
   options(box){box.dataset.short=box.classList.contains('figs')||!box.children.length?'':[...box.children].some(b=>b.textContent.length>13)?'':'1';fit();card.scrollTop=0;hint()},
   shout,
   cheer(){
-    if(G)G.horn(G.car(),2.1); /* after the winner's tune */
     if(calm)return;
     for(let i=0;i<40;i++){const p=el('i','pop');p.style.cssText=`background:${['#ffd23f','#ff3d8a','#28b0ff','#3bd16f','#8a5cff'][i%5]};--x:${(Math.random()-.5)*520}px;--y:${(Math.random()-.6)*460}px;--a:${Math.random()*720}deg`;B.append(p);setTimeout(()=>p.remove(),1500)}
   }

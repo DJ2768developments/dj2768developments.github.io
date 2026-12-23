@@ -163,7 +163,7 @@ $('turbo').onclick=()=>{d=Math.min(96,d+5);cars();road.turbo()};
 $('dMove').onclick=()=>road.show();$('dHorn').onclick=()=>Garage.horn(view,0,true);
 /* the car's turbo is shown on the road, and its move on the turntable */
 $('kTurbo').onclick=()=>{$('test').onclick();if(road)setTimeout(()=>$('turbo').onclick(),700)};
-$('kMove').onclick=()=>{if(room)room.act(view);Garage.horn(view)};
+$('kMove').onclick=()=>{if(room)room.act(view)};
 $('kHorn').onclick=()=>Garage.horn(view,0,true);
 $('stop').onclick=()=>{clearInterval(clock);road.on(false);if(room)room.on(true);$('drive').classList.add('hide');document.body.style.overflow='';$('test').focus()};
 if(!room||calm)$('kMove').disabled=$('dMove').hidden=true;
