@@ -21,7 +21,7 @@
 <link rel="preload" href="shared/fonts/rubik.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="shared/site.css?v=2">
 <link rel="stylesheet" href="shared/race3d.css?v=2">
-<link rel="stylesheet" href="home/home.css?v=5">
+<link rel="stylesheet" href="home/home.css?v=6">
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-QYGLG8908R"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-QYGLG8908R',{game_name:'home'});
@@ -146,12 +146,13 @@ const speed=()=>Look.speed(right);
 const set=()=>SETS[setNo%SETS.length];
 function ask(){
   const [q,a]=set()[n];
-  box.innerHTML=`<h2 class="ask">${q}</h2><div class="ans${a.some(x=>x.length>6)?' long':''}">${a.map((x,i)=>`<button type="button" data-a="${i}">${x}</button>`).join('')}</div><div class="say" id="say" aria-live="polite">${n?`Question ${n+1} of 3`:'Right answer = your car moves ahead'}</div>`;
+  box.innerHTML=`<h2 class="ask">${q}</h2><div class="ans${a.some(x=>x.length>6)?' long':''}">${a.map((x,i)=>`<button type="button" data-a="${i}">${x}</button>`).join('')}</div><div class="say" id="say" aria-live="polite">${n?`Question ${n+1} of 3`:'<span class="hint">Right answer = your car moves ahead</span><span class="dare"><b>Disclaimer</b> This game is not for weak minds ‼️☠️</span>'}</div>`;
   fit();
 }
 const cheer=()=>Look.cheer();
 function answer(b){
   const [,,r,why]=set()[n],ok=+b.dataset.a===r;
+  document.body.classList.remove('ready');
   if(!started){started=true;gaTrack('home_race_start')}
   for(const x of b.parentNode.children){x.disabled=true;if(+x.dataset.a===r)x.classList.add('ok')}
   move(ok);if(ok){right++;speed();cheer();if(right<3)Look.shout('+34 m',true)}else b.classList.add('no');
@@ -165,7 +166,7 @@ function done(){
   box.innerHTML=`<h2 class="ask" style="font:400 1.9rem/1.1 var(--head)">${right===3?t+'! You win!':right?t+'!':'Warm up done'}</h2><a class="big" href="${ran?'#games':'daily/'}" data-next="${ran?'games':'daily'}">${ran?'Choose your race':right===3?"Play today's race":'Go faster: today’s race'}</a><div class="alt"><button type="button" id="again">Play again</button>${ran?'':'<a href="#games">See all games</a>'}</div>`;
   fit();
 }
-function start(){n=right=0;P.forEach(p=>p.d=0);speed();Look.track(P);ask()}
+function start(){document.body.classList.add('ready');n=right=0;P.forEach(p=>p.d=0);speed();Look.track(P);ask()}
 box.addEventListener('click',e=>{
   const b=e.target.closest('[data-a]'),next=e.target.closest('[data-next]');
   if(b&&!b.disabled)answer(b);
