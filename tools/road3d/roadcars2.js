@@ -40,7 +40,7 @@ export const ROAD2={
     c.strip('side',[[1.6,.62],[-1.6,.62]],[[1.6,.55],[-1.6,.55]],'#d8202c',{n:14,m:1});c.mirror(.64,1.0,BLACK,.13);c.handle(-.25,.8,BLACK);k.box(1.0,.03,.7,CHROME,0,1.53,.3);both(q=>k.box(.04,.08,.04,CHROME,q*.46,1.49,.02));k.box(.6,.2,.5,'#9c5a2c',-.1,1.64,.3);k.box(.62,.03,.06,'#3a2414',-.1,1.68,.3);
     return{h:2.35,jet:[1.72,.34],shine:.5}},
 
-  /* Denza Deluxe: tall, square and full of room */
+  /* Dumdaar Deluxe: tall, square and full of room */
   dabba(k,g){const p='#39a9e0',c=shell(k,g,lines({p,F:1.8,B:-1.78,ny:.78,hy:.97,by:1.04,ty:1.06,w:.8,r:.31,ws:1.12,t0:.62,t1:-1.4,rw:-1.74,ry:1.68,wf:1.2,wb:-1.18,doors:[.86,-.06,-.9],hood:1.06,sill:.25,flare:.01,bowF:.12,bowB:.05,round:.08,tuck:.03,cab:{side:[.86,-1.56],posts:[[-.02,-.1],[-.86,-.94]],lean:.2,round:.09,bow:.12,postPaint:BLACK},rim:{n:6,c:'#cfd4dd',w:.2,caliper:'#555'},tyre:.19}));
     mouth(c,.36,.42,.66,.78,2,CHROME);eye(c,.44,.7,.7,.86,.03,{n:1});mouth(c,.5,.56,.36,.5,2);fog(c,.64,.44,.035);badge(k,0,.86,-1.8,.045);
     back(c,.5,.7,.72,.94);plate(c,.72);skirt(c,.32,.42);wing(k,p,c,1.44,1.0);
@@ -51,7 +51,7 @@ export const ROAD2={
     mouth(c,.42,.54,.42,.66,3,'#444a57');c.strip('front',[[-.5,.68],[.5,.68]],[[-.5,.655],[.5,.655]],CHROME,{both:false,out:.02,n:10});eye(c,.52,.76,.6,.72,.04);fog(c,.7,.44);badge(k,0,.62,-1.985,.045);
     back(c,.5,.76,.68,.86);plate(c,.62);skirt(c,.28,.42,.7);pipes(k,c,[.44],.33,.045);wing(k,b,c,1.36,1.1);c.mirror(.76,1.03,b);c.handle(-.04,.84);return{h:2.05,jet:[1.95,.36],shine:1}},
 
-  /* Omni Van: the yellow van that takes everyone to school */
+  /* Omji Van: the yellow van that takes everyone to school */
   tiffin(k,g){const p='#ffc414',b='#15171f',c=shell(k,g,lines({p,F:1.86,B:-1.84,ny:.84,hy:.98,by:1.02,ty:1.04,w:.82,r:.31,ws:1.72,t0:1.2,t1:-1.6,rw:-1.8,ry:1.78,wf:1.26,wb:-1.22,doors:[1.3,.42,-.62],sill:.3,flare:.005,bowF:.12,bowB:.03,round:.05,tuck:.02,crease:.4,cab:{glass:[1.67,1.26,-1.6,-1.795],side:[1.42,-1.62],posts:[[.46,.38],[-.58,-.66]],lean:.13,inset:.04,round:.1,bow:.14,postPaint:p,trim:b},rim:{steel:true,caliper:STEEL,n:8,c:'#e2e6ee',size:.62},tyre:.19}));
     round(k,g,c,.56,.76,.1,CHROME);c.patch('front',.42,.7,.56,.62,AMBER,{glow:true,out:.012,n:3});c.patch('front',-.34,.34,.7,.78,b,{both:false,n:8});c.patch('front',-.76,.76,.4,.5,b,{both:false,n:12,out:.03});badge(k,0,.9,-1.9,.05);
     c.strip('side',[[1.6,.9],[-1.76,.9]],[[1.6,.82],[-1.76,.82]],b,{n:16,m:1});c.strip('side',[[1.6,.78],[-1.76,.78]],[[1.6,.755],[-1.76,.755]],b,{n:16,m:1});
