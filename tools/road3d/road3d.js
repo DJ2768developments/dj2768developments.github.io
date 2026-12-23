@@ -1,10 +1,15 @@
 /* The moving 3D road (see README). Built with esbuild from this file and three.js. */
-import {WebGLRenderer,Scene,PerspectiveCamera,Fog,HemisphereLight,DirectionalLight,Mesh,Group,PlaneGeometry,CylinderGeometry,ConeGeometry,SphereGeometry,TorusGeometry,AdditiveBlending,IcosahedronGeometry,ExtrudeGeometry,Shape,MeshLambertMaterial,MeshPhongMaterial,MeshBasicMaterial,CanvasTexture,Vector2,Vector3} from 'three';
+import {WebGLRenderer,Scene,PerspectiveCamera,Fog,HemisphereLight,DirectionalLight,Mesh,Group,PlaneGeometry,CylinderGeometry,ConeGeometry,SphereGeometry,TorusGeometry,AdditiveBlending,NormalBlending,IcosahedronGeometry,ExtrudeGeometry,Shape,MeshLambertMaterial,MeshPhongMaterial,MeshBasicMaterial,CanvasTexture,Vector2,Vector3} from 'three';
 import {Kit,COL,buildCar} from './cars.js';
+import {styleOf,pose,MOVES,bits} from './style.js';
 import './garage3d.js';
 const U={value:new Vector2(0,-.0011)};
 /* the world bends away from the camera, so a straight road becomes a winding one */
-const bend=m=>{m.onBeforeCompile=s=>{s.uniforms.uB=U;s.vertexShader='uniform vec2 uB;\n'+s.vertexShader.replace('#include <project_vertex>',`vec4 wp=modelMatrix*vec4(transformed,1.);float dz=max(0.,-wp.z);wp.x+=uB.x*dz*dz;wp.y+=uB.y*dz*dz;vec4 mvPosition=viewMatrix*wp;gl_Position=projectionMatrix*mvPosition;`)};return m};
+const bend=m=>{m.onBeforeCompile=s=>{s.uniforms.uB=U;s.vertexShader='uniform vec2 uB;\n'+s.vertexShader.replace('#include <project_vertex>',`vec4 lp=vec4(transformed,1.);
+#ifdef USE_INSTANCING
+lp=instanceMatrix*lp;
+#endif
+vec4 wp=modelMatrix*lp;float dz=max(0.,-wp.z);wp.x+=uB.x*dz*dz;wp.y+=uB.y*dz*dz;vec4 mvPosition=viewMatrix*wp;gl_Position=projectionMatrix*mvPosition;`)};return m};
 let sd=7;const rnd=(a=0,b=1)=>{sd=(sd*16807)%2147483647;return a+(b-a)*(sd/2147483647)},pick=a=>a[Math.floor(rnd(0,a.length))];
 const L=48,N=5;
 function tile(v,T){
@@ -119,11 +124,27 @@ window.Road3D=(canvas,names,o)=>{
   const sh=document.createElement('canvas');sh.width=sh.height=64;{const g=sh.getContext('2d'),q=g.createRadialGradient(32,32,8,32,32,32);q.addColorStop(0,'#000a');q.addColorStop(1,'#0000');g.fillStyle=q;g.fillRect(0,0,64,64)}
   const shade=bend(new MeshBasicMaterial({map:new CanvasTexture(sh),transparent:true,depthWrite:false})),shG=new PlaneGeometry(3.6,6).rotateX(-Math.PI/2),models={};
   const model=(id,seat)=>{const k=id||'classic'+seat%8;return models[k]??=buildCar(id,COL[seat%8])};
-  /* turbo: two flames behind the player's car and a glow on the road */
+  /* turbo: the flames, the glow on the road and the light that the tyres leave, all in the colours of the player's car (style.js) */
   const fire=(c,op)=>bend(new MeshBasicMaterial({color:c,transparent:true,opacity:op,blending:AdditiveBlending,depthWrite:false})),cone=new ConeGeometry(.42,2.6,9,1,true).rotateX(Math.PI/2).translate(0,0,1.3);
-  const jets=new Group(),flames=[];for(const x of[-.55,.55])for(const [c,op,q] of[['#ff5a12',.75,1.25],['#ffb020',.9,.85],['#fff6c8',1,.42]]){const e=new Mesh(cone,fire(c,op));e.position.set(x,0,0);e.q=q;e.frustumCulled=false;jets.add(e);flames.push(e)}
-  const blaze=new Mesh(new PlaneGeometry(5,9).rotateX(-Math.PI/2),bend(new MeshBasicMaterial({map:(()=>{const e=document.createElement('canvas');e.width=e.height=64;const g=e.getContext('2d'),q=g.createRadialGradient(32,32,2,32,32,32);q.addColorStop(0,'#ff9a30');q.addColorStop(1,'#000');g.fillStyle=q;g.fillRect(0,0,64,64);return new CanvasTexture(e)})(),transparent:true,blending:AdditiveBlending,depthWrite:false})));blaze.position.set(0,.06,3.4);blaze.frustumCulled=false;jets.add(blaze);jets.visible=false;sc.add(jets);
-  let turbo=0,hot=false,heat=0;
+  const jets=new Group(),flames=[],fires=[fire('#fff',.62),fire('#fff',.75),fire('#fff',.9)];fires[0].blending=fires[1].blending=NormalBlending; /* so that the colours stay strong on a light road */
+  for(let n=0;n<4;n++)[1.25,.85,.42].forEach((q,i)=>{const e=new Mesh(cone,fires[i]);e.q=q;e.n=n;e.frustumCulled=false;jets.add(e);flames.push(e)});
+  const under=new Group();under.visible=false;let dressed=null;
+  const blaze=new Mesh(new PlaneGeometry(5,9).rotateX(-Math.PI/2),bend(new MeshBasicMaterial({map:(()=>{const e=document.createElement('canvas');e.width=e.height=64;const g=e.getContext('2d'),q=g.createRadialGradient(32,32,2,32,32,32);q.addColorStop(0,'#fff');q.addColorStop(1,'#000');g.fillStyle=q;g.fillRect(0,0,64,64);return new CanvasTexture(e)})(),transparent:true,blending:AdditiveBlending,depthWrite:false})));blaze.position.set(0,.06,3.4);blaze.frustumCulled=false;under.add(blaze);jets.visible=false;
+  const fade=(()=>{const e=document.createElement('canvas');e.width=16;e.height=64;const g=e.getContext('2d'),q=g.createLinearGradient(0,0,0,64);q.addColorStop(0,'#fff');q.addColorStop(.25,'#aaa');q.addColorStop(1,'#000');g.fillStyle=q;g.fillRect(0,0,16,64);return new CanvasTexture(e)})();
+  const trails=[-.82,.82].map(x=>{const e=new Mesh(new PlaneGeometry(.34,1,1,8).rotateX(-Math.PI/2).translate(0,0,.5),bend(new MeshBasicMaterial({map:fade,transparent:true,blending:AdditiveBlending,depthWrite:false})));e.position.set(x,.05,1.2);e.frustumCulled=false;under.add(e);return e});
+  /* what flies out of the cars */
+  const fly=bits(sc,bend(new MeshBasicMaterial()));
+  const spray=(c,n,ring)=>{if(o.calm||c.gone)return;const p=c.m.position,k=c.m.scale.x;fly.add(c.st,n,p.x+c.body.position.x*k,p.y+c.body.position.y*k+(ring?.5:c.b.jet[1]),p.z+(ring?0:c.b.jet[0]*k),ring)};
+  /* a ring of light on the road when a car lands */
+  const wave=new Mesh(new TorusGeometry(1,.09,4,36).rotateX(Math.PI/2).scale(1,.2,1),fire('#fff',.9));wave.frustumCulled=false;wave.visible=false;sc.add(wave);let waveT=1;
+  const land1=c=>{wave.position.set(c.m.position.x,.1,c.m.position.z);wave.material.color.set(c.st.hit||c.st.fire[1]);waveT=0;spray(c,12,true)};
+  /* the show-off move of a car, with more of it for a win */
+  const act=(c,times=1)=>{if(o.calm||!c||c.move)return;c.move={k:c.st.move,t:0,times,hit:0,out:0}};
+  function perform(c,dt){const a=c.move;if(!a)return;const v0=MOVES[a.k];a.t+=dt;const u=a.t/v0.d;
+    if(u>=1){pose(c.body,null);if(--a.times>0){a.t=0;a.hit=0}else c.move=null;return}
+    pose(c.body,a.k,u);a.out+=dt*(v0.n||0);const n=Math.floor(a.out);if(n){a.out-=n;spray(c,n,v0.ring)}
+    if(v0.hits&&u>=v0.hits[a.hit]){a.hit++;land1(c)}}
+  let turbo=0,hot=false,heat=0,puffs=0;
   const cars=new Map();let menu=false,base=17.5,quarter=0,done=false,v=0,want=0,boost=0,dist=0,t0=0,on=true,mode='home',W=0,H=0,first=true,slow=0,frames=0,turn=0;
   const LX=[-1.5,1.5,-4.5,4.5];
   /* one metre of the race is always the same length of road, so the gaps on the screen are the real gaps */
@@ -151,15 +172,21 @@ window.Road3D=(canvas,names,o)=>{
     /* cars surge forward first, then the camera catches up with the player */
     eye+=(meS-eye)*(first?1:Math.min(1,dt*1.5));
     cars.forEach(c=>{
-      const k=Math.min(1,dt*3);c.s+=(c.d-c.s)*(first?1:k);c.o+=(c.to-c.o)*(first?1:k);c.z=(eye-c.s)*M+c.o;c.x+=(c.tx-c.x)*(first?1:k);
+      perform(c,dt);const k=Math.min(1,dt*3);c.s+=(c.d-c.s)*(first?1:k);c.o+=(c.to-c.o)*(first?1:k);c.z=(eye-c.s)*M+c.o;c.x+=(c.tx-c.x)*(first?1:k);
       const m=c.m;m.position.set(c.x+Math.sin(t*.0011+c.i*2)*.12,(v>1?Math.abs(Math.sin(t*.02+c.i))*.03:0)+(c.b.y?c.b.y+Math.sin(t*.003+c.i)*.07:0),c.z);m.rotation.y=-turn*.05+(c.x-c.tx)*.05;m.rotation.z=(c.tx-c.x)*.03;
-      const big=1+Math.min(.4,shift*.03);m.scale.setScalar(big);P.set(c.x,c.b.h*big,c.z);const d=Math.max(0,-P.z);P.x+=U.value.x*d*d;P.y+=U.value.y*d*d;P.project(cam);
+      const big=1+Math.min(.4,shift*.03);m.scale.setScalar(big);P.set(c.x,(c.b.h+(c.body.userData.up||0))*big,c.z);const d=Math.max(0,-P.z);P.x+=U.value.x*d*d;P.y+=U.value.y*d*d;P.project(cam);
       c.lx=(P.x+1)/2*W;c.ly=Math.max(o.home&&W<=900?158:mode==='race'?W>900?88:78:26,(1-P.y)/2*H);
       /* the whole car has dropped out of the picture: its name waits at the lower edge */
       const g=c.z>cam.position.z-4||(1-P.y)/2*H>floor-2;if(g!==c.gone){c.gone=g;c.e.classList.toggle('gone',g);c.w=0}});
     /* name tags: kept on the screen, and lifted when they would cover each other */
     turbo=Math.max(0,turbo-dt);heat+=((turbo>0?1.35:hot?.5:0)-heat)*Math.min(1,dt*7);jets.visible=heat>.04;
-    if(jets.visible){const c=[...cars.values()].find(c=>c.me);if(c){jets.position.copy(c.m.position);jets.rotation.copy(c.m.rotation);jets.scale.setScalar(c.m.scale.x);const [jz,jy,jq=1]=c.b.jet;blaze.position.y=.06-c.b.y;flames.forEach((e,i)=>{e.position.y=jy;e.position.z=jz;const f=o.calm?1:.82+.3*Math.abs(Math.sin(t*.031+i*1.7))+.12*Math.sin(t*.083+i);e.scale.set(e.q*jq*(.7+heat*.45),e.q*jq*(.7+heat*.45),e.q*heat*f*1.5)});blaze.material.opacity=Math.min(1,heat*.75)}else jets.visible=false}
+    if(jets.visible){const c=[...cars.values()].find(c=>c.me);if(c){const st=c.st,[jz,jy,jq0=1]=c.b.jet,at=st.at||[-.55,.55],jq=jq0*(st.big||1);
+      if(jets.parent!==c.body){c.body.add(jets);c.m.add(under)}
+      if(dressed!==st){dressed=st;st.fire.forEach((x,i)=>fires[i].color.set(x));blaze.material.color.set(st.fire[1]);trails[0].material.color.set(st.trail);trails[1].material.color.set(st.trail2||st.trail)}
+      flames.forEach((e,i)=>{e.visible=e.n<at.length;if(!e.visible)return;e.position.set(at[e.n],jy,jz);const f=o.calm?1:.82+.3*Math.abs(Math.sin(t*.031+i*1.7))+.12*Math.sin(t*.083+i);e.scale.set(e.q*jq*(.7+heat*.45),e.q*jq*(.7+heat*.45),e.q*heat*f*1.5)});
+      under.position.y=-c.b.y;blaze.material.opacity=Math.min(1,heat*.42);const w=Math.max(0,heat-.45);trails.forEach(e=>{e.visible=w>.02;e.scale.z=.01+w*13;e.material.opacity=Math.min(.95,w*1.3)});
+      if(turbo>0){puffs+=dt*30;const n=Math.floor(puffs);if(n){puffs-=n;spray(c,n)}}}else jets.visible=false}
+    under.visible=jets.visible;fly.step(dt,dz);if(waveT<1){waveT+=dt*1.8;wave.visible=waveT<1;wave.scale.setScalar(1+waveT*4.5);wave.material.opacity=.9*(1-waveT);wave.position.z+=dz*.1}
     const all=[...cars.values()],put=[],tags=all.filter(c=>!c.gone).sort((a,b)=>b.ly-a.ly||a.lx-b.lx);
     const lost=all.filter(c=>c.gone).sort((a,b)=>b.d-a.d);let lx=8,ly=floor-4;lost.forEach(c=>{c.w=c.w||c.e.offsetWidth;if(lx+c.w>W-8){lx=8;ly-=28}c.gx=lx+c.w/2;c.gy=ly;lx+=c.w+6});
     if(W>900&&lost.length){const wide=lx-14,x0=W*.7;lost.forEach(c=>c.gx+=x0-wide/2-8)}
@@ -168,12 +195,15 @@ window.Road3D=(canvas,names,o)=>{
     if(end.visible)end.position.z=done?end.position.z+dz:Math.min(-(100-eye)*M-6,end.position.z+dz); /* the finish waits ahead until the player gets there */
     first=false;cam.position.x=Math.sin(t*.0004)*.25;rig(shift+boost*.03);r.render(sc,cam);requestAnimationFrame(frame)}
   
+  const mine=()=>[...cars.values()].find(c=>c.me);
   const api={
     on(x){on=x},
-    mode(m){mode=m;menu=m==='home'||m==='lobby';if(W)look();first=true;gate.visible=end.visible=false;quarter=0;done=false;turbo=0;hot=false;heat=0;want=m==='home'?26:0;if(m==='lobby')v=0},
+    mode(m){mode=m;menu=m==='home'||m==='lobby';if(W)look();first=true;gate.visible=end.visible=false;quarter=0;done=false;turbo=0;hot=false;heat=0;fly.clear();cars.forEach(c=>{if(c.move){c.move=null;pose(c.body,null)}});want=m==='home'?26:0;if(m==='lobby')v=0},
     speed(s){want=mode==='race'?20+Math.min(3,s)*13:mode==='home'?26+s*12:0},
-    burst(){boost=46},
-    turbo(){turbo=3.4;boost=100},
+    burst(){boost=46;const c=mine();if(c)spray(c,9)},
+    /* the player's car shows off */
+    show(times){act(mine(),times)},
+    turbo(){turbo=3.4;boost=100;const c=mine();if(c)spray(c,16)},
     hot(x){hot=x;if(!x)turbo=0},
     cars(list){
       const me=list.find(p=>p.me)||[...list].sort((a,b)=>b.d-a.d)[0];if(!me)return;
@@ -181,10 +211,12 @@ window.Road3D=(canvas,names,o)=>{
       const used={};
       [...list].sort((a,b)=>b.d-a.d).forEach(p=>{
         const i=list.indexOf(p);let c=cars.get(p.key);
-        if(!c){const m=new Group(),s=new Mesh(shG,shade);s.renderOrder=1;s.frustumCulled=false;m.add(s);sc.add(m);
-          const e=document.createElement('span');e.innerHTML='<i></i><b></b><em></em>';names.append(e);c={m,e,i,s:p.d,d:p.d,o:0,to:0,z:0,x:LX[i%4]};cars.set(p.key,c)}
+        if(!c){const m=new Group(),s=new Mesh(shG,shade);s.renderOrder=1;s.frustumCulled=false;m.add(s);const body=new Group();m.add(body);sc.add(m);
+          const e=document.createElement('span');e.innerHTML='<i></i><b></b><em></em>';names.append(e);c={m,body,e,i,s:p.d,d:p.d,o:0,to:0,z:0,x:LX[i%4]};cars.set(p.key,c)}
         /* the car itself, and a new one when the player changes it */
-        const b=model(p.car,p.c);if(c.b!==b){c.b=b;c.m.children.slice(1).forEach(x=>c.m.remove(x));c.m.children[0].position.y=.04-b.y;for(const [g,q] of[[b.paint,paint],[b.glow,glow]])if(g){const x=new Mesh(g,q);x.frustumCulled=false;c.m.add(x)}}
+        const b=model(p.car,p.c);if(c.b!==b){c.b=b;c.st=styleOf(p.car);c.body.children.slice().forEach(x=>x!==jets&&c.body.remove(x));c.m.children[0].position.y=.04-b.y;for(const [g,q] of[[b.paint,paint],[b.glow,glow]])if(g){const x=new Mesh(g,q);x.frustumCulled=false;c.body.add(x)}}
+        /* other players' cars throw out their own bits when they move, and every car shows off at the finish */
+        if(mode==='race'&&p.d>c.d){if(!p.me)spray(c,6);if(p.d>=100&&c.d<100)act(c,2)}
         const l=i%4;let z=(me.d-p.d)*M;if(used[l]!=null)z=Math.max(z,used[l]+4.6);used[l]=z;c.to=z-(me.d-p.d)*M;c.d=p.d;c.me=!!p.me;c.tx=LX[l];
         c.e.className=(p.me?'me':'')+(p.out?' stop':'')+(c.gone?' gone':'');c.e.firstChild.textContent=p.place;c.e.firstChild.className='m'+p.place;c.e.children[1].textContent=p.n;c.e.lastChild.textContent=p.d+' m';c.w=0});
       meS=me.d;back=0;cars.forEach(c=>{const g=(me.d-c.d)*M+c.to;if(g>0&&me.d-c.d<=NEAR)back=Math.max(back,g)});aim();

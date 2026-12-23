@@ -36,6 +36,51 @@ const CARS=[
   {id:'gold',name:'Golden Champion',say:'The crown is not for show.',by:'friend',need:30},
   ...MONTHS.map((m,i)=>({id:'cup'+(i+1),name:m+' Cup',say:'The Monthly Cup car, in the colours of '+m+'.',by:'cup',need:CUP_NEED,month:i+1}))
 ];
+/* What makes each car special: the names of its turbo and its show-off move, and its horn. Only for show, so that every race
+   stays fair: nothing here may change metres, fuel, time or questions. How they look is in tools/road3d/style.js.
+   horn: the sound, how loud, then the notes [pitch, start, length, slide to] */
+const V='square',W='sawtooth',N='triangle',O='sine';
+const STYLE={
+  classic:['Orange flame','Friendly nod',V,.1,[69,0,.13],[69,.2,.2]],
+  road_classic50:['Chai steam','Old-time wobble',W,.12,[50,0,.16,58],[50,.24,.4,45]],
+  road_city:['Traffic lights','Speed-breaker hop',V,.09,[72,0,.09],[72,.14,.09]],
+  road_sedan:['Blue flame','Street drift',V,.1,[62,0,.4],[69,0,.4]],
+  road_fastback:['Teal wave','Silk slide',N,.24,[67,0,.16],[74,.16,.3]],
+  road_offroad:['Mud storm','Hill climb',W,.12,[45,0,.5],[52,0,.5]],
+  road_mpv:['Samosa shower','Family dance',V,.09,[67,0,.1],[67,.14,.1],[72,.28,.1],[76,.42,.24]],
+  road_electric:['Green energy','Silent float',O,.26,[76,0,.5,93],[88,.4,.35]],
+  road_luxury:['Diamond dust','Royal bow',N,.24,[60,0,.55],[64,0,.55],[67,0,.55]],
+  road_suv:['Dust storm','Elephant stomp',W,.15,[60,0,.18,72],[72,.18,.6,63]],
+  road_gt:['Emerald sparks','Gentleman’s twirl',N,.24,[59,0,.2],[66,.18,.2],[71,.36,.4]],
+  road_coupe:['Cloud burst','Cloud jump',O,.26,[72,0,.18],[79,.15,.4]],
+  road_wedge:['Lightning storm','Tornado',W,.11,[57,0,.16],[64,.14,.16],[69,.28,.5,72]],
+  road_hyper:['Sunrise fire','Barrel roll',W,.1,[52,0,.7,76],[59,.05,.7,83]],
+  hatch:['Popcorn pop','Happy bounce',V,.09,[84,0,.07],[88,.1,.07],[91,.2,.12]],
+  muscle:['Thunderbolts','Big wheelie',W,.15,[40,0,.6,47],[47,0,.6]],
+  monster:['Swamp smoke','Monster stomp',W,.17,[33,0,.8,29],[45,0,.7,40]],
+  formula:['Champion sparks','Victory donut',W,.1,[57,0,.22,81],[81,.24,.22,69],[69,.46,.35,86]],
+  buggy:['Sand blast','Dune flip',V,.1,[64,0,.1],[71,.12,.1],[64,.24,.2]],
+  rickshaw:['Marigold shower','Three-wheel tango',V,.1,[74,0,.14],[69,.16,.14],[74,.32,.14],[78,.48,.3]],
+  hover:['Ion rings','Sky dance',O,.26,[69,0,.6,81],[81,.5,.5,74]],
+  rocket:['Rocket launch','Lift-off',W,.13,[36,0,1.1,67]],
+  super:['Exploding stars','Star spin',V,.09,[72,0,.09],[76,.09,.09],[79,.18,.09],[84,.27,.35]],
+  neon:['Neon ribbons','Ghost blink',W,.09,[81,0,.12,69],[84,.14,.12,72],[88,.28,.35,64]],
+  galaxy:['Stardust','Zero gravity',O,.26,[72,0,.5],[79,.14,.5],[86,.28,.7]],
+  gold:['Coin shower','King’s crown',N,.26,[67,0,.12],[67,.14,.12],[67,.28,.12],[72,.42,.5],[76,.42,.5]],
+  cup:['Party confetti','Cup parade',N,.26,[72,0,.12],[76,.13,.12],[79,.26,.12],[84,.39,.45]]
+};
+const styleOf=id=>{const x=STYLE[/^cup\d/.test(id||'')?'cup':id||'classic']||STYLE.classic;return{turbo:x[0],move:x[1],horn:x.slice(2)}};
+let ac=null;
+/* a car's horn, unless the player has turned sounds off. wait: seconds from now. asked: the player pressed a horn button */
+function horn(id,wait=0,asked){
+  try{if(!asked&&localStorage.getItem('mrg-sfx')==='0')return}catch(e){}
+  const A=window.AudioContext||window.webkitAudioContext;if(!A)return;
+  try{ac=ac||new A();ac.resume();const [type,vol,...notes]=styleOf(id).horn,f=m=>440*2**((m-69)/12);
+    for(const [m,at,d,to] of notes){const t=ac.currentTime+.03+wait+at,o=ac.createOscillator(),q=ac.createBiquadFilter(),g=ac.createGain();
+      o.type=type;o.frequency.setValueAtTime(f(m),t);if(to)o.frequency.exponentialRampToValueAtTime(f(to),t+d);q.type='lowpass';q.frequency.value=2600;
+      g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.015);g.gain.setValueAtTime(vol,t+Math.max(.02,d-.05));g.gain.exponentialRampToValueAtTime(.0001,t+d+.04);
+      o.connect(q).connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.06)}}catch(e){}
+}
 const byId=new Map(CARS.map(c=>[c.id,c]));
 const known=id=>typeof id==='string'&&id!=='classic'&&byId.has(id)?id:'';
 const s=(n,w)=>n.toLocaleString('en-IN')+' '+w+(n===1?'':'s');
@@ -122,9 +167,9 @@ function celebrate(list){
   if(!list.length||document.querySelector('.gNew'))return Promise.resolve();
   style();const c=list[list.length-1],n=list.length-1,back=document.activeElement;
   return new Promise(ok=>{
-    const o=el('div','gNew',`<i class="ray"></i><p class="up">New car unlocked!</p><img class="car" src="${img(c.id)}" alt="" width="540" height="360"><h2></h2><p class="say"></p>${n?`<p>And ${s(n,'more new car')} in your garage.</p>`:''}<div class="btns"><button type="button">Drive this car</button><button type="button" class="no">Keep my car</button></div>`);
+    const o=el('div','gNew',`<i class="ray"></i><p class="up">New car unlocked!</p><img class="car" src="${img(c.id)}" alt="" width="540" height="360"><h2></h2><p class="say"></p><p class="sp"></p>${n?`<p>And ${s(n,'more new car')} in your garage.</p>`:''}<div class="btns"><button type="button">Drive this car</button><button type="button" class="no">Keep my car</button></div>`);
     o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label','New car unlocked: '+c.name);
-    o.querySelector('h2').textContent=c.name;o.querySelector('.say').textContent=c.say;
+    o.querySelector('h2').textContent=c.name;o.querySelector('.say').textContent=c.say;o.querySelector('.sp').textContent=`Turbo: ${styleOf(c.id).turbo} · Move: ${styleOf(c.id).move}`;
     if(!calm)for(let i=0;i<44;i++){const b=el('i','bit');b.style.cssText=`background:${['#ffd23f','#ff3d8a','#28b0ff','#3bd16f','#8a5cff'][i%5]};--x:${(Math.random()-.5)*90}vw;--y:${(Math.random()-.6)*90}vh;--a:${Math.random()*720}deg`;o.append(b)}
     const [yes,no]=o.querySelectorAll('button'),end=()=>{removeEventListener('keydown',key,true);o.remove();if(back&&back.focus)back.focus();ok()};
     const key=e=>{if(e.key==='Escape'){e.stopPropagation();end()}else if(e.key==='Tab'){e.preventDefault();(document.activeElement===yes?no:yes).focus()}};
@@ -159,5 +204,5 @@ document.addEventListener('DOMContentLoaded',()=>{
     draw();name.parentNode.after(a);addEventListener('mrg-car',draw);addEventListener('mrg-race-done',()=>setTimeout(draw));
   }
 });
-return{CARS,CUP_NEED,rule,stats,progress,owns,check,car,pick,next,known,img,line,celebrate,month,get:id=>byId.get(id||'classic')};
+return{CARS,CUP_NEED,rule,stats,progress,owns,check,car,pick,next,known,img,line,celebrate,month,styleOf,horn,get:id=>byId.get(id||'classic')};
 })();

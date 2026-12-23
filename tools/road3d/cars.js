@@ -42,7 +42,7 @@ const nozzle=(k,g,x,y,z,r,c='#3a3d4b')=>{k.add(new CylinderGeometry(r,r*.78,.5,1
 const disc=(k,r,c,y,z,rx=0)=>k.add(new CylinderGeometry(r,r,.03,18),c,0,y,z,{rx});
 
 /* the colours of the Monthly Cup car: body, second colour, light */
-const CUP=[['#1657d9','#dff2ff','#7fd8ff'],['#e0245e','#ffd3e2','#ff8ab0'],['#ff4fa3','#ffe14d','#57f0c8'],['#12b886','#fff27a','#d5ff5c'],['#ff7a00','#fff1cf','#ffd23f'],['#0ea5b7','#ffe9b8','#8ffcff'],
+export const CUP=[['#1657d9','#dff2ff','#7fd8ff'],['#e0245e','#ffd3e2','#ff8ab0'],['#ff4fa3','#ffe14d','#57f0c8'],['#12b886','#fff27a','#d5ff5c'],['#ff7a00','#fff1cf','#ffd23f'],['#0ea5b7','#ffe9b8','#8ffcff'],
   ['#4338ca','#c7f0ff','#8fb8ff'],['#ff8a1f','#ffffff','#2bd46f'],['#b45309','#ffe08a','#ffc857'],['#c2185b','#ffb703','#ffe14d'],['#7c3aed','#ffb020','#ffd76a'],['#d61f2c','#f4fbff','#9be7ff']];
 
 const MAKE={

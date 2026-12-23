@@ -27,8 +27,10 @@ else{
 const ranked=()=>[...last].sort((a,b)=>b.d-a.d||(a.fin??1e12)-(b.fin??1e12)||(a.t||0)-(b.t||0)||a.c-b.c);
 /* cars level with each other share a place, as at the start */
 const placeOf=p=>1+last.filter(q=>q.d>p.d).length;
-/* every third right answer in a row is a turbo */
-const turbo=()=>!home&&streak>0&&streak%3===0;
+/* every third right answer in a row is a turbo, and every sixth also brings the show-off move of the player's car.
+   Both look different for each car (Garage.styleOf), and neither changes anything in the race */
+const turbo=()=>!home&&streak>0&&streak%3===0,stunt=()=>turbo()&&streak%6===0;
+const special=()=>G&&G.styleOf(G.car());
 let shoutT=0;
 function shout(t,good){
   shoutBox.textContent=t;shoutBox.className='shout on'+(good?' good':'');clearTimeout(shoutT);shoutT=setTimeout(()=>shoutBox.className='shout',1700);
@@ -39,8 +41,9 @@ function news(){
   if(!was.has(me.key))return;
   const m0=was.get(me.key),passed=last.filter(p=>!p.me&&was.has(p.key)&&was.get(p.key)>=m0&&p.d<me.d&&m0>0),by=last.filter(p=>!p.me&&was.has(p.key)&&was.get(p.key)<=m0&&p.d>me.d&&was.get(p.key)>0);
   if(me.d>m0){
-    const go=turbo()?'🔥 TURBO! ':'';
-    if(passed.length)shout(go+`You passed ${passed[0].n}!`+(placeOf(me)===1?' You lead!':''),true);
+    const go=turbo()?'🔥 TURBO! ':'',sp=go&&!passed.length&&special();
+    if(sp)shout(`🔥 ${stunt()?sp.move:sp.turbo}! +${me.d-m0} m`,true);
+    else if(passed.length)shout(go+`You passed ${passed[0].n}!`+(placeOf(me)===1?' You lead!':''),true);
     else shout(go+`+${me.d-m0} m`+(streak>1&&!go?`  🔥 ${streak} in a row`:''),true);
   }else if(by.length)shout(`${by[0].n} passed you`,false);
 }
@@ -86,7 +89,7 @@ const R={
     new IntersectionObserver(l=>this.r.on(l[0].isIntersecting)).observe(stage);
   },
   draw(){this.r.cars(last.map(p=>({...p,place:placeOf(p),n:p.me&&!home?'You':p.n})))},
-  speed(n){this.r.speed(n);this.r.hot(!home&&n>=3)},burst(){if(turbo())this.r.turbo();else this.r.burst()},
+  speed(n){this.r.speed(n);this.r.hot(!home&&n>=3)},burst(){if(turbo())this.r.turbo();else this.r.burst();if(stunt()){this.r.show();if(G&&!calm)G.horn(G.car(),.75)}},
   show(id){this.r.mode(id)}
 };
 
@@ -131,7 +134,7 @@ const api={
     screen=id;B.dataset.screen=id;scrollTo(0,0);draw.show(id);
     if(id==='home'){playing=false;last=[];api.track(show.map(([key,n,c],i)=>({key,n,d:home?0:[34,46,22,12][i],c,me:!i})));api.speed(0)}
   },
-  start(play){teaser=null;playing=play;ended=false;places=new Map();B.classList.toggle('watch',!play);streak=0;last=[];draw.speed(0);shoutBox.className='shout'},
+  start(play){teaser=null;playing=play;ended=false;places=new Map();B.classList.toggle('watch',!play);streak=0;last=[];draw.speed(0);shoutBox.className='shout';if(play)setTimeout(()=>{if(playing&&draw===R)R.r.show()},250)},
   track(list){
     list=list.map(dress);const was=last.find(p=>p.me);last=list;draw.draw();
     const me=list.find(p=>p.me);
@@ -144,6 +147,7 @@ const api={
   options(box){box.dataset.short=box.classList.contains('figs')||!box.children.length?'':[...box.children].some(b=>b.textContent.length>13)?'':'1';fit();card.scrollTop=0;hint()},
   shout,
   cheer(){
+    if(G)G.horn(G.car(),2.1); /* after the winner's tune */
     if(calm)return;
     for(let i=0;i<40;i++){const p=el('i','pop');p.style.cssText=`background:${['#ffd23f','#ff3d8a','#28b0ff','#3bd16f','#8a5cff'][i%5]};--x:${(Math.random()-.5)*520}px;--y:${(Math.random()-.6)*460}px;--a:${Math.random()*720}deg`;B.append(p);setTimeout(()=>p.remove(),1500)}
   }
