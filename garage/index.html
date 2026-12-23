@@ -101,6 +101,7 @@ function gaTrack(n,p){try{gtag('event',n,Object.assign({game_name:'garage'},p||{
 const $=id=>document.getElementById(id),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const LOCK='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
 const SETS=[
+  ['Road cars','Every right answer brings the next one closer, in any game and in the Daily Race. Your old right answers count too.',c=>c.by==='answers'],
   ['Play more','Every race you finish counts, in any game, win or lose.',c=>c.by==='free'||c.by==='races'],
   ['Daily streak','Play the Daily Race day after day. Your longest streak counts, so a missed day never takes a car away.',c=>c.by==='streak'],
   ['Win and explore','Beat the Hard computers, beat your friends, and try every game.',c=>['hard','friend','games'].includes(c.by)]
@@ -123,7 +124,7 @@ function list(){
   const cup=Garage.get('cup'+now()),got=Garage.owns(cup.id,st),p=Garage.progress(cup,st),past=Garage.CARS.filter(c=>c.by==='cup'&&c.id!==cup.id&&Garage.owns(c.id,st));
   const have=Garage.CARS.filter(c=>Garage.owns(c.id,st)).length;
   $('list').innerHTML=`<section class="cup"><img src="${Garage.img(cup.id)}" alt="" width="540" height="360"><div class="t"><h2>${cup.name}</h2><p>${got?'You won this month’s car. A new one arrives on the 1st.':`Get ${p.need} right answers this month to win this car. It leaves on the 1st and comes back next year.`}</p>${got?'':bar(p)+`<p><b>${p.have} of ${p.need}</b></p>`}<button class="btn" type="button" data-id="${cup.id}">Look at it</button></div></section>`+
-    SETS.map(([h,t,f],i)=>`<section><div class="head"><h2>${h}</h2><p>${t}</p></div><div class="cars" style="--n:${Garage.CARS.filter(f).length}">${Garage.CARS.filter(f).map(tile).join('')}</div></section>`).join('')+
+    SETS.map(([h,t,f],i)=>`<section><div class="head"><h2>${h}</h2><p>${t}</p></div><div class="cars" style="--n:${Math.min(5,Garage.CARS.filter(f).length)}">${Garage.CARS.filter(f).map(tile).join('')}</div></section>`).join('')+
     (past.length?`<section><div class="head"><h2>Cup cars you won</h2></div><div class="cars">${past.map(tile).join('')}</div></section>`:'')+
     `<p class="muted" style="color:var(--muted)">You have ${have} ${have===1?'car':'cars'}. ${Player.account()?'They are saved to your account.':'They are saved on this device. <a href="../progress/" style="color:#fff">Sign in</a> to keep them on every device.'}</p>`;
 }
@@ -131,7 +132,7 @@ function look(id,move){
   view=id;const c=Garage.get(id),own=Garage.owns(id,st),p=Garage.progress(c,st);
   if(room)room.show(id,{ring:own?'#ffd23f':'#5d6b88'});else flat.src=Garage.img(id);
   $('name').textContent=c.name;$('say').textContent=c.say;
-  $('todo').innerHTML=own?'':`<div>${Garage.rule(c)}</div>${bar(p)}<div><span>${p.left}</span><span>${p.have} of ${p.need}</span></div>`;
+  $('todo').innerHTML=own?'':`<div>${Garage.rule(c)}</div>${bar(p)}<div><span>${p.left}</span><span>${p.have.toLocaleString('en-IN')} of ${p.need.toLocaleString('en-IN')}</span></div>`;
   const on=mine(id);$('take').textContent=on?'You drive this car':own?'Drive this car':'Locked';$('take').setAttribute('aria-disabled',String(on||!own));
   document.querySelectorAll('.cars button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.id===id)));
   if(move)scrollTo({top:0,behavior:calm?'auto':'smooth'});

@@ -34,7 +34,7 @@ window.Garage3D=(canvas,{calm=false,photo=false}={})=>{
     on(x){on=x},spin(x){a+=x;idle=0},
     show(id,{colour,ring,locked}={}){
       const key=id+(colour||'');let c=cache.get(key);
-      if(!c){const b=buildCar(id,colour);c=new Group();const m=b.metal?new MeshPhysicalMaterial({vertexColors:true,roughness:.28,metalness:.55,clearcoat:.6,clearcoatRoughness:.1}):paint;c.add(new Mesh(b.paint,m));if(b.glow)c.add(new Mesh(b.glow,light));c.lift=b.y;cache.set(key,c)}
+      if(!c){const b=buildCar(id,colour);c=new Group();const m=b.shine?new MeshPhysicalMaterial({vertexColors:true,roughness:.34,metalness:.18*b.shine,clearcoat:1,clearcoatRoughness:.05,envMapIntensity:1.5}):b.metal?new MeshPhysicalMaterial({vertexColors:true,roughness:.28,metalness:.55,clearcoat:.6,clearcoatRoughness:.1}):paint;c.add(new Mesh(b.paint,m));if(b.glow)c.add(new Mesh(b.glow,light));c.lift=b.y;if(b.shine&&!photo)c.scale.setScalar(1.18); /* the road cars are smaller than the others */cache.set(key,c)}
       if(car!==c){if(car)turn.remove(car);car=c;turn.add(c);drop=1;y=c.lift;c.position.y=y}
       if(ring)ringMat.color.set(ring)},
     /* one still picture, for tools/road3d/pictures.mjs */

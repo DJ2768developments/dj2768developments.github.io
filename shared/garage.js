@@ -8,6 +8,17 @@ const MONTHS=['January','February','March','April','May','June','July','August',
 /* by: what counts. need: how much of it. Keep the cars of one kind in order, easiest first */
 const CARS=[
   {id:'classic',name:'Classic Racer',say:'Everyone starts here. It takes the colour of your place on the grid.',by:'free',need:0},
+  /* road cars: our own designs and names. Don't use the names, badges or exact shapes of real makers */
+  {id:'road_classic50',name:'Maharaja Classic',say:'Round, proud and older than your grandfather\'s jokes.',by:'answers',need:50},
+  {id:'road_sedan',name:'Streetblade',say:'A sports saloon that hates standing still.',by:'answers',need:150},
+  {id:'road_offroad',name:'Sahyadri 4x4',say:'Mountains, mud and monsoon. It wants all three.',by:'answers',need:300},
+  {id:'road_electric',name:'Lumen',say:'All electric. Silent until it is far ahead of you.',by:'answers',need:500},
+  {id:'road_luxury',name:'Regent',say:'The boss sits in the back. Today you are the boss.',by:'answers',need:750},
+  {id:'road_suv',name:'Tusker',say:'Big, tall and nobody asks it to move.',by:'answers',need:1000},
+  {id:'road_gt',name:'Emerald GT',say:'A very long bonnet, full of very good news.',by:'answers',need:1300},
+  {id:'road_coupe',name:'Nimbus',say:'The engine is in the back, and so is everyone else.',by:'answers',need:1600},
+  {id:'road_wedge',name:'Vortex',say:'Shaped like a wedge, sounds like a storm.',by:'answers',need:2000},
+  {id:'road_hyper',name:'Zenith',say:'The fastest thing ever parked in this garage.',by:'answers',need:2500},
   {id:'hatch',name:'Pocket Rocket',say:'Tiny car. Ridiculous wing.',by:'races',need:3},
   {id:'muscle',name:'Thunder',say:'So much engine that it sticks out of the bonnet.',by:'races',need:10},
   {id:'monster',name:'Monster Truck',say:'Traffic is not a problem any more.',by:'races',need:25},
@@ -24,9 +35,10 @@ const CARS=[
 ];
 const byId=new Map(CARS.map(c=>[c.id,c]));
 const known=id=>typeof id==='string'&&id!=='classic'&&byId.has(id)?id:'';
-const s=(n,w)=>n+' '+w+(n===1?'':'s');
+const s=(n,w)=>n.toLocaleString('en-IN')+' '+w+(n===1?'':'s');
 const RULE={
   free:()=>'Yours from the start',
+  answers:n=>`Get ${n.toLocaleString('en-IN')} right answers in total`,
   races:n=>`Finish ${n} races`,
   streak:n=>`Play the Daily Race ${n} days in a row`,
   hard:()=>'Win a race against Hard computers',
@@ -35,7 +47,7 @@ const RULE={
   cup:n=>`Get ${n} right answers in one month`
 };
 const LEFT={
-  races:n=>`${s(n,'more race')} to go`,streak:n=>`${s(n,'more day')} in a row to go`,hard:()=>'Win 1 race on Hard',
+  answers:n=>`${s(n,'more right answer')} to go`,races:n=>`${s(n,'more race')} to go`,streak:n=>`${s(n,'more day')} in a row to go`,hard:()=>'Win 1 race on Hard',
   friend:n=>n===1?'Beat a friend once':`${n} more wins against friends to go`,games:n=>`${s(n,'more game')} to try`,cup:n=>`${s(n,'more right answer')} this month`
 };
 const rule=c=>RULE[c.by](c.need);
@@ -51,7 +63,10 @@ function stats(){
   const right={};
   for(const d in t.days)right[d.slice(0,7)]=(right[d.slice(0,7)]||0)+t.days[d][1];
   for(const d of done)right[d.slice(0,7)]=(right[d.slice(0,7)]||0)+[...String(t.daily[d].r||'')].filter(x=>x==='1').length;
-  return{races:G.reduce((n,g)=>n+g.races,0),games:G.filter(g=>g.races).length,streak:now,bestStreak:best,hard:t.wins.hard||0,friend:t.wins.friend||0,right,ym:today.slice(0,7),cars:t.cars,pick:t.pick};
+  /* every right answer ever, in the games and in the Daily Race */
+  let answers=0;for(const g of G)for(const k in g.topics)answers+=g.topics[k][0]||0;
+  for(const d of done)answers+=[...String(t.daily[d].r||'')].filter(x=>x==='1').length;
+  return{answers,races:G.reduce((n,g)=>n+g.races,0),games:G.filter(g=>g.races).length,streak:now,bestStreak:best,hard:t.wins.hard||0,friend:t.wins.friend||0,right,ym:today.slice(0,7),cars:t.cars,pick:t.pick};
 }
 /* how far the player is: {have, need, share, left} */
 function progress(c,st=stats()){

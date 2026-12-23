@@ -4,6 +4,7 @@
    The names, the rules and the order are in shared/garage.js. A car's front points to -z, one unit is about a metre,
    and it must stay within 4.5 long and 2.9 wide, so that cars never touch on the road. */
 import {BufferGeometry,Float32BufferAttribute,BoxGeometry,CylinderGeometry,ConeGeometry,SphereGeometry,TorusGeometry,LatheGeometry,ExtrudeGeometry,Shape,Group,Color,Vector2,Vector3,Matrix4} from 'three';
+import {ROAD} from './roadcars.js';
 
 /* joins many coloured parts into one mesh, so that slow phones draw few things */
 export class Kit{
@@ -13,6 +14,8 @@ export class Kit{
     m.scale(new Vector3(s,s,s));m.setPosition(x,y,z);g.applyMatrix4(m);
     const a=g.attributes.position,b=g.attributes.normal,k=new Color(col);
     for(let i=0;i<a.count;i++){this.p.push(a.getX(i),a.getY(i),a.getZ(i));this.n.push(b.getX(i),b.getY(i),b.getZ(i));this.c.push(k.r,k.g,k.b)}return this}
+  /* triangles with their own normals: [[three points], [three normals], colour] */
+  tris(list){const k=new Color();for(const [p,n,c] of list){k.set(c);for(let i=0;i<3;i++){this.p.push(...p[i]);this.n.push(...n[i]);this.c.push(k.r,k.g,k.b)}}return this}
   box(w,h,d,c,x,y,z,o){return this.add(new BoxGeometry(w,h,d),c,x,y,z,o)}
   geo(){const g=new BufferGeometry();g.setAttribute('position',new Float32BufferAttribute(this.p,3));g.setAttribute('normal',new Float32BufferAttribute(this.n,3));g.setAttribute('color',new Float32BufferAttribute(this.c,3));return g}
 }
@@ -263,10 +266,11 @@ const MAKE={
     wheels(k,.9,-1.34,1.34,.46,.34,{back:.5,wide:.4,rim:l,hub:w});
     return{h:2.6,jet:[2.3,.6]}}
 };
+for(const id in ROAD)MAKE['road_'+id]=ROAD[id];
 export const CAR_IDS=Object.keys(MAKE);
 /* id: a name from MAKE, or cup1 to cup12. Anything else is the starter car, so an old page never breaks on a new car */
 export function buildCar(id,col){
   const k=new Kit(),g=new Kit(),cup=/^cup(1[0-2]|[1-9])$/.exec(id||''),kind=cup?'cup':Object.hasOwn(MAKE,id||'')&&id!=='cup'?id:'classic';
   const r=MAKE[kind](k,g,cup?+cup[1]:col||COL[0]);
-  return{h:r.h,y:r.y||0,jet:r.jet||[2.15,.62],metal:r.metal||0,paint:k.geo(),glow:g.p.length?g.geo():null};
+  return{h:r.h,y:r.y||0,jet:r.jet||[2.15,.62],metal:r.metal||0,shine:r.shine||0,paint:k.geo(),glow:g.p.length?g.geo():null};
 }
