@@ -24,7 +24,7 @@ Set it with `DEFAULT_TRACK` and give each game its own `MUSIC_KEY` for saving th
 
 Each game has an `explain.js` with one short explanation per question, shown under the answer in "Review answers". `shared/review.js` draws it, along with the small Report button.
 The key for an explanation is `explainKey(question, right answer)`, so if you reword a question or its right answer, give the explanation its new key (run `explainKey` in the browser console on any game page).
-Maths and IQ questions are made by generators, so their `explain.js` also has `EXPLAIN_MAKE`, which builds the working from the question text. If you add a new kind of question, add a rule for it there.
+Maths and IQ questions are made by generators, so their `explain.js` also has `EXPLAIN_MAKE`, which builds the working from the question text. If you add a new kind of question, add a rule for it there. An IQ generator can also pass its own working as `x` (see `genBlocks`), which is shown as it is.
 Reports arrive in Google Analytics as the event `report_question`. The event's page title starts with "REPORT" and holds the game, the reason, the question and the answer.
 
 ## Feedback
