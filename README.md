@@ -27,6 +27,13 @@ The key for an explanation is `explainKey(question, right answer)`, so if you re
 Maths and IQ questions are made by generators, so their `explain.js` also has `EXPLAIN_MAKE`, which builds the working from the question text. If you add a new kind of question, add a rule for it there.
 Reports arrive in Google Analytics as the event `report_question`. The event's page title starts with "REPORT" and holds the game, the reason, the question and the answer.
 
+## Feedback
+
+- `shared/feedback.js` is the form: 1 to 5 stars, a few words, an optional name, and a box that allows the review to be shown to others. Anything with the attribute `data-feedback` opens it. `player.js` adds the buttons to every game, and `feedback/` is the form as its own page, to send to people.
+- Reviews are saved in Firestore under `feedback`. The owner reads and deletes them on `feedback/read/`, signed in with the Google account named in `owner()` in `firestore.rules`. They can also be seen in the Firebase console.
+- Guests can send reviews, so there is no limit on how many one person sends. If somebody floods it, remove `allow create` for `feedback` in the rules and publish them. The form then offers email instead.
+- Google Analytics gets `feedback_open` and `feedback_sent` (with `stars`), never the text.
+
 ## Daily Race
 
 One race a day, the same 10 questions for everyone, changing at midnight India time. Each weekday has a theme (`THEMES` in `daily/index.html`).

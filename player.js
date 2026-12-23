@@ -315,6 +315,18 @@ async function showOnResult(g,fresh){
   }catch(e){}
 }
 
+/* ---------- feedback ----------
+   Anything with data-feedback opens the form in shared/feedback.js, which is only downloaded when it is needed */
+const ROOT=new URL('./',document.currentScript.src);
+document.addEventListener('click',e=>{
+  const b=e.target.closest&&e.target.closest('[data-feedback]');if(!b)return;
+  e.preventDefault();
+  if(window.Feedback){Feedback.open();return}
+  const s=document.createElement('script');s.src=ROOT+'shared/feedback.js';
+  s.onload=()=>Feedback.open();s.onerror=()=>s.remove();
+  document.head.append(s);
+});
+
 /* ---------- on every page ---------- */
 addEventListener('mrg-daily-done',e=>{
   takeDaily(read());queueSync();
@@ -332,6 +344,13 @@ document.addEventListener('DOMContentLoaded',()=>{
     document.head.appendChild(st);
     const l=document.createElement('a');l.className='mrgMe';l.href='../progress/';l.textContent='📈 '+(a?a.name:'My progress');
     bar.insertBefore(l,bar.querySelector('button'));
+  }
+  /* Ask for feedback at the end of a game's start screen and under the result of a race */
+  if(GAME){
+    const b=(cls,t)=>Object.assign(document.createElement('button'),{type:'button',className:cls,textContent:t});
+    const about=document.querySelector('#home .about'),res=document.querySelector('#resOv .card');
+    for(const[box,x]of[[about,b('alt','💬 Give feedback')],[res,b('alt mrgTell','💬 Tell us what you think')]])if(box){x.dataset.feedback='';box.append(x)}
+    document.head.insertAdjacentHTML('beforeend','<style>#home .about{align-content:start}#resOv .mrgTell{min-height:44px;margin-top:6px;background:none;box-shadow:none;text-decoration:underline;text-underline-offset:4px}</style>');
   }
   postBoards();
   const s=read();if(a&&(s.dirty||s.owner!==a.uid))queueSync();
