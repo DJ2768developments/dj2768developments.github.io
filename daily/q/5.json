@@ -19,7 +19,7 @@
 {"g":"geo","l":0,"c":"World countries","q":"What is the capital of Canada?","o":["Ottawa","Montreal","Vancouver","Toronto"],"a":0,"e":"Toronto is the largest city."},
 {"g":"geo","l":0,"c":"Indian rivers","q":"The Yamuna rises from which glacier?","o":["Gangotri","Yamunotri","Zemu","Siachen"],"a":1,"e":"The Ganga rises from Gangotri."},
 {"g":"upsc","l":0,"c":"Indian geography","q":"The Palk Strait separates India from…","o":["Sri Lanka","Bangladesh","Myanmar","Maldives"],"a":0,"e":"It links the Bay of Bengal with the Gulf of Mannar."},
-{"g":"geo","l":1,"c":"Indian climate","q":"The monsoon 'burst' refers to…","o":["Sudden onset of heavy rain","Snowfall in the Himalaya","End of the monsoon","A cyclone landfall"],"a":0,"e":"It happens in Kerala in early June."},
+{"g":"geo","l":1,"c":"Indian climate","q":"The monsoon 'burst' refers to…","o":["Sudden onset of heavy rain","Snowfall in the Himalaya","End of the monsoon","A cyclone landfall"],"a":0,"e":"It happens in Keralam in early June."},
 {"g":"upsc","l":1,"c":"World geography","q":"The Suez Canal joins the Mediterranean Sea with the…","o":["Red Sea","Persian Gulf","Black Sea","Arabian Sea"],"a":0,"e":"It opened in 1869 and shortens the trip from Europe to Asia."},
 {"g":"geo","l":2,"c":"Oceanography","q":"The Brazil Current is a…","o":["Cold current","Warm current","Deep cold current","Tidal current"],"a":1,"e":"It flows south from the Equator."}
 ],
