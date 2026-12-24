@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Law Racing: free law and CLAT quiz game</title>
+<title>LAW Racing: free law and CLAT quiz game</title>
 <meta name="description" content="Free law quiz game with 1,500+ questions on the Indian Constitution, polity, landmark cases, legal maxims and CLAT-style reasoning. No sign-up needed.">
 <link rel="canonical" href="https://dj2768developments.github.io/law-racing/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mind-Racing Games">
-<meta property="og:title" content="Race me in Law Racing 🏁">
+<meta property="og:title" content="Race me in LAW Racing 🏁">
 <meta property="og:description" content="Free law quiz game with 1,500+ questions on the Indian Constitution, polity, landmark cases, legal maxims and CLAT-style reasoning. No sign-up needed.">
 <meta property="og:image" content="https://dj2768developments.github.io/law-racing/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Law Racing: three cars racing to the finish line">
+<meta property="og:image:alt" content="LAW Racing: three cars racing to the finish line">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0f1420">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Law Racing">
+<meta name="apple-mobile-web-app-title" content="LAW Racing">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -35,7 +35,7 @@ function gaTrack(n,p){try{gtag('event',n,Object.assign({game_name:'law'},p||{}))
 </head>
 <body>
 <header>
-  <h1>Law Racing</h1>
+  <h1>LAW Racing</h1>
   <div class="hdrR"><div id="hdrInfo" class="muted"></div><button id="sfxBtn" class="alt" aria-pressed="true">🔊 Sound on</button><button id="musicBtn" class="alt" aria-pressed="true">🎵 Music on</button></div>
 </header>
 <main>
@@ -83,7 +83,7 @@ function gaTrack(n,p){try{gtag('event',n,Object.assign({game_name:'law'},p||{}))
   </div>
   <div class="card stack about">
     <h2>Free law and CLAT-style quiz game</h2>
-    <p>Law Racing is a free quiz game with over 1,500 questions on the Indian Constitution, polity, Fundamental Rights, landmark cases, legal maxims, current affairs and CLAT-style legal reasoning.</p>
+    <p>LAW Racing is a free quiz game with over 1,500 questions on the Indian Constitution, polity, Fundamental Rights, landmark cases, legal maxims, current affairs and CLAT-style legal reasoning.</p>
     <p>It suits law students, CLAT aspirants and anyone curious about how India’s laws work. After each race you can check every answer with a short explanation.</p>
     <p>You may also like <a href="../upsc-racing/">UPSC (GS) Racing</a> or <a href="../english-racing/">ENGLISH Racing</a>, or see <a href="../">all the games</a>.</p>
   </div>
@@ -1760,7 +1760,7 @@ $('createBtn').onclick=()=>enter(newCode(),true);
 $('joinBtn').onclick=()=>{const c=$('codeIn').value.trim().toUpperCase();if(!/^[A-Z]{4}$/.test(c)){err('Room codes are 4 letters.');return}enter(c,false)};
 $('codeIn').addEventListener('keydown',e=>{if(e.key==='Enter')$('joinBtn').click()});
 $('leaveBtn').onclick=()=>leave();$('homeBtn').onclick=()=>leave();
-$('copyBtn').onclick=async()=>{gaTrack('share',{method:navigator.share?'native_share':'copy_link',content_type:'room_invite'});const l=$('shareLink').href;try{if(navigator.share){await navigator.share({title:'Law Racing',text:'Join my Law Racing room '+$('lobbyCode').textContent,url:l});return}await navigator.clipboard.writeText(l);$('copyBtn').textContent='Copied!';setTimeout(()=>$('copyBtn').textContent='Share invite link',1500)}catch(e){}};
+$('copyBtn').onclick=async()=>{gaTrack('share',{method:navigator.share?'native_share':'copy_link',content_type:'room_invite'});const l=$('shareLink').href;try{if(navigator.share){await navigator.share({title:'LAW Racing',text:'Join my LAW Racing room '+$('lobbyCode').textContent,url:l});return}await navigator.clipboard.writeText(l);$('copyBtn').textContent='Copied!';setTimeout(()=>$('copyBtn').textContent='Share invite link',1500)}catch(e){}};
 function leave(){
   stopAll();$('resOv').classList.add('hide');
   if(mode==='room'){NET.leave();roomUrl('')}
@@ -1950,7 +1950,7 @@ function checkEnd(){
   setTimeout(()=>$('resOv').classList.remove('hide'),1000);
 }
 /* ---------- challenge a friend: the link, the card and the buttons are in shared/challenge.js ---------- */
-const CHAL=window.Challenge?Challenge.open({title:'Law Racing',goal:GOAL,levels:LEVEL,buildSet,race:raceFriend}):null;
+const CHAL=window.Challenge?Challenge.open({title:'LAW Racing',goal:GOAL,levels:LEVEL,buildSet,race:raceFriend}):null;
 function raceFriend(f){
   const n=myName()||'You';try{localStorage.setItem('lr-name',n)}catch(e){}
   mode='bots';me={n,d:0};bots=[{n:f.n,car:f.car,d:0,fin:null,out:false,t:0}];

@@ -4,8 +4,8 @@ Live at https://dj2768developments.github.io
 
 | Game | Folder | Music |
 |---|---|---|
-| Maths Racing | `maths-racing/` | Arcade Dash |
-| Law Racing | `law-racing/` | Night Drive |
+| MATHS Racing | `maths-racing/` | Arcade Dash |
+| LAW Racing | `law-racing/` | Night Drive |
 | UPSC (GS) Racing | `upsc-racing/` | Chill Study |
 | CAT Racing | `cat-racing/` | Turbo Rush |
 | JEE Racing | `jee-racing/` | Circuit Pulse |

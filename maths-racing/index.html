@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Maths Racing: free maths quiz game, class 6 to 12</title>
+<title>MATHS Racing: free maths quiz game, class 6 to 12</title>
 <meta name="description" content="Free maths quiz game for class 6 to 12, with new questions in every race. Race friends online or practise against computer cars. No sign-up needed.">
 <link rel="canonical" href="https://dj2768developments.github.io/maths-racing/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mind-Racing Games">
-<meta property="og:title" content="Race me in Maths Racing 🏁">
+<meta property="og:title" content="Race me in MATHS Racing 🏁">
 <meta property="og:description" content="Free maths quiz game for class 6 to 12, with new questions in every race. Race friends online or practise against computer cars. No sign-up needed.">
 <meta property="og:image" content="https://dj2768developments.github.io/maths-racing/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Maths Racing: three cars racing to the finish line">
+<meta property="og:image:alt" content="MATHS Racing: three cars racing to the finish line">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0f1420">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Maths Racing">
+<meta name="apple-mobile-web-app-title" content="MATHS Racing">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -35,7 +35,7 @@ function gaTrack(n,p){try{gtag('event',n,Object.assign({game_name:'maths'},p||{}
 </head>
 <body>
 <header>
-  <h1>Maths Racing</h1>
+  <h1>MATHS Racing</h1>
   <div class="hdrR"><div id="hdrInfo" class="muted"></div><button id="sfxBtn" class="alt" aria-pressed="true">🔊 Sound on</button><button id="musicBtn" class="alt" aria-pressed="true">🎵 Music on</button></div>
 </header>
 <main>
@@ -83,7 +83,7 @@ function gaTrack(n,p){try{gtag('event',n,Object.assign({game_name:'maths'},p||{}
   </div>
   <div class="card stack about">
     <h2>Free maths game for class 6 to 12</h2>
-    <p>Maths Racing is a free maths quiz game for school students. Easy questions come from class 6 to 8, medium ones from class 9 and 10, and hard ones from class 11 and 12.</p>
+    <p>MATHS Racing is a free maths quiz game for school students. Easy questions come from class 6 to 8, medium ones from class 9 and 10, and hard ones from class 11 and 12.</p>
     <p>Topics include fractions, percentages, algebra, geometry, trigonometry, probability and calculus. The numbers change from race to race, so you can keep practising, and every answer comes with its working.</p>
     <p>You may also like <a href="../iq-racing/">IQ Racing</a> or <a href="../jee-racing/">JEE Racing</a>, or see <a href="../">all the games</a>.</p>
   </div>
@@ -513,7 +513,7 @@ $('createBtn').onclick=()=>enter(newCode(),true);
 $('joinBtn').onclick=()=>{const c=$('codeIn').value.trim().toUpperCase();if(!/^[A-Z]{4}$/.test(c)){err('Room codes are 4 letters.');return}enter(c,false)};
 $('codeIn').addEventListener('keydown',e=>{if(e.key==='Enter')$('joinBtn').click()});
 $('leaveBtn').onclick=()=>leave();$('homeBtn').onclick=()=>leave();
-$('copyBtn').onclick=async()=>{gaTrack('share',{method:navigator.share?'native_share':'copy_link',content_type:'room_invite'});const l=$('shareLink').href;try{if(navigator.share){await navigator.share({title:'Maths Racing',text:'Join my Maths Racing room '+$('lobbyCode').textContent,url:l});return}await navigator.clipboard.writeText(l);$('copyBtn').textContent='Copied!';setTimeout(()=>$('copyBtn').textContent='Share invite link',1500)}catch(e){}};
+$('copyBtn').onclick=async()=>{gaTrack('share',{method:navigator.share?'native_share':'copy_link',content_type:'room_invite'});const l=$('shareLink').href;try{if(navigator.share){await navigator.share({title:'MATHS Racing',text:'Join my MATHS Racing room '+$('lobbyCode').textContent,url:l});return}await navigator.clipboard.writeText(l);$('copyBtn').textContent='Copied!';setTimeout(()=>$('copyBtn').textContent='Share invite link',1500)}catch(e){}};
 function leave(){
   stopAll();$('resOv').classList.add('hide');
   if(mode==='room'){NET.leave();roomUrl('')}
@@ -703,7 +703,7 @@ function checkEnd(){
   setTimeout(()=>$('resOv').classList.remove('hide'),1000);
 }
 /* ---------- challenge a friend: the link, the card and the buttons are in shared/challenge.js ---------- */
-const CHAL=window.Challenge?Challenge.open({title:'Maths Racing',goal:GOAL,levels:LEVEL,buildSet,race:raceFriend}):null;
+const CHAL=window.Challenge?Challenge.open({title:'MATHS Racing',goal:GOAL,levels:LEVEL,buildSet,race:raceFriend}):null;
 function raceFriend(f){
   const n=myName()||'You';try{localStorage.setItem('mr-name',n)}catch(e){}
   mode='bots';me={n,d:0};bots=[{n:f.n,car:f.car,d:0,fin:null,out:false,t:0}];

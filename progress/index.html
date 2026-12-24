@@ -108,7 +108,7 @@ function gaTrack(n,p){try{gtag('event',n,Object.assign({game_name:'progress'},p|
 <script>
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const GAMES={iq:'IQ Racing',maths:'Maths Racing',jee:'JEE Racing',neet:'NEET Racing',cat:'CAT Racing',law:'Law Racing',upsc:'UPSC (GS) Racing',csat:'UPSC (CSAT) Racing',geo:'GEO Racing',hstry:'HSTRY Racing',english:'ENGLISH Racing',fmm:'FMM Racing'};
+const GAMES={iq:'IQ Racing',maths:'MATHS Racing',jee:'JEE Racing',neet:'NEET Racing',cat:'CAT Racing',law:'LAW Racing',upsc:'UPSC (GS) Racing',csat:'UPSC (CSAT) Racing',geo:'GEO Racing',hstry:'HSTRY Racing',english:'ENGLISH Racing',fmm:'FMM Racing'};
 const MIN=3;               /* answers needed before a topic is judged */
 const pct=(r,w)=>r+w?Math.round(r/(r+w)*100):0;
 const plural=(n,w)=>n+' '+w+(n===1?'':'s');

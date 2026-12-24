@@ -83,7 +83,7 @@ function gaTrack(n,p){try{gtag('event',n,Object.assign({game_name:'leaderboard'}
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const GAMES={iq:['IQ','IQ Racing'],maths:['Maths','Maths Racing'],jee:['JEE','JEE Racing'],neet:['NEET','NEET Racing'],cat:['CAT','CAT Racing'],law:['Law','Law Racing'],upsc:['UPSC GS','UPSC (GS) Racing'],csat:['CSAT','UPSC (CSAT) Racing'],geo:['GEO','GEO Racing'],hstry:['HSTRY','HSTRY Racing'],english:['ENGLISH','ENGLISH Racing'],fmm:['FMM','FMM Racing']};
+const GAMES={iq:['IQ','IQ Racing'],maths:['MATHS','MATHS Racing'],jee:['JEE','JEE Racing'],neet:['NEET','NEET Racing'],cat:['CAT','CAT Racing'],law:['LAW','LAW Racing'],upsc:['UPSC GS','UPSC (GS) Racing'],csat:['CSAT','UPSC (CSAT) Racing'],geo:['GEO','GEO Racing'],hstry:['HSTRY','HSTRY Racing'],english:['ENGLISH','ENGLISH Racing'],fmm:['FMM','FMM Racing']};
 const clock=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
 
 /* Open on the game from the link, or else the one this player plays most */
