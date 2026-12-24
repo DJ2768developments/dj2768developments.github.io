@@ -37,14 +37,14 @@ const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));
 /* ---------- pools ---------- */
 const short=q=>q.q.length<=210&&q.o.every(o=>o.length<=70)&&!/current affairs/i.test(q.c);
 const B={};
-for(const g of ['jee','neet','geo','hstry','law','cat','csat','upsc'])B[g]=bank(g).filter(short);
+for(const g of ['jee','neet','geo','hstry','law','cat','csat','upsc','english'])B[g]=bank(g).filter(short);
 B.iq=iq().filter(short);B.maths=maths();
 const starts=(g,...p)=>B[g].filter(q=>p.some(x=>q.c.startsWith(x)));
 /* Index 0 is Monday. Sunday mixes everything. */
 const THEMES=[
   B.maths,
   [...B.geo,...starts('upsc','Indian geography','World geography')],
-  [...B.iq.filter(q=>q.sec==='VR'),...starts('cat','VARC')],
+  [...B.iq.filter(q=>q.sec==='VR'),...starts('cat','VARC'),...B.english],
   [...B.hstry],
   [...B.iq.filter(q=>q.sec==='LR'||q.sec==='NQ'),...starts('csat','Reasoning','Mental ability')],
   [...B.neet,...B.jee.filter(q=>!q.c.startsWith('Maths')&&q.l===0),...starts('upsc','Science','Environment')],

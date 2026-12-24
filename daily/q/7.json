@@ -25,15 +25,15 @@
 ],
 [
 {"g":"iq","l":0,"c":"Analogy","q":"Puppy is to dog as kitten is to:","o":["Mouse","Cub","Cat","Rabbit"],"a":2,"e":"Each is the baby of the animal."},
-{"g":"cat","l":0,"c":"VARC · Vocabulary in context","q":"\"Her argument was cogent; even her critics conceded the point.\"\nCogent means:","o":["Confusing","Lengthy","Convincing","Rude"],"a":2,"e":"Even critics agreed, so the argument was convincing."},
-{"g":"cat","l":0,"c":"VARC · Odd sentence out","q":"Which sentence does NOT fit the theme?\n1. Rainforests hold half of Earth's species.\n2. Clearing them destroys habitats.\n3. Cricket is popular in South Asia.\n4. Protecting them preserves biodiversity.","o":["3","2","1","4"],"a":0,"e":"Cricket has nothing to do with rainforests."},
+{"g":"english","l":0,"c":"Synonyms","q":"Which word means the same as 'Accurate'?","o":["Wrong","Careless","Active","Exact"],"a":3,"e":"An accurate answer has no mistakes."},
+{"g":"english","l":0,"c":"Prepositions","q":"Fill in the blank: We go to the hills ___ summer.","o":["in","at","since","on"],"a":0,"e":"Use in with seasons, months and years."},
 {"g":"iq","l":0,"c":"Opposite","q":"Which word means the opposite of GENEROUS?","o":["Kind","Selfish","Rich","Polite"],"a":1,"e":"Generous means ready to share."},
 {"g":"iq","l":0,"c":"Synonym","q":"Which word means the same as BEGIN?","o":["Pause","Start","Finish","Wait"],"a":1,"e":"Both mean to get going."},
 {"g":"iq","l":1,"c":"Odd one out","q":"Which word does not belong?\nMercury · Venus · Moon · Mars","o":["Venus","Mars","Moon","Mercury"],"a":2,"e":"The Moon goes round the Earth. The rest are planets."},
-{"g":"cat","l":1,"c":"VARC · Reading comprehension","q":"\"Tourism brings money to remote villages, but when visitor numbers outgrow water and waste systems, the very scenery tourists come for begins to degrade.\"\nThe author's attitude toward tourism is:","o":["Enthusiastic","Cautious","Indifferent","Hostile"],"a":1,"e":"The author sees both the money and the damage."},
+{"g":"english","l":1,"c":"Error spotting","q":"Which part has an error?\nThe news of his victory / were received / with great joy.","o":["No error","The news of his victory","with great joy","were received"],"a":3,"e":"News is singular, so it takes was."},
 {"g":"iq","l":1,"c":"Analogy","q":"Tadpole is to frog as caterpillar is to:","o":["Leaf","Worm","Cocoon","Butterfly"],"a":3,"e":"Each is the young form that changes into the adult."},
 {"g":"iq","l":1,"c":"Odd one out","q":"Which word does not belong?\nWhisper · Shout · Murmur · Listen","o":["Whisper","Listen","Shout","Murmur"],"a":1,"e":"Listening makes no sound. The rest are ways to speak."},
-{"g":"cat","l":2,"c":"VARC · Critical reasoning","q":"\"The bookshop will have to move online because its rent has tripled.\"\nWhich assumption does the argument need?","o":["Books are cheaper online","The landlord wants the shop to close","Running an online shop will cost less than paying the new rent","Customers prefer shopping online"],"a":2,"e":"If online cost more, moving would not help."}
+{"g":"english","l":2,"c":"Sentence improvement","q":"Improve the part in [brackets].\nIf only I [knew] then what I know now!","o":["No change","had known","have known","would know"],"a":1,"e":"Regret about the past takes had known."}
 ],
 [
 {"g":"hstry","l":0,"c":"Medieval India","q":"The Qutub Minar is in…","o":["Lahore","Agra","Delhi","Ajmer"],"a":2,"e":"Aibak began it and Iltutmish completed it."},

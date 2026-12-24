@@ -14,6 +14,7 @@ Live at https://dj2768developments.github.io
 | IQ Racing | `iq-racing/` | Neon Synapse |
 | GEO Racing | `geo-racing/` | Globe Trotter |
 | HSTRY Racing | `hstry-racing/` | Chronicle March |
+| ENGLISH Racing | `english-racing/` | Quill and Ink |
 | Daily Race | `daily/` | Sunny Side |
 
 Every game has one fixed background music track (players can only turn it on or off), and no two games share a track.

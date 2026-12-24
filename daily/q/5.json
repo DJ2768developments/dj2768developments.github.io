@@ -25,14 +25,14 @@
 ],
 [
 {"g":"iq","l":0,"c":"Analogy","q":"Hot is to cold as day is to:","o":["Light","Sun","Week","Night"],"a":3,"e":"They are opposites."},
-{"g":"cat","l":0,"c":"VARC · Vocabulary in context","q":"\"He was too diffident to ask questions in class, though he knew the answers.\"\nDiffident most nearly means:","o":["Lazy","Rude","Confident","Shy and unsure"],"a":3,"e":"He knew the answers but was too shy to speak."},
+{"g":"english","l":0,"c":"Synonyms","q":"Choose the synonym of 'Abundant'.","o":["Plentiful","Scarce","Absent","Costly"],"a":0,"e":"There is more than enough of something abundant."},
 {"g":"iq","l":0,"c":"Odd one out","q":"Which word does not belong?\nMonday · Friday · March · Sunday","o":["March","Sunday","Monday","Friday"],"a":0,"e":"March is a month. The rest are days."},
 {"g":"iq","l":0,"c":"Synonym","q":"Which word is closest in meaning to HUGE?","o":["Enormous","Heavy","Tiny","Round"],"a":0,"e":"Both mean very big."},
-{"g":"cat","l":0,"c":"VARC · Para summary","q":"\"Walking for 30 minutes a day lowers the risk of heart disease, lifts mood and improves sleep. It needs no equipment and costs nothing.\"\nThe best summary is:","o":["Heart disease cannot be prevented","Good health needs costly equipment","Walking is better than all other exercise","Daily walking is a free, simple way to improve health"],"a":3,"e":"It covers both the health gains and the zero cost."},
-{"g":"cat","l":1,"c":"VARC · Reading comprehension","q":"\"An expert is not someone who never errs, but someone who has made many errors in a narrow field and learned from each.\"\nThe author implies that expertise comes from:","o":["Natural talent alone","Avoiding all mistakes","Learning from repeated mistakes","Studying many fields"],"a":2,"e":"\"Made many errors and learned from each\" says it."},
+{"g":"english","l":0,"c":"Grammar","q":"What does the abbreviation 'etc.' mean?","o":["At once, without delay","That is to say","For example, this one","And other things"],"a":3,"e":"It is short for the Latin et cetera."},
+{"g":"english","l":1,"c":"Sentence improvement","q":"Improve the part in [brackets].\nBy next June, he [will complete] ten years in the army.","o":["will have completed","No change","will be completing","has completed"],"a":0,"e":"By + future time takes will have + third form."},
 {"g":"iq","l":1,"c":"Anagram","q":"Rearrange the letters NAGEOR to make a fruit.","o":["Grape","Mango","Lemon","Orange"],"a":3,"e":"N, A, G, E, O, R make ORANGE."},
 {"g":"iq","l":1,"c":"Word order","q":"Put these in a sensible order:\n1 Adult · 2 Infant · 3 Teenager · 4 Child · 5 Old age","o":["4, 2, 3, 1, 5","2, 3, 4, 1, 5","2, 4, 3, 1, 5","2, 4, 1, 3, 5"],"a":2,"e":"It goes from youngest to oldest."},
-{"g":"cat","l":1,"c":"VARC · Para jumble","q":"Arrange logically:\nA. The experiment was repeated in three labs.\nB. A team claimed to have found a new superconductor.\nC. None could reproduce the result.\nD. The claim was therefore widely doubted.","o":["ABCD","BACD","BADC","BCAD"],"a":1,"e":"Claim, test, failed result, then doubt."},
+{"g":"english","l":1,"c":"Error spotting","q":"Which part has an error?\nThe Headmaster and Secretary / is coming / to see us.","o":["to see us","is coming","The Headmaster and Secretary","No error"],"a":3,"e":"The sentence is correct. One person holds both posts."},
 {"g":"iq","l":2,"c":"Opposite","q":"Which word is the opposite of MAGNANIMOUS?","o":["Huge","Generous","Brave","Petty"],"a":3,"e":"Magnanimous means big-hearted. Petty means small-minded."}
 ],
 [

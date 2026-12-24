@@ -26,11 +26,11 @@
 [
 {"g":"iq","l":0,"c":"Analogy","q":"Bird is to fly as fish is to:","o":["Scale","Swim","Fin","Water"],"a":1,"e":"That is how each one moves."},
 {"g":"iq","l":0,"c":"Odd one out","q":"Which word does not belong?\nRed · Blue · Circle · Green","o":["Blue","Green","Circle","Red"],"a":2,"e":"A circle is a shape. The rest are colours."},
-{"g":"cat","l":0,"c":"VARC · Vocabulary in context","q":"\"The old bridge was so precarious that the town closed it to traffic.\"\nPrecarious most nearly means:","o":["Ancient","Beautiful","Narrow","Unsafe"],"a":3,"e":"It was closed because it could fall."},
+{"g":"english","l":0,"c":"Synonyms","q":"'Swift' is closest in meaning to…","o":["Fast","Sharp","Sweet","Slow"],"a":0,"e":"A swift reply comes quickly."},
 {"g":"iq","l":0,"c":"Anagram","q":"Rearrange the letters RIAPS to make a capital city.","o":["Paris","Oslo","Lima","Rome"],"a":0,"e":"R, I, A, P, S make PARIS."},
-{"g":"cat","l":0,"c":"VARC · Reading comprehension","q":"\"Most people think of crows as noisy pests. Yet experiments show crows can use tools, recognise human faces and even plan for the future.\"\nThe author's main point is that crows are:","o":["Dangerous to humans","Less noisy than other birds","Pests that should be controlled","More intelligent than commonly believed"],"a":3,"e":"\"Yet\" turns from the common view to the author’s own."},
+{"g":"english","l":0,"c":"Spelling","q":"Which word is spelt correctly?","o":["Gramer","Gramar","Grammer","Grammar"],"a":3,"e":"It ends in -ar, and has a double m."},
 {"g":"iq","l":1,"c":"Two meanings","q":"Which word means both \"a season\" and \"to jump\"?","o":["Spring","Summer","Leap","Bound"],"a":0,"e":"Spring comes after winter, and to spring is to jump."},
-{"g":"cat","l":1,"c":"VARC · Grammar & usage","q":"Pick the sentence with correct usage.","o":["If I know, I would have come.","Had I knew, I would have come.","If I would have known, I would come.","Had I known, I would have come."],"a":3,"e":"It means \"If I had known\", so it takes \"would have\"."},
+{"g":"english","l":1,"c":"Confusing words","q":"Choose the right word: The new policy is ___ to benefit the poor.","o":["likely","liked","like","alike"],"a":0,"e":"Likely shows that something will probably happen."},
 {"g":"iq","l":1,"c":"Proverb","q":"\"Don't count your chickens before they hatch\" means:","o":["Farmers should count carefully","Be patient with children","Don't rely on something before it happens","Eggs break easily"],"a":2,"e":"Not every egg gives a chicken."},
 {"g":"iq","l":1,"c":"Opposite","q":"Which word is the opposite of EXPAND?","o":["Grow","Contract","Stretch","Swell"],"a":1,"e":"Expand is to get bigger. Contract is to get smaller."},
 {"g":"iq","l":2,"c":"Synonym","q":"Which word is closest in meaning to UBIQUITOUS?","o":["Ancient","Invisible","Unusual","Omnipresent"],"a":3,"e":"Both mean found everywhere."}
