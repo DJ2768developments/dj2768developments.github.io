@@ -196,7 +196,7 @@ async function deleteAccount(){
      n name, p day or week number, k sort key (higher is better), r right, w wrong, d metres, a accuracy %, t seconds
    k starts with p, so "today" or "this week" is simply everything from p*unit upwards, with no index to set up.
    The scoring below must match firestore.rules. */
-const BOARDS=['daily','iq','maths','jee','neet','cat','law','upsc','csat','geo','hstry'];
+const BOARDS=['daily','iq','maths','jee','neet','cat','law','upsc','csat','geo','hstry','english','fmm'];
 /* Player names are public on the leaderboard. Keep this list the same as in firestore.rules. */
 const BLOCKED=/fuck|bitch|cunt|whore|slut|nigger|nigga|sexy|chutiy|madarchod|bhenchod|behenchod|bhosdi|gaandu/;
 const DAY=864e5,UNIT={daily:1e6,week:1e9};
@@ -252,6 +252,7 @@ async function post(){
       else{
         const me=await F.getDoc(F.doc(db,'users',u.uid));
         if(!me.exists()||!me.data().board){save('mrg-account',{...a,board:false});return}
+        continue; /* the server does not know this board yet (rules not published), so try again later */
       }
     }
     const b=best();if(b[g]&&b[g].k===x.k){b[g]={...now,sent:1};save('mrg-board',b)}

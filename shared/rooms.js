@@ -1,4 +1,4 @@
-/* Live rooms for all ten games (see "Live rooms" in README). No sign-in and no server of our own:
+/* Live rooms for all the games (see "Live rooms" in README). No sign-in and no server of our own:
    players talk through two free public MQTT servers. Every player uses BOTH at the same time, so a room keeps
    working when one server is slow, blocked or down, and friends always meet whichever server each of them can reach.
 

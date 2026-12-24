@@ -3,7 +3,7 @@
    before the garage count too. A car that was won once stays won, and follows the player's account to other devices.
    The 3D models are in tools/road3d/cars.js, the pictures in shared/cars/. */
 window.Garage=(()=>{
-const ROOT=new URL('../',document.currentScript.src).href,CUP_NEED=400,EACH=5; /* EACH: races in every game for the Galaxy */
+const ROOT=new URL('../',document.currentScript.src).href,CUP_NEED=400,EACH=5; /* EACH: races in each of ten games for the Galaxy */
 const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
 /* by: what counts. need: how much of it. Keep cars with the same rule in order, easiest first.
    kind: the buttons above the cars in the garage */
@@ -141,12 +141,12 @@ const RULE={
   streak:n=>`Play the Daily Race ${n} days in a row`,
   hard:n=>`Win ${n} races against Hard computers`,
   friend:n=>`Beat friends ${n} times, live or by challenge link`,
-  games:n=>`Finish ${EACH} races in each of the ${n/EACH} games`,
+  games:n=>`Finish ${EACH} races in each of ${n/EACH} different games`,
   cup:n=>`Get ${n} right answers in one month`
 };
 const LEFT={
   answers:n=>`${s(n,'more right answer')} to go`,races:n=>`${s(n,'more race')} to go`,streak:n=>`${s(n,'more day')} in a row to go`,hard:n=>`${s(n,'more win')} on Hard to go`,
-  friend:n=>`${s(n,'more win')} against friends to go`,games:n=>`${s(n,'more race')} to go, ${EACH} in each game`,cup:n=>`${s(n,'more right answer')} this month`
+  friend:n=>`${s(n,'more win')} against friends to go`,games:n=>`${s(n,'more race')} to go, ${EACH} in each of 10 games`,cup:n=>`${s(n,'more right answer')} this month`
 };
 const rule=c=>RULE[c.by](c.need);
 
@@ -164,7 +164,7 @@ function stats(){
   /* every right answer ever, in the games and in the Daily Race */
   let answers=0;for(const g of G)for(const k in g.topics)answers+=g.topics[k][0]||0;
   for(const d of done)answers+=[...String(t.daily[d].r||'')].filter(x=>x==='1').length;
-  return{answers,races:G.reduce((n,g)=>n+g.races,0),games:G.reduce((n,g)=>n+Math.min(EACH,g.races),0),streak:now,bestStreak:best,hard:t.wins.hard||0,friend:t.wins.friend||0,right,ym:today.slice(0,7),cars:t.cars,pick:t.pick};
+  return{answers,races:G.reduce((n,g)=>n+g.races,0),games:G.map(g=>Math.min(EACH,g.races)).sort((a,b)=>b-a).slice(0,10).reduce((n,x)=>n+x,0),streak:now,bestStreak:best,hard:t.wins.hard||0,friend:t.wins.friend||0,right,ym:today.slice(0,7),cars:t.cars,pick:t.pick};
 }
 /* how far the player is: {have, need, share, left} */
 function progress(c,st=stats()){

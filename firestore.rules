@@ -80,7 +80,7 @@ service cloud.firestore {
       }
       function race(d) {
         return d.keys().hasOnly(['n', 'p', 'k', 'd', 'r', 'w', 'a', 't']) && d.p is int
-          && board in ['iq', 'maths', 'jee', 'neet', 'cat', 'law', 'upsc', 'csat', 'geo', 'hstry']
+          && board in ['iq', 'maths', 'jee', 'neet', 'cat', 'law', 'upsc', 'csat', 'geo', 'hstry', 'english', 'fmm']
           && current((d.p * 7 + 4) * 86400000, 604800000)
           && whole(d.r, 1, 100) && whole(d.w, 0, 40) && 15 * d.w <= 315 + 2 * d.r   // wrong answers use up fuel
           && whole(d.d, 2, 100) && d.d <= 5 * d.r && (d.d == 100 || d.d >= 2 * d.r) // 2 to 5 metres per right answer

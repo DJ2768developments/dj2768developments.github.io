@@ -51,7 +51,7 @@ Questions are in `daily/q/`, one file per week. There are 12 weeks, and then the
 
 ## Live rooms
 
-- `shared/rooms.js` holds the connections for all ten games. Each player uses two free public servers (HiveMQ and EMQX) at the same time, so a room survives one of them being slow or down. The message format is explained at the top of that file.
+- `shared/rooms.js` holds the connections for all the games. Each player uses two free public servers (HiveMQ and EMQX) at the same time, so a room survives one of them being slow or down. The message format is explained at the top of that file.
 - A player who drops keeps racing, and their score catches up when they are back. Friends see them as offline after 25 seconds without a sign of life, and the race stops waiting for them after 60 seconds. These times are at the top of `shared/rooms.js`.
 - The host is the first driver in the list who is not offline, so a room is never stuck when the host leaves.
 - The room code is in the page address while a player is in a room, so a reload offers that room again.
@@ -73,7 +73,7 @@ Questions are in `daily/q/`, one file per week. There are 12 weeks, and then the
 
 ## The 3D race look
 
-- `shared/race3d.css` and `shared/race3d.js` hold the race look: the question card, the place and fuel chips, and the messages. `shared/road3d.js` draws the 3D road. The home page and all ten games use them. Each game sets its two colours in a small `<style>` and its scenery with `LOOK={scene:'<game>'}`.
+- `shared/race3d.css` and `shared/race3d.js` hold the race look: the question card, the place and fuel chips, and the messages. `shared/road3d.js` draws the 3D road. The home page and all the games use them. Each game sets its two colours in a small `<style>` and its scenery with `LOOK={scene:'<game>'}`.
 - `shared/road3d.js` is built from `tools/road3d/road3d.js` and three.js 0.180. Change the source, then run `npm i three@0.180 esbuild` in a folder outside the site and `npx esbuild road3d.js --bundle --minify --format=iife --outfile=<site>/shared/road3d.js`, and raise `?v=` where the pages load it.
 - `M` in that file is the road length of one race metre, so it sets how large every gap looks. `NEAR` is how far behind a rival can be, in metres, before the car leaves the screen and only the name tag stays.
 - Each game's scenery is in `THEME` in that file: `scene` picks what stands beside the road (city, garden, school, blocks, glass, court, avenue, mountain, beach or fort) and `plant` the trees. A new game needs an entry there, or it gets JEE's city.
@@ -85,7 +85,7 @@ Questions are in `daily/q/`, one file per week. There are 12 weeks, and then the
 ## Garage
 
 - `garage/` is the showroom where players see, test drive and choose their car. `shared/garage.js` holds the list of cars, their names and what each one needs (`CARS`), and shows the "New car unlocked" screen.
-- Cars are won by right answers (25 cars, 100 to 15,000 in total), by finishing races, by a Daily Race streak (the longest one counts), by beating Hard computers or friends, by finishing 5 races in each of the ten games, and in the Monthly Cup: 400 right answers in one month, with other colours each month. To make a car easier or harder to win, change its `need`. Players keep cars that they have already won.
+- Cars are won by right answers (25 cars, 100 to 15,000 in total), by finishing races, by a Daily Race streak (the longest one counts), by beating Hard computers or friends, by finishing 5 races in each of any ten games, and in the Monthly Cup: 400 right answers in one month, with other colours each month. To make a car easier or harder to win, change its `need`. Players keep cars that they have already won.
 - Everything is worked out from the progress in `player.js`, so older races count and no Firestore rule is needed. Won cars, the chosen car and the wins are saved in `marks` (`cars`, `pick`, `wins`) and follow the account.
 - The road cars look like real kinds of cars, but they are our own designs with our own names. The site is public, so never use real makers' names, badges or exact copies.
 - The 3D models are in `tools/road3d/cars.js` (the road cars in `roadcars.js` and `roadcars2.js`), and the showroom in `tools/road3d/garage3d.js`. Both are part of `shared/road3d.js`, so build that again after a change (see "The 3D race look") and then run `tools/road3d/pictures.mjs` for the pictures in `shared/cars/`.
