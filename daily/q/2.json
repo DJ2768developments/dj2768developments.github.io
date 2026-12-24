@@ -81,6 +81,6 @@
 {"g":"cat","l":1,"c":"QA · Time & work","q":"One pipe fills a tank in 6 hours; another empties it in 9 hours. With both open, how long does the empty tank take to fill?","o":["18 hours","3.6 hours","12 hours","15 hours"],"a":0,"e":"1/6 − 1/9 = 1/18 an hour."},
 {"g":"upsc","l":1,"c":"Economy","q":"Fiscal deficit equals total expenditure minus…","o":["Total receipts excluding borrowings","Interest payments","Tax receipts only","Revenue receipts only"],"a":0,"e":"It shows how much the government must borrow."},
 {"g":"jee","l":1,"c":"Chemistry · Ionic equilibrium","q":"The pH of 0.001 M NaOH is:","o":["10","11","3","12"],"a":1,"e":"pOH = 3, so pH = 14 − 3 = 11."},
-{"g":"law","l":1,"c":"Parliament","q":"Who summons and prorogues the Houses of Parliament?","o":["The Chairman of the Rajya Sabha","The Speaker","The Prime Minister","The President"],"a":3,"e":"Article 85. The President acts on the Cabinet’s advice."}
+{"g":"fmm","l":1,"c":"Bonds","q":"A bond with no maturity date is a…","o":["Gilt","Callable bond","Perpetual bond","Zero-coupon bond"],"a":2,"e":"Banks issue such bonds as Additional Tier 1 capital."}
 ]
 ]

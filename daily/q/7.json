@@ -81,6 +81,6 @@
 {"g":"cat","l":1,"c":"DILR · Games & tournaments","q":"10 teams play a round-robin, each team playing every other team once. How many matches are played?","o":["100","90","45","50"],"a":2,"e":"10 × 9/2 = 45."},
 {"g":"upsc","l":1,"c":"Ancient history","q":"Mahavira, the 24th Tirthankara, attained nirvana at…","o":["Kushinagar","Shravanabelagola","Pavapuri","Vaishali"],"a":2,"e":"It is in Bihar."},
 {"g":"jee","l":1,"c":"Physics · Kinematics","q":"A car speeds up uniformly from 10 m/s to 30 m/s in 5 s. The distance it covers is:","o":["100 m","200 m","150 m","80 m"],"a":0,"e":"Average speed 20 m/s × 5 s = 100 m."},
-{"g":"law","l":1,"c":"Legal maxims","q":"'Ultra vires' means…","o":["From the start","Beyond one's legal powers","Within one's powers","Against good conscience"],"a":1,"e":"Its opposite is \"intra vires\", within one’s powers."}
+{"g":"fmm","l":1,"c":"Stock market","q":"What do traders call a day's highest allowed price for a share with a price band?","o":["Ceiling fan","Lower circuit","Top tick","Upper circuit"],"a":3,"e":"Only buyers may remain once it is hit."}
 ]
 ]

@@ -14,6 +14,7 @@ Live at https://dj2768developments.github.io
 | IQ Racing | `iq-racing/` | Neon Synapse |
 | GEO Racing | `geo-racing/` | Globe Trotter |
 | HSTRY Racing | `hstry-racing/` | Chronicle March |
+| FMM Racing | `fmm-racing/` | Bull Run |
 | Daily Race | `daily/` | Sunny Side |
 
 Every game has one fixed background music track (players can only turn it on or off), and no two games share a track.
@@ -26,6 +27,8 @@ Each game has an `explain.js` with one short explanation per question, shown und
 The key for an explanation is `explainKey(question, right answer)`, so if you reword a question or its right answer, give the explanation its new key (run `explainKey` in the browser console on any game page).
 Maths and IQ questions are made by generators, so their `explain.js` also has `EXPLAIN_MAKE`, which builds the working from the question text. If you add a new kind of question, add a rule for it there. An IQ generator can also pass its own working as `x` (see `genBlocks`), which is shown as it is.
 Reports arrive in Google Analytics as the event `report_question`. The event's page title starts with "REPORT" and holds the game, the reason, the question and the answer.
+
+FMM Racing has questions on things that change: the repo rate, tax slabs, GST, market rules, and who holds an office. They were checked in December 2026. Look at them again after each Union Budget (February), and when RBI or SEBI changes a rule. The bank is in `fmm-racing/index.html`, and a changed question needs a new key in its `explain.js`.
 
 ## Feedback
 
@@ -76,7 +79,7 @@ Questions are in `daily/q/`, one file per week. There are 12 weeks, and then the
 - `shared/race3d.css` and `shared/race3d.js` hold the race look: the question card, the place and fuel chips, and the messages. `shared/road3d.js` draws the 3D road. The home page and all the games use them. Each game sets its two colours in a small `<style>` and its scenery with `LOOK={scene:'<game>'}`.
 - `shared/road3d.js` is built from `tools/road3d/road3d.js` and three.js 0.180. Change the source, then run `npm i three@0.180 esbuild` in a folder outside the site and `npx esbuild road3d.js --bundle --minify --format=iife --outfile=<site>/shared/road3d.js`, and raise `?v=` where the pages load it.
 - `M` in that file is the road length of one race metre, so it sets how large every gap looks. `NEAR` is how far behind a rival can be, in metres, before the car leaves the screen and only the name tag stays.
-- Each game's scenery is in `THEME` in that file: `scene` picks what stands beside the road (city, garden, school, blocks, glass, court, avenue, mountain, beach or fort) and `plant` the trees. A new game needs an entry there, or it gets JEE's city.
+- Each game's scenery is in `THEME` in that file: `scene` picks what stands beside the road (city, garden, school, blocks, glass, court, avenue, mountain, beach, fort or market) and `plant` the trees. A new game needs an entry there, or it gets JEE's city.
 - Every third right answer in a row is a turbo: flames and a boost from `road3d.js`, the message from `race3d.js`, and the sound `bonus` in each game.
 - A device without 3D gets a flat side track, with the car pictures `shared/cars/<colour number>-side.webp`, in the order of `COLORS` in each game.
 - Question text never goes below 24 px, or 21 px for a passage. A question that needs more room scrolls inside its card, so the cars stay in view.

@@ -81,6 +81,6 @@
 {"g":"cat","l":1,"c":"QA · Number system","q":"What is the remainder when 3⁵⁰ is divided by 4?","o":["1","2","0","3"],"a":0,"e":"3² = 9 leaves 1, so 3⁵⁰ leaves 1."},
 {"g":"upsc","l":1,"c":"Polity","q":"Which writ orders the release of a person who is unlawfully detained?","o":["Quo warranto","Mandamus","Certiorari","Habeas corpus"],"a":3,"e":"It means \"you may have the body\"."},
 {"g":"jee","l":1,"c":"Chemistry · Hydrocarbons","q":"Adding HBr to propene (no peroxide) gives mainly:","o":["Propane","2-Bromopropane","1,2-Dibromopropane","1-Bromopropane"],"a":1,"e":"Markovnikov: H joins the CH₂ end, Br the middle carbon."},
-{"g":"law","l":1,"c":"Legal maxims","q":"'Volenti non fit injuria' means…","o":["Damage without injury","No injury is done to one who consents","The thing speaks for itself","Let the buyer beware"],"a":1,"e":"A boxer cannot sue for a fair punch, for example."}
+{"g":"fmm","l":1,"c":"Global finance","q":"When a government itself lowers the official value of its currency, it is…","o":["Dilution","Depreciation","Devaluation","Demonetisation"],"a":2,"e":"India did this in 1966 and in July 1991."}
 ]
 ]

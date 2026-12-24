@@ -81,6 +81,6 @@
 {"g":"cat","l":1,"c":"QA · Number system","q":"What is the unit digit of 7²³?","o":["9","1","3","7"],"a":2,"e":"Units go 7, 9, 3, 1. The 23rd is the 3rd in the cycle."},
 {"g":"upsc","l":1,"c":"Modern history","q":"Who founded the Swaraj Party in 1923 along with Motilal Nehru?","o":["Chittaranjan Das","Lala Lajpat Rai","Jawaharlal Nehru","Subhas Chandra Bose"],"a":0,"e":"They wanted to enter the councils and oppose from inside."},
 {"g":"jee","l":1,"c":"Chemistry · Electrochemistry","q":"In an electrolytic cell, oxidation takes place at the:","o":["Salt bridge","Electrolyte","Anode","Cathode"],"a":2,"e":"Oxidation is always at the anode, in every kind of cell."},
-{"g":"law","l":1,"c":"Emergency","q":"President's Rule in a State is imposed under…","o":["Article 356","Article 370","Article 352","Article 360"],"a":0,"e":"It applies when the State’s constitutional machinery fails."}
+{"g":"fmm","l":1,"c":"Mutual funds","q":"A direct plan of a mutual fund costs less because it has no…","o":["Tax","Fund manager","Risk","Distributor commission"],"a":3,"e":"The same portfolio has a slightly higher NAV in the direct plan."}
 ]
 ]

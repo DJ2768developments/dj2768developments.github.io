@@ -81,6 +81,6 @@
 {"g":"cat","l":1,"c":"QA · Geometry","q":"A triangle has sides 6, 8 and 10 cm. What is its area?","o":["24 cm²","40 cm²","30 cm²","48 cm²"],"a":0,"e":"It is right-angled, so ½ × 6 × 8."},
 {"g":"upsc","l":1,"c":"Science & tech","q":"CRISPR-Cas9 is a tool used for…","o":["Satellite navigation","Quantum computing","Gene editing","Water purification"],"a":2,"e":"It cuts DNA at a chosen spot, like scissors."},
 {"g":"jee","l":1,"c":"Physics · Alternating current","q":"In a purely inductive AC circuit, the current:","o":["Lags the voltage by 180°","Lags the voltage by 90°","Is in phase with the voltage","Leads the voltage by 90°"],"a":1,"e":"Remember ELI: in an inductor (L), E leads I."},
-{"g":"law","l":1,"c":"Articles","q":"Which Article makes the law declared by the Supreme Court binding on all courts in India?","o":["Article 142","Article 144","Article 137","Article 141"],"a":3,"e":"The Court itself can later change its own view."}
+{"g":"fmm","l":1,"c":"Insurance","q":"A discount on motor insurance for a year without claims is the…","o":["No claim bonus","Surrender value","Free-look benefit","Loyalty dividend"],"a":0,"e":"It applies to the own-damage part."}
 ]
 ]

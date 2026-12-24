@@ -37,7 +37,7 @@ const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));
 /* ---------- pools ---------- */
 const short=q=>q.q.length<=210&&q.o.every(o=>o.length<=70)&&!/current affairs/i.test(q.c);
 const B={};
-for(const g of ['jee','neet','geo','hstry','law','cat','csat','upsc'])B[g]=bank(g).filter(short);
+for(const g of ['jee','neet','geo','hstry','law','cat','csat','upsc','fmm'])B[g]=bank(g).filter(short);
 B.iq=iq().filter(short);B.maths=maths();
 const starts=(g,...p)=>B[g].filter(q=>p.some(x=>q.c.startsWith(x)));
 /* Index 0 is Monday. Sunday mixes everything. */
@@ -74,8 +74,8 @@ for(let w=0;w<WEEKS;w++){
     weeks[w].push(day.map(order));
   }
 }
-/* Sunday: one from each world */
-const mix=['maths','geo','iq','hstry','neet','law','cat','upsc','jee','law'].map((g,i)=>[g,i<5?0:1]);
+/* Sunday: one from each world. (Weeks 1 to 11 got their FMM question when that game was added, in place of a second Law one.) */
+const mix=['maths','geo','iq','hstry','neet','law','cat','upsc','jee','fmm'].map((g,i)=>[g,i<5?0:1]);
 const left={};for(const [g,l] of mix)left[g+l]??=[0,1,2].map(k=>shuffle(B[g].filter(q=>q.l===k&&!(g==='jee'&&q.c.startsWith('Maths')))));
 for(let w=0;w<WEEKS;w++){const day=[];for(const [g,l] of mix)day.push(take(left[g+l],l,day));weeks[w].push(day.map(order))}
 

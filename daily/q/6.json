@@ -81,6 +81,6 @@
 {"g":"cat","l":1,"c":"DILR · Calendar","q":"1 January 2023 was a Sunday. What day was 1 January 2024?","o":["Saturday","Sunday","Tuesday","Monday"],"a":3,"e":"2023 has 365 days = 52 weeks + 1 day."},
 {"g":"upsc","l":1,"c":"Art & culture","q":"The Shore Temple at Mahabalipuram was built by the…","o":["Cheras","Cholas","Pandyas","Pallavas"],"a":3,"e":"It dates from the 8th century, under Narasimhavarman II."},
 {"g":"jee","l":1,"c":"Chemistry · Chemical bonding","q":"The bond order of the superoxide ion O₂⁻ is:","o":["2","2.5","1","1.5"],"a":3,"e":"(10 bonding − 7 antibonding)/2 = 1.5."},
-{"g":"law","l":1,"c":"Landmark cases","q":"Which case declared instant triple talaq unconstitutional?","o":["Danial Latifi v. Union of India (2001)","Sarla Mudgal v. Union of India (1995)","Mohd. Ahmed Khan v. Shah Bano Begum (1985)","Shayara Bano v. Union of India (2017)"],"a":3,"e":"Talaq-e-biddat was struck down by a 3 to 2 majority."}
+{"g":"fmm","l":1,"c":"Market history","q":"Tulip mania, one of the first recorded bubbles, took place in which country?","o":["France","Turkey","England","Netherlands"],"a":3,"e":"Prices crashed in February 1637."}
 ]
 ]

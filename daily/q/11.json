@@ -81,6 +81,6 @@
 {"g":"cat","l":1,"c":"QA · Permutations & combinations","q":"How many 3-digit numbers can be formed from the digits 1 to 5 if no digit repeats?","o":["120","60","125","10"],"a":1,"e":"5 × 4 × 3 = 60."},
 {"g":"upsc","l":1,"c":"Polity","q":"The Directive Principles of State Policy were borrowed from the Constitution of…","o":["Ireland","Canada","UK","USA"],"a":0,"e":"They are in Part IV, Articles 36 to 51."},
 {"g":"jee","l":1,"c":"Chemistry · Atomic structure","q":"How many orbitals are there in the n = 3 shell?","o":["3","6","9","18"],"a":2,"e":"A shell has n² orbitals: 3² = 9."},
-{"g":"law","l":1,"c":"Legal maxims","q":"'Nemo judex in causa sua' means…","o":["No one should be a judge in their own case","Hear the other side","Let the buyer beware","The thing speaks for itself"],"a":0,"e":"This is the rule against bias."}
+{"g":"fmm","l":1,"c":"Economics","q":"Sellers who secretly agree to fix prices form a…","o":["Co-operative","Trade union","Cartel","Trust fund"],"a":2,"e":"OPEC is a well-known open example among countries."}
 ]
 ]

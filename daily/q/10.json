@@ -81,6 +81,6 @@
 {"g":"cat","l":1,"c":"DILR · Data interpretation","q":"A firm's profit was ₹40 cr in 2021, ₹50 cr in 2022 and ₹45 cr in 2023. By what percentage did profit fall in 2023?","o":["5%","11.1%","10%","12.5%"],"a":2,"e":"A fall of 5 on 50 = 10%."},
 {"g":"upsc","l":1,"c":"Modern history","q":"Who wrote 'Poverty and Un-British Rule in India', setting out the drain theory?","o":["G.K. Gokhale","Dadabhai Naoroji","R.C. Dutt","M.G. Ranade"],"a":1,"e":"He argued that Britain was draining India’s wealth."},
 {"g":"jee","l":1,"c":"Chemistry · Atomic structure","q":"The number of radial nodes in a 3s orbital is:","o":["1","2","0","3"],"a":1,"e":"Radial nodes = n − l − 1 = 3 − 0 − 1 = 2."},
-{"g":"law","l":1,"c":"Parliament","q":"A joint sitting of both Houses is provided for in…","o":["Article 108","Article 112","Article 110","Article 123"],"a":0,"e":"It has been used only three times: in 1961, 1978 and 2002."}
+{"g":"fmm","l":1,"c":"Stock market","q":"'T+0' settlement means that money and shares move…","o":["On the day of the trade","On the next day","After two days","At month end"],"a":0,"e":"India has offered it as an option for some shares since March 2024."}
 ]
 ]

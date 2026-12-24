@@ -81,6 +81,6 @@
 {"g":"cat","l":1,"c":"DILR · Routes & networks","q":"There are 3 roads from A to B, 2 roads from B to C and 2 direct roads from A to C. In how many ways can one go from A to C?","o":["8","12","6","7"],"a":0,"e":"3 × 2 + 2 = 8."},
 {"g":"upsc","l":1,"c":"Economy","q":"Which of these is a direct tax?","o":["GST","Income tax","Customs duty","Excise duty"],"a":1,"e":"It is paid directly by the person who bears it. GST is indirect."},
 {"g":"jee","l":1,"c":"Chemistry · Mole concept","q":"4 g of NaOH is dissolved to make 250 mL of solution. The molarity is:","o":["0.4 M","0.25 M","0.1 M","1 M"],"a":0,"e":"0.1 mol ÷ 0.25 L = 0.4 M."},
-{"g":"law","l":1,"c":"Indian polity","q":"Who is the Chairperson of NITI Aayog?","o":["The President","The Finance Minister","The Prime Minister","The RBI Governor"],"a":2,"e":"It replaced the Planning Commission in 2015."}
+{"g":"fmm","l":1,"c":"Economics","q":"A harm to others that the market price does not include, such as factory smoke, is a…","o":["Positive externality","Price signal","Negative externality","Public good"],"a":2,"e":"A pollution tax tries to put it into the price."}
 ]
 ]

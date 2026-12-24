@@ -17,6 +17,7 @@ const CARDS={
   law:['Law Racing','Constitution, cases and CLAT-style questions','Who is called the first citizen of India?'],
   geo:['GEO Racing','India and world geography','The Ganga is called by which name in Bangladesh?'],
   hstry:['HSTRY Racing','NCERT and Indian history','Which was the first metal that humans learnt to use?'],
+  fmm:['FMM Racing','Finance, markets and economics','Which animal stands for a rising stock market?'],
   maths:['Maths Racing','School maths, class 6 to 12','What is the HCF of 36 and 48?'],
   iq:['IQ Racing','Puzzles and brain teasers','2 → 5,  3 → 10,  4 → 17,  5 → ?'],
   home:['How fast is your brain?','Mind-Racing Games: free quiz races','See HOME below'],

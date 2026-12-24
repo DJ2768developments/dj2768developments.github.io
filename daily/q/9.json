@@ -81,6 +81,6 @@
 {"g":"cat","l":1,"c":"QA · Progressions","q":"What is the 15th term of the AP 7, 11, 15, …?","o":["67","60","59","63"],"a":3,"e":"7 + 14 × 4 = 63."},
 {"g":"upsc","l":1,"c":"Polity","q":"Which Amendment lowered the voting age from 21 to 18?","o":["61st Amendment","73rd Amendment","42nd Amendment","44th Amendment"],"a":0,"e":"It was passed in 1988."},
 {"g":"jee","l":1,"c":"Physics · Dual nature of matter","q":"The energy of a photon of wavelength 620 nm is about (hc ≈ 1240 eV nm):","o":["6.2 eV","1 eV","2 eV","3 eV"],"a":2,"e":"E = hc/λ = 1240/620 = 2 eV."},
-{"g":"law","l":1,"c":"Writs","q":"Which writ quashes an order already passed by a lower court or tribunal?","o":["Certiorari","Prohibition","Mandamus","Habeas corpus"],"a":0,"e":"Prohibition stops a case midway. Certiorari cancels the result."}
+{"g":"fmm","l":1,"c":"Personal finance","q":"A deposit pays 7% interest while inflation is 4%. What is the approximate real return?","o":["4%","7%","11%","3%"],"a":3,"e":"Real return is about 7 – 4 = 3%."}
 ]
 ]

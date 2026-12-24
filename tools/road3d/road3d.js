@@ -96,7 +96,22 @@ const SCENE={
     if((i+(s>0?1:0))%2===0){const x=s*19;k.box(4,7,12.2,c,x,3.5,z);for(let a=0;a<6;a++)k.box(1,1.1,1.1,d,x-s*1.5,7.5,z+(a-2.5)*2);for(const b of[-6]){k.add(new CylinderGeometry(2.6,3,10,10),d,x-s*.6,5,z+b);k.add(new CylinderGeometry(3,3,.8,10),c,x-s*.6,10.2,z+b);for(let a=0;a<4;a++){const q=a*Math.PI/2+.78;k.box(.3,1.8,.3,'#fff3dc',x-s*.6+Math.cos(q)*1.7,11.4,z+b+Math.sin(q)*1.7)}dome(k,2.3,T.dome,x-s*.6,12.2,z+b)}
       for(let a=0;a<3;a++)lit.add(new PlaneGeometry(1.1,2.2).rotateY(-s*Math.PI/2),pick(T.win),x-s*2.05,3,z+(a-.6)*3)}
     else{const x=s*20,h=5;k.box(7,h,7,'#fff0dc',x,h/2,z).box(7.8,.6,7.8,d,x,h,z);dome(k,2.9,T.dome,x,h+.3,z);for(const a of[-1,1])for(const b of[-1,1]){k.add(new CylinderGeometry(.4,.45,7.6,8),'#fff0dc',x+a*4.2,3.8,z+b*4.2);dome(k,.62,T.dome,x+a*4.2,7.6,z+b*4.2)}lit.add(new PlaneGeometry(2.2,3.2).rotateY(-s*Math.PI/2),T.win[0],x-s*3.55,1.6,z);lit.add(new PlaneGeometry(2.2,3.2),T.win[0],x,1.6,z+3.55)}
-    const w=rnd(12,18),h=rnd(8,17),x=s*(46+rnd(0,8));k.add(new CylinderGeometry(w*.55,w*.8,h,7),pick(T.hill),x,h/2,z).add(new CylinderGeometry(w*.57,w*.57,1.4,7),d,x,h*.86,z)}
+    const w=rnd(12,18),h=rnd(8,17),x=s*(46+rnd(0,8));k.add(new CylinderGeometry(w*.55,w*.8,h,7),pick(T.hill),x,h/2,z).add(new CylinderGeometry(w*.57,w*.57,1.4,7),d,x,h*.86,z)},
+  /* FMM: a stock exchange street, with towers, price candles, coins and a bull */
+  market(k,lit,s,z,i,T,v){const x=s*18.5,odd=(i+(s>0?1:0))%2,ox='#c98a1b';
+    if(odd){const w=rnd(7,8.6),h=rnd(13,24),c=pick(T.house);k.box(w,h,w,c,x,h/2,z).box(w+.7,.8,w+.7,T.roof,x,h,z).box(w*.55,2,w*.55,c,x,h+1.2,z);k.add(new ConeGeometry(w*.3,3.2,4),T.roof,x,h+3.7,z,{ry:.78});
+      for(let y=5.4;y<h-1;y+=2.3)for(let a=-1;a<2;a++){lit.add(new PlaneGeometry(1.5,1.3).rotateY(-s*Math.PI/2),pick(T.win),x-s*(w/2+.04),y,z+a*2.2);lit.add(new PlaneGeometry(1.5,1.3),pick(T.win),x+a*2.2,y,z+w/2+.04)}
+      /* the price board over the door */
+      k.box(.5,2.3,w+.5,'#0d1f2a',x-s*(w/2+.2),2.9,z);for(let a=0;a<7;a++){const up=rnd()>.35;lit.add(new PlaneGeometry(.5,rnd(.5,1.5)).rotateY(-s*Math.PI/2),up?'#3cf08a':'#ff5a52',x-s*(w/2+.48),2.9+rnd(-.25,.25),z+(a-3)*w/7.6)}}
+    else if(i===(s>0?1:2)&&v!==1){
+      /* the bull on its stand */
+      k.box(5.4,1.5,8,'#f3ead6',x,.75,z).box(5.9,.4,8.5,T.roof,x,1.5,z);const y=1.7,b=(w,h,d,a,e,f,r)=>k.box(w,h,d,ox,x+a,y+e,z+f,r);
+      b(2.1,2.1,4.4,0,2.5,0);b(2.5,2.3,1.9,0,2.9,1.5);for(const a of[-.75,.75])for(const e of[-1.6,1.8])b(.6,1.7,.7,a,.8,e);b(1.3,1.35,1.5,0,3,3,{rx:.35});b(.9,.7,.6,0,2.5,3.8);
+      for(const a of[-1,1])k.add(new ConeGeometry(.24,1.5,6),'#fff6dd',x+a*1,y+4,z+3,{rz:-a*.6});b(.22,1.9,.22,0,3,-2.5,{rx:-.6})}
+    else{/* four price candles, each higher than the last, and a pile of coins */
+      for(let a=0;a<4;a++){const h=rnd(3,5),y=1.4+a*1.7,zz=z+4-a*2.7,c=a===1?'#ff5a52':'#22c878';k.box(1.7,h,1.7,c,x+s*.4,y+h/2,zz).box(.26,h+3.4,.26,'#fff',x+s*.4,y+h/2,zz)}
+      for(const [a,b,n] of[[-3.6,-1.5,3],[-3.4,1.2,5],[-2,3.6,2]])for(let q=0;q<n;q++)k.add(new CylinderGeometry(1,1,.42,14),q%2?'#ffd23f':'#f2b01e',x+s*a,.24+q*.44,z+b)}
+    const h2=rnd(20,38),w2=rnd(8,10),x2=s*(33+rnd(0,5));k.box(w2,h2,8,pick(T.house),x2,h2/2,z).box(w2*.6,3,5,pick(T.house),x2,h2+1.5,z);for(let y=6;y<h2-1;y+=4)lit.add(new PlaneGeometry(w2*.8,.8),pick(T.win),x2,y,z+4.05)}
 };
 const NIGHT=['#fff0b0','#ffe27a','#d9ccff'],DAY=['#eaf7ff','#c4e6ff','#fff'];
 const THEME={
@@ -110,7 +125,8 @@ const THEME={
   upsc:{scene:'avenue',sky:['#1f8fc9','#7fd0dc','#eefbe4'],fog:'#d8f2dc',ground:['#63bf6f','#5ab566'],road:'#4c5563',kerb:'#ff8a1f',walk:'#eee3c8',house:['#f0d3a4','#d9ac74','#f7e4c4'],roof:'#c98d56',win:['#8a5b36','#a46f43'],dome:'#e9efe9',tree:['#2f9e55','#24894a','#49b368'],hill:['#58b877','#6cc588','#4aa96a']},
   csat:{scene:'mountain',plant:'pine',sky:['#0f8f96','#6fd3cf','#eafcf2'],fog:'#c9f1ea',ground:['#5fbf9d','#57b594'],road:'#46545f',kerb:'#ff7a2f',walk:'#dff3e8',house:['#b9794d'],roof:'#8a3f2a',win:['#ffe27a','#fff0b0'],tree:['#1f7f6a','#1a705e','#2f957c'],hill:['#5f9aa8','#4f8a9a','#74abb5'],pole:'#5a4637'},
   geo:{scene:'beach',plant:'palm',sky:['#1583d8','#5cc4f2','#fff1d0'],fog:'#d6f1f5',ground:['#f3dca4','#eed596'],road:'#5a6070',kerb:'#ff6b3d',walk:'#fdf0cf',house:['#ff7d5c','#ffd05c','#4fc3c9','#ff9ec0'],roof:'#b98349',win:DAY,tree:['#2fa866','#259257','#4fc07a'],hill:['#4fb37a','#64c188','#3f9f6c'],sea:['#25b4d8','#2bbce0']},
-  hstry:{scene:'fort',plant:'cactus',sky:['#c8452f','#ff9456','#ffe0a8'],fog:'#ffcb96',ground:['#e8a968','#e2a160'],road:'#5e4c55',kerb:'#8f2f1d',walk:'#f8d9a6',house:['#c9603f','#a94a30'],roof:'#7c3323',win:['#5e2418','#ffd98a'],dome:'#fff3dc',tree:['#5d9a55','#4d8a4a'],hill:['#d07a4c','#c06a42','#dd8f5c']}};
+  hstry:{scene:'fort',plant:'cactus',sky:['#c8452f','#ff9456','#ffe0a8'],fog:'#ffcb96',ground:['#e8a968','#e2a160'],road:'#5e4c55',kerb:'#8f2f1d',walk:'#f8d9a6',house:['#c9603f','#a94a30'],roof:'#7c3323',win:['#5e2418','#ffd98a'],dome:'#fff3dc',tree:['#5d9a55','#4d8a4a'],hill:['#d07a4c','#c06a42','#dd8f5c']},
+  fmm:{scene:'market',sky:['#0b4a5e','#3fae9c','#ffe39a'],fog:'#d9dfa6',ground:['#4fb08a','#48a681'],road:'#3f4b57',kerb:'#e0a81c',walk:'#f4e8c6',house:['#14586b','#1b6d74','#0f4660','#2a8580'],roof:'#f0b62c',win:['#ffe9a0','#ffd45e','#fff6d6','#9ff0da'],tree:['#2f9e63','#248a55','#59bd7c']}};
 window.Road3D=(canvas,names,o)=>{
   const T=THEME[o.home?'home':o.scene]||THEME.jee,r=new WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'high-performance'});
   canvas.parentElement.style.background=`linear-gradient(${T.sky[0]},${T.sky[1]} 32%,${T.sky[2]} 62%)`;
