@@ -24,10 +24,10 @@
 {"g":"geo","l":2,"c":"Oceanography","q":"Why are major fishing grounds found where warm and cold currents meet?","o":["Waves are calm","Water is shallow everywhere","There is no salt","Plankton grows well there"],"a":3,"e":"Fish feed on plankton."}
 ],
 [
-{"g":"cat","l":1,"c":"VARC · Reading comprehension","q":"\"Paradoxically, the more choices shoppers face, the less satisfied they often feel, since each option chosen means many others given up.\"\nThe passage suggests that more choice can:","o":["Lower prices","Reduce satisfaction","Make decisions faster","Always increase happiness"],"a":1,"e":"\"The less satisfied they often feel\" says it directly."},
+{"g":"english","l":1,"c":"One-word substitution","q":"Which word means 'Killing of one's own brother'?","o":["Patricide","Matricide","Fratricide","Regicide"],"a":2,"e":"Frater is Latin for brother."},
 {"g":"iq","l":2,"c":"Odd one out","q":"Which word does not belong?\nPlacid · Serene · Tranquil · Turbulent","o":["Placid","Tranquil","Serene","Turbulent"],"a":3,"e":"Turbulent means rough. The rest mean calm."},
 {"g":"iq","l":2,"c":"Analogy","q":"Numismatist is to coins as philatelist is to:","o":["Books","Butterflies","Stamps","Maps"],"a":2,"e":"Each is what that person collects."},
-{"g":"cat","l":2,"c":"VARC · Vocabulary in context","q":"\"The startup's ephemeral success, a single viral app, faded within months.\"\nEphemeral means:","o":["Unexpected","Undeserved","Short-lived","Enormous"],"a":2,"e":"It \"faded within months\"."},
+{"g":"english","l":2,"c":"Fill in the blanks","q":"Choose the pair of words that completes the sentence.\nThe guide spoke with such ___ that no one dared to ___ him.","o":["authority … obey","fear … avoid","authority … contradict","doubt … contradict"],"a":2,"e":"People do not argue with authority."},
 {"g":"iq","l":2,"c":"Synonym","q":"Which word is closest in meaning to LACONIC?","o":["Terse","Gloomy","Lazy","Talkative"],"a":0,"e":"Both mean using few words."},
 {"g":"iq","l":2,"c":"Anagram","q":"Rearrange the letters TUPENEN. The word names a(n):","o":["Country","Ocean","Metal","Planet"],"a":3,"e":"It is NEPTUNE."},
 {"g":"iq","l":2,"c":"Word pairs","q":"Which pair has the same relationship as SEED : TREE?","o":["Fruit : Flower","Leaf : Branch","Root : Soil","Egg : Bird"],"a":3,"e":"The first grows into the second."},

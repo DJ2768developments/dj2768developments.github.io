@@ -26,13 +26,13 @@
 [
 {"g":"iq","l":1,"c":"Analogy","q":"Library is to books as gallery is to:","o":["Paintings","Tickets","Visitors","Walls"],"a":0,"e":"Each is what the place shows or keeps."},
 {"g":"iq","l":1,"c":"Odd one out","q":"Which word does not belong?\nLion · Tiger · Leopard · Wolf","o":["Leopard","Lion","Wolf","Tiger"],"a":2,"e":"A wolf is in the dog family. The rest are big cats."},
-{"g":"cat","l":1,"c":"VARC · Vocabulary in context","q":"\"The official was accused of obfuscating the facts to avoid blame.\"\nObfuscating most nearly means:","o":["Revealing","Checking","Making unclear","Exaggerating"],"a":2,"e":"Hiding facts by making them hard to see avoids blame."},
+{"g":"english","l":1,"c":"Error spotting","q":"Which part has an error?\nThis is the most / worst film / that I have ever seen.","o":["worst film","No error","This is the most","that I have ever seen"],"a":2,"e":"Worst is already superlative. Drop most."},
 {"g":"iq","l":1,"c":"Synonym","q":"Which word means the same as DILIGENT?","o":["Lazy","Careless","Clever","Hard-working"],"a":3,"e":"Both mean working with care and effort."},
-{"g":"cat","l":1,"c":"VARC · Reading comprehension","q":"\"A good map leaves things out. A map showing every tree, stone and puddle would be as large as the land itself and just as hard to use.\"\nThe author's point is that:","o":["Useful models must simplify","Maps should show every detail","Land is hard to measure","Maps are always inaccurate"],"a":0,"e":"A map with everything would be useless."},
+{"g":"english","l":1,"c":"Fill in the blanks","q":"Choose the best linking word: There was heavy traffic; ___, we arrived on time.","o":["nevertheless","likewise","hence","consequently"],"a":0,"e":"On time in spite of the traffic: that is a contrast."},
 {"g":"iq","l":1,"c":"Analogy","q":"Sculptor is to chisel as surgeon is to:","o":["Patient","Hospital","Bandage","Scalpel"],"a":3,"e":"Each is the cutting tool that person uses."},
 {"g":"iq","l":1,"c":"Synonym","q":"Which word means the same as CANDID?","o":["Sweet","Hidden","Frank","Careful"],"a":2,"e":"Both mean honest and open."},
 {"g":"iq","l":1,"c":"Analogy","q":"Bee is to hive as ant is to:","o":["Stable","Den","Nest","Anthill"],"a":3,"e":"Each is the home of the insect."},
-{"g":"cat","l":1,"c":"VARC · Vocabulary in context","q":"\"Despite the setbacks, the team remained sanguine about winning the trophy.\"\nSanguine most nearly means:","o":["Bloodthirsty","Doubtful","Optimistic","Angry"],"a":2,"e":"Despite setbacks they still expected to win."},
+{"g":"english","l":1,"c":"Antonyms","q":"'Sombre' is the opposite of…","o":["Gloomy","Cheerful","Dark","Sober"],"a":1,"e":"Sombre means dark, serious and sad."},
 {"g":"iq","l":2,"c":"Word building","q":"Which word can NOT be made from the letters of EXAMINATION?","o":["Animation","Mention","Maxima","Toxin"],"a":2,"e":"Maxima needs two Ms, and there is only one."}
 ],
 [

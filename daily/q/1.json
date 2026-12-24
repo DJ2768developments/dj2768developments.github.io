@@ -25,15 +25,15 @@
 ],
 [
 {"g":"iq","l":0,"c":"Analogy","q":"Cow is to calf as horse is to:","o":["Kid","Foal","Cub","Lamb"],"a":1,"e":"Each is the baby of the animal."},
-{"g":"cat","l":0,"c":"VARC · Para jumble","q":"Arrange in a logical order:\nA. After that, the seeds sprouted.\nB. First, Arun dug small holes in the soil.\nC. Finally, the plants bore tomatoes.\nD. Next, he planted seeds and watered them.","o":["BADC","BDAC","BDCA","DBAC"],"a":1,"e":"Holes, then seeds, then sprouts, then tomatoes."},
-{"g":"cat","l":0,"c":"VARC · Odd sentence out","q":"Which sentence does NOT fit the theme?\n1. The Moon goes round Earth about once a month.\n2. Its gravity causes the ocean tides.\n3. Cricket is very popular in India.\n4. The Moon has no air to breathe.","o":["2","1","4","3"],"a":3,"e":"The other three are about the Moon."},
-{"g":"cat","l":0,"c":"VARC · Reading comprehension","q":"\"Unlike gold, bitcoin has no use in jewellery or industry; its value rests almost entirely on the belief that others will accept it.\"\nThe author suggests bitcoin's value depends mainly on:","o":["Industrial demand","Mining costs","Shared trust","Government backing"],"a":2,"e":"Value based on others accepting it is shared trust."},
+{"g":"english","l":0,"c":"Synonyms","q":"'Vacant' is closest in meaning to…","o":["Broken","Empty","Vast","Crowded"],"a":1,"e":"A vacant seat has nobody in it."},
+{"g":"english","l":0,"c":"Word formation","q":"Fill in the blank: He is a very ___ boy. (help)","o":["helps","helped","helpfully","helpful"],"a":3,"e":"An adjective describes the boy."},
+{"g":"english","l":0,"c":"One-word substitution","q":"Which single word means 'The study of plants'?","o":["Biology","Zoology","Botany","Geology"],"a":2,"e":"Zoology is the study of animals."},
 {"g":"iq","l":0,"c":"Opposite","q":"Which word means the opposite of BRAVE?","o":["Cowardly","Bold","Proud","Strong"],"a":0,"e":"Brave people face danger. Cowardly people run from it."},
-{"g":"cat","l":1,"c":"VARC · Critical reasoning","q":"\"Our new app has 1 million downloads, so it must be popular with users.\"\nWhich assumption does the argument rely on?","o":["The app is free","Other apps have fewer downloads","Most people who download the app go on to use it","The app was widely advertised"],"a":2,"e":"A download is not the same as use."},
+{"g":"english","l":1,"c":"Sentence improvement","q":"Improve the part in [brackets].\nHe was accused [for] stealing a watch.","o":["with","No change","of","from"],"a":2,"e":"You accuse someone of something."},
 {"g":"iq","l":1,"c":"Odd one out","q":"Which word does not belong?\nViolin · Cello · Flute · Harp","o":["Violin","Cello","Harp","Flute"],"a":3,"e":"A flute is blown. The rest have strings."},
-{"g":"cat","l":1,"c":"VARC · Grammar & usage","q":"Choose the correct sentence.","o":["Scarcely had he arrived than it started to rain.","Scarcely did he arrived when it started to rain.","Scarcely had he arrived when it started to rain.","Scarcely he had arrived when it started to rain."],"a":2,"e":"\"Scarcely\" goes with \"when\", and \"had\" comes before the subject."},
+{"g":"english","l":1,"c":"Antonyms","q":"'Acquit' is the opposite of…","o":["Convict","Acquire","Quit","Free"],"a":0,"e":"A court acquits the innocent and convicts the guilty."},
 {"g":"iq","l":1,"c":"Code language","q":"If PLANE is written as ENALP, how is TRAIN written?","o":["TRAIN","NIART","NIRAT","NAIRT"],"a":1,"e":"The word is written backwards."},
-{"g":"cat","l":2,"c":"VARC · Vocabulary in context","q":"\"The lecture was so recondite that only two students could follow it.\"\nRecondite most nearly means:","o":["Humorous","Loud","Brief","Obscure and difficult"],"a":3,"e":"Only two students could follow it."}
+{"g":"english","l":2,"c":"Critical reasoning","q":"'He has not denied the charge, so he must be guilty.' The argument assumes that…","o":["the charge against him is a serious one","he has already spoken to a lawyer","silence is a crime under the law","an innocent person would have denied it"],"a":3,"e":"He may be silent for some other reason."}
 ],
 [
 {"g":"hstry","l":0,"c":"Modern India","q":"Who was known as 'Frontier Gandhi'?","o":["Khan Abdul Ghaffar Khan","M.A. Ansari","Maulana Azad","Hakim Ajmal Khan"],"a":0,"e":"He led the Khudai Khidmatgars in the north-west."},

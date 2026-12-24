@@ -14,6 +14,7 @@ Live at https://dj2768developments.github.io
 | IQ Racing | `iq-racing/` | Neon Synapse |
 | GEO Racing | `geo-racing/` | Globe Trotter |
 | HSTRY Racing | `hstry-racing/` | Chronicle March |
+| ENGLISH Racing | `english-racing/` | Quill and Ink |
 | FMM Racing | `fmm-racing/` | Bull Run |
 | Daily Race | `daily/` | Sunny Side |
 
@@ -79,7 +80,7 @@ Questions are in `daily/q/`, one file per week. There are 12 weeks, and then the
 - `shared/race3d.css` and `shared/race3d.js` hold the race look: the question card, the place and fuel chips, and the messages. `shared/road3d.js` draws the 3D road. The home page and all the games use them. Each game sets its two colours in a small `<style>` and its scenery with `LOOK={scene:'<game>'}`.
 - `shared/road3d.js` is built from `tools/road3d/road3d.js` and three.js 0.180. Change the source, then run `npm i three@0.180 esbuild` in a folder outside the site and `npx esbuild road3d.js --bundle --minify --format=iife --outfile=<site>/shared/road3d.js`, and raise `?v=` where the pages load it.
 - `M` in that file is the road length of one race metre, so it sets how large every gap looks. `NEAR` is how far behind a rival can be, in metres, before the car leaves the screen and only the name tag stays.
-- Each game's scenery is in `THEME` in that file: `scene` picks what stands beside the road (city, garden, school, blocks, glass, court, avenue, mountain, beach, fort or market) and `plant` the trees. A new game needs an entry there, or it gets JEE's city.
+- Each game's scenery is in `THEME` in that file: `scene` picks what stands beside the road (city, garden, school, blocks, glass, court, avenue, mountain, beach, fort, library or market) and `plant` the trees. A new game needs an entry there, or it gets JEE's city.
 - Every third right answer in a row is a turbo: flames and a boost from `road3d.js`, the message from `race3d.js`, and the sound `bonus` in each game.
 - A device without 3D gets a flat side track, with the car pictures `shared/cars/<colour number>-side.webp`, in the order of `COLORS` in each game.
 - Question text never goes below 24 px, or 21 px for a passage. A question that needs more room scrolls inside its card, so the cars stay in view.
