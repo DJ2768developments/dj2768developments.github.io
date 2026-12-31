@@ -973,7 +973,7 @@ window.EXPLAIN={
 "dgaoxj":"Jainism strongly believes in karma and rebirth.",
 "1mvskg5":"Digambara means \"sky-clad\". Bhadrabahu led their group south.",
 "1yy3q8a":"Both were Greek envoys to the Mauryas.",
-"ncc0c7":"The Kushanas issued gold coins on a large scale later.",
+"18x375k":"Books differ on who issued India’s first gold coins, the Indo-Greeks or the Kushanas.",
 "hpqhwq":"Their gold coins were called dinaras.",
 "11welku":"He gave away his wealth at these assemblies.",
 "7jb127":"Manimekalai is a kind of sequel to it.",
