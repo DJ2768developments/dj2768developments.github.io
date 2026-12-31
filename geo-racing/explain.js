@@ -91,7 +91,7 @@ window.EXPLAIN={
 "bojzwn":"It is called the Queen of the Arabian Sea.",
 "1segnxu":"It exports iron ore and coal.",
 "rdk28h":"It is in Assam.",
-"18k89an":"It is in Gujarat.",
+"t2wvv7":"It is in Gujarat. Wild lions now live in some areas outside the park too.",
 "1ckwu4m":"It was India’s first national park, set up in 1936.",
 "10lxwl9":"It is nearly blind and finds its way by sound.",
 "1kjimdp":"It covers about a third of the Earth’s surface.",
