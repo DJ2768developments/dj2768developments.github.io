@@ -19,6 +19,7 @@ Live at https://dj2768developments.github.io
 | SCIENCE Racing | `science-racing/` | Reactor |
 | SPORTS Racing | `sports-racing/` | Kick Off |
 | LLM Racing | `llm-racing/` | Gavel |
+| SSC & BANK Racing | `ssc-racing/` | Payday |
 | Daily Race | `daily/` | Sunny Side |
 
 Every game has one fixed background music track (players can only turn it on or off), and no two games share a track.
@@ -37,6 +38,8 @@ FMM Racing has questions on things that change: the repo rate, tax slabs, GST, m
 SPORTS Racing has questions on records, champions and scoring rules. They are right as of December 2026. Questions about one event name its year. Look at the ones on "most", "highest" and "world record" again after big events, such as a World Cup, an IPL season or a Grand Slam.
 
 LLM Racing (Master of Laws entrance: CUET PG law, CLAT PG, AILET PG) uses the law as of December 2026, with the BNS, BNSS, BSA, the labour codes and the Income-tax Act, 2025. Look again at the questions that name 2025 or 2026 when Parliament changes a law or a larger bench rules.
+
+SSC & BANK Racing has maths and reasoning answers that were worked out and checked by script, and facts on banking and general knowledge. Look again at the questions on the repo rate, the MSF rate, the premiums and limits of government schemes, and deposit insurance when the RBI or the Government changes them. They are right as of December 2026.
 
 ## Feedback
 

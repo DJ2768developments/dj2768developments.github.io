@@ -105,6 +105,45 @@ const SCENE={
     const X=s*(34+rnd(0,4)),h=rnd(9,18);
     if(i%2){k.add(new CylinderGeometry(4.6,4.8,h,16),'#f4fbff',X,h/2,z);k.add(new SphereGeometry(5,16,8,0,Math.PI*2,0,Math.PI/2),d,X,h,z);k.box(3.2,3.4,1.5,'#223a55',X-s*3.2,h+2.6,z+1)}
     else{k.box(9,h,8.4,'#f4fbff',X,h/2,z).box(9.6,.7,9,c,X,h,z);for(let y=2.4;y<h-1;y+=3){lit.add(new PlaneGeometry(7,1.3).rotateY(-s*Math.PI/2),pick(T.win),X-s*4.55,y,z);lit.add(new PlaneGeometry(7.4,1.3),pick(T.win),X,y,z+4.25)}}},
+  /* SSC & BANK: a bright town of banks, coin stacks, piggy banks, safes, calculators and answer sheets */
+  bank(k,lit,s,z,i,T,v){const x=s*18.6,t=(i+(s>0?3:0)+v*2)%6,gold='#ffcc33',deep='#e09a12',ink='#2c2a4a';
+    const cyl=(a,b,h,c,x,y,z,o,n=18)=>k.add(new CylinderGeometry(a,b,h,n),c,x,y,z,o);
+    /* the rupee sign, q high from its middle, facing the road */
+    const rupee=(o,c,X,y,Z,q)=>{const w=q*.17;for(const a of[1,.58])o.box(w,w,q*1.15,c,X,y+q*a,Z);o.box(w,w,q*.62,c,X,y+q*.16,Z-s*q*.26);
+      const g=new TorusGeometry(q*.42,w*.5,6,14,Math.PI);g.rotateZ(-Math.PI/2);g.rotateY(-s*Math.PI/2);o.add(g,c,X,y+q*.58,Z+s*q*.05);o.box(w,q*1.4,w,c,X,y-q*.42,Z+s*q*.05,{rx:-s*.53})};
+    /* a coin that stands on its edge */
+    const coin=(X,y,Z,q)=>{const e={rz:Math.PI/2};cyl(q,q,q*.26,gold,X,y,Z,e,26);k.add(new TorusGeometry(q*.92,q*.1,6,28).rotateY(Math.PI/2),deep,X-s*q*.13,y,Z);rupee(k,'#a8650a',X-s*q*.16,y-q*.06,Z,q*.46)};
+    if(t===0){/* a bank with columns */
+      const w=8,d=10.4,h=6,c=pick(T.house);k.box(w+2.6,.5,d+2.6,'#fff',x,.25,z).box(w+1.6,.5,d+1.6,'#f3e9ff',x,.75,z).box(w-1.6,h,d-1.6,c,x+s*.6,1+h/2,z);
+      for(let a=0;a<5;a++)cyl(.45,.52,h,'#fff',x-s*(w/2-.3),1+h/2,z+(a-2)*d/4.4,{},10);for(let a=1;a<4;a++)cyl(.45,.52,h,'#fff',x+(a-2)*2.6,1+h/2,z+d/2-.3,{},10);
+      k.box(w+.8,1,d+.8,'#fff',x,h+1.5,z);const q=new Shape();q.moveTo(-(d+1)/2,0);q.lineTo(0,3);q.lineTo((d+1)/2,0);q.lineTo(-(d+1)/2,0);const g=new ExtrudeGeometry(q,{depth:w+.8,bevelEnabled:false});g.translate(0,0,-(w+.8)/2);g.rotateY(Math.PI/2);k.add(g,T.roof,x,h+2,z);
+      coin(x-s*(w/2+.55),h+3.2,z,1);lit.add(new PlaneGeometry(2.2,3.6).rotateY(-s*Math.PI/2),'#ffe9a8',x-s*(w/2-1.45),2.9,z)}
+    else if(t===1){/* stacks of coins */
+      for(const [a,b,n,c,e] of[[.6,-2.7,11,gold,deep],[-.7,1,6,'#e4ebf5','#a9b6c9'],[.9,4.1,8,gold,deep]])for(let m=0;m<n;m++){const o=rnd(-.12,.12);cyl(1.75,1.75,.62,c,x+s*a+o,.42+m*.8,z+b-o,{},20);cyl(1.62,1.62,.2,e,x+s*a+o,.82+m*.8,z+b-o,{},20)}
+      coin(x-s*3.4,2.1,z-1.9,2)}
+    else if(t===2){/* a piggy bank with a coin going in */
+      const c=pick(['#ff8fc7','#ff9f7a']),y=4.6,g=new SphereGeometry(3.4,20,14);g.scale(.92,.9,1.22);k.add(g,c,x,y,z);
+      for(const a of[-1.6,1.6])for(const b of[-2.1,2.1])cyl(.62,.7,2.4,c,x+a,1.2,z+b,{},10);
+      const f=z+4;k.add(new CylinderGeometry(1.15,1.25,1.1,16).rotateX(Math.PI/2),'#ff6fae',x,y+.1,f);for(const a of[-.4,.4])k.box(.32,.6,.1,ink,x+a,y+.1,f+.56);
+      for(const a of[-1.35,1.35]){k.add(new ConeGeometry(.8,1.5,4),'#ff6fae',x+a,y+3,z+2.3,{rx:.35});k.add(new SphereGeometry(.3,8,6),ink,x+a*1.05,y+1.35,z+3.3)}
+      k.add(new TorusGeometry(.6,.17,6,14),'#ff6fae',x,y+.6,z-4.3,{ry:Math.PI/2});k.box(.55,.12,2.4,ink,x,y+3.05,z);cyl(1.25,1.25,.34,gold,x,y+4.5,z,{rz:Math.PI/2},22);rupee(k,'#a8650a',x-s*.2,y+4.45,z,.6)}
+    else if(t===3){/* a calculator */
+      const c=pick(T.house),X=x+s*.4,F=X-s*.75;k.box(1.5,11.4,7.4,ink,X,5.9,z).box(1.3,10.8,6.8,c,X-s*.14,5.9,z);k.box(.1,2.2,5.8,'#1d2b2a',F-s*.06,9.7,z);
+      /* 69 on the screen */
+      [0,1].forEach(n=>{const Z=z+s*(n?1.7:.4),W='#a9ffd0',X=F-s*.14;[[0,.7,0],[-.36,.35,1],[.36,.35,1],[0,0,0],[-.36,-.35,1],[.36,-.35,1],[0,-.7,0]].forEach(([u,y,up],a)=>{const on=n?[1,1,1,1,0,1,1][a]:[1,1,0,1,1,1,1][a];if(on)lit.box(.06,up?.56:.13,up?.13:.6,W,X,9.7+y,Z+s*u)})});
+      for(let a=0;a<4;a++)for(let b=0;b<4;b++)k.box(.4,1.15,1.15,b===3?'#ff9f1a':a===3&&b===0?'#ff4d6d':'#fff',F-s*.15,1.6+a*1.62,z+s*(b-1.5)*1.5)}
+    else if(t===4){/* a safe with gold bars */
+      const w=6.6,y=4.1,F=x-s*w/2;for(const a of[-2.3,2.3])k.box(5,.8,1.2,ink,x,.4,z+a);k.box(w,w,w+.8,'#5b6b8c',x,y,z);k.box(.2,w-.8,w,'#7d8fb3',F-s*.08,y,z);
+      cyl(2.6,2.6,.5,'#c7d2e6',F-s*.3,y,z,{rz:Math.PI/2},26);k.add(new TorusGeometry(2.5,.2,6,28).rotateY(Math.PI/2),gold,F-s*.55,y,z);for(let a=0;a<3;a++)k.box(.24,3.4,.3,gold,F-s*.75,y,z,{rx:a*Math.PI/3});cyl(.55,.55,.5,deep,F-s*.8,y,z,{rz:Math.PI/2},14);for(let a=0;a<8;a++)k.add(new SphereGeometry(.17,6,5),ink,F-s*.58,y+Math.cos(a*.785)*2,z+Math.sin(a*.785)*2);
+      [[0,-1.9],[0,0],[0,1.9],[1,-.95],[1,.95],[2,0]].forEach(([n,b])=>k.box(3.2,.9,1.7,n%2?'#ffd95a':gold,x,y+w/2+.46+n*.94,z+b))}
+    else{/* an answer sheet on a clipboard, with a pencil */
+      const X=x+s*.5,F=X-s*.35;k.box(.6,11,8,'#b5733a',X,5.7,z).box(.2,10,7,'#fff',F,5.4,z).box(.5,1.2,3.2,'#8b98ab',F-s*.1,10.9,z);k.box(.1,.5,5.4,T.kerb,F-s*.12,9.3,z);
+      for(let a=0;a<6;a++){const hit=Math.floor(rnd(0,4));for(let b=0;b<4;b++){const g=[X-s*.5,8-a*1.24,z+s*(b*1.25-1.1)];cyl(.44,.44,.12,ink,...g,{rz:Math.PI/2},14);if(b!==hit)cyl(.31,.31,.16,'#fff',...g,{rz:Math.PI/2},14)}k.box(.1,.3,.7,'#9aa4c0',F-s*.12,8-a*1.24,z-s*2.6)}
+      const p={rx:s*.16},c=gold,Z=z+s*4.7;cyl(.7,.7,8,c,X-s*1.5,5.9,Z,p,6);k.add(new ConeGeometry(.7,1.7,6),'#ffe2b8',X-s*1.5,1.05,Z-s*.78,{rx:Math.PI+s*.16});cyl(.73,.73,.7,'#dfe4ee',X-s*1.5,10.2,Z+s*.7,p,10);cyl(.7,.7,.9,'#ff8fa3',X-s*1.5,10.95,Z+s*.82,p,10)}
+    /* behind: office towers with bright windows */
+    const h=rnd(13,27),X=s*(34+rnd(0,4)),c=pick(T.house);k.box(9,h,8.6,c,X,h/2,z).box(9.7,.8,9.3,'#fff',X,h,z);
+    for(let y=2.6;y<h-1;y+=2.7){lit.add(new PlaneGeometry(7.4,1.3).rotateY(-s*Math.PI/2),pick(T.win),X-s*4.55,y,z);lit.add(new PlaneGeometry(7.6,1.3),pick(T.win),X,y,z+4.35)}
+    if(i%2)rupee(lit,'#ffd84a',X-s*3.4,h+2.6,z,1.7)},
   /* SPORTS: the road runs through a full stadium, past giant balls, stumps, goals, hoops, cups and floodlights */
   stadium(k,lit,s,z,i,T,v){const x=s*18.5,t=(i+(s>0?3:0)+v*2)%6,post='#f4f7fb';
     const cyl=(a,b,h,c,x,y,z,o)=>k.add(new CylinderGeometry(a,b,h,12),c,x,y,z,o),ball=(q,c,x,y,z)=>k.add(new SphereGeometry(q,18,12),c,x,y,z);
@@ -224,6 +263,7 @@ const THEME={
   law:{scene:'court',plant:'cypress',sky:['#e8792e','#ffb65c','#ffeec2'],fog:'#ffdfa6',ground:['#d9c06f','#d1b765'],road:'#5b5260',kerb:'#b3261e',walk:'#fbe9c4',house:['#fff0d2','#ecd2a0','#f6dfb4','#e2b878'],roof:'#b8652f',win:['#7a4a2a','#8d5a33','#ffe9a8'],dome:'#4fa39a',tree:['#4c8a4a','#3d7a40','#5f9c52']},
   english:{scene:'library',sky:['#1f4e9e','#7d86dc','#ffd9c7'],fog:'#e8cfd9',ground:['#8fc4a4','#86bb9b'],road:'#4d4a63',kerb:'#ff5a5f',walk:'#ffeeda',house:['#e2474f','#2c7fb8','#f2a33a','#2fa183','#7a57c2','#f07f8e'],roof:'#7d2f43',win:NIGHT,tree:['#ff9b54','#f4b942','#e9724c']},
   llm:{scene:'supreme',plant:'cypress',sky:['#1b1159','#5a3bb8','#f0a7d8'],fog:'#b48ae0',ground:['#4f8f7c','#488674'],road:'#3f3a5c',kerb:'#ffc93c',walk:'#d9cbf5',house:['#e9dcff','#cbb6f2','#b79be8','#dcc8f7'],roof:'#6a3fc0',win:NIGHT,dome:'#7b4fe0',tree:['#2f9e7a','#278a6a','#45b48f']},
+  ssc:{scene:'bank',sky:['#3b4fd0','#8fa8ff','#ffe3f2'],fog:'#dcd6fb',ground:['#6fcf8e','#66c585'],road:'#474a63',kerb:'#d63fb0',walk:'#fdf1fb',house:['#8a5cf0','#ff7ac0','#3f8df5','#22b8a5','#ff9d5c'],roof:'#d63fb0',win:['#fff3b8','#ffffff','#ffe27a'],tree:['#2fae72','#279a63','#ff9bd2','#55c98c']},
   sports:{scene:'stadium',plant:'lolly',sky:['#1478e0','#5cbcf5','#eafbe0'],fog:'#cdeee0',ground:['#48b649','#3fa942'],road:'#4a4f5c',kerb:'#ff7a1f',walk:'#f2f6ec',house:['#ff7a1f','#ffffff'],roof:'#ff7a1f',win:DAY,tree:['#ff7a1f','#ffcf33','#ffffff'],board:['#ff7a1f','#1c6fe0','#e6336b','#12a150'],crowd:['#ff7a1f','#1c6fe0','#ffcf33','#ffffff','#e63946','#12a150','#ff9f4a','#4fb3ff']},
   science:{scene:'lab',sky:['#1668c7','#4cc9e0','#e2fff2'],fog:'#c8f3ea',ground:['#7fdcb4','#75d3aa'],road:'#46506a',kerb:'#12b5a6',walk:'#eefcf8',house:['#ff5fa2','#28c3e8','#ffb42e','#7b61ff','#3ccf6e'],roof:'#fff',win:['#c9f6ff','#fff','#9fe8ff'],tree:['#25b28a','#1fa07b','#55cfa4']},
   upsc:{scene:'avenue',sky:['#1f8fc9','#7fd0dc','#eefbe4'],fog:'#d8f2dc',ground:['#63bf6f','#5ab566'],road:'#4c5563',kerb:'#ff8a1f',walk:'#eee3c8',house:['#f0d3a4','#d9ac74','#f7e4c4'],roof:'#c98d56',win:['#8a5b36','#a46f43'],dome:'#e9efe9',tree:['#2f9e55','#24894a','#49b368'],hill:['#58b877','#6cc588','#4aa96a']},

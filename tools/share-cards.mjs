@@ -20,6 +20,7 @@ const CARDS={
   english:['ENGLISH Racing','For UPSC, CAT, CUET, CLAT and other exams','One word for a person who cannot read or write?'],
   fmm:['FMM Racing','Finance, markets and economics','Which animal stands for a rising stock market?'],
   science:['SCIENCE Racing','Physics, chemistry, biology and more','Which planet is called the Red Planet?'],
+  ssc:['SSC &amp; BANK Racing','Quick maths, reasoning, banking and GK','What is 15% of 240?'],
   sports:['SPORTS Racing','Cricket, football, Olympics and more','How many players from one team are on a kabaddi mat?'],
   llm:['LLM Racing','Master of Laws: CUET PG, CLAT PG, AILET PG','Who gave the ‘pure theory’ of law?'],
   maths:['MATHS Racing','School maths, class 6 to 12','What is the HCF of 36 and 48?'],
