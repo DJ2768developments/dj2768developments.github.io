@@ -991,7 +991,7 @@ window.EXPLAIN={
 "1a6rrqi":"They spread the idea of dhamma among the people.",
 "9qchkf":"The Samaharta collected the revenue.",
 "1wuuvt8":"A vishaya was a district.",
-"1yc7vmv":"These gifts are recorded on stone and copper plates.",
+"imd7zn":"Gupta vassals and the Vakatakas gave many such grants. They are recorded on stone and copper plates.",
 "1arhvg0":"It is in the tenth Mandala.",
 "a6w6ec":"People of the same gotra were not to marry.",
 "1esisyu":"Roman pottery and beads were found there.",
