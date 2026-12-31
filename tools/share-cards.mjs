@@ -20,6 +20,7 @@ const CARDS={
   english:['ENGLISH Racing','For UPSC, CAT, CUET, CLAT and other exams','One word for a person who cannot read or write?'],
   fmm:['FMM Racing','Finance, markets and economics','Which animal stands for a rising stock market?'],
   science:['SCIENCE Racing','Physics, chemistry, biology and more','Which planet is called the Red Planet?'],
+  sports:['SPORTS Racing','Cricket, football, Olympics and more','How many players from one team are on a kabaddi mat?'],
   maths:['MATHS Racing','School maths, class 6 to 12','What is the HCF of 36 and 48?'],
   iq:['IQ Racing','Puzzles and brain teasers','2 → 5,  3 → 10,  4 → 17,  5 → ?'],
   home:['How fast is your brain?','Mind-Racing Games: free quiz races','See HOME below'],

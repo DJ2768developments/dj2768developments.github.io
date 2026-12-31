@@ -78,7 +78,7 @@
 {"g":"hstry","l":0,"c":"Freedom struggle","q":"Gandhi's Sabarmati Ashram is in…","o":["Wardha","Ahmedabad","Pune","Porbandar"],"a":1,"e":"It is on the bank of the Sabarmati."},
 {"g":"neet","l":0,"c":"Physics · Current electricity","q":"Ohm's law says that, at constant temperature, current is proportional to…","o":["Charge squared","Power","Resistance","Potential difference"],"a":3,"e":"V = IR."},
 {"g":"law","l":1,"c":"Schedules","q":"The Seventh Schedule contains the…","o":["Forms of oaths","Anti-defection rules","Union, State and Concurrent Lists","Official languages"],"a":2,"e":"The lists divide law-making power between the Centre and States."},
-{"g":"cat","l":1,"c":"QA · Geometry","q":"A triangle has sides 6, 8 and 10 cm. What is its area?","o":["24 cm²","40 cm²","30 cm²","48 cm²"],"a":0,"e":"It is right-angled, so ½ × 6 × 8."},
+{"g":"sports","l":1,"c":"Football","q":"Who is the only player to win three World Cups?","o":["Diego Maradona","Pelé","Franz Beckenbauer","Cafu"],"a":1,"e":"He won in 1958, 1962 and 1970."},
 {"g":"upsc","l":1,"c":"Science & tech","q":"CRISPR-Cas9 is a tool used for…","o":["Satellite navigation","Quantum computing","Gene editing","Water purification"],"a":2,"e":"It cuts DNA at a chosen spot, like scissors."},
 {"g":"jee","l":1,"c":"Physics · Alternating current","q":"In a purely inductive AC circuit, the current:","o":["Lags the voltage by 180°","Lags the voltage by 90°","Is in phase with the voltage","Leads the voltage by 90°"],"a":1,"e":"Remember ELI: in an inductor (L), E leads I."},
 {"g":"fmm","l":1,"c":"Insurance","q":"A discount on motor insurance for a year without claims is the…","o":["No claim bonus","Surrender value","Free-look benefit","Loyalty dividend"],"a":0,"e":"It applies to the own-damage part."}

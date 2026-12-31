@@ -105,6 +105,44 @@ const SCENE={
     const X=s*(34+rnd(0,4)),h=rnd(9,18);
     if(i%2){k.add(new CylinderGeometry(4.6,4.8,h,16),'#f4fbff',X,h/2,z);k.add(new SphereGeometry(5,16,8,0,Math.PI*2,0,Math.PI/2),d,X,h,z);k.box(3.2,3.4,1.5,'#223a55',X-s*3.2,h+2.6,z+1)}
     else{k.box(9,h,8.4,'#f4fbff',X,h/2,z).box(9.6,.7,9,c,X,h,z);for(let y=2.4;y<h-1;y+=3){lit.add(new PlaneGeometry(7,1.3).rotateY(-s*Math.PI/2),pick(T.win),X-s*4.55,y,z);lit.add(new PlaneGeometry(7.4,1.3),pick(T.win),X,y,z+4.25)}}},
+  /* SPORTS: the road runs through a full stadium, past giant balls, stumps, goals, hoops, cups and floodlights */
+  stadium(k,lit,s,z,i,T,v){const x=s*18.5,t=(i+(s>0?3:0)+v*2)%6,post='#f4f7fb';
+    const cyl=(a,b,h,c,x,y,z,o)=>k.add(new CylinderGeometry(a,b,h,12),c,x,y,z,o),ball=(q,c,x,y,z)=>k.add(new SphereGeometry(q,18,12),c,x,y,z);
+    const stand=(w,h,c)=>{cyl(w,w+.35,h,c,x,h/2,z);cyl(w+.12,w+.12,.3,'#fff',x,h,z)};
+    /* a patch on a ball, turned a from the top and b around */
+    const patch=(q,a,b,r,c,y)=>{const g=new SphereGeometry(q*1.012,10,3,0,Math.PI*2,0,r);g.rotateZ(-a);g.rotateY(b);k.add(g,c,x,y,z)};
+    if(t===0){/* a football on a stand */
+      stand(2.5,1.5,T.kerb);const q=3.7,y=5;ball(q,'#fff',x,y,z);patch(q,0,0,.36,'#1b1d27',y);patch(q,Math.PI,0,.36,'#1b1d27',y);for(let a=0;a<5;a++){patch(q,1.107,a*1.2566+.3,.36,'#1b1d27',y);patch(q,2.034,a*1.2566+.93,.36,'#1b1d27',y)}}
+    else if(t===1){/* stumps, a bat and a ball */
+      const X=x-s*.6;k.box(5,.5,9.4,'#d9b877',X,.25,z);for(const b of[-1.7,0,1.7]){cyl(.42,.42,9,'#f3c877',X,4.9,z+b);k.add(new SphereGeometry(.42,10,6),'#f3c877',X,9.4,z+b)}
+      for(const b of[-.86,.86])k.box(.5,.42,1.5,'#d8432f',X,9.75,z+b);
+      k.box(.7,6.4,1.9,'#e9bd7a',X-s*1.5,3.9,z+3.1,{rx:.2});cyl(.3,.3,3.2,'#2456c9',X-s*1.5,8.55,z+4.05,{rx:.2});
+      ball(1.15,'#c91f2d',X-s*1.9,1.4,z-2.7);k.add(new TorusGeometry(1.16,.1,5,20).rotateY(Math.PI/2),'#fff',X-s*1.9,1.4,z-2.7)}
+    else if(t===2){/* a goal with a net, facing the road */
+      const w=9.4,h=5.2,X=x-s*2.4,D=s*3.4;for(const b of[-1,1]){cyl(.24,.24,h,'#fff',X,h/2,z+b*w/2);cyl(.13,.13,h,post,X+D,h/2,z+b*w/2);k.box(3.4,.2,.2,post,X+D/2,h,z+b*w/2)}
+      k.box(.46,.46,w+.4,'#fff',X,h,z).box(.2,.2,w,post,X+D,h,z);for(let a=1;a<10;a++)k.box(.07,h,.07,post,X+D,h/2,z-w/2+a*w/10);for(let a=1;a<6;a++)k.box(.07,.07,w,post,X+D,a*h/6,z);
+      ball(1,'#fff',X-s*.8,1,z+1.6);k.box(10,.05,13,'#4fbf4c',x,.02,z)}
+    else if(t===3){/* a gold cup on a stand */
+      stand(2.4,2.2,'#2c3350');const y=2.3;cyl(1.5,1.9,.8,'#ffe169',x,y+.4,z);cyl(.4,.8,2,'#ffd040',x,y+1.8,z);const g=new SphereGeometry(2.6,18,9,0,Math.PI*2,Math.PI/2,Math.PI/2);g.scale(1,1.35,1);k.add(g,'#ffe169',x,y+6.1,z);cyl(2.7,2.6,1.3,'#ffe169',x,y+6.7,z);cyl(2.4,2.4,.1,'#d99a10',x,y+7.38,z);
+      for(const e of[-1,1])k.add(new TorusGeometry(1.25,.28,7,16).rotateY(Math.PI/2),'#ffd040',x,y+5.5,z+e*3);lit.box(.1,.9,.9,'#fff',x-s*2.75,y+6.6,z,{rx:.78})}
+    else if(t===4){/* a basketball hoop */
+      const X=x+s*.6;cyl(.42,.5,10,'#2c3350',X+s*1.6,5,z);k.box(2.2,.5,.5,'#2c3350',X+s*.6,9,z).box(.35,4.6,7,'#fff',X-s*.5,9.6,z).box(.1,.22,3,'#ff5a2b',X-s*.72,10.2,z).box(.1,.22,3,'#ff5a2b',X-s*.72,8.2,z);for(const b of[-1.4,1.4])k.box(.1,2.2,.22,'#ff5a2b',X-s*.72,9.2,z+b);
+      const R=X-s*2.3;k.add(new TorusGeometry(1.5,.16,7,20).rotateX(Math.PI/2),'#ff5a2b',R,8,z);for(let a=0;a<9;a++){const w=a/9*Math.PI*2;k.box(.09,2.1,.09,'#fff',R+Math.cos(w)*1.25,6.95,z+Math.sin(w)*1.25,{rz:Math.cos(w)*-.2,rx:Math.sin(w)*.2})}
+      const q=2;ball(q,'#f07a24',X-s*2.4,q,z+2.9);for(const o of[{},{ry:Math.PI/2},{rx:Math.PI/2}])k.add(new TorusGeometry(q+.01,.07,5,26),'#33231c',X-s*2.4,q,z+2.9,o)}
+    else if(v%2){/* a shuttlecock */
+      stand(2.2,1.3,'#7a3ff2');k.add(new SphereGeometry(1.5,16,8),'#fff',x,2.8,z);cyl(1.54,1.54,.5,'#e63946',x,3.3,z);k.add(new CylinderGeometry(3.2,1.35,5.6,14,1,true),'#fff',x,6.3,z);k.add(new CylinderGeometry(3.1,1.25,5.6,14,1,true).scale(-1,1,1),'#dfe9f2',x,6.3,z);for(let a=0;a<14;a++){const w=a/14*Math.PI*2,g=new ConeGeometry(.72,1.5,4);g.scale(1,1,.2);g.translate(0,.7,3.15);g.rotateY(w);k.add(g,'#fff',x,9.1,z)}
+      for(const [r,y] of[[1.98,5],[2.55,6.7]])k.add(new TorusGeometry(r,.12,5,22).rotateX(Math.PI/2),'#58c1ff',x,y,z)}
+    else{/* a tennis racket and ball */
+      const y=8.6,g=new TorusGeometry(3,.34,8,28);g.scale(1,1.22,1);g.rotateY(Math.PI/2);k.add(g,'#e6336b',x,y,z);for(let a=-3;a<4;a++){k.box(.07,6.6*Math.sqrt(1-(a/4)**2),.07,'#fff',x,y,z+a*.74).box(.07,.07,5.6*Math.sqrt(1-(a/4)**2),'#fff',x,y+a*.92,z)}
+      cyl(.42,.42,4.8,'#2c3350',x,2.6,z);ball(1.6,'#d8f23c',x-s*2.6,1.6,z+2.6);k.add(new TorusGeometry(1.6,.09,5,24),'#fff',x-s*2.6,1.6,z+2.6,{ry:.9,rx:.5})}
+    /* behind: two banks of seats with the crowd, all the way along, and a roof */
+    const D=L/4,X=s*29;k.box(.5,2,D,T.board[(i+v)%T.board.length],X-s*1.4,1,z);for(let a=0;a<4;a++)k.box(1,.34,1.9,'#fff',X-s*1.68,1.1,z+(a-1.5)*2.9);
+    for(let n=0;n<7;n++){const up=n>3?2.6:0,y=2.2+n*1.35+up,q=X+s*n*1.7;k.box(1.8,y,D,n%2?'#dfe6ee':'#cfd8e3',q,y/2,z);
+      for(let a=0;a<9;a++)if(rnd()>.12){const b=z+(a-4)*D/9+rnd(-.2,.2);k.box(.75,1,.9,pick(T.crowd),q-s*.2,y+.5,b);k.box(.5,.5,.5,pick(['#f0c39a','#c98d62','#8f5a3b']),q-s*.2,y+1.25,b)}}
+    k.box(.6,2.6,D,T.kerb,X+s*5.9,8.2,z);k.box(13,.6,D,'#fff',X+s*8.6,18.4,z,{rz:s*.1});k.box(1,18,1,post,X+s*13.6,9,z+D/2);
+    if(i===(s>0?1:3)){/* floodlights */
+      const F=s*26.6;cyl(.35,.6,25,'#8b98ab',F,12.5,z+5.4);k.box(1,5,7,'#59677c',F,26,z+5.4);for(let a=0;a<4;a++)for(let b=0;b<3;b++)lit.add(new SphereGeometry(.62,8,6),'#fffbe0',F-s*.5,24.4+b*1.6,z+5.4+(a-1.5)*1.65);for(let a=0;a<4;a++)for(let b=0;b<3;b++)lit.add(new SphereGeometry(.6,8,6),'#fffbe0',F-s*.2+(a>1?.3:-.3),24.4+b*1.6,z+9)}
+  },
   /* UPSC: a capital avenue, with gates and domed halls on wide lawns */
   avenue(k,lit,s,z,i,T){const x=s*21,c=T.house[0];
     if(i===0&&s<0||i===2&&s>0){for(const b of[-3.4,3.4])k.box(4.6,11,3,c,x,5.5,z+b);k.box(4.6,3.4,9.8,c,x,12.6,z).box(5.4,.7,10.6,T.house[1],x,14.5,z).box(3.6,1.4,6.4,c,x,15.5,z).box(4.8,.5,10,T.house[1],x,10.9,z);k.add(new CylinderGeometry(1.7,1.7,.4,10),T.house[1],x,16.3,z)}
@@ -156,6 +194,7 @@ const THEME={
   cat:{scene:'glass',sky:['#0f5fd0','#4fa8ff','#d6f0ff'],fog:'#bfe2ff',ground:['#7fb6d9','#77aed2'],road:'#465067',kerb:'#1f7bff',walk:'#dceaf6',house:['#3f7fc4','#5a9bdc','#2f68a8','#6fb0d8','#4a78b8'],roof:'#e8f4ff',win:['#d3f1ff','#a5dcff','#fff','#8fd0ff'],tree:['#3fb87a','#2fa56a','#63cf94']},
   law:{scene:'court',plant:'cypress',sky:['#e8792e','#ffb65c','#ffeec2'],fog:'#ffdfa6',ground:['#d9c06f','#d1b765'],road:'#5b5260',kerb:'#b3261e',walk:'#fbe9c4',house:['#fff0d2','#ecd2a0','#f6dfb4','#e2b878'],roof:'#b8652f',win:['#7a4a2a','#8d5a33','#ffe9a8'],dome:'#4fa39a',tree:['#4c8a4a','#3d7a40','#5f9c52']},
   english:{scene:'library',sky:['#1f4e9e','#7d86dc','#ffd9c7'],fog:'#e8cfd9',ground:['#8fc4a4','#86bb9b'],road:'#4d4a63',kerb:'#ff5a5f',walk:'#ffeeda',house:['#e2474f','#2c7fb8','#f2a33a','#2fa183','#7a57c2','#f07f8e'],roof:'#7d2f43',win:NIGHT,tree:['#ff9b54','#f4b942','#e9724c']},
+  sports:{scene:'stadium',plant:'lolly',sky:['#1478e0','#5cbcf5','#eafbe0'],fog:'#cdeee0',ground:['#48b649','#3fa942'],road:'#4a4f5c',kerb:'#ff7a1f',walk:'#f2f6ec',house:['#ff7a1f','#ffffff'],roof:'#ff7a1f',win:DAY,tree:['#ff7a1f','#ffcf33','#ffffff'],board:['#ff7a1f','#1c6fe0','#e6336b','#12a150'],crowd:['#ff7a1f','#1c6fe0','#ffcf33','#ffffff','#e63946','#12a150','#ff9f4a','#4fb3ff']},
   science:{scene:'lab',sky:['#1668c7','#4cc9e0','#e2fff2'],fog:'#c8f3ea',ground:['#7fdcb4','#75d3aa'],road:'#46506a',kerb:'#12b5a6',walk:'#eefcf8',house:['#ff5fa2','#28c3e8','#ffb42e','#7b61ff','#3ccf6e'],roof:'#fff',win:['#c9f6ff','#fff','#9fe8ff'],tree:['#25b28a','#1fa07b','#55cfa4']},
   upsc:{scene:'avenue',sky:['#1f8fc9','#7fd0dc','#eefbe4'],fog:'#d8f2dc',ground:['#63bf6f','#5ab566'],road:'#4c5563',kerb:'#ff8a1f',walk:'#eee3c8',house:['#f0d3a4','#d9ac74','#f7e4c4'],roof:'#c98d56',win:['#8a5b36','#a46f43'],dome:'#e9efe9',tree:['#2f9e55','#24894a','#49b368'],hill:['#58b877','#6cc588','#4aa96a']},
   csat:{scene:'mountain',plant:'pine',sky:['#0f8f96','#6fd3cf','#eafcf2'],fog:'#c9f1ea',ground:['#5fbf9d','#57b594'],road:'#46545f',kerb:'#ff7a2f',walk:'#dff3e8',house:['#b9794d'],roof:'#8a3f2a',win:['#ffe27a','#fff0b0'],tree:['#1f7f6a','#1a705e','#2f957c'],hill:['#5f9aa8','#4f8a9a','#74abb5'],pole:'#5a4637'},

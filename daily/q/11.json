@@ -78,7 +78,7 @@
 {"g":"hstry","l":0,"c":"Ancient India","q":"Who founded the Maurya Empire?","o":["Chandragupta Maurya","Ashoka","Bindusara","Bimbisara"],"a":0,"e":"He defeated the Nandas around 321 BCE."},
 {"g":"neet","l":0,"c":"Physics · Electrostatics","q":"The electric field inside a charged hollow conducting sphere is…","o":["Infinite","Zero","Equal to that on the surface","Maximum at the centre"],"a":1,"e":"All the charge sits on the outer surface."},
 {"g":"law","l":1,"c":"Judiciary","q":"The 'collegium system' for appointing judges came from…","o":["A Constitutional Amendment","A Presidential order","An Act of Parliament","The Judges Cases decided by the Supreme Court"],"a":3,"e":"The Constitution itself does not mention a collegium."},
-{"g":"cat","l":1,"c":"QA · Permutations & combinations","q":"How many 3-digit numbers can be formed from the digits 1 to 5 if no digit repeats?","o":["120","60","125","10"],"a":1,"e":"5 × 4 × 3 = 60."},
+{"g":"sports","l":1,"c":"Athletics","q":"Which marathon is known for its flat course and many world records?","o":["Boston","Athens","Mumbai","Berlin"],"a":3,"e":"Many record runs have ended near the Brandenburg Gate."},
 {"g":"upsc","l":1,"c":"Polity","q":"The Directive Principles of State Policy were borrowed from the Constitution of…","o":["Ireland","Canada","UK","USA"],"a":0,"e":"They are in Part IV, Articles 36 to 51."},
 {"g":"jee","l":1,"c":"Chemistry · Atomic structure","q":"How many orbitals are there in the n = 3 shell?","o":["3","6","9","18"],"a":2,"e":"A shell has n² orbitals: 3² = 9."},
 {"g":"fmm","l":1,"c":"Economics","q":"Sellers who secretly agree to fix prices form a…","o":["Co-operative","Trade union","Cartel","Trust fund"],"a":2,"e":"OPEC is a well-known open example among countries."}
