@@ -143,6 +143,35 @@ const SCENE={
     if(i===(s>0?1:3)){/* floodlights */
       const F=s*26.6;cyl(.35,.6,25,'#8b98ab',F,12.5,z+5.4);k.box(1,5,7,'#59677c',F,26,z+5.4);for(let a=0;a<4;a++)for(let b=0;b<3;b++)lit.add(new SphereGeometry(.62,8,6),'#fffbe0',F-s*.5,24.4+b*1.6,z+5.4+(a-1.5)*1.65);for(let a=0;a<4;a++)for(let b=0;b<3;b++)lit.add(new SphereGeometry(.6,8,6),'#fffbe0',F-s*.2+(a>1?.3:-.3),24.4+b*1.6,z+9)}
   },
+  /* LLM: the top court at night, with a great dome, giant gavels, scales, a scroll and a statue of justice */
+  supreme(k,lit,s,z,i,T,v){const x=s*18.8,t=(i+(s>0?2:0)+v*3)%5,st=T.house[0],gold='#ffc93c',wood='#b5652b';
+    const cyl=(a,b,h,c,x,y,z,o,n=14)=>k.add(new CylinderGeometry(a,b,h,n),c,x,y,z,o),step=(w,h,y)=>k.box(w,h,w,'#fff6e6',x,y,z);
+    const pan=(X,y,Z,q)=>{for(const a of[0,2.09,4.19]){const g=new CylinderGeometry(.05,.05,2.5,5);g.translate(0,-1.25,0);g.rotateX(Math.atan2(q*.92,2.4)*1);g.rotateY(a);k.add(g,gold,X,y,Z)}const g=new SphereGeometry(q,16,6,0,Math.PI*2,Math.PI/2,Math.PI/2);g.scale(1,.55,1);k.add(g,gold,X,y-2.35,Z);cyl(q*1.03,q*1.03,.16,'#fff0b0',X,y-2.35,Z)};
+    if(t===0){/* the court: steps, a row of columns, two wings and the dome */
+      const X=x+s*1.6;k.box(9.5,.5,12.6,'#fff6e6',X,.25,z).box(8.6,.5,12,st,X,.75,z).box(6.4,5.6,10.4,T.house[1],X+s*.8,3.8,z).box(8.4,.9,11.8,'#fff6e6',X,7,z);
+      for(let a=0;a<6;a++)cyl(.42,.5,5.6,'#fff',X-s*3.5,3.8,z+(a-2.5)*2.1);for(let a=0;a<3;a++)cyl(.42,.5,5.6,'#fff',X+(a-1)*2.5,3.8,z+5.5);
+      for(let a=0;a<5;a++)lit.add(new PlaneGeometry(1.2,3.6).rotateY(-s*Math.PI/2),pick(T.win),X-s*2.46,3.6,z+(a-2)*2.1);for(let a=0;a<3;a++)lit.add(new PlaneGeometry(1.2,3.4),pick(T.win),X+(a-1)*2+s*.8,3.6,z+5.24);
+      cyl(3.5,3.7,2.2,st,X,8.5,z,{},20);for(let a=0;a<14;a++){const w=a/14*Math.PI*2;lit.box(.5,1.2,.5,pick(T.win),X+Math.cos(w)*3.4,8.6,z+Math.sin(w)*3.4,{ry:-w})}
+      cyl(3.9,3.9,.4,'#fff6e6',X,9.8,z,{},20);const g=new SphereGeometry(3.7,20,10,0,Math.PI*2,0,Math.PI/2);g.scale(1,1.12,1);k.add(g,T.dome,X,9.9,z);cyl(.5,.7,1.1,'#fff6e6',X,14.3,z);k.add(new ConeGeometry(.3,2.2,8),gold,X,15.8,z)}
+    else if(t===1){/* a gavel on its block */
+      cyl(3.3,3.6,1,'#7a3f1c',x,.5,z,{},22);cyl(3,3.1,.5,wood,x,1.25,z,{},22);const r={rx:Math.PI/2-.18},Y=4.1;
+      cyl(1.95,1.95,4.4,wood,x,Y,z,r,20);for(const e of[-1,1]){cyl(2.35,2.35,.95,'#8d4a20',x,Y-e*.44,z+e*2.55,r,20);cyl(2.05,2.05,.5,gold,x,Y-e*.29,z+e*1.75,r,20)}
+      cyl(.42,.5,7.6,wood,x+s*3.6,Y+3,z,{rz:-s*.9});k.add(new SphereGeometry(.72,12,8),gold,x+s*6.6,Y+5.35,z)}
+    else if(t===2){/* the scales of justice */
+      step(4.6,.7,.35);step(3.4,.7,1.05);cyl(.9,1.5,1,gold,x,1.9,z);cyl(.32,.46,8.4,gold,x,6.2,z);k.add(new SphereGeometry(.8,14,10),'#fff0b0',x,10.6,z);
+      const q=.1;k.box(.36,.42,8.6,gold,x,9.9,z,{rx:q});for(const e of[-1,1]){k.add(new SphereGeometry(.4,10,8),'#fff0b0',x,9.9-e*q*4.2,z+e*4.2);pan(x,9.8-e*q*4.2,z+e*4.2,1.75)}}
+    else if(t===3){/* a scroll with a seal */
+      const X=x-s*.5,Y=6.2;step(4,.6,.3);k.box(.45,8.6,6.4,'#fff1cf',X,Y,z);for(const e of[-1,1]){cyl(.75,.75,7,'#ffe2a6',X,Y+e*4.4,z,{rx:Math.PI/2});for(const b of[-1,1]){cyl(.45,.45,1,wood,X,Y+e*4.4,z+b*3.9,{rx:Math.PI/2});k.add(new SphereGeometry(.6,10,8),gold,X,Y+e*4.4,z+b*4.5)}}
+      k.box(.1,.55,3.6,'#5a2fae',X-s*.25,Y+2.8,z);for(let a=0;a<5;a++)k.box(.1,.26,a===4?2.6:4.8,'#7b6a8f',X-s*.25,Y+1.6-a*.8,z-(a===4?1.1:0));
+      cyl(.95,.95,.3,'#d3263d',X-s*.35,Y-2.7,z+1.7,{rz:Math.PI/2},16);k.box(.12,1.6,.5,'#d3263d',X-s*.27,Y-3.9,z+1.4).box(.12,1.6,.5,'#b01c31',X-s*.27,Y-3.9,z+2)}
+    else{/* a statue of justice, with a sword and scales */
+      step(5,.8,.4);step(3.8,2.4,2);lit.box(.1,.7,2.4,'#ffe9a8',x-s*1.92,2.1,z);const c='#f4efff',y=3.2;cyl(.75,1.6,4.6,c,x,y+2.3,z);cyl(1,.72,1.9,c,x,y+5.4,z);k.add(new SphereGeometry(.98,12,6,0,Math.PI*2,0,Math.PI/2),c,x,y+6.3,z);
+      k.add(new SphereGeometry(.72,14,12),c,x,y+7.6,z);k.add(new CylinderGeometry(.745,.745,.3,16),'#5a2fae',x,y+7.7,z);cyl(.62,.76,.4,gold,x,y+8.25,z);
+      cyl(.26,.3,3,c,x,y+6.4,z+2,{rx:1.25});cyl(.05,.05,.01,c,x,0,z);k.box(.2,.2,3.4,gold,x,y+7,z+3.4);for(const e of[-1,1]){k.box(.06,1.6,.06,gold,x,y+6.2,z+3.4+e*1.6);const g=new SphereGeometry(.75,12,5,0,Math.PI*2,Math.PI/2,Math.PI/2);g.scale(1,.6,1);k.add(g,gold,x,y+5.4,z+3.4+e*1.6)}
+      cyl(.26,.3,2.4,c,x,y+5.3,z-1.7,{rx:-.95});k.box(.22,5.4,.5,'#e9f2ff',x,y+2.2,z-2.7).box(.34,.3,1.7,gold,x,y+4.8,z-2.7).box(.3,1,.32,wood,x,y+5.4,z-2.7)}
+    /* a low hedge and lamps by the walk, and lit halls behind */
+    k.box(1.2,1,8.6,pick(T.tree),s*12.7,.5,z);k.add(new SphereGeometry(.42,10,8),'#fff',s*12.7,1.35,z+4.9);lit.add(new SphereGeometry(.5,10,8),'#fff2b8',s*12.7,1.5,z-4.9);
+    const h=rnd(10,20),w=9,X=s*(33+rnd(0,4));k.box(w,h,9,pick(T.house),X,h/2,z).box(w+1,.8,10,'#fff6e6',X,h,z);windows(lit,s,X,z,w,h,T,.25);if(i%2===(s>0?1:0))dome(k,3.6,T.dome,X,h+.4,z);else gable(k,w+1,2.4,10,T.roof,X,h+.4,z)},
   /* UPSC: a capital avenue, with gates and domed halls on wide lawns */
   avenue(k,lit,s,z,i,T){const x=s*21,c=T.house[0];
     if(i===0&&s<0||i===2&&s>0){for(const b of[-3.4,3.4])k.box(4.6,11,3,c,x,5.5,z+b);k.box(4.6,3.4,9.8,c,x,12.6,z).box(5.4,.7,10.6,T.house[1],x,14.5,z).box(3.6,1.4,6.4,c,x,15.5,z).box(4.8,.5,10,T.house[1],x,10.9,z);k.add(new CylinderGeometry(1.7,1.7,.4,10),T.house[1],x,16.3,z)}
@@ -194,6 +223,7 @@ const THEME={
   cat:{scene:'glass',sky:['#0f5fd0','#4fa8ff','#d6f0ff'],fog:'#bfe2ff',ground:['#7fb6d9','#77aed2'],road:'#465067',kerb:'#1f7bff',walk:'#dceaf6',house:['#3f7fc4','#5a9bdc','#2f68a8','#6fb0d8','#4a78b8'],roof:'#e8f4ff',win:['#d3f1ff','#a5dcff','#fff','#8fd0ff'],tree:['#3fb87a','#2fa56a','#63cf94']},
   law:{scene:'court',plant:'cypress',sky:['#e8792e','#ffb65c','#ffeec2'],fog:'#ffdfa6',ground:['#d9c06f','#d1b765'],road:'#5b5260',kerb:'#b3261e',walk:'#fbe9c4',house:['#fff0d2','#ecd2a0','#f6dfb4','#e2b878'],roof:'#b8652f',win:['#7a4a2a','#8d5a33','#ffe9a8'],dome:'#4fa39a',tree:['#4c8a4a','#3d7a40','#5f9c52']},
   english:{scene:'library',sky:['#1f4e9e','#7d86dc','#ffd9c7'],fog:'#e8cfd9',ground:['#8fc4a4','#86bb9b'],road:'#4d4a63',kerb:'#ff5a5f',walk:'#ffeeda',house:['#e2474f','#2c7fb8','#f2a33a','#2fa183','#7a57c2','#f07f8e'],roof:'#7d2f43',win:NIGHT,tree:['#ff9b54','#f4b942','#e9724c']},
+  llm:{scene:'supreme',plant:'cypress',sky:['#1b1159','#5a3bb8','#f0a7d8'],fog:'#b48ae0',ground:['#4f8f7c','#488674'],road:'#3f3a5c',kerb:'#ffc93c',walk:'#d9cbf5',house:['#e9dcff','#cbb6f2','#b79be8','#dcc8f7'],roof:'#6a3fc0',win:NIGHT,dome:'#7b4fe0',tree:['#2f9e7a','#278a6a','#45b48f']},
   sports:{scene:'stadium',plant:'lolly',sky:['#1478e0','#5cbcf5','#eafbe0'],fog:'#cdeee0',ground:['#48b649','#3fa942'],road:'#4a4f5c',kerb:'#ff7a1f',walk:'#f2f6ec',house:['#ff7a1f','#ffffff'],roof:'#ff7a1f',win:DAY,tree:['#ff7a1f','#ffcf33','#ffffff'],board:['#ff7a1f','#1c6fe0','#e6336b','#12a150'],crowd:['#ff7a1f','#1c6fe0','#ffcf33','#ffffff','#e63946','#12a150','#ff9f4a','#4fb3ff']},
   science:{scene:'lab',sky:['#1668c7','#4cc9e0','#e2fff2'],fog:'#c8f3ea',ground:['#7fdcb4','#75d3aa'],road:'#46506a',kerb:'#12b5a6',walk:'#eefcf8',house:['#ff5fa2','#28c3e8','#ffb42e','#7b61ff','#3ccf6e'],roof:'#fff',win:['#c9f6ff','#fff','#9fe8ff'],tree:['#25b28a','#1fa07b','#55cfa4']},
   upsc:{scene:'avenue',sky:['#1f8fc9','#7fd0dc','#eefbe4'],fog:'#d8f2dc',ground:['#63bf6f','#5ab566'],road:'#4c5563',kerb:'#ff8a1f',walk:'#eee3c8',house:['#f0d3a4','#d9ac74','#f7e4c4'],roof:'#c98d56',win:['#8a5b36','#a46f43'],dome:'#e9efe9',tree:['#2f9e55','#24894a','#49b368'],hill:['#58b877','#6cc588','#4aa96a']},

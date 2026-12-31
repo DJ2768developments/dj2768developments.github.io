@@ -18,6 +18,7 @@ Live at https://dj2768developments.github.io
 | FMM Racing | `fmm-racing/` | Bull Run |
 | SCIENCE Racing | `science-racing/` | Reactor |
 | SPORTS Racing | `sports-racing/` | Kick Off |
+| LLM Racing | `llm-racing/` | Gavel |
 | Daily Race | `daily/` | Sunny Side |
 
 Every game has one fixed background music track (players can only turn it on or off), and no two games share a track.
@@ -34,6 +35,8 @@ Reports arrive in Google Analytics as the event `report_question`. The event's p
 FMM Racing has questions on things that change: the repo rate, tax slabs, GST, market rules, and who holds an office. They were checked in December 2026. Look at them again after each Union Budget (February), and when RBI or SEBI changes a rule. The bank is in `fmm-racing/index.html`, and a changed question needs a new key in its `explain.js`.
 
 SPORTS Racing has questions on records, champions and scoring rules. They are right as of December 2026. Questions about one event name its year. Look at the ones on "most", "highest" and "world record" again after big events, such as a World Cup, an IPL season or a Grand Slam.
+
+LLM Racing (Master of Laws entrance: CUET PG law, CLAT PG, AILET PG) uses the law as of December 2026, with the BNS, BNSS, BSA, the labour codes and the Income-tax Act, 2025. Look again at the questions that name 2025 or 2026 when Parliament changes a law or a larger bench rules.
 
 ## Feedback
 
@@ -84,9 +87,10 @@ Questions are in `daily/q/`, one file per week. There are 12 weeks, and then the
 - `shared/race3d.css` and `shared/race3d.js` hold the race look: the question card, the place and fuel chips, and the messages. `shared/road3d.js` draws the 3D road. The home page and all the games use them. Each game sets its two colours in a small `<style>` and its scenery with `LOOK={scene:'<game>'}`.
 - `shared/road3d.js` is built from `tools/road3d/road3d.js` and three.js 0.180. Change the source, then run `npm i three@0.180 esbuild` in a folder outside the site and `npx esbuild road3d.js --bundle --minify --format=iife --outfile=<site>/shared/road3d.js`, and raise `?v=` where the pages load it.
 - `M` in that file is the road length of one race metre, so it sets how large every gap looks. `NEAR` is how far behind a rival can be, in metres, before the car leaves the screen and only the name tag stays.
-- Each game's scenery is in `THEME` in that file: `scene` picks what stands beside the road (city, garden, school, blocks, glass, court, avenue, mountain, beach, fort, library, market, lab or stadium) and `plant` the trees. A new game needs an entry there, or it gets JEE's city.
+- Each game's scenery is in `THEME` in that file: `scene` picks what stands beside the road (city, garden, school, blocks, glass, court, avenue, mountain, beach, fort, library, market, lab, stadium or supreme) and `plant` the trees. A new game needs an entry there, or it gets JEE's city.
 - Every third right answer in a row is a turbo: flames and a boost from `road3d.js`, the message from `race3d.js`, and the sound `bonus` in each game.
 - A device without 3D gets a flat side track, with the car pictures `shared/cars/<colour number>-side.webp`, in the order of `COLORS` in each game.
+- `LOOK={…,low:true}` (LLM) lowers the road on a phone when the answers do not fit, before a question has to scroll.
 - Question text never goes below 24 px, or 21 px for a passage. A question that needs more room scrolls inside its card, so the cars stay in view.
 - To undo this look, revert the commit "3D race look for the other nine games, and turbo" and then "3D race look for JEE Racing and the home page". `jee-racing/old.html` is JEE Racing in its first look, unlisted. Questions are inside each page, so change them in both files while both exist.
 

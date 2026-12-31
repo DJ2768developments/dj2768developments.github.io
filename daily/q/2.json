@@ -77,7 +77,7 @@
 {"g":"iq","l":0,"c":"Average","q":"What is the average of 4, 8 and 12?","o":["6","24","8","10"],"a":2,"e":"They add up to 24. Divide by 3."},
 {"g":"hstry","l":0,"c":"Freedom struggle","q":"The Salt March of 1930 started from Sabarmati Ashram and ended at…","o":["Dandi","Surat","Porbandar","Ahmedabad"],"a":0,"e":"He walked about 385 km to make salt."},
 {"g":"neet","l":0,"c":"Physics · Magnetism","q":"The SI unit of magnetic field (B) is the…","o":["tesla","gauss","henry","weber"],"a":0,"e":"Tesla measures B. Weber measures magnetic flux."},
-{"g":"law","l":1,"c":"Writs","q":"Which writ orders that a detained person be brought before the court?","o":["Mandamus","Certiorari","Quo Warranto","Habeas Corpus"],"a":3,"e":"It means \"you may have the body\"."},
+{"g":"llm","l":1,"c":"Intellectual property","q":"India's first compulsory licence (2012) was for a drug to treat…","o":["Malaria and dengue","Diabetes","Tuberculosis","Kidney and liver cancer"],"a":3,"e":"Natco got it for Bayer's Nexavar (sorafenib)."},
 {"g":"sports","l":1,"c":"Combat and strength","q":"Which wrestling style bans holds below the waist?","o":["Greco-Roman","Freestyle","Sumo","Mud wrestling"],"a":0,"e":"Only men compete in it at the Olympics."},
 {"g":"upsc","l":1,"c":"Economy","q":"Fiscal deficit equals total expenditure minus…","o":["Total receipts excluding borrowings","Interest payments","Tax receipts only","Revenue receipts only"],"a":0,"e":"It shows how much the government must borrow."},
 {"g":"jee","l":1,"c":"Chemistry · Ionic equilibrium","q":"The pH of 0.001 M NaOH is:","o":["10","11","3","12"],"a":1,"e":"pOH = 3, so pH = 14 − 3 = 11."},

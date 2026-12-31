@@ -77,7 +77,7 @@
 {"g":"iq","l":0,"c":"Odd one out","q":"Which number does not belong?\n2 · 4 · 7 · 8 · 10","o":["10","7","2","4"],"a":1,"e":"7 is odd. The rest are even."},
 {"g":"hstry","l":0,"c":"Modern India","q":"Who wrote India's national anthem 'Jana Gana Mana'?","o":["Muhammad Iqbal","Bankim Chandra Chattopadhyay","Rabindranath Tagore","Sarojini Naidu"],"a":2,"e":"It was first sung in 1911."},
 {"g":"neet","l":0,"c":"Chemistry · Hydrocarbons","q":"The molecular formula of benzene is…","o":["C₆H₁₂","C₆H₆","C₆H₁₄","C₅H₅"],"a":1,"e":"Six CH units in a ring."},
-{"g":"law","l":1,"c":"Amendments","q":"Which Amendment inserted Article 21A (Right to Education)?","o":["86th Amendment, 2002","91st Amendment, 2003","73rd Amendment, 1992","61st Amendment, 1988"],"a":0,"e":"The RTE Act of 2009 put it into effect."},
+{"g":"llm","l":1,"c":"Contract law","q":"Lalman Shukla v. Gauri Datt failed because the servant…","o":["Signed no paper","Had been paid already","Did not know of the offer","Was a minor"],"a":2,"e":"There can be no acceptance of an offer that one has not heard of."},
 {"g":"sports","l":1,"c":"Golf, cue and target sports","q":"What is the highest normal break in snooker?","o":["155","140","180","147"],"a":3,"e":"The player pots 15 reds with 15 blacks and then all the colours."},
 {"g":"upsc","l":1,"c":"Medieval history","q":"Who brought in strict market control (price control) in Delhi?","o":["Alauddin Khalji","Iltutmish","Balban","Muhammad bin Tughlaq"],"a":0,"e":"It helped him feed a large army cheaply."},
 {"g":"jee","l":1,"c":"Physics · Current electricity","q":"A wire of resistance R is stretched to twice its length (volume unchanged). The new resistance is:","o":["R","4R","2R","R/2"],"a":1,"e":"Length doubles and area halves, so R = ρL/A becomes 4R."},

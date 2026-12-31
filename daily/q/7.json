@@ -77,7 +77,7 @@
 {"g":"iq","l":1,"c":"Clock","q":"A clock shows 3:15. What time will it show 50 minutes later?","o":["3:65","3:55","4:15","4:05"],"a":3,"e":"15 + 50 = 65 minutes, which is 1 hour and 5 minutes."},
 {"g":"hstry","l":0,"c":"Freedom struggle","q":"Gandhi was born in 1869 at…","o":["Rajkot","Ahmedabad","Wardha","Porbandar"],"a":3,"e":"It is on the coast of Gujarat."},
 {"g":"neet","l":0,"c":"Chemistry · Redox","q":"The oxidation number of Mn in KMnO₄ is…","o":["+4","+7","+2","+6"],"a":1,"e":"K is +1 and four O are −8, so Mn is +7."},
-{"g":"law","l":1,"c":"Articles","q":"Which Article makes it the Union's duty to protect States against external aggression and internal disturbance?","o":["Article 356","Article 355","Article 352","Article 365"],"a":1,"e":"It is often read together with Article 356."},
+{"g":"llm","l":1,"c":"Public international law","q":"The Trail Smelter arbitration set the rule that a State must not…","o":["Close straits","Tax foreign ships","Let its territory be used to harm another","Sell arms to a country at war"],"a":2,"e":"It is an early source of the no-harm rule in environmental law."},
 {"g":"sports","l":1,"c":"Cricket","q":"Who broke Sachin Tendulkar's record of 49 ODI centuries?","o":["Rohit Sharma","Ricky Ponting","Babar Azam","Virat Kohli"],"a":3,"e":"He scored his 50th in the 2023 World Cup semi-final in Mumbai."},
 {"g":"upsc","l":1,"c":"Ancient history","q":"Mahavira, the 24th Tirthankara, attained nirvana at…","o":["Kushinagar","Shravanabelagola","Pavapuri","Vaishali"],"a":2,"e":"It is in Bihar."},
 {"g":"jee","l":1,"c":"Physics · Kinematics","q":"A car speeds up uniformly from 10 m/s to 30 m/s in 5 s. The distance it covers is:","o":["100 m","200 m","150 m","80 m"],"a":0,"e":"Average speed 20 m/s × 5 s = 100 m."},

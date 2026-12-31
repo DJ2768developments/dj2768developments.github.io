@@ -1,7 +1,7 @@
 /* The 3D race look (see README). The page sets LOOK = {home:true} before this file on the home page.
    Games call Look.screen, start, track, speed, options and cheer. The road itself is in road3d.js. */
 window.Look=(()=>{
-const {home,scene}=window.LOOK||{},ROOT=home?'':'../',$=id=>document.getElementById(id),B=document.body,GOAL=100,N_CARS=8;
+const {home,scene,low}=window.LOOK||{},ROOT=home?'':'../',$=id=>document.getElementById(id),B=document.body,GOAL=100,N_CARS=8;
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,wide=matchMedia('(min-width:901px)');
 const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h)e.innerHTML=h;return e};
 /* the player's car comes from the garage. In practice races one computer drives the next car that the player could win */
@@ -110,11 +110,11 @@ if(card){
 }
 function hint(){race.classList.toggle('below',race.classList.contains('over')&&card.scrollTop+card.clientHeight<card.scrollHeight-24)}
 const wideText=b=>{const r=document.createRange(),s=getComputedStyle(b);r.selectNodeContents(b);return r.getBoundingClientRect().width>b.clientWidth-parseFloat(s.paddingLeft)-parseFloat(s.paddingRight)+1};
-function fit(){
+function fit(more){
   const box=$('opts');if(home||!box||card.classList.contains('hide'))return;
   const btns=[...box.children],short=box.dataset.short==='1',put=(k,v)=>card.style.setProperty(k,v+'px');
   /* a drawing or a passage needs room, so the road is lower for that question */
-  const fig=card.querySelector('.fig'),chars=$('qText').textContent.length;B.classList.toggle('low',!!fig&&!fig.classList.contains('hide')||chars>110);B.classList.toggle('passage',chars>140);
+  const fig=card.querySelector('.fig'),chars=$('qText').textContent.length;B.classList.toggle('low',!!fig&&!fig.classList.contains('hide')||chars>110||more===true);B.classList.toggle('passage',chars>140);
   B.classList.remove('tight');race.classList.remove('over');for(const k of['--qs','--as','--bh'])card.style.removeProperty(k);
   /* text never gets small: a long question scrolls instead */
   const big=wide.matches,top=big?32:30,min=24,sizes=[];for(let s=top;s>=min;s-=2)sizes.push([s,false]);for(const s of[26,24])sizes.push([s,true]);if(chars>140)for(const s of[22,21])sizes.push([s,true]);
@@ -126,6 +126,8 @@ function fit(){
     while(box.classList.contains('short')&&btns.some(wideText)){if(a<=19){box.classList.remove('short');break}put('--as',--a)}
     if(good=ok())break;
   }
+  /* LOOK.low: a game with long answers lowers the road before it lets a question scroll */
+  if(!good&&low&&!wide.matches&&!B.classList.contains('low'))return fit(true);
   if(!good)B.classList.remove('tight');race.classList.toggle('over',!good);if(draw===A)A.draw();
   hint();
   if(good&&btns.length&&!wide.matches){

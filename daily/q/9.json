@@ -77,7 +77,7 @@
 {"g":"iq","l":1,"c":"Number series","q":"What comes next?\n2, 6, 12, 20, 30, ?","o":["42","44","40","36"],"a":0,"e":"Add 4, 6, 8, 10, then 12."},
 {"g":"hstry","l":0,"c":"Medieval India","q":"The Battle of Haldighati (1576) was fought between Akbar's army and…","o":["Shivaji","Rana Sanga","Hemu","Maharana Pratap"],"a":3,"e":"He was the ruler of Mewar and rode Chetak."},
 {"g":"neet","l":0,"c":"Zoology · Evolution","q":"Fossils are mostly found in…","o":["Granite","Sedimentary rocks","Igneous rocks","Volcanic lava"],"a":1,"e":"Remains get buried in layers of sediment."},
-{"g":"law","l":1,"c":"Parliament","q":"Who decides whether a Bill is a Money Bill?","o":["Speaker of the Lok Sabha","Chairman of the Rajya Sabha","The Finance Minister","The President"],"a":0,"e":"Article 110(3) makes the Speaker’s decision final."},
+{"g":"llm","l":1,"c":"Intellectual property","q":"The Budapest Treaty is on…","o":["Deposit of microorganisms for patents","Designs","International marks for wines","Film rights"],"a":0,"e":"India joined it in 2001."},
 {"g":"sports","l":1,"c":"Golf, cue and target sports","q":"What is the highest score with three darts?","o":["150","180","170","501"],"a":1,"e":"It needs three hits on the treble 20."},
 {"g":"upsc","l":1,"c":"Polity","q":"Which Amendment lowered the voting age from 21 to 18?","o":["61st Amendment","73rd Amendment","42nd Amendment","44th Amendment"],"a":0,"e":"It was passed in 1988."},
 {"g":"jee","l":1,"c":"Physics · Dual nature of matter","q":"The energy of a photon of wavelength 620 nm is about (hc ≈ 1240 eV nm):","o":["6.2 eV","1 eV","2 eV","3 eV"],"a":2,"e":"E = hc/λ = 1240/620 = 2 eV."},

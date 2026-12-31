@@ -77,7 +77,7 @@
 {"g":"iq","l":1,"c":"Money","q":"You buy 3 notebooks at ₹45 each and 2 pens at ₹12 each. What is the total?","o":["₹155","₹159","₹171","₹147"],"a":1,"e":"3 × 45 = 135 and 2 × 12 = 24."},
 {"g":"hstry","l":0,"c":"Modern India","q":"Who said 'Swaraj is my birthright and I shall have it'?","o":["Mahatma Gandhi","Gopal Krishna Gokhale","Lala Lajpat Rai","Bal Gangadhar Tilak"],"a":3,"e":"He was called Lokmanya."},
 {"g":"neet","l":0,"c":"Zoology · Locomotion","q":"How many bones does an adult human skeleton have?","o":["186","212","206","300"],"a":2,"e":"Babies have more, and some fuse as they grow."},
-{"g":"law","l":1,"c":"Articles","q":"Organising village panchayats is a Directive Principle under…","o":["Article 39A","Article 40","Article 48","Article 44"],"a":1,"e":"The 73rd Amendment later gave this full effect."},
+{"g":"llm","l":1,"c":"Law of torts","q":"Haynes v. Harwood is about a person who was hurt while…","o":["Watching a car race","Digging a public road","Playing cricket","Stopping runaway horses"],"a":3,"e":"Volenti did not bar the claim of a rescuer."},
 {"g":"sports","l":1,"c":"Football","q":"Which goalkeeper is the only one to win the men's Ballon d'Or?","o":["Lev Yashin","Gianluigi Buffon","Manuel Neuer","Oliver Kahn"],"a":0,"e":"The 'Black Spider' of the Soviet Union won it in 1963."},
 {"g":"upsc","l":1,"c":"Art & culture","q":"The Shore Temple at Mahabalipuram was built by the…","o":["Cheras","Cholas","Pandyas","Pallavas"],"a":3,"e":"It dates from the 8th century, under Narasimhavarman II."},
 {"g":"jee","l":1,"c":"Chemistry · Chemical bonding","q":"The bond order of the superoxide ion O₂⁻ is:","o":["2","2.5","1","1.5"],"a":3,"e":"(10 bonding − 7 antibonding)/2 = 1.5."},

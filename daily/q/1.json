@@ -77,7 +77,7 @@
 {"g":"iq","l":0,"c":"Percent","q":"What is 50% of 64?","o":["16","30","32","34"],"a":2,"e":"50% is half."},
 {"g":"hstry","l":0,"c":"Freedom struggle","q":"Gandhi's Sabarmati Ashram is in…","o":["Wardha","Ahmedabad","Pune","Porbandar"],"a":1,"e":"It is on the bank of the Sabarmati."},
 {"g":"neet","l":0,"c":"Physics · Current electricity","q":"Ohm's law says that, at constant temperature, current is proportional to…","o":["Charge squared","Power","Resistance","Potential difference"],"a":3,"e":"V = IR."},
-{"g":"law","l":1,"c":"Schedules","q":"The Seventh Schedule contains the…","o":["Forms of oaths","Anti-defection rules","Union, State and Concurrent Lists","Official languages"],"a":2,"e":"The lists divide law-making power between the Centre and States."},
+{"g":"llm","l":1,"c":"Contract law","q":"Raffles v. Wichelhaus is known for…","o":["Two ships of the same name","A cancelled coronation","A music hall fire","A stained piano"],"a":0,"e":"Both ships were called Peerless, so there was no common intention."},
 {"g":"sports","l":1,"c":"Football","q":"Who is the only player to win three World Cups?","o":["Diego Maradona","Pelé","Franz Beckenbauer","Cafu"],"a":1,"e":"He won in 1958, 1962 and 1970."},
 {"g":"upsc","l":1,"c":"Science & tech","q":"CRISPR-Cas9 is a tool used for…","o":["Satellite navigation","Quantum computing","Gene editing","Water purification"],"a":2,"e":"It cuts DNA at a chosen spot, like scissors."},
 {"g":"jee","l":1,"c":"Physics · Alternating current","q":"In a purely inductive AC circuit, the current:","o":["Lags the voltage by 180°","Lags the voltage by 90°","Is in phase with the voltage","Leads the voltage by 90°"],"a":1,"e":"Remember ELI: in an inductor (L), E leads I."},
