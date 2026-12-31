@@ -196,7 +196,7 @@ async function deleteAccount(){
      n name, p day or week number, k sort key (higher is better), r right, w wrong, d metres, a accuracy %, t seconds
    k starts with p, so "today" or "this week" is simply everything from p*unit upwards, with no index to set up.
    The scoring below must match firestore.rules. */
-const BOARDS=['daily','iq','maths','jee','neet','cat','law','upsc','csat','geo','hstry','english','fmm'];
+const BOARDS=['daily','iq','maths','jee','neet','cat','law','upsc','csat','geo','hstry','english','fmm','llm','science','sports'];
 /* Player names are public on the leaderboard. Keep this list the same as in firestore.rules. */
 const BLOCKED=/fuck|bitch|cunt|whore|slut|nigger|nigga|sexy|chutiy|madarchod|bhenchod|behenchod|bhosdi|gaandu/;
 const DAY=864e5,UNIT={daily:1e6,week:1e9};
