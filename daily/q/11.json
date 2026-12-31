@@ -61,14 +61,14 @@
 ],
 [
 {"g":"neet","l":0,"c":"Physics · Thermal properties","q":"Heat travels through a vacuum by…","o":["Conduction","Convection","Radiation","Evaporation"],"a":2,"e":"Conduction and convection both need matter."},
-{"g":"neet","l":0,"c":"Botany · Transport in plants","q":"The loss of water vapour from the leaves of a plant is called…","o":["Osmosis","Guttation","Transpiration","Respiration"],"a":2,"e":"It happens mostly through stomata."},
+{"g":"science","l":0,"c":"Biology · Food and nutrition","q":"Lack of iodine in food causes…","o":["Beriberi","Scurvy","Goitre","Anaemia"],"a":2,"e":"This is why salt is iodised."},
 {"g":"jee","l":0,"c":"Chemistry · Atomic structure","q":"The atomic number of an element equals the number of its:","o":["Neutrons","Nucleons","Protons","Electron shells"],"a":2,"e":"Atomic number Z is defined as the number of protons."},
-{"g":"neet","l":0,"c":"Botany · Classification","q":"Binomial nomenclature gives every organism…","o":["A genus name and a species name","A common name","A family and an order name","Only a kingdom name"],"a":0,"e":"For example, Homo sapiens."},
+{"g":"science","l":0,"c":"EVS · Farming","q":"Which tool turns and loosens the soil?","o":["Sickle","Plough","Sprinkler","Sieve"],"a":1,"e":"Loose soil lets roots breathe and go deeper."},
 {"g":"jee","l":0,"c":"Physics · Kinematics","q":"A car moves at 72 km/h. Its speed in m/s is:","o":["20 m/s","72 m/s","7.2 m/s","36 m/s"],"a":0,"e":"Multiply by 5/18: 72 × 5/18 = 20 m/s."},
-{"g":"neet","l":0,"c":"Botany · Anatomy","q":"Phloem carries…","o":["Gases","Minerals only","Food (sugars)","Water only"],"a":2,"e":"Sugar moves mostly as sucrose, up or down the plant."},
+{"g":"science","l":0,"c":"Chemistry · Acids, bases and salts","q":"Pure water is…","o":["Basic","Acidic","Neutral","Salty"],"a":2,"e":"It does not change the colour of red or blue litmus."},
 {"g":"neet","l":0,"c":"Physics · Fluids","q":"Bernoulli's principle is based on the conservation of…","o":["Charge","Mass","Momentum","Energy"],"a":3,"e":"Pressure, kinetic and potential energy per unit volume add to a constant."},
 {"g":"neet","l":1,"c":"Chemistry · Thermodynamics","q":"A process at constant temperature and pressure is spontaneous when…","o":["ΔS < 0","ΔH > 0","ΔG < 0","ΔG > 0"],"a":2,"e":"Gibbs energy falls in a spontaneous change."},
-{"g":"neet","l":1,"c":"Zoology · Biotechnology","q":"PCR stands for…","o":["Plasmid cloning reaction","Primer copy reaction","Protein chain reaction","Polymerase chain reaction"],"a":3,"e":"It makes millions of copies of a DNA segment."},
+{"g":"science","l":1,"c":"General science · Scientists","q":"Which scientist gave the laws of electromagnetic induction?","o":["Isaac Newton","James Maxwell","Georg Ohm","Michael Faraday"],"a":3,"e":"Generators work on this idea."},
 {"g":"neet","l":1,"c":"Physics · Capacitance","q":"Two 6 μF capacitors are connected in series. Their equivalent capacitance is…","o":["36 μF","6 μF","3 μF","12 μF"],"a":2,"e":"For two equal capacitors in series, C/2 = 3 μF."}
 ],
 [

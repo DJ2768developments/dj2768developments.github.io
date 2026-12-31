@@ -61,14 +61,14 @@
 ],
 [
 {"g":"neet","l":0,"c":"Botany · Cell","q":"Who first saw cells, in a slice of cork, in 1665?","o":["Robert Brown","Anton van Leeuwenhoek","Robert Hooke","Matthias Schleiden"],"a":2,"e":"He saw dead cells with only their walls left."},
-{"g":"neet","l":0,"c":"Chemistry · Organic basics","q":"The IUPAC name of HCHO is…","o":["Methanal","Methanoic acid","Methanol","Ethanal"],"a":0,"e":"One carbon (methan-) with −CHO (-al). Its common name is formaldehyde."},
+{"g":"science","l":0,"c":"Physics · Motion","q":"Speed is equal to…","o":["Distance × time","Distance ÷ time","Time ÷ distance","Distance + time"],"a":1,"e":"Speed tells how much distance is covered in one unit of time."},
 {"g":"upsc","l":0,"c":"Environment","q":"Which gas do green plants take in from the air for photosynthesis?","o":["Methane","Nitrogen","Carbon dioxide","Oxygen"],"a":2,"e":"They give out oxygen in return."},
-{"g":"neet","l":0,"c":"Chemistry · Periodic table","q":"Elements with outer configuration ns² np⁶ (noble gases) are in group…","o":["17","8","16","18"],"a":3,"e":"Their outer shell is full."},
+{"g":"science","l":0,"c":"Chemistry · Atoms and molecules","q":"Which particle in an atom has a negative charge?","o":["Nucleus","Electron","Neutron","Proton"],"a":1,"e":"Protons are positive and neutrons have no charge."},
 {"g":"jee","l":0,"c":"Chemistry · Mole concept","q":"How many moles are there in 36 g of water?","o":["1","0.5","2","3"],"a":2,"e":"36 g ÷ 18 g/mol = 2 mol."},
-{"g":"neet","l":0,"c":"Botany · Plant growth","q":"Which hormone causes cell elongation and bending towards light?","o":["Ethylene","Abscisic acid","Cytokinin","Auxin"],"a":3,"e":"Auxin gathers on the shaded side, which grows faster."},
+{"g":"science","l":0,"c":"Biology · Animals","q":"A frog can live both on land and in water, so it is an…","o":["Mammal","Reptile","Amphibian","Insect"],"a":2,"e":"Toads and salamanders are amphibians too."},
 {"g":"neet","l":0,"c":"Physics · Nuclei","q":"An alpha particle is the nucleus of a…","o":["Lithium atom","Carbon atom","Hydrogen atom","Helium atom"],"a":3,"e":"It has 2 protons and 2 neutrons."},
 {"g":"neet","l":1,"c":"Zoology · Reproductive health","q":"Copper-releasing IUDs prevent pregnancy mainly by…","o":["Killing the egg in the ovary","Reducing sperm motility and fertilising ability","Blocking the vas deferens","Stopping ovulation"],"a":1,"e":"Cu²⁺ ions affect the sperm."},
-{"g":"upsc","l":1,"c":"Science & tech","q":"PSLV, used by ISRO, is a…","o":["Space station","Launch vehicle (rocket)","Telescope","Satellite"],"a":1,"e":"Its full name is Polar Satellite Launch Vehicle."},
+{"g":"science","l":1,"c":"EVS · Air and weather","q":"A strong wind blows over a thatched roof and lifts it because…","o":["Pressure above the roof rises","Gravity becomes zero","The roof becomes hot","Pressure above the roof falls"],"a":3,"e":"Fast-moving air has lower pressure."},
 {"g":"neet","l":1,"c":"Zoology · Chemical coordination","q":"Which hormone is called the 'fight or flight' hormone?","o":["Oxytocin","Adrenaline","Thyroxine","Insulin"],"a":1,"e":"It comes from the adrenal medulla."}
 ],
 [

@@ -61,14 +61,14 @@
 ],
 [
 {"g":"neet","l":0,"c":"Botany · Classification","q":"Who is called the father of taxonomy?","o":["Aristotle","R.H. Whittaker","Carolus Linnaeus","Charles Darwin"],"a":2,"e":"He introduced binomial nomenclature."},
-{"g":"neet","l":0,"c":"Physics · Ray optics","q":"The power of a convex lens of focal length 50 cm is…","o":["+50 D","+2 D","−2 D","+0.5 D"],"a":1,"e":"P = 1/f in metres = 1/0.5 = +2 D."},
+{"g":"science","l":0,"c":"EVS · Environment","q":"Which gas do trees give us that we need to breathe?","o":["Hydrogen","Oxygen","Carbon monoxide","Nitrogen"],"a":1,"e":"They release it during photosynthesis."},
 {"g":"neet","l":0,"c":"Botany · Anatomy","q":"Which tissue carries water and minerals up a plant?","o":["Cork","Collenchyma","Phloem","Xylem"],"a":3,"e":"Xylem carries water up. Phloem carries food."},
-{"g":"upsc","l":0,"c":"Environment","q":"India's national aquatic animal is the…","o":["Dugong","Gharial","Ganges river dolphin","Olive Ridley turtle"],"a":2,"e":"It was declared in 2009."},
+{"g":"science","l":0,"c":"Physics · Energy","q":"What is the SI unit of energy?","o":["Newton","Watt","Joule","Volt"],"a":2,"e":"Work and energy have the same unit."},
 {"g":"jee","l":0,"c":"Physics · Laws of motion","q":"A net force of 10 N acts on a 2 kg mass. Its acceleration is:","o":["5 m/s²","12 m/s²","0.2 m/s²","20 m/s²"],"a":0,"e":"a = F/m = 10/2 = 5 m/s²."},
-{"g":"jee","l":0,"c":"Chemistry · Hydrocarbons","q":"The general formula of alkenes is:","o":["CₙHₙ","CₙH₂ₙ₊₂","CₙH₂ₙ","CₙH₂ₙ₋₂"],"a":2,"e":"One C=C removes two H from the alkane formula CₙH₂ₙ₊₂."},
+{"g":"science","l":0,"c":"Chemistry · Matter","q":"Everything that has mass and takes up space is called…","o":["Force","Matter","Energy","Light"],"a":1,"e":"Air, water, stones and our body are all matter."},
 {"g":"jee","l":0,"c":"Physics · Work, energy & power","q":"A force of 10 N moves a body 5 m along its own direction. The work done is:","o":["2 J","0.5 J","50 J","15 J"],"a":2,"e":"W = Fd = 10 × 5 = 50 J."},
 {"g":"neet","l":1,"c":"Botany · Plant kingdom","q":"Agar is obtained from the red algae…","o":["Gelidium and Gracilaria","Laminaria and Fucus","Chlorella and Volvox","Spirogyra and Ulothrix"],"a":0,"e":"It is used to set culture media and jellies."},
-{"g":"neet","l":1,"c":"Physics · Thermodynamics","q":"In an isothermal process of an ideal gas, the change in internal energy is…","o":["Zero","Always negative","Equal to the heat supplied","Equal to the work done"],"a":0,"e":"For an ideal gas, U depends only on temperature."},
+{"g":"science","l":1,"c":"Biology · Plants","q":"Which group is called the amphibians of the plant world?","o":["Algae","Mosses (bryophytes)","Conifers","Ferns"],"a":1,"e":"They live on land but need water to reproduce."},
 {"g":"neet","l":1,"c":"Botany · Morphology","q":"The arrangement of leaves on a stem is called…","o":["Venation","Aestivation","Placentation","Phyllotaxy"],"a":3,"e":"The types are alternate, opposite and whorled."}
 ],
 [

@@ -61,14 +61,14 @@
 ],
 [
 {"g":"upsc","l":0,"c":"Science & tech","q":"Which part of the cell is called its powerhouse?","o":["Ribosome","Golgi body","Mitochondria","Nucleus"],"a":2,"e":"They make ATP, the cell’s energy currency."},
-{"g":"neet","l":0,"c":"Botany · Classification","q":"The cell wall of most fungi is made of…","o":["Peptidoglycan","Chitin","Pectin","Cellulose"],"a":1,"e":"Plant cell walls are cellulose, but fungi use chitin."},
+{"g":"science","l":0,"c":"Biology · Plants","q":"Which insect is a common pollinator of flowers?","o":["Bee","Louse","Termite","Cockroach"],"a":0,"e":"It carries pollen while it collects nectar."},
 {"g":"jee","l":0,"c":"Physics · Electrostatics","q":"Two like charges:","o":["Attract each other","Cancel each other","Do not interact","Repel each other"],"a":3,"e":"Like charges repel, unlike charges attract."},
-{"g":"jee","l":0,"c":"Chemistry · Nomenclature","q":"The IUPAC name of CH₃CH₂OH is:","o":["Methanol","Ethanal","Ethanoic acid","Ethanol"],"a":3,"e":"Two carbons (eth-) with an −OH group (-ol)."},
+{"g":"science","l":0,"c":"General science · Space","q":"Which planet is famous for its bright rings?","o":["Mars","Saturn","Mercury","Venus"],"a":1,"e":"The rings are made mostly of pieces of ice and rock."},
 {"g":"neet","l":0,"c":"Zoology · Body fluids","q":"Haemoglobin, which carries oxygen, is found in…","o":["White blood cells","Platelets","Plasma","Red blood cells"],"a":3,"e":"Its iron-containing haem binds oxygen."},
-{"g":"jee","l":0,"c":"Physics · Units & dimensions","q":"The dimensional formula of force is:","o":["[MLT⁻²]","[ML²T⁻²]","[ML⁻¹T⁻²]","[MLT⁻¹]"],"a":0,"e":"F = ma, and acceleration is LT⁻², so force is MLT⁻²."},
+{"g":"science","l":0,"c":"Chemistry · Materials","q":"Which material can be moulded easily when hot and does not rot?","o":["Jute","Paper","Cotton","Plastic"],"a":3,"e":"Because it does not rot, plastic waste stays for a very long time."},
 {"g":"neet","l":0,"c":"Botany · Photosynthesis","q":"The green pigment in leaves is…","o":["Chlorophyll","Carotene","Xanthophyll","Haemoglobin"],"a":0,"e":"It absorbs red and blue light and reflects green."},
 {"g":"neet","l":1,"c":"Physics · Kinetic theory","q":"The rms speed of gas molecules is proportional to…","o":["T²","√T","T","1/√T"],"a":1,"e":"v = √(3RT/M)."},
-{"g":"upsc","l":1,"c":"Environment","q":"Asiatic lions in the wild live only in…","o":["Sundarbans, West Bengal","Kuno, Madhya Pradesh","The Gir landscape, Gujarat","Ranthambore, Rajasthan"],"a":2,"e":"They are also slowly spreading outside the park."},
+{"g":"science","l":1,"c":"EVS · Air and weather","q":"Air has weight and pressure. Which shows this?","o":["Smoke is grey","Magnets attract iron","Ice floats","A full balloon weighs more than an empty one"],"a":3,"e":"The air inside the balloon adds mass."},
 {"g":"neet","l":1,"c":"Botany · Respiration","q":"The respiratory quotient (RQ) when carbohydrates are respired is…","o":["1","Infinite","0.9","0.7"],"a":0,"e":"CO₂ released equals O₂ used."}
 ],
 [

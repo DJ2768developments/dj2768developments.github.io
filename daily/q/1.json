@@ -61,14 +61,14 @@
 ],
 [
 {"g":"jee","l":0,"c":"Chemistry · Periodic table","q":"Which of these is a noble gas?","o":["Argon","Nitrogen","Chlorine","Hydrogen"],"a":0,"e":"Argon is in group 18, with a full outer shell."},
-{"g":"neet","l":0,"c":"Zoology · Animal kingdom","q":"Which of these animals is a mollusc?","o":["Earthworm","Octopus","Jellyfish","Starfish"],"a":1,"e":"It is a cephalopod, like squid."},
+{"g":"science","l":0,"c":"Biology · Human body","q":"Which organ helps us to taste?","o":["Nose","Ear","Tongue","Skin"],"a":2,"e":"It has thousands of taste buds."},
 {"g":"neet","l":0,"c":"Physics · Waves","q":"Frequency is measured in…","o":["joules","hertz","decibels","metres"],"a":1,"e":"1 Hz = 1 cycle per second."},
-{"g":"neet","l":0,"c":"Chemistry · Atomic structure","q":"Isotopes of an element have the same…","o":["Density","Atomic number","Number of neutrons","Mass number"],"a":1,"e":"They have the same protons but different neutrons."},
+{"g":"science","l":0,"c":"EVS · Water","q":"Collecting rainwater for later use is called…","o":["Rainwater harvesting","Irrigation","Transpiration","Desalination"],"a":0,"e":"It can also refill the groundwater."},
 {"g":"neet","l":0,"c":"Physics · Dual nature","q":"The photoelectric effect shows the ___ nature of light.","o":["Magnetic","Longitudinal wave","Particle (photon)","Wave"],"a":2,"e":"Light knocks out electrons in packets of energy hf."},
-{"g":"neet","l":0,"c":"Botany · Classification","q":"Which of these is a prokaryote?","o":["Escherichia coli","Amoeba","Chlamydomonas","Yeast"],"a":0,"e":"It is a bacterium, with no true nucleus."},
+{"g":"science","l":0,"c":"General science · Inventions","q":"Who invented the World Wide Web?","o":["Charles Babbage","Bill Gates","Steve Jobs","Tim Berners-Lee"],"a":3,"e":"He proposed it at CERN in 1989."},
 {"g":"jee","l":0,"c":"Chemistry · s-block","q":"Which alkali metal reacts most vigorously with water?","o":["Cs","K","Na","Li"],"a":0,"e":"Reactivity rises down the group as the outer electron is lost more easily."},
 {"g":"neet","l":1,"c":"Physics · Current electricity","q":"Three 6 Ω resistors are joined in parallel. The equivalent resistance is…","o":["2 Ω","6 Ω","3 Ω","18 Ω"],"a":0,"e":"For n equal resistors in parallel, R/n = 6/3."},
-{"g":"neet","l":1,"c":"Chemistry · Electrochemistry","q":"The standard electrode potential of the standard hydrogen electrode is…","o":["1 V","−0.76 V","0 V","+0.34 V"],"a":2,"e":"It is the reference, set at zero by agreement."},
+{"g":"science","l":1,"c":"Chemistry · Reactions","q":"A yellow, smoky flame shows that the fuel is…","o":["Very pure","Burning completely","Not burning completely","Too cold"],"a":2,"e":"Tiny carbon particles glow yellow and form soot."},
 {"g":"neet","l":1,"c":"Botany · Cell","q":"Which organelles are called semi-autonomous because they have their own DNA?","o":["Ribosomes and centrioles","Golgi body and ER","Mitochondria and chloroplasts","Lysosomes and vacuoles"],"a":2,"e":"They also have 70S ribosomes, but still need nuclear genes."}
 ],
 [

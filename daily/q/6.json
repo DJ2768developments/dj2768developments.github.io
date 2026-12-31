@@ -61,14 +61,14 @@
 ],
 [
 {"g":"neet","l":0,"c":"Chemistry · Atomic structure","q":"Which quantum number decides the shape of an orbital?","o":["Principal (n)","Azimuthal (l)","Magnetic (m)","Spin (s)"],"a":1,"e":"n gives size, l gives shape and m gives orientation."},
-{"g":"upsc","l":0,"c":"Science & tech","q":"Who is known as the 'Missile Man of India'?","o":["Vikram Sarabhai","Satish Dhawan","Dr. A.P.J. Abdul Kalam","Homi Bhabha"],"a":2,"e":"He led missile work on Agni and Prithvi and was later President."},
+{"g":"science","l":0,"c":"Chemistry · Matter","q":"Which of these is NOT matter?","o":["Smoke","Light","Water","Air"],"a":1,"e":"Light has no mass and takes up no space."},
 {"g":"neet","l":0,"c":"Botany · Genetics","q":"Who is called the 'father of genetics'?","o":["Hugo de Vries","T.H. Morgan","Gregor Mendel","Charles Darwin"],"a":2,"e":"He worked out inheritance using pea plants."},
-{"g":"neet","l":0,"c":"Zoology · Human physiology","q":"The largest gland in the human body is the…","o":["Liver","Pancreas","Thyroid","Pituitary"],"a":0,"e":"It weighs about 1.2 to 1.5 kg."},
+{"g":"science","l":0,"c":"EVS · Farming","q":"The top layer of soil, rich in humus, is called…","o":["Bedrock","Subsoil","Gravel","Topsoil"],"a":3,"e":"Most plant roots and soil animals live there."},
 {"g":"neet","l":0,"c":"Zoology · Breathing","q":"Gases are exchanged in the lungs across the walls of the…","o":["Larynx","Trachea","Alveoli","Bronchi"],"a":2,"e":"They are thin-walled and have a huge total surface."},
-{"g":"jee","l":0,"c":"Chemistry · Redox reactions","q":"The oxidation state of Mn in KMnO₄ is:","o":["+5","+7","+4","+6"],"a":1,"e":"K is +1 and four O are −8, so Mn = +7."},
+{"g":"science","l":0,"c":"Biology · Health","q":"Dengue is spread by the bite of…","o":["Aedes mosquito","Housefly","Bed bug","Honeybee"],"a":0,"e":"It bites mostly in the daytime."},
 {"g":"neet","l":0,"c":"Zoology · Chemical coordination","q":"Which gland is called the 'master gland'?","o":["Thyroid","Adrenal","Pituitary","Pancreas"],"a":2,"e":"Its hormones control many other glands."},
 {"g":"neet","l":1,"c":"Chemistry · Aldehydes and ketones","q":"Which reagent tells ethanal apart from propanone?","o":["NaHSO₃","Hydroxylamine","Fehling's solution","2,4-DNP"],"a":2,"e":"Aliphatic aldehydes give a red precipitate; ketones do not."},
-{"g":"neet","l":1,"c":"Botany · Anatomy","q":"Vascular bundles in a monocot stem are…","o":["Radial","Absent","In a ring and open","Scattered and closed"],"a":3,"e":"With no cambium, they are called closed."},
+{"g":"science","l":1,"c":"Physics · Motion","q":"A car moves at a steady 15 m/s. How far does it go in 2 minutes?","o":["900 m","30 m","1,800 m","180 m"],"a":2,"e":"15 × 120 s = 1,800 m."},
 {"g":"neet","l":1,"c":"Zoology · Animal kingdom","q":"Most members of which group have a three-chambered heart?","o":["Mammals","Amphibians","Fishes","Birds"],"a":1,"e":"Two atria and one ventricle. Fish have two chambers."}
 ],
 [

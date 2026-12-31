@@ -61,14 +61,14 @@
 ],
 [
 {"g":"neet","l":0,"c":"Zoology · Digestion","q":"Bile is produced by the…","o":["Pancreas","Stomach","Liver","Gall bladder"],"a":2,"e":"The gall bladder only stores it."},
-{"g":"neet","l":0,"c":"Botany · Morphology","q":"Roots that hang down from the branches of a banyan tree are…","o":["Tap roots","Prop roots","Pneumatophores","Fibrous roots"],"a":1,"e":"They grow down into the soil and support the branches."},
+{"g":"science","l":0,"c":"EVS · Air and weather","q":"Which gas in air do we need for respiration?","o":["Oxygen","Nitrogen","Carbon dioxide","Argon"],"a":0,"e":"Our cells use it to release energy from food."},
 {"g":"upsc","l":0,"c":"Environment","q":"Project Tiger was launched in India in…","o":["1992","1965","1973","1986"],"a":2,"e":"It began at Jim Corbett National Park."},
-{"g":"jee","l":0,"c":"Chemistry · Hybridisation","q":"The hybridisation of carbon in ethyne (C₂H₂) is:","o":["sp²","dsp²","sp","sp³"],"a":2,"e":"Each carbon has 2 sigma bonds and no lone pair, so it is sp."},
+{"g":"science","l":0,"c":"Chemistry · Matter","q":"Butter is separated from curd by…","o":["Evaporation","Churning","Filtration","Handpicking"],"a":1,"e":"Spinning the curd fast makes the lighter fat collect."},
 {"g":"upsc","l":0,"c":"Science & tech","q":"The chemical formula of common salt is…","o":["NaHCO3","KCl","NaCl","CaCO3"],"a":2,"e":"It is sodium chloride."},
-{"g":"jee","l":0,"c":"Chemistry · Chemical bonding","q":"The shape of the methane (CH₄) molecule is:","o":["Trigonal planar","Linear","Tetrahedral","Square planar"],"a":2,"e":"Carbon has 4 bond pairs and no lone pair, so it is tetrahedral."},
+{"g":"science","l":0,"c":"Physics · Measurement","q":"Which is used to measure the volume of a liquid?","o":["Beam balance","Thermometer","Metre scale","Measuring cylinder"],"a":3,"e":"Its marks show the volume in millilitres."},
 {"g":"neet","l":0,"c":"Zoology · Animal kingdom","q":"Animals that have a notochord at some stage of life are called…","o":["Chordates","Annelids","Molluscs","Arthropods"],"a":0,"e":"In vertebrates the notochord is replaced by a backbone."},
 {"g":"neet","l":1,"c":"Botany · Cell cycle","q":"Chromosomes line up at the equator of the spindle during…","o":["Prophase","Anaphase","Metaphase","Telophase"],"a":2,"e":"This is the best stage to count chromosomes."},
-{"g":"neet","l":1,"c":"Chemistry · Aldehydes and ketones","q":"Aldehydes give a silver mirror with…","o":["Lucas reagent","Hinsberg's reagent","Tollens' reagent","Fehling's A only"],"a":2,"e":"They reduce Ag⁺ to silver metal."},
+{"g":"science","l":1,"c":"General science · Scientists","q":"Which Indian scientist's name is behind the particle 'boson'?","o":["Meghnad Saha","C. V. Raman","Satyendra Nath Bose","Jagadish Chandra Bose"],"a":2,"e":"He worked with Albert Einstein."},
 {"g":"neet","l":1,"c":"Botany · Plant reproduction","q":"In angiosperms the endosperm is usually…","o":["Triploid","Haploid","Diploid","Tetraploid"],"a":0,"e":"One male gamete fuses with two polar nuclei."}
 ],
 [

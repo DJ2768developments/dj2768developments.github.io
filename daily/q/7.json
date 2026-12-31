@@ -61,14 +61,14 @@
 ],
 [
 {"g":"upsc","l":0,"c":"Science & tech","q":"India's human spaceflight programme is called…","o":["Chandrayaan","Aditya","Gaganyaan","Mangalyaan"],"a":2,"e":"Gagan means sky in Sanskrit."},
-{"g":"neet","l":0,"c":"Botany · Genetics","q":"The unit of heredity is the…","o":["Ribosome","Gene","Nucleolus","Centromere"],"a":1,"e":"A gene is a stretch of DNA that codes for a product."},
+{"g":"science","l":0,"c":"EVS · Environment","q":"Which of these is a cleaner way to travel?","o":["Car","Truck","Motorcycle","Bicycle"],"a":3,"e":"It burns no fuel and is good exercise too."},
 {"g":"neet","l":0,"c":"Physics · Work and energy","q":"Work done by a force acting perpendicular to the displacement is…","o":["Equal to force × displacement","Always negative","Zero","Maximum"],"a":2,"e":"W = Fd cos 90° = 0."},
-{"g":"neet","l":0,"c":"Chemistry · Organic basics","q":"The functional group of an aldehyde is…","o":["–OH","–COOH","–COO–","–CHO"],"a":3,"e":"It is a carbonyl carbon bonded to at least one H."},
+{"g":"science","l":0,"c":"Biology · Human body","q":"The elbow has which type of joint?","o":["Hinge joint","Ball and socket joint","Pivot joint only","Fixed joint"],"a":0,"e":"It moves like a door, in one plane."},
 {"g":"neet","l":0,"c":"Botany · Plant kingdom","q":"Which plants bear naked seeds (not enclosed in a fruit)?","o":["Bryophytes","Gymnosperms","Angiosperms","Pteridophytes"],"a":1,"e":"Gymnosperm means \"naked seed\". Pine and Cycas are examples."},
-{"g":"neet","l":0,"c":"Botany · Cell cycle","q":"One mitotic division of a cell gives…","o":["Two haploid cells","Two identical daughter cells","Four haploid cells","Four identical cells"],"a":1,"e":"Meiosis gives four cells with half the chromosomes."},
+{"g":"science","l":0,"c":"Chemistry · Matter","q":"Changing of a liquid into a solid is called…","o":["Freezing","Melting","Boiling","Evaporation"],"a":0,"e":"Water freezes into ice at 0 °C."},
 {"g":"neet","l":0,"c":"Physics · Units","q":"The SI unit of electric charge is the…","o":["farad","ampere","coulomb","volt"],"a":2,"e":"Coulomb is charge. Ampere is current, which is charge per second."},
 {"g":"neet","l":1,"c":"Chemistry · Mole concept","q":"What is the mass of 0.5 mol of CO₂?","o":["88 g","11 g","22 g","44 g"],"a":2,"e":"0.5 × 44 = 22 g."},
-{"g":"neet","l":1,"c":"Botany · Classification","q":"Diatoms and dinoflagellates belong to the kingdom…","o":["Protista","Fungi","Monera","Plantae"],"a":0,"e":"They are single-celled eukaryotes."},
+{"g":"science","l":1,"c":"General science · Space","q":"A lunar eclipse takes place when…","o":["The Moon comes between the Sun and the Earth","Venus blocks the Moon","The Moon leaves its orbit","The Earth comes between the Sun and the Moon"],"a":3,"e":"It can happen only on a full moon night."},
 {"g":"neet","l":1,"c":"Chemistry · Electrochemistry","q":"How many faradays are needed to deposit 1 mol of Al from Al³⁺?","o":["2 F","6 F","1 F","3 F"],"a":3,"e":"Each Al³⁺ needs 3 electrons."}
 ],
 [

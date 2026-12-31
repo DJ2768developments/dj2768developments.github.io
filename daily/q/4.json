@@ -61,14 +61,14 @@
 ],
 [
 {"g":"jee","l":0,"c":"Physics · Atoms & nuclei","q":"Which of these particles carries no charge?","o":["Alpha particle","Proton","Electron","Neutron"],"a":3,"e":"Neutrons are neutral. Alpha particles carry +2e."},
-{"g":"neet","l":0,"c":"Chemistry · States of matter","q":"Which law relates the volume and temperature of a gas at constant pressure?","o":["Boyle's law","Charles's law","Dalton's law","Avogadro's law"],"a":1,"e":"V ∝ T at constant pressure. Boyle’s law is for constant temperature."},
+{"g":"science","l":0,"c":"Physics · Heat","q":"A cook wears thick cloth gloves to hold a hot tray because cloth is…","o":["A magnet","A good conductor of heat","A poor conductor of heat","Very light"],"a":2,"e":"It slows down the heat going to the hand."},
 {"g":"neet","l":0,"c":"Zoology · Locomotion","q":"The smallest bone in the human body is the…","o":["Stapes","Incus","Malleus","Pisiform"],"a":0,"e":"It is the stirrup bone in the middle ear."},
-{"g":"neet","l":0,"c":"Physics · Ray optics","q":"The image formed by a plane mirror is…","o":["Real and diminished","Virtual and magnified","Real and inverted","Virtual and the same size"],"a":3,"e":"It is as far behind the mirror as the object is in front."},
+{"g":"science","l":0,"c":"Biology · Animals","q":"Which body part does an elephant use to pick up things?","o":["Trunk","Tusks only","Tail","Ears"],"a":0,"e":"The trunk is its nose and upper lip joined together."},
 {"g":"neet","l":0,"c":"Zoology · Chemical coordination","q":"Insulin is secreted by the…","o":["β-cells of the islets of Langerhans","Adrenal cortex","Thyroid gland","α-cells of the islets of Langerhans"],"a":0,"e":"α-cells make glucagon, which does the opposite job."},
-{"g":"neet","l":0,"c":"Botany · Cell","q":"Photosynthesis takes place in the…","o":["Nucleus","Mitochondrion","Chloroplast","Ribosome"],"a":2,"e":"It holds the chlorophyll."},
+{"g":"science","l":0,"c":"EVS · Environment","q":"Which festival material can pollute rivers when idols are immersed?","o":["Natural clay","Turmeric","Flowers for compost","Plaster of Paris"],"a":3,"e":"It does not dissolve easily, and its paints can be harmful."},
 {"g":"jee","l":0,"c":"Physics · Thermodynamics","q":"In an isothermal process on an ideal gas, which quantity stays constant?","o":["Pressure","Temperature","Volume","Entropy"],"a":1,"e":"\"Iso-thermal\" means constant temperature."},
 {"g":"upsc","l":1,"c":"Environment","q":"The Ramsar Convention is about conserving…","o":["Wetlands","Coral reefs","Migratory species","The ozone layer"],"a":0,"e":"It was signed at Ramsar, Iran, in 1971."},
-{"g":"neet","l":1,"c":"Chemistry · Solutions","q":"The van 't Hoff factor of K₂SO₄, assuming complete dissociation, is…","o":["3","1","4","2"],"a":0,"e":"K₂SO₄ → 2K⁺ + SO₄²⁻, which is 3 ions."},
+{"g":"science","l":1,"c":"Chemistry · Acids, bases and salts","q":"Which acid is found in spinach and tomatoes?","o":["Formic acid","Lactic acid","Oxalic acid","Carbonic acid"],"a":2,"e":"Tomatoes also have citric and malic acids."},
 {"g":"neet","l":1,"c":"Physics · Moving charges","q":"The magnetic force on a current-carrying wire in a uniform field is greatest when the wire is…","o":["Parallel to the field","Perpendicular to the field","At 45° to the field","Coiled"],"a":1,"e":"F = BIL sin θ is largest at 90°."}
 ],
 [

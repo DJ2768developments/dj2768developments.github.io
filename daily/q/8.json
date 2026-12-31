@@ -61,14 +61,14 @@
 ],
 [
 {"g":"upsc","l":0,"c":"Science & tech","q":"Which planet is called the Red Planet?","o":["Jupiter","Venus","Saturn","Mars"],"a":3,"e":"Iron oxide, or rust, colours its surface."},
-{"g":"jee","l":0,"c":"Physics · Units & dimensions","q":"The SI unit of power is the:","o":["Pascal","Watt","Newton","Joule"],"a":1,"e":"Power is energy per second: 1 W = 1 J/s."},
+{"g":"science","l":0,"c":"Chemistry · Reactions","q":"Dissolving sugar in water is…","o":["Rusting","Burning","A physical change","A chemical change"],"a":2,"e":"You can get the sugar back by evaporating the water."},
 {"g":"jee","l":0,"c":"Physics · Work, energy & power","q":"The kinetic energy of a 2 kg body moving at 3 m/s is:","o":["3 J","9 J","18 J","6 J"],"a":1,"e":"½mv² = ½ × 2 × 9 = 9 J."},
-{"g":"upsc","l":0,"c":"Environment","q":"Which state was declared India's first fully organic state in 2016?","o":["Mizoram","Himachal Pradesh","Sikkim","Kerala"],"a":2,"e":"It stopped using chemical fertilisers and pesticides."},
+{"g":"science","l":0,"c":"EVS · Farming","q":"Dark, rotten plant and animal matter in soil is…","o":["Lava","Sand","Humus","Clay"],"a":2,"e":"It makes the soil fertile."},
 {"g":"neet","l":0,"c":"Zoology · Human reproduction","q":"The male gamete is the…","o":["Zygote","Embryo","Sperm","Ovum"],"a":2,"e":"It is made in the testes. The female gamete is the ovum."},
-{"g":"jee","l":0,"c":"Chemistry · Nomenclature","q":"Which functional group is present in aldehydes?","o":["−OH","−COOH","−CHO","−NH₂"],"a":2,"e":"Aldehydes have a carbonyl carbon bonded to H: −CHO."},
+{"g":"science","l":0,"c":"General science · Space","q":"What causes day and night?","o":["The Earth spinning on its axis","Clouds covering the Sun","The Moon blocking the Sun","The Earth going round the Sun"],"a":0,"e":"The side facing the Sun has day."},
 {"g":"neet","l":0,"c":"Chemistry · s-block","q":"Which metal is stored under kerosene because it reacts quickly with air and water?","o":["Copper","Sodium","Aluminium","Iron"],"a":1,"e":"Kerosene keeps air and moisture away from it."},
 {"g":"neet","l":1,"c":"Physics · EMI","q":"Eddy currents are put to use in…","o":["Induction furnaces and electromagnetic brakes","p–n junction diodes","Photocells","Electroplating"],"a":0,"e":"They heat metal and oppose its motion."},
-{"g":"neet","l":1,"c":"Chemistry · Haloalkanes","q":"SN1 reactions proceed through a…","o":["Single concerted step","Free radical intermediate","Carbocation intermediate","Carbanion intermediate"],"a":2,"e":"The leaving group departs first, then the nucleophile attacks."},
+{"g":"science","l":1,"c":"Biology · Reproduction","q":"The joining of a sperm and an egg is called…","o":["Pollination","Germination","Fertilisation","Budding"],"a":2,"e":"It forms a single cell called the zygote."},
 {"g":"neet","l":1,"c":"Botany · Plant growth","q":"Which hormone group includes 2,4-D, used to kill broad-leaved weeds?","o":["Gibberellins","Abscisic acid","Ethylene","Auxins"],"a":3,"e":"It is a synthetic auxin that spares grasses."}
 ],
 [
